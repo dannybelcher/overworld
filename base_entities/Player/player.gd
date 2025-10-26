@@ -11,10 +11,10 @@ extends BaseEntity
 @onready var axe_sprite: Sprite2D = $AxeSprite
 @onready var pickaxe_sprite: Sprite2D = $PickaxeSprite
 @onready var attack_sprite: Sprite2D = $AttackSprite
-@onready var armor_sprite: Sprite2D = $ArmorSprite
-@onready var boots_sprite: Sprite2D = $BootsSprite
-@onready var hat_sprite: Sprite2D = $HatSprite
-@onready var gloves_sprite: Sprite2D = $GlovesSprite
+#@onready var armor_sprite: Sprite2D = $ArmorSprite
+#@onready var boots_sprite: Sprite2D = $BootsSprite
+#@onready var hat_sprite: Sprite2D = $HatSprite
+#@onready var gloves_sprite: Sprite2D = $GlovesSprite
 
 const FISHING_MINIGAME = preload("res://animals/fishing/fishing_minigame.tscn")
 const FISHING_BOBBER = preload("res://animals/fishing/bobber.tscn")
@@ -49,10 +49,10 @@ func entity_ready() -> void:
 	if hitbox:
 		hitbox.hit_something.connect(on_hit_something)
 
-	hat_sprite.visible = false
-	armor_sprite.visible = false
-	gloves_sprite.visible = false
-	boots_sprite.visible = false
+	#hat_sprite.visible = false
+	#armor_sprite.visible = false
+	#gloves_sprite.visible = false
+	#boots_sprite.visible = false
 	
 func _unhandled_input(event: InputEvent) -> void:
 	
@@ -335,27 +335,27 @@ func cleanup_bobber():
 
 func equip(item: Item):
 	print("equipped: " + item.name)
-	match item.item_type:
-		Item.ItemType.HAT:
-			hat_sprite.visible = true
-		Item.ItemType.ARMOR:
-			armor_sprite.visible = true
-		Item.ItemType.GLOVES:
-			gloves_sprite.visible = true
-		Item.ItemType.BOOTS:
-			boots_sprite.visible = true
-		Item.ItemType.RING:
-			pass	
+	#match item.item_type:
+		#Item.ItemType.HAT:
+			#hat_sprite.visible = true
+		#Item.ItemType.ARMOR:
+			#armor_sprite.visible = true
+		#Item.ItemType.GLOVES:
+			#gloves_sprite.visible = true
+		#Item.ItemType.BOOTS:
+			#boots_sprite.visible = true
+		#Item.ItemType.RING:
+			#pass	
 func unequip(item: Item):
 	print("unequipped: " + item.name)
-	match item.item_type:
-		Item.ItemType.HAT:
-			hat_sprite.visible = false
-		Item.ItemType.ARMOR:
-			armor_sprite.visible = false
-		Item.ItemType.GLOVES:
-			gloves_sprite.visible = false
-		Item.ItemType.BOOTS:
-			boots_sprite.visible = false
-		Item.ItemType.RING:
-			pass	
+	#match item.item_type:
+		#Item.ItemType.HAT:
+			#hat_sprite.visible = false
+		#Item.ItemType.ARMOR:
+			#armor_sprite.visible = false
+		#Item.ItemType.GLOVES:
+			#gloves_sprite.visible = false
+		#Item.ItemType.BOOTS:
+			#boots_sprite.visible = false
+		#Item.ItemType.RING:
+			#pass	

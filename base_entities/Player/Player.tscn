@@ -1,4 +1,4 @@
-[gd_scene load_steps=123 format=3 uid="uid://d2hh5cfhxje7q"]
+[gd_scene load_steps=122 format=3 uid="uid://d2hh5cfhxje7q"]
 
 [ext_resource type="Script" uid="uid://rd2mhb3rqqqv" path="res://base_entities/Player/player.gd" id="1_m6j64"]
 [ext_resource type="Script" uid="uid://bikrwtrm3yqxf" path="res://resources/stats.gd" id="2_iytxy"]
@@ -9,10 +9,11 @@
 [ext_resource type="Texture2D" uid="uid://f80h8q5iol0u" path="res://assets/Base Character/Farming/pickaxe.png" id="6_swy72"]
 [ext_resource type="PackedScene" uid="uid://dqvher5kimyl1" path="res://base_entities/instrument/instrument.tscn" id="7_86gxa"]
 [ext_resource type="Texture2D" uid="uid://ex2dvmt00rrf" path="res://assets/Base Character/Attack/sword-air.png" id="7_swy72"]
-[ext_resource type="Texture2D" uid="uid://bu7xpegukkadv" path="res://icons/armor.png" id="8_u4ov6"]
-[ext_resource type="Texture2D" uid="uid://ccmb8g00545mn" path="res://icons/hat.png" id="9_5ydoo"]
+[ext_resource type="Texture2D" uid="uid://cgahe5kxsfpaj" path="res://assets/animations/move_idle/idle-armor.png" id="7_u4ov6"]
+[ext_resource type="Texture2D" uid="uid://i53dkusvu6f4" path="res://assets/animations/move_idle/idle-gloves.png" id="8_5ydoo"]
 [ext_resource type="Texture2D" uid="uid://dh5panqgu8nxd" path="res://icons/circle.png" id="9_ry8fs"]
-[ext_resource type="Texture2D" uid="uid://dlmpnhcu0nnix" path="res://icons/boots.png" id="10_wo0do"]
+[ext_resource type="Texture2D" uid="uid://dhc5xxoqvhvpv" path="res://assets/animations/move_walk/walk-armor.png" id="9_wo0do"]
+[ext_resource type="Texture2D" uid="uid://cusw01g4vw2fl" path="res://assets/animations/move_walk/walk-gloves.png" id="10_yg7ny"]
 
 [sub_resource type="Resource" id="Resource_ry8fs"]
 script = ExtResource("2_iytxy")
@@ -35,18 +36,8 @@ gold = 350
 current_status_effects = Array[int]([])
 metadata/_custom_type_script = "uid://bikrwtrm3yqxf"
 
-[sub_resource type="Gradient" id="Gradient_61iqv"]
-colors = PackedColorArray(0, 0, 1, 1, 1, 1, 1, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_yrx1h"]
-gradient = SubResource("Gradient_61iqv")
-fill_from = Vector2(1, 0)
-
 [sub_resource type="CircleShape2D" id="CircleShape2D_ry8fs"]
 radius = 5.0
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ve82l"]
-size = Vector2(11, 9)
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_5ydoo"]
 animation = &"attack_left"
@@ -1512,25 +1503,25 @@ _data = {
 &"blink": SubResource("Animation_lt1j7")
 }
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ve82l"]
+size = Vector2(11, 9)
+
 [node name="Player" type="CharacterBody2D" groups=["player"]]
 collision_layer = 2
 collision_mask = 1159
 motion_mode = 1
 script = ExtResource("1_m6j64")
-JUMP_SPEED = null
 stats = SubResource("Resource_ry8fs")
 SPEED = 50.0
 RUN_MULTIPLIER = 1.75
-FRICTION = null
-OUTLINE_COLOR = null
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-self_modulate = Color(0.631373, 0.431373, 0.356863, 1)
+self_modulate = Color(0.946356, 0.74805, 0.69997, 1)
 position = Vector2(-1, -2)
 texture = ExtResource("2_m6j64")
 hframes = 36
 vframes = 3
-frame = 2
+frame = 36
 
 [node name="AxeSprite" type="Sprite2D" parent="."]
 visible = false
@@ -1555,31 +1546,59 @@ hframes = 6
 vframes = 3
 frame = 7
 
-[node name="ArmorSprite" type="Sprite2D" parent="."]
-visible = false
-position = Vector2(0, 1)
-texture = ExtResource("8_u4ov6")
+[node name="EquipmentSprites" type="Node2D" parent="."]
 
-[node name="BootsSprite" type="Sprite2D" parent="."]
-visible = false
-position = Vector2(-1, 6)
-scale = Vector2(0.109375, 0.078125)
-texture = SubResource("GradientTexture2D_yrx1h")
+[node name="Idle" type="Node2D" parent="EquipmentSprites"]
 
-[node name="HatSprite" type="Sprite2D" parent="."]
-visible = false
-position = Vector2(-1, -5)
-texture = ExtResource("9_5ydoo")
+[node name="ArmorSprite" type="Sprite2D" parent="EquipmentSprites/Idle"]
+position = Vector2(-1, -2)
+texture = ExtResource("7_u4ov6")
+hframes = 12
 
-[node name="GlovesSprite" type="Sprite2D" parent="."]
-visible = false
-position = Vector2(0, 5)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("10_wo0do")
+[node name="GlovesSprite" type="Sprite2D" parent="EquipmentSprites/Idle"]
+position = Vector2(-1, -2)
+texture = ExtResource("8_5ydoo")
+hframes = 12
+
+[node name="Walk" type="Node2D" parent="EquipmentSprites"]
+
+[node name="ArmorSprite" type="Sprite2D" parent="EquipmentSprites/Walk"]
+position = Vector2(-1, -2)
+texture = ExtResource("9_wo0do")
+hframes = 24
+
+[node name="GlovesSprite" type="Sprite2D" parent="EquipmentSprites/Walk"]
+position = Vector2(-1, -2)
+texture = ExtResource("10_yg7ny")
+hframes = 24
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(-1, 0)
 shape = SubResource("CircleShape2D_ry8fs")
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+tree_root = SubResource("AnimationNodeBlendTree_mfwwi")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/StateMachine/AttackState/blend_position = Vector2(-0.889919, -0.00813007)
+parameters/StateMachine/AxeState/blend_position = Vector2(0.190476, 0.013624)
+parameters/StateMachine/DeathState/blend_position = Vector2(0, 0)
+parameters/StateMachine/HitState/blend_position = Vector2(0, 0)
+parameters/StateMachine/JumpState/blend_position = Vector2(0, 0)
+parameters/StateMachine/MoveState/Idle/blend_position = Vector2(0, 0)
+parameters/StateMachine/MoveState/Run/blend_position = Vector2(0, 0)
+parameters/StateMachine/MoveState/Walk/blend_position = Vector2(-0.9, -0.0160428)
+parameters/StateMachine/PickaxeState/blend_position = Vector2(-0.895921, -0.00817442)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_dagc5")
+}
+
+[node name="EffectAnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_ph4ke")
+}
 
 [node name="Hitbox" type="Area2D" parent="."]
 position = Vector2(-1, 0)
@@ -1608,30 +1627,6 @@ limit_left = -200
 limit_top = -100
 limit_right = 200
 limit_bottom = 200
-
-[node name="AnimationTree" type="AnimationTree" parent="."]
-tree_root = SubResource("AnimationNodeBlendTree_mfwwi")
-advance_expression_base_node = NodePath("..")
-anim_player = NodePath("../AnimationPlayer")
-parameters/StateMachine/AttackState/blend_position = Vector2(-0.889919, -0.00813007)
-parameters/StateMachine/AxeState/blend_position = Vector2(0.190476, 0.013624)
-parameters/StateMachine/DeathState/blend_position = Vector2(0, 0)
-parameters/StateMachine/HitState/blend_position = Vector2(0, 0)
-parameters/StateMachine/JumpState/blend_position = Vector2(0, 0)
-parameters/StateMachine/MoveState/Idle/blend_position = Vector2(0, 0)
-parameters/StateMachine/MoveState/Run/blend_position = Vector2(0, 0)
-parameters/StateMachine/MoveState/Walk/blend_position = Vector2(-0.9, -0.0160428)
-parameters/StateMachine/PickaxeState/blend_position = Vector2(-0.895921, -0.00817442)
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_dagc5")
-}
-
-[node name="EffectAnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_ph4ke")
-}
 
 [node name="Instrument" parent="." groups=["instrument"] instance=ExtResource("7_86gxa")]
 wood_type = 4
