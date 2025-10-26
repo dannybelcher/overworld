@@ -1,6 +1,6 @@
 [gd_scene load_steps=6 format=3 uid="uid://rdqyogdfvuij"]
 
-[ext_resource type="Script" uid="uid://bur41g287kmu2" path="res://pushable.gd" id="1_gt7b8"]
+[ext_resource type="Script" uid="uid://bur41g287kmu2" path="res://tilemap/dungeon/pushable.gd" id="1_gt7b8"]
 [ext_resource type="Texture2D" uid="uid://bhyi7xxumjfeh" path="res://tilemap/dungeon/sprites/props/stone pillar.png" id="2_v7lw0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v7lw0"]

@@ -1,18 +1,6 @@
 {
 	"placed_objects": [
 		{
-			"item_path": "res://inventory/items/placeables/processors/stove_processor.tres",
-			"item_type": 15.0,
-			"placement_size": [
-				2.0,
-				2.0
-			],
-			"tile_pos": [
-				82.0,
-				-30.0
-			]
-		},
-		{
 			"item_path": "res://inventory/items/placeables/containers/mythic_chest_container.tres",
 			"item_type": 16.0,
 			"placement_size": [
@@ -95,25 +83,21 @@
 				88.0,
 				-29.0
 			]
+		},
+		{
+			"item_path": "res://inventory/items/placeables/processors/stove_processor.tres",
+			"item_type": 15,
+			"placement_size": [
+				2.0,
+				2.0
+			],
+			"tile_pos": [
+				87.0,
+				-26.0
+			]
 		}
 	],
 	"used_tiles": [
-		[
-			82,
-			-30
-		],
-		[
-			83,
-			-30
-		],
-		[
-			82,
-			-29
-		],
-		[
-			83,
-			-29
-		],
 		[
 			79,
 			-26
@@ -141,6 +125,22 @@
 		[
 			88,
 			-29
+		],
+		[
+			87,
+			-26
+		],
+		[
+			88,
+			-26
+		],
+		[
+			87,
+			-25
+		],
+		[
+			88,
+			-25
 		]
 	]
 }

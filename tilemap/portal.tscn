@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://cq1jn084mhvrw"]
 
-[ext_resource type="Script" uid="uid://d32bovklvd11i" path="res://portal.gd" id="1_0r486"]
+[ext_resource type="Script" uid="uid://d32bovklvd11i" path="res://tilemap/portal.gd" id="1_0r486"]
 
 [node name="Portal" type="Area2D"]
 collision_layer = 9

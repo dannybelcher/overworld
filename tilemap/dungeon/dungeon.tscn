@@ -10,14 +10,14 @@
 [ext_resource type="PackedScene" uid="uid://d34s1wtkfar88" path="res://tilemap/dungeon/sprites/props/animated props/Trap/spike_trap.tscn" id="7_2x8c0"]
 [ext_resource type="PackedScene" uid="uid://b7hfe4pyugcsa" path="res://tilemap/dungeon/sprites/props/animated props/Torch/torch_animated.tscn" id="7_leah4"]
 [ext_resource type="PackedScene" uid="uid://dbpbqnavascpf" path="res://tilemap/dungeon/sprites/props/animated props/Trap/pressure_plate.tscn" id="8_3gsfx"]
-[ext_resource type="PackedScene" uid="uid://rdqyogdfvuij" path="res://pushable.tscn" id="10_1ua6u"]
+[ext_resource type="PackedScene" uid="uid://rdqyogdfvuij" path="res://tilemap/dungeon/pushable.tscn" id="10_1ua6u"]
 [ext_resource type="PackedScene" uid="uid://b4dyxa3q57wb1" path="res://destructibles/respawnable.tscn" id="11_7oxy6"]
 [ext_resource type="PackedScene" uid="uid://dknlns1dmctgb" path="res://base_entities/enemy/Enemy.tscn" id="12_22bg4"]
 [ext_resource type="Script" uid="uid://bikrwtrm3yqxf" path="res://resources/stats.gd" id="14_rgrt1"]
-[ext_resource type="PackedScene" uid="uid://bfmvieacbyojj" path="res://environmental_area.tscn" id="15_2cs5c"]
+[ext_resource type="PackedScene" uid="uid://bfmvieacbyojj" path="res://tilemap/environmental_area.tscn" id="15_2cs5c"]
 [ext_resource type="Texture2D" uid="uid://b1t8kldlv5tvc" path="res://assets/white_square.png" id="16_5kioo"]
 [ext_resource type="PackedScene" uid="uid://dfrqks40a6fkj" path="res://tilemap/dungeon/sprites/props/animated props/Entrance/entrance_animated.tscn" id="17_iyh4r"]
-[ext_resource type="PackedScene" uid="uid://cq1jn084mhvrw" path="res://portal.tscn" id="18_at55a"]
+[ext_resource type="PackedScene" uid="uid://cq1jn084mhvrw" path="res://tilemap/portal.tscn" id="18_at55a"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5kioo"]
 size = Vector2(664, 408)
