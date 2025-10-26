@@ -14,8 +14,8 @@ extends BaseEntity
 
 @export var glove_sprites: Array[Sprite2D]
 @export var armor_sprites: Array[Sprite2D]
-@onready var move_idle: Node2D = $EquipmentSprites/MoveIdle
-@onready var walk: Node2D = $EquipmentSprites/Walk
+
+@export var skin_tone: Color
 
 const FISHING_MINIGAME = preload("res://animals/fishing/fishing_minigame.tscn")
 const FISHING_BOBBER = preload("res://animals/fishing/bobber.tscn")
@@ -49,12 +49,13 @@ func entity_ready() -> void:
 			stats.set_elemental_buff((1 + instrument.element_modifier.tier))
 	if hitbox:
 		hitbox.hit_something.connect(on_hit_something)
-
-	#hat_sprite.visible = false
-	#armor_sprite.visible = false
-	#gloves_sprite.visible = false
-	#boots_sprite.visible = false
 	
+	sprite_2d.self_modulate = skin_tone
+	for sprite in glove_sprites:
+		sprite.self_modulate = skin_tone
+	for sprite in armor_sprites:
+		sprite.self_modulate = skin_tone
+
 func _unhandled_input(event: InputEvent) -> void:
 	
 	if GameManager.is_paused:
@@ -105,17 +106,11 @@ func handle_idle_move_state(delta: float) -> void:
 	if input_vector != Vector2.ZERO:
 		hitbox.knockback_direction = input_vector.normalized()
 		last_input_vector = input_vector
-		#sprite_2d.flip_h = velocity.x < 0
 		axe_sprite.flip_h = velocity.x < 0
 		pickaxe_sprite.flip_h = velocity.x < 0
 		attack_sprite.flip_h = velocity.x < 0
 		var direction_vector: Vector2 = Vector2(input_vector.x, -input_vector.y)
 		update_blend_position(direction_vector)
-		move_idle.visible = false
-		walk.visible = true
-	else: 
-		move_idle.visible = true
-		walk.visible = false
 		
 	if jump_just_pressed:
 		playback.travel("JumpState")
@@ -362,7 +357,7 @@ func unequip(item: Item):
 			#armor_sprite.visible = false
 		Item.ItemType.GLOVES:
 			for sprite in glove_sprites:
-				sprite.self_modulate = Color.TRANSPARENT
+				sprite.self_modulate = skin_tone
 			#boots_sprite.visible = false
 		#Item.ItemType.RING:
 			#pass	
