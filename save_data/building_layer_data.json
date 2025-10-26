@@ -86,7 +86,7 @@
 		},
 		{
 			"item_path": "res://inventory/items/placeables/processors/stove_processor.tres",
-			"item_type": 15,
+			"item_type": 15.0,
 			"placement_size": [
 				2.0,
 				2.0

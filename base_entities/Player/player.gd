@@ -1,7 +1,6 @@
 class_name Player
 extends BaseEntity
 
-# --- Player-specific Exports ---
 @export var JUMP_SPEED: float = 100.0
 
 @onready var instrument: Instrument = $Instrument
@@ -14,13 +13,12 @@ extends BaseEntity
 
 @export var glove_sprites: Array[Sprite2D]
 @export var armor_sprites: Array[Sprite2D]
-
+@export var boots_sprites: Array[Sprite2D]
 @export var skin_tone: Color
 
 const FISHING_MINIGAME = preload("res://animals/fishing/fishing_minigame.tscn")
 const FISHING_BOBBER = preload("res://animals/fishing/bobber.tscn")
 
-# --- Player Variables ---
 var input_vector: Vector2 = Vector2.ZERO
 var last_input_vector: Vector2 = Vector2.ZERO
 var is_run_pressed: bool = false
@@ -28,11 +26,9 @@ var currently_equipped: Item = null
 var raycast_length: int = 16
 var holding_pickup: bool = false
 
-# --- Fishing State ---
 var active_bobber: Node2D = null
 var is_fishing: bool = false
 
-# --- Input State Variables ---
 var primary_attack_just_pressed: bool = false
 var jump_just_pressed: bool = false
 var can_interact := false
@@ -55,7 +51,9 @@ func entity_ready() -> void:
 		sprite.self_modulate = skin_tone
 	for sprite in armor_sprites:
 		sprite.self_modulate = skin_tone
-
+	for sprite in boots_sprites:
+		sprite.self_modulate = skin_tone
+		
 func _unhandled_input(event: InputEvent) -> void:
 	
 	if GameManager.is_paused:
@@ -76,7 +74,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event.is_action_pressed("run") or event.is_action_released("run"):
 			is_run_pressed = Input.is_action_pressed("run")
 		
-		# Handle directional input
 		if event.is_action_pressed("left") or event.is_action_released("left") or \
 			event.is_action_pressed("right") or event.is_action_released("right") or \
 			event.is_action_pressed("up") or event.is_action_released("up") or \
@@ -339,13 +336,15 @@ func equip(item: Item):
 	match item.item_type:
 		#Item.ItemType.HAT:
 			#hat_sprite.visible = true
-		#Item.ItemType.ARMOR:
-			#armor_sprite.visible = true
+		Item.ItemType.ARMOR:
+			for sprite in armor_sprites:
+				sprite.self_modulate = Color.LIGHT_GOLDENROD
 		Item.ItemType.GLOVES:
 			for sprite in glove_sprites:
 				sprite.self_modulate = Color.AQUA
-		#Item.ItemType.BOOTS:
-			#boots_sprite.visible = true
+		Item.ItemType.BOOTS:
+			for sprite in boots_sprites:
+				sprite.self_modulate = Color.SADDLE_BROWN
 		#Item.ItemType.RING:
 			#pass	
 func unequip(item: Item):
@@ -353,10 +352,14 @@ func unequip(item: Item):
 	match item.item_type:
 		#Item.ItemType.HAT:
 			#hat_sprite.visible = false
-		#Item.ItemType.ARMOR:
-			#armor_sprite.visible = false
+		Item.ItemType.ARMOR:
+			for sprite in armor_sprites:
+				sprite.self_modulate = skin_tone
 		Item.ItemType.GLOVES:
 			for sprite in glove_sprites:
+				sprite.self_modulate = skin_tone
+		Item.ItemType.BOOTS:
+			for sprite in boots_sprites:
 				sprite.self_modulate = skin_tone
 			#boots_sprite.visible = false
 		#Item.ItemType.RING:
