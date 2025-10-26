@@ -1,0 +1,32 @@
+[gd_scene load_steps=8 format=3 uid="uid://djo081qyi3b68"]
+
+[ext_resource type="Script" uid="uid://1dc5elkskp00" path="res://ui/weather.gd" id="1_xxsnm"]
+[ext_resource type="Shader" uid="uid://br6vkkt58xdjt" path="res://ui/weather.gdshader" id="2_7n7uo"]
+[ext_resource type="Texture2D" uid="uid://bp5123snmgy7o" path="res://icons/rain.png" id="3_qpm5h"]
+[ext_resource type="Texture2D" uid="uid://in0lues2olyt" path="res://icons/blizzard.png" id="3_wf2yf"]
+[ext_resource type="Texture2D" uid="uid://dybd71hkbtvyl" path="res://icons/snow.png" id="4_7n7uo"]
+[ext_resource type="Texture2D" uid="uid://cx8o4cml83wug" path="res://icons/wind.png" id="5_ived5"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oye8v"]
+resource_local_to_scene = true
+shader = ExtResource("2_7n7uo")
+shader_parameter/scroll_speed = Vector2(80, -200)
+shader_parameter/camera_offset = Vector2(0, 0)
+
+[node name="Weather" type="CanvasLayer"]
+script = ExtResource("1_xxsnm")
+rain_text = ExtResource("3_qpm5h")
+snow_text = ExtResource("4_7n7uo")
+blizzard_text = ExtResource("3_wf2yf")
+storm_text = ExtResource("3_qpm5h")
+wind_text = ExtResource("5_ived5")
+
+[node name="WeatherRect" type="TextureRect" parent="."]
+material = SubResource("ShaderMaterial_oye8v")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+stretch_mode = 1

@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="SeedItem" load_steps=5 format=3 uid="uid://va4jppkm466r"]
+
+[ext_resource type="Texture2D" uid="uid://c1nakdfax70hy" path="res://farming/Sprites/crops/spinach.png" id="1_2yb8j"]
+[ext_resource type="Script" uid="uid://rq4sfol453ub" path="res://resources/seed_item.gd" id="1_tpi17"]
+[ext_resource type="Texture2D" uid="uid://c0hyfkr4dorg5" path="res://farming/Sprites/misc.png" id="2_w8bnv"]
+[ext_resource type="Resource" uid="uid://stqwnwlu3hhf" path="res://inventory/items/farming/crops/spinach.tres" id="4_ph5u6"]
+
+[resource]
+script = ExtResource("1_tpi17")
+animation = "spinach"
+yield_item = ExtResource("4_ph5u6")
+yield_amount = 1
+requires_watering = true
+valid_seasons = Array[int]([0])
+seed_icon = ExtResource("2_w8bnv")
+use_region_seed = true
+region_pos_seed = Vector2i(0, 16)
+region_size_seed = Vector2i(16, 16)
+harvest_times = 1
+name = "Spinach seeds"
+description = ""
+icon = ExtResource("1_2yb8j")
+actions = Array[String](["Use", "Drop", "Inspect"])
+stackable = true
+max_stack_size = 64
+rarity = 0
+item_type = 7
+value = 1
+use_region = true
+region_pos = Vector2i(0, 15)
+region_size = Vector2i(16, 17)
+giftable = true
+effect_type = 0
+effect_value = 0
+metadata/_custom_type_script = "uid://rq4sfol453ub"

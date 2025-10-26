@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Service" load_steps=5 format=3 uid="uid://bwdwxpg433a1o"]
+
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_7vcpt"]
+[ext_resource type="Script" uid="uid://b1mulsppjlsi6" path="res://inventory/shop/service.gd" id="2_ebqqw"]
+[ext_resource type="Resource" uid="uid://drrg3yr81q70k" path="res://inventory/items/mining/gems/diamond.tres" id="2_simg3"]
+[ext_resource type="Resource" uid="uid://b3amggynif0sl" path="res://inventory/items/mining/gems/diamond_uncut.tres" id="3_simg3"]
+
+[resource]
+script = ExtResource("2_ebqqw")
+service_name = "Diamond"
+description = "cut diamond"
+required_items = Dictionary[ExtResource("1_7vcpt"), int]({
+ExtResource("3_simg3"): 1
+})
+gold_cost = 1
+output_items = Dictionary[ExtResource("1_7vcpt"), int]({
+ExtResource("2_simg3"): 1
+})
+metadata/_custom_type_script = "uid://b1mulsppjlsi6"

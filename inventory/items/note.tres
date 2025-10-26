@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://dsi4dgxp14ymf"]
+
+[ext_resource type="Texture2D" uid="uid://qs1bpfqyavhc" path="res://icons/note.png" id="1_3q610"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_hbwy3"]
+
+[resource]
+script = ExtResource("1_hbwy3")
+name = ""
+description = "A lingering note of magic. Can replenish resonance"
+icon = ExtResource("1_3q610")
+actions = Array[String](["Use", "Drop", "Inspect"])
+stackable = true
+max_stack_size = 64
+rarity = 0
+item_type = 15
+value = 1
+use_region = false
+region_pos = Vector2i(16, 16)
+region_size = Vector2i(16, 16)
+placement_size = Vector2(1, 1)
+giftable = true
+collision_size = Vector2(16, 16)
+collision_offset = Vector2(0, 0)
+effect_type = 3
+effect_value = 20
+metadata/_custom_type_script = "uid://uc5svyyewjf8"

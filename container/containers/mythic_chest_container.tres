@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ContainerResource" load_steps=3 format=3 uid="uid://dqq6wl6ilfp0q"]
+
+[ext_resource type="Resource" uid="uid://bulb3wywia34g" path="res://inventory/items/placeables/containers/mythic_chest_container.tres" id="1_j7vtj"]
+[ext_resource type="Script" uid="uid://bihhbv47bm66m" path="res://container/container_resource.gd" id="2_66wo7"]
+
+[resource]
+script = ExtResource("2_66wo7")
+name = "Mythic Chest"
+size = 48
+item_types = Array[int]([])
+placed_item = ExtResource("1_j7vtj")
+metadata/_custom_type_script = "uid://bihhbv47bm66m"

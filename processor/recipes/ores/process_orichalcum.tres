@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ProcessorRecipe" load_steps=5 format=3 uid="uid://c4e5m5hkiiu12"]
+
+[ext_resource type="Resource" uid="uid://dvfkun85d57yv" path="res://inventory/items/mining/ores/orichalcum_uncut.tres" id="1_2iojq"]
+[ext_resource type="Resource" uid="uid://6p3keegm3w6u" path="res://inventory/items/mining/ores/coal.tres" id="1_33e2e"]
+[ext_resource type="Resource" uid="uid://bxtp5yb3643xs" path="res://inventory/items/mining/ores/orichalcum.tres" id="2_a56yj"]
+[ext_resource type="Script" uid="uid://dvhtdqlk7yote" path="res://processor/processor_recipe.gd" id="2_abil8"]
+
+[resource]
+script = ExtResource("2_abil8")
+input_item = ExtResource("1_2iojq")
+input_quantity = 5
+output_item = ExtResource("2_a56yj")
+output_quantity = 1
+required_fuel = ExtResource("1_33e2e")
+fuel_quantity = 1
+speed = 1
+metadata/_custom_type_script = "uid://dvhtdqlk7yote"

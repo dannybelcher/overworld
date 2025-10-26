@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Destructible" load_steps=4 format=3 uid="uid://c23by7m77s6a2"]
+
+[ext_resource type="Resource" uid="uid://ca1kbda5enl4m" path="res://inventory/items/mining/ores/copper_uncut.tres" id="1_xvwxn"]
+[ext_resource type="Script" uid="uid://cnhsv28rd5ewj" path="res://destructibles/destructible_resource.gd" id="2_mldn2"]
+[ext_resource type="Texture2D" uid="uid://s5gwt0f2nevu" path="res://assets/Dungeon/Ore n Gems/Ores/copper.png" id="3_1cxph"]
+
+[resource]
+script = ExtResource("2_mldn2")
+title = "Copper"
+texture = ExtResource("3_1cxph")
+item = ExtResource("1_xvwxn")
+health = 5.0
+amount = 1
+type = 9
+use_region = true
+rock_type = 0
+region_size = Vector2i(16, 16)
+metadata/_custom_type_script = "uid://cnhsv28rd5ewj"

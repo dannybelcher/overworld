@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://dog0upwqdp45k"]
+
+[ext_resource type="Texture2D" uid="uid://b53kosyix2p71" path="res://icons/watering_can.png" id="1_tic4w"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_ucf4e"]
+
+[resource]
+script = ExtResource("1_ucf4e")
+name = "Watering can"
+description = ""
+icon = ExtResource("1_tic4w")
+use_region = false
+actions = Array[String](["Use", "Drop", "Inspect"])
+stackable = false
+max_stack_size = 64
+rarity = 0
+item_type = 3
+value = 1
+region_pos = Vector2i(0, 0)
+region_size = Vector2i(16, 16)
+placement_size = Vector2(1, 1)
+giftable = false
+effect_type = 0
+effect_value = 0
+metadata/_custom_type_script = "uid://uc5svyyewjf8"

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://dceq0iqs0hf7v"]
+
+[ext_resource type="Texture2D" uid="uid://10t4lwny7i1i" path="res://farming/Sprites/crops/cauliflower.png" id="1_rvoth"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="2_nkvk7"]
+
+[resource]
+script = ExtResource("2_nkvk7")
+name = "Cauliflower"
+description = ""
+icon = ExtResource("1_rvoth")
+use_region = true
+actions = Array[String](["Use", "Drop", "Inspect"])
+stackable = true
+max_stack_size = 64
+rarity = 0
+item_type = 2
+value = 1
+region_pos = Vector2i(16, 16)
+region_size = Vector2i(16, 16)
+placement_size = Vector2(1, 1)
+giftable = true
+effect_type = 0
+effect_value = 0
+metadata/_custom_type_script = "uid://uc5svyyewjf8"

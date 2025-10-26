@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ProcessorRecipe" load_steps=5 format=3 uid="uid://dd8q2wtdc8f2a"]
+
+[ext_resource type="Resource" uid="uid://6p3keegm3w6u" path="res://inventory/items/mining/ores/coal.tres" id="1_6q85t"]
+[ext_resource type="Resource" uid="uid://bamke84grsgyr" path="res://inventory/items/mining/ores/lead_uncut.tres" id="1_ua7xb"]
+[ext_resource type="Resource" uid="uid://d0tg6toyx4tbu" path="res://inventory/items/mining/ores/lead.tres" id="2_n64ni"]
+[ext_resource type="Script" uid="uid://dvhtdqlk7yote" path="res://processor/processor_recipe.gd" id="2_p6t35"]
+
+[resource]
+script = ExtResource("2_p6t35")
+input_item = ExtResource("1_ua7xb")
+input_quantity = 5
+output_item = ExtResource("2_n64ni")
+output_quantity = 1
+required_fuel = ExtResource("1_6q85t")
+fuel_quantity = 1
+speed = 1
+metadata/_custom_type_script = "uid://dvhtdqlk7yote"

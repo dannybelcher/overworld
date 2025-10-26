@@ -1,0 +1,33 @@
+[gd_scene load_steps=5 format=3 uid="uid://d23oeig15detg"]
+
+[ext_resource type="Texture2D" uid="uid://cd753vdj712qc" path="res://tilemap/interior/sprites/Props/door.png" id="1_ba8gm"]
+[ext_resource type="Script" uid="uid://byy11b4haw2j2" path="res://tilemap/interior/door.gd" id="1_v6xrn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v6xrn"]
+size = Vector2(20, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0phs7"]
+size = Vector2(16, 16)
+
+[node name="Door" type="StaticBody2D"]
+collision_layer = 1024
+collision_mask = 2
+script = ExtResource("1_v6xrn")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_ba8gm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 12)
+shape = SubResource("RectangleShape2D_v6xrn")
+
+[node name="Entry" type="Area2D" parent="."]
+collision_layer = 1024
+collision_mask = 32
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entry"]
+position = Vector2(0, 8)
+shape = SubResource("RectangleShape2D_0phs7")
+
+[connection signal="area_entered" from="Entry" to="." method="_on_entry_area_entered"]
+[connection signal="area_exited" from="Entry" to="." method="_on_entry_area_exited"]

@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://bulunybsfigsv"]
+
+[ext_resource type="Script" uid="uid://1kypr7h2syr7" path="res://animals/fishing/bobber.gd" id="1_i5s1t"]
+[ext_resource type="Texture2D" uid="uid://be338ccvtrp13" path="res://icons/bobber.png" id="2_o8wi5"]
+
+[node name="Bobber" type="Node2D"]
+script = ExtResource("1_i5s1t")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_o8wi5")
+
+[node name="BiteTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="CatchWindowTimer" type="Timer" parent="."]
+one_shot = true

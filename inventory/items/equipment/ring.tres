@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://cu8e05xe7gdn0"]
+
+[ext_resource type="Texture2D" uid="uid://tnmlix8pjpoa" path="res://icons/ring.png" id="1_1k4wj"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_crbco"]
+
+[resource]
+script = ExtResource("1_crbco")
+name = "Ring"
+description = ""
+icon = ExtResource("1_1k4wj")
+actions = Array[String](["Use", "Drop", "Inspect"])
+stackable = false
+max_stack_size = 64
+tier = 0
+item_type = 20
+value = 1
+use_region = false
+region_pos = Vector2i(16, 16)
+region_size = Vector2i(16, 16)
+placement_size = Vector2(1, 1)
+giftable = true
+collision_size = Vector2(16, 16)
+collision_offset = Vector2(0, 0)
+effect_type = 0
+effect_value = 0
+metadata/_custom_type_script = "uid://uc5svyyewjf8"

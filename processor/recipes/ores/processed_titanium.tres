@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ProcessorRecipe" load_steps=5 format=3 uid="uid://dljf07v63ffe1"]
+
+[ext_resource type="Resource" uid="uid://k36njvwxq7o" path="res://inventory/items/mining/ores/titanium_uncut.tres" id="1_j756w"]
+[ext_resource type="Resource" uid="uid://6p3keegm3w6u" path="res://inventory/items/mining/ores/coal.tres" id="1_l55pd"]
+[ext_resource type="Script" uid="uid://dvhtdqlk7yote" path="res://processor/processor_recipe.gd" id="2_8b0ip"]
+[ext_resource type="Resource" uid="uid://6chbjbjxdnfe" path="res://inventory/items/mining/ores/titanium.tres" id="2_j1yxr"]
+
+[resource]
+script = ExtResource("2_8b0ip")
+input_item = ExtResource("1_j756w")
+input_quantity = 5
+output_item = ExtResource("2_j1yxr")
+output_quantity = 1
+required_fuel = ExtResource("1_l55pd")
+fuel_quantity = 1
+speed = 1
+metadata/_custom_type_script = "uid://dvhtdqlk7yote"

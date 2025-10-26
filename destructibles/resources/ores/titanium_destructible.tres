@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Destructible" load_steps=4 format=3 uid="uid://dyvmpsdibhlg2"]
+
+[ext_resource type="Resource" uid="uid://k36njvwxq7o" path="res://inventory/items/mining/ores/titanium_uncut.tres" id="1_b5efc"]
+[ext_resource type="Script" uid="uid://cnhsv28rd5ewj" path="res://destructibles/destructible_resource.gd" id="2_an5s4"]
+[ext_resource type="Texture2D" uid="uid://b4fry6d1snswk" path="res://assets/Dungeon/Ore n Gems/Ores/titanium.png" id="3_an5s4"]
+
+[resource]
+script = ExtResource("2_an5s4")
+title = "Titanium"
+texture = ExtResource("3_an5s4")
+item = ExtResource("1_b5efc")
+health = 5.0
+amount = 1
+type = 9
+use_region = true
+rock_type = 0
+region_size = Vector2i(16, 16)
+metadata/_custom_type_script = "uid://cnhsv28rd5ewj"

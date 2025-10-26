@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ProcessorRecipe" load_steps=5 format=3 uid="uid://c2c57dljjd07x"]
+
+[ext_resource type="Resource" uid="uid://06xh73tsxh20" path="res://inventory/items/mining/ores/adamantite_uncut.tres" id="1_6vxtn"]
+[ext_resource type="Resource" uid="uid://6p3keegm3w6u" path="res://inventory/items/mining/ores/coal.tres" id="1_cis43"]
+[ext_resource type="Resource" uid="uid://ccbqa8sam2n4m" path="res://inventory/items/mining/ores/adamantite.tres" id="2_gcbms"]
+[ext_resource type="Script" uid="uid://dvhtdqlk7yote" path="res://processor/processor_recipe.gd" id="2_xk6dr"]
+
+[resource]
+script = ExtResource("2_xk6dr")
+input_item = ExtResource("1_6vxtn")
+input_quantity = 5
+output_item = ExtResource("2_gcbms")
+output_quantity = 1
+required_fuel = ExtResource("1_cis43")
+fuel_quantity = 1
+speed = 1
+metadata/_custom_type_script = "uid://dvhtdqlk7yote"

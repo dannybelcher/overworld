@@ -1,0 +1,238 @@
+extends Control
+
+var inventory : Dictionary = {
+	"grid" : {},
+	"hotbar" : {}
+}
+
+@export var hotbar : HBoxContainer
+@export var grid : GridContainer
+@export var equipment : GridContainer
+
+@onready var gold: Label = $UI/Gold
+@onready var cursor_icon: Control = $UI/CursorItemDisplay
+
+var cursor_item: Item = null
+var cursor_amount: int = 0
+var cursor_source: Node = null
+
+const SAVE_FILE_PATH = "res://save_data/inventory_data.json"
+
+signal inventory_changed
+
+func _ready() -> void:
+	grid.visible = false
+	equipment.visible = false
+	
+	if GameManager.has_signal("save_game"):
+		if not GameManager.save_game.is_connected(_on_save_game):
+			GameManager.save_game.connect(_on_save_game)
+	set_gold()
+	load_inventory()
+	hotbar.update()
+
+func _on_global_gui_input(event: InputEvent):
+	if event is InputEventMouseMotion:
+		cursor_icon.position = event.position - (cursor_icon.size / 2)
+		
+func has_item(item: Item, amount: int = 1) -> bool:
+	return get_item_count(item) >= amount
+
+func toggle():
+	Inventory.grid.visible = !Inventory.grid.visible
+	Inventory.equipment.visible = !Inventory.equipment.visible
+
+	GameManager.set_is_paused(Inventory.grid.visible)
+
+func get_item_count(item: Item) -> int:
+	var count := 0
+	for slot in hotbar.get_children():
+		if slot.item == item:
+			count += slot.amount
+	for slot in grid.get_children():
+		if slot.item == item:
+			count += slot.amount
+	return count
+
+func remove_item(item: Item, amount: int = 1) -> void:
+	var to_remove = amount
+
+	for slot in hotbar.get_children():
+		if to_remove <= 0:
+			break
+		if slot.item == item:
+			var remove_now = min(slot.amount, to_remove)
+			slot.amount -= remove_now
+			if slot.amount <= 0:
+				slot.item = null
+			to_remove -= remove_now
+
+	for slot in grid.get_children():
+		if to_remove <= 0:
+			break
+		if slot.item == item:
+			var remove_now = min(slot.amount, to_remove)
+			slot.amount -= remove_now
+			if slot.amount <= 0:
+				slot.item = null
+			to_remove -= remove_now
+
+	if to_remove > 0:
+		push_warning("Tried to remove more items than available: %s" % item)
+
+	emit_signal("inventory_changed")
+		
+func set_gold():
+	var player = get_tree().get_first_node_in_group("player")
+	if player is Player:
+		gold.text = "Gold: " + str(player.stats.gold)
+
+func add_gold(value: int):
+	var player = get_tree().get_first_node_in_group("player")
+	if player is Player:
+		player.stats.gold = player.stats.gold + value
+	set_gold()
+	
+func add_item(item: Item, amount: int = 1) -> void:
+	if item.stackable:
+		for slot in hotbar.get_children():
+			if slot.item == item:
+				slot.add_amount(amount)
+				emit_signal("inventory_changed")
+				return
+		for slot in grid.get_children():
+			if slot.item == item:
+				slot.add_amount(amount)
+				emit_signal("inventory_changed")
+				return
+
+	for slot in hotbar.get_children():
+		if slot.item == null:
+			slot.item = item
+			slot.set_amount(amount)
+			emit_signal("inventory_changed")
+			return
+	for slot in grid.get_children():
+		if slot.item == null:
+			slot.item = item
+			slot.set_amount(amount)
+			emit_signal("inventory_changed")
+			return
+
+func use_stackable_item():
+	hotbar.update()
+	hotbar.use_current()
+
+func _on_save_game():
+	save_inventory()
+	
+func serialize_inventory() -> Dictionary:
+	var player = get_tree().get_first_node_in_group("player")
+	var gold_amount = 0
+	if player is Player:
+		gold_amount = player.stats.gold
+
+	var save_data = {
+		"hotbar": [],
+		"grid": [],
+		"gold": gold_amount
+	}
+
+	for i in range(hotbar.get_child_count()):
+		var slot = hotbar.get_child(i)
+		if slot.item != null:
+			save_data.hotbar.append({
+				"index": i,
+				"item_resource_path": slot.item.resource_path,
+				"amount": slot.amount
+			})
+
+	for i in range(grid.get_child_count()):
+		var slot = grid.get_child(i)
+		if slot.item != null:
+			save_data.grid.append({
+				"index": i,
+				"item_resource_path": slot.item.resource_path,
+				"amount": slot.amount
+			})
+
+	return save_data
+
+func save_inventory():
+	var save_data = serialize_inventory()
+	var save_file = FileAccess.open(SAVE_FILE_PATH, FileAccess.WRITE)
+	if save_file == null:
+		return
+	var json_string = JSON.stringify(save_data)
+	save_file.store_string(json_string)
+	save_file.close()
+
+func load_inventory():
+	if not FileAccess.file_exists(SAVE_FILE_PATH):
+		var player = get_tree().get_first_node_in_group("player")
+		if player is Player:
+			player.stats.gold = 0
+		set_gold()
+		return
+
+	var save_file = FileAccess.open(SAVE_FILE_PATH, FileAccess.READ)
+	if save_file == null:
+		return
+	var json_string = save_file.get_as_text()
+	save_file.close()
+
+	var json = JSON.new()
+	var parse_result = json.parse(json_string)
+	if parse_result != OK:
+		return
+
+	var save_data = json.data
+	deserialize_inventory(save_data)
+
+func deserialize_inventory(save_data: Dictionary):
+	clear_inventory()
+
+	if "hotbar" in save_data:
+		for item_data in save_data.hotbar:
+			var index = item_data.get("index", 0)
+			var item_path = item_data.get("item_resource_path", "")
+			var amount = item_data.get("amount", 1)
+			if index < hotbar.get_child_count():
+				var item_resource = load(item_path)
+				if item_resource != null:
+					var slot = hotbar.get_child(index)
+					slot.item = item_resource
+					slot.amount = amount
+
+	if "grid" in save_data:
+		for item_data in save_data.grid:
+			var index = item_data.get("index", 0)
+			var item_path = item_data.get("item_resource_path", "")
+			var amount = item_data.get("amount", 1)
+			if index < grid.get_child_count():
+				var item_resource = load(item_path)
+				if item_resource != null:
+					var slot = grid.get_child(index)
+					slot.item = item_resource
+					slot.amount = amount
+
+	if "gold" in save_data:
+		var player = get_tree().get_first_node_in_group("player")
+		if player is Player:
+			player.stats.gold = int(save_data.gold)
+			set_gold()
+
+	if hotbar:
+		hotbar.update()
+
+	emit_signal("inventory_changed")
+
+func clear_inventory():
+	for slot in hotbar.get_children():
+		slot.item = null
+		slot.amount = 0
+	for slot in grid.get_children():
+		slot.item = null
+		slot.amount = 0
+	emit_signal("inventory_changed")
+	

@@ -1,0 +1,125 @@
+extends Node
+# -----------------------------
+# Core data structures
+# -----------------------------
+var max_gifts_per_week: int = 2
+
+# Constants
+var MAX_HEARTS: int = 10
+var POINTS_PER_HEART: int = 250
+var DAILY_TALK_BONUS: int = 10
+var BIRTHDAY_MULTIPLIER = 5
+
+# Daily tracking
+var current_day: String = ""
+var current_npc
+
+func _ready() -> void:
+	DialogueManager.dialogue_ended.connect(on_end_dialogue)
+	GameManager.day_changed.connect(on_day_changed)
+	GameManager.week_changed.connect(on_week_changed)
+
+func start_dialogue(npc_id: String) -> void:
+	GameManager.set_is_paused(true)
+	print("Attempting to start dialogue with: ", npc_id)
+	print("Available NPCs: ", NPCManager.npcs.keys())
+
+	var npc_key = npc_id.to_lower()
+	if npc_key == "":
+		return
+
+	current_npc = NPCManager.npcs[npc_key]
+	var dialogue_res = load(current_npc.dialogue_resource)
+	var start_title = "main"
+
+	if not current_npc.has_met:
+		start_title = "introduction"
+	elif not current_npc.daily_talked:
+		start_title = "daily_greeting"
+	else:
+		start_title = "main"
+
+	DialogueManager.show_dialogue_balloon(dialogue_res, start_title)
+
+
+func set_npc_flag(npc_id: String, flag: String, value: bool) -> void:
+	if NPCManager.has(npc_id):
+		NPCManager[npc_id]["flags"][flag] = value
+		print("Set flag '%s' for %s to %s" % [flag, npc_id, str(value)])
+	else:
+		push_error("NPC not found: " + npc_id)
+
+
+func has_npc_flag(npc_id: String, flag: String) -> bool:
+	if NPCManager.has(npc_id):
+		return NPCManager[npc_id]["flags"].get(flag, false)
+	return false
+
+
+func give_gift(item: Item, npc_id: String) -> bool:
+	if not item.giftable:
+		return false
+		
+	var gift_pref_bonus = 0
+	var npc_key = npc_id.to_lower()
+
+	if npc_key == "":
+		return false
+
+	current_npc = NPCManager.npcs[npc_key]
+	var dialogue_res = load(current_npc.dialogue_resource)
+	var start_title = "gift_neutral"
+	var prefs = current_npc.gift_preferences
+
+	if item.name in prefs.loves:
+		start_title = "gift_love"
+		gift_pref_bonus = 50
+	elif item.name in prefs.likes:
+		start_title = "gift_like"
+		gift_pref_bonus = 25
+	elif item.name in prefs.neutral:
+		start_title = "gift_neutral"
+		gift_pref_bonus = 10
+	elif item.name in prefs.dislikes:
+		start_title = "gift_dislike"
+		gift_pref_bonus = -10
+	elif item.name in prefs.hates:
+		start_title = "gift_hate"
+		gift_pref_bonus = -25
+	else:
+		start_title = "gift_neutral"
+		gift_pref_bonus = 10
+
+	if int(current_npc.birthday.day) == GameManager.day and \
+			current_npc.birthday.season == GameManager.season and \
+			not current_npc.gifted_today and\
+			current_npc.has_met:
+		DialogueManager.show_dialogue_balloon(dialogue_res, "gift_birthday")
+		current_npc.gifted_today = true
+		current_npc.relationship_level += gift_pref_bonus * BIRTHDAY_MULTIPLIER
+		return true
+
+	if not current_npc.gifted_today and\
+			current_npc.gifts_this_week < max_gifts_per_week and\
+			current_npc.has_met:
+		DialogueManager.show_dialogue_balloon(dialogue_res, start_title)
+		current_npc.gifts_this_week += 1
+		current_npc.gifted_today = true
+		current_npc.relationship_level += gift_pref_bonus
+		return true
+
+	return false
+
+
+func on_end_dialogue(resource: DialogueResource) -> void:
+	GameManager.set_is_paused(false)
+	current_npc = {}
+
+func on_day_changed(new_day: int, new_day_of_week: int, new_week: int):
+	for npc_id in NPCManager.npcs.keys():
+		NPCManager.npcs[npc_id].daily_talked = false
+		NPCManager.npcs[npc_id].gifted_today = false
+
+func on_week_changed(week: int):
+	for npc_id in NPCManager.npcs.keys():
+		NPCManager.npcs[npc_id].gifts_this_week = 0

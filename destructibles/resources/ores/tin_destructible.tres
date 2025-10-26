@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Destructible" load_steps=4 format=3 uid="uid://1ttkhfmlkmxc"]
+
+[ext_resource type="Resource" uid="uid://dd0ryp45m6ga2" path="res://inventory/items/mining/ores/tin_uncut.tres" id="1_bv4ol"]
+[ext_resource type="Script" uid="uid://cnhsv28rd5ewj" path="res://destructibles/destructible_resource.gd" id="2_if1rr"]
+[ext_resource type="Texture2D" uid="uid://wl3mcyni6vnp" path="res://assets/Dungeon/Ore n Gems/Ores/tin.png" id="3_if1rr"]
+
+[resource]
+script = ExtResource("2_if1rr")
+title = "Tin"
+texture = ExtResource("3_if1rr")
+item = ExtResource("1_bv4ol")
+health = 3.0
+amount = 1
+type = 9
+use_region = true
+rock_type = 0
+region_size = Vector2i(16, 16)
+metadata/_custom_type_script = "uid://cnhsv28rd5ewj"

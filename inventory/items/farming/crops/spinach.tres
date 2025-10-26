@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://stqwnwlu3hhf"]
+
+[ext_resource type="Texture2D" uid="uid://dxdx7q2u62nt0" path="res://farming/Sprites/crops/spinach.png" id="1_1llhm"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="2_v7b1s"]
+
+[resource]
+script = ExtResource("2_v7b1s")
+name = "Spinach"
+description = ""
+icon = ExtResource("1_1llhm")
+use_region = true
+actions = Array[String](["Use", "Drop", "Inspect"])
+stackable = true
+max_stack_size = 64
+rarity = 0
+item_type = 2
+value = 1
+region_pos = Vector2i(16, 16)
+region_size = Vector2i(16, 16)
+placement_size = Vector2(1, 1)
+giftable = true
+effect_type = 0
+effect_value = 0
+metadata/_custom_type_script = "uid://uc5svyyewjf8"

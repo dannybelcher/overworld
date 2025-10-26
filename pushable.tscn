@@ -1,0 +1,54 @@
+[gd_scene load_steps=6 format=3 uid="uid://rdqyogdfvuij"]
+
+[ext_resource type="Script" uid="uid://bur41g287kmu2" path="res://pushable.gd" id="1_gt7b8"]
+[ext_resource type="Texture2D" uid="uid://bhyi7xxumjfeh" path="res://tilemap/dungeon/sprites/props/stone pillar.png" id="2_v7lw0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v7lw0"]
+size = Vector2(8, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pkr03"]
+size = Vector2(12, 12)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ob1iq"]
+radius = 1.41421
+
+[node name="Pushable" type="RigidBody2D"]
+collision_layer = 16897
+gravity_scale = 0.0
+can_sleep = false
+lock_rotation = true
+freeze_mode = 1
+linear_damp = 49.0
+script = ExtResource("1_gt7b8")
+pull_strength = 20.0
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 16385
+collision_mask = 16385
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_v7lw0")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -16)
+texture = ExtResource("2_v7lw0")
+hframes = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_pkr03")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
+position = Vector2(-5, -5)
+shape = SubResource("CircleShape2D_ob1iq")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="."]
+position = Vector2(5, 5)
+shape = SubResource("CircleShape2D_ob1iq")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="."]
+position = Vector2(-5, 5)
+shape = SubResource("CircleShape2D_ob1iq")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="."]
+position = Vector2(5, -5)
+shape = SubResource("CircleShape2D_ob1iq")

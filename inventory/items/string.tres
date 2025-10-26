@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://bpjxgvie5yqeb"]
+
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_ab67k"]
+[ext_resource type="Texture2D" uid="uid://cates1e0s3gme" path="res://icons/string.png" id="1_yq7ko"]
+
+[resource]
+script = ExtResource("1_ab67k")
+title = "String"
+description = "A piece of string that can be used for various crafting recipes"
+icon = ExtResource("1_yq7ko")
+actions = Array[String](["Use", "Drop", "Inspect"])
+stackable = true
+max_stack_size = 64
+rarity = 0
+item_type = 5
+value = 1
+effect_type = 1
+effect_value = 20
+effect_duration = 0.0
+metadata/_custom_type_script = "uid://uc5svyyewjf8"

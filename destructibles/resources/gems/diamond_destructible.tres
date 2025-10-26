@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Destructible" load_steps=4 format=3 uid="uid://ddtme6hk5nxfj"]
+
+[ext_resource type="Resource" uid="uid://b3amggynif0sl" path="res://inventory/items/mining/gems/diamond_uncut.tres" id="1_w2vg6"]
+[ext_resource type="Script" uid="uid://cnhsv28rd5ewj" path="res://destructibles/destructible_resource.gd" id="2_xpb1b"]
+[ext_resource type="Texture2D" uid="uid://bde85w3lutgah" path="res://assets/Dungeon/Ore n Gems/Gems/diamond.png" id="3_rwdj5"]
+
+[resource]
+script = ExtResource("2_xpb1b")
+title = "Diamond Rock"
+texture = ExtResource("3_rwdj5")
+item = ExtResource("1_w2vg6")
+health = 5.0
+amount = 1
+type = 9
+use_region = true
+rock_type = 0
+region_size = Vector2i(16, 16)
+metadata/_custom_type_script = "uid://cnhsv28rd5ewj"

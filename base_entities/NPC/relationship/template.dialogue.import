@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://bylf7f4euj27b"
+path="res://.godot/imported/template.dialogue-ef0ac5d9cd985ef7cc8c82c342349646.tres"
+
+[deps]
+
+source_file="res://base_entities/NPC/relationship/template.dialogue"
+dest_files=["res://.godot/imported/template.dialogue-ef0ac5d9cd985ef7cc8c82c342349646.tres"]
+
+[params]
+
+defaults=true

@@ -1,0 +1,58 @@
+[gd_resource type="Resource" script_class="WeaponItem" load_steps=6 format=3 uid="uid://cqrry6xuspkub"]
+
+[ext_resource type="Script" uid="uid://3vddn0i13m4v" path="res://base_entities/instrument/element_modifier.gd" id="1_e5wfs"]
+[ext_resource type="Texture2D" uid="uid://bk2igjvcpik7v" path="res://icons/coin.png" id="2_eq3ia"]
+[ext_resource type="Script" uid="uid://dgjkfwcnkkdig" path="res://inventory/weapon_item.gd" id="3_4efc7"]
+[ext_resource type="Texture2D" uid="uid://crtlqka0s3v22" path="res://assets/Base Character/Attack/sword-space.png" id="4_e5wfs"]
+
+[sub_resource type="Resource" id="Resource_18qwh"]
+script = ExtResource("1_e5wfs")
+element = 4
+major_effect = ""
+minor_effect = ""
+name = ""
+description = ""
+actions = Array[String](["Use", "Drop", "Inspect"])
+stackable = true
+max_stack_size = 64
+tier = 0
+item_type = 11
+value = 1
+use_region = false
+region_pos = Vector2i(16, 16)
+region_size = Vector2i(16, 16)
+placement_size = Vector2(1, 1)
+giftable = true
+collision_size = Vector2(16, 16)
+collision_offset = Vector2(0, 0)
+effect_type = 0
+effect_value = 0
+metadata/_custom_type_script = "uid://3vddn0i13m4v"
+
+[resource]
+script = ExtResource("3_4efc7")
+damage = 1.0
+resonance_build = 3.0
+speed = 0.0
+element_modifier = SubResource("Resource_18qwh")
+knockback = 100.0
+sprite_sheet = ExtResource("4_e5wfs")
+name = "Fire sword"
+description = ""
+icon = ExtResource("2_eq3ia")
+actions = Array[String](["Use", "Drop", "Inspect"])
+stackable = false
+max_stack_size = 64
+tier = 0
+item_type = 0
+value = 1
+use_region = false
+region_pos = Vector2i(16, 16)
+region_size = Vector2i(16, 16)
+placement_size = Vector2(1, 1)
+giftable = false
+collision_size = Vector2(16, 16)
+collision_offset = Vector2(0, 0)
+effect_type = 0
+effect_value = 0
+metadata/_custom_type_script = "uid://dgjkfwcnkkdig"

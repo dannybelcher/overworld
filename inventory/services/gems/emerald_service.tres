@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Service" load_steps=5 format=3 uid="uid://baiosy65broxo"]
+
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_y3uxi"]
+[ext_resource type="Resource" uid="uid://wrn1e7a067u2" path="res://inventory/items/mining/gems/emerald.tres" id="2_y3uxi"]
+[ext_resource type="Resource" uid="uid://ccbcn8wwcwggk" path="res://inventory/items/mining/gems/emerald_uncut.tres" id="3_r4k7e"]
+[ext_resource type="Script" uid="uid://b1mulsppjlsi6" path="res://inventory/shop/service.gd" id="4_ypc6r"]
+
+[resource]
+script = ExtResource("4_ypc6r")
+service_name = "Emerald"
+description = "cut emerald"
+required_items = Dictionary[ExtResource("1_y3uxi"), int]({
+ExtResource("3_r4k7e"): 1
+})
+gold_cost = 1
+output_items = Dictionary[ExtResource("1_y3uxi"), int]({
+ExtResource("2_y3uxi"): 1
+})
+metadata/_custom_type_script = "uid://b1mulsppjlsi6"

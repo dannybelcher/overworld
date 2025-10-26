@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://bo5nw4dhvnkbd"
+path="res://.godot/imported/joey.dialogue-7e8685a6134e1b4264973dcf8b9af3d9.tres"
+
+[deps]
+
+source_file="res://dialogue/joey.dialogue"
+dest_files=["res://.godot/imported/joey.dialogue-7e8685a6134e1b4264973dcf8b9af3d9.tres"]
+
+[params]
+
+defaults=true

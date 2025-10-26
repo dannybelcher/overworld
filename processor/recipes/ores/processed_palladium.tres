@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ProcessorRecipe" load_steps=5 format=3 uid="uid://bik8hmrsepku4"]
+
+[ext_resource type="Resource" uid="uid://6p3keegm3w6u" path="res://inventory/items/mining/ores/coal.tres" id="1_8ob18"]
+[ext_resource type="Resource" uid="uid://cl2ai4il1vys7" path="res://inventory/items/mining/ores/palladium_uncut.tres" id="1_lispe"]
+[ext_resource type="Script" uid="uid://dvhtdqlk7yote" path="res://processor/processor_recipe.gd" id="2_fqn83"]
+[ext_resource type="Resource" uid="uid://gp7m2u1xa2xs" path="res://inventory/items/mining/ores/palladium.tres" id="2_paftq"]
+
+[resource]
+script = ExtResource("2_fqn83")
+input_item = ExtResource("1_lispe")
+input_quantity = 5
+output_item = ExtResource("2_paftq")
+output_quantity = 1
+required_fuel = ExtResource("1_8ob18")
+fuel_quantity = 1
+speed = 1
+metadata/_custom_type_script = "uid://dvhtdqlk7yote"

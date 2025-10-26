@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Livestock" load_steps=2 format=3 uid="uid://cifi3l57nhlqs"]
+
+[ext_resource type="Script" uid="uid://68oke0r378to" path="res://animals/livestock/livestock_resource.gd" id="2_kmr5e"]
+
+[resource]
+script = ExtResource("2_kmr5e")
+days_to_harvest = 2
+days_to_mature = 2
+title = "Pig"
+type = "pig_1"
+metadata/_custom_type_script = "uid://68oke0r378to"

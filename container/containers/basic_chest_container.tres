@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ContainerResource" load_steps=3 format=3 uid="uid://cbnulnuxnang4"]
+
+[ext_resource type="Resource" uid="uid://55xnt1onu8qe" path="res://inventory/items/placeables/containers/basic_chest_container.tres" id="1_lsyaa"]
+[ext_resource type="Script" uid="uid://bihhbv47bm66m" path="res://container/container_resource.gd" id="2_25cgw"]
+
+[resource]
+script = ExtResource("2_25cgw")
+name = "Basic Chest"
+size = 12
+item_types = Array[int]([])
+placed_item = ExtResource("1_lsyaa")
+metadata/_custom_type_script = "uid://bihhbv47bm66m"

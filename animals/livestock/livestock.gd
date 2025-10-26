@@ -1,0 +1,141 @@
+extends Node2D
+
+@export var livestock: Livestock
+@onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+
+var base_harvest_time: int
+var is_mature: bool = false
+var is_fed: bool = false
+
+const FERTILIZER              = preload("res://inventory/items/animals/fertilizer.tres")
+const SMALL_DUCK_EGG          = preload("res://inventory/items/animals/small_duck_egg.tres")
+const LARGE_DUCK_EGG          = preload("res://inventory/items/animals/large_duck_egg.tres")
+const QUALITY_DUCK_EGG        = preload("res://inventory/items/animals/quality_duck_egg.tres")
+const SMALL_EGG               = preload("res://inventory/items/animals/small_egg.tres")
+const LARGE_EGG               = preload("res://inventory/items/animals/large_egg.tres")
+const QUALITY_EGG             = preload("res://inventory/items/animals/quality_egg.tres")
+const SMALL_MILK              = preload("res://inventory/items/animals/small_milk.tres")
+const LARGE_MILK              = preload("res://inventory/items/animals/large_milk.tres")
+const QUALITY_MILK            = preload("res://inventory/items/animals/quality_milk.tres")
+const SMALL_GOAT_MILK         = preload("res://inventory/items/animals/small_goat_milk.tres")
+const LARGE_GOAT_MILK         = preload("res://inventory/items/animals/large_goat_milk.tres")
+const QUALITY_GOAT_MILK       = preload("res://inventory/items/animals/quality_goat_milk.tres")
+const SMALL_WOOL              = preload("res://inventory/items/animals/small_wool.tres")
+const LARGE_WOOL              = preload("res://inventory/items/animals/large_wool.tres")
+
+var egg_items := {
+	SMALL_EGG: 60,
+	LARGE_EGG: 30, 
+	QUALITY_EGG: 10
+	}
+	
+var duck_egg_items := {
+	SMALL_DUCK_EGG: 60, 
+	LARGE_DUCK_EGG: 30, 
+	QUALITY_DUCK_EGG: 10
+	}
+	
+var milk_items := {
+	SMALL_MILK: 60, 
+	LARGE_MILK: 30, 
+	QUALITY_MILK: 10
+	}
+	
+var goat_milk_items := {
+	SMALL_GOAT_MILK: 60, 
+	LARGE_GOAT_MILK: 30, 
+	QUALITY_GOAT_MILK: 10
+	}
+	
+var wool_items := {
+	SMALL_WOOL: 70, 
+	LARGE_WOOL: 30
+	}
+
+var harvest_pools := {
+	"chicken": egg_items,
+	"duck": duck_egg_items,
+	"cow": milk_items,
+	"goat": goat_milk_items,
+	"sheep": wool_items
+}
+
+func _ready() -> void:
+	if not livestock:
+		push_warning("Livestock not assigned.")
+		return
+	livestock = livestock.duplicate()
+	base_harvest_time = livestock.days_to_harvest
+	_update_animation()
+	GameManager.day_changed.connect(on_day_changed)
+
+func _update_animation() -> void:
+	if not livestock:
+		return
+	var t := livestock.type
+	if not is_mature:
+		if t.contains("duck") or t.contains("chicken"):
+			animated_sprite.play("chick_idle")
+		else:
+			animated_sprite.play(t + "_idle")
+	else:
+		if t.contains("sheep"):
+			var suffix := "_mature_ready_idle" if livestock.days_to_harvest == 0 else "_mature_idle"
+			animated_sprite.play(t + suffix)
+		else:
+			animated_sprite.play(t + "_mature_idle")
+
+func mature() -> void:
+	is_mature = true
+	_update_animation()
+
+func use() -> bool:
+	var player = get_tree().get_first_node_in_group("player")
+	if not player:
+		return false
+	var equipped = player.currently_equipped
+	if equipped and equipped.name.to_lower() == "wheat":
+		if not is_fed:
+			is_fed = true
+			Inventory.use_stackable_item()
+			return true
+	if is_mature and livestock.days_to_harvest == 0:
+		var harvested_item = _get_random_harvest_item()
+		if harvested_item:
+			Inventory.add_item(harvested_item, 1)
+			return true
+		livestock.days_to_harvest = base_harvest_time
+		_update_animation()
+	return false
+func _get_random_harvest_item() -> Resource:
+	var t := livestock.type.to_lower()
+	for animal_type in harvest_pools.keys():
+		if t.contains(animal_type):
+			var pool: Dictionary = harvest_pools[animal_type]
+			var total_weight := 0
+			for w in pool.values():
+				total_weight += w
+			var rand := randi() % total_weight
+			for item in pool.keys():
+				rand -= pool[item]
+				if rand < 0:
+					return item
+	return null
+
+func interact() -> void:
+	print("Days to harvest:", livestock.days_to_harvest)
+	print("Days to mature:", livestock.days_to_mature)
+	print("Fed:", is_fed)
+
+func on_day_changed(_day: int, _day_of_week: int, _week: int) -> void:
+	if not livestock:
+		return
+	if is_fed:
+		if not is_mature:
+			livestock.days_to_mature = max(livestock.days_to_mature - 1, 0)
+			if livestock.days_to_mature == 0:
+				mature()
+		else:
+			livestock.days_to_harvest = max(livestock.days_to_harvest - 1, 0)
+			_update_animation()
+	is_fed = false

@@ -1,0 +1,383 @@
+{
+  "lake": [
+	{
+	  "name": "Bass",
+	  "behavior": "MIXED",
+	  "difficulty": 2,
+	  "rarity": "common",
+	  "min_value": 10,
+	  "max_value": 25,
+	  "seasons": [0, 1, 2],
+	  "weather": [0, 3],
+	  "time_range": ["6:00 AM", "6:00 PM"]
+	},
+	{
+	  "name": "Trout",
+	  "behavior": "SMOOTH",
+	  "difficulty": 1,
+	  "rarity": "common",
+	  "min_value": 8,
+	  "max_value": 20,
+	  "seasons": [0, 1],
+	  "weather": [0, 1, 3],
+	  "time_range": ["5:00 AM", "7:00 PM"]
+	},
+	{
+	  "name": "Catfish",
+	  "behavior": "LEFTY",
+	  "difficulty": 3,
+	  "rarity": "uncommon",
+	  "min_value": 15,
+	  "max_value": 35,
+	  "seasons": [2, 3],
+	  "weather": [0, 1],
+	  "time_range": ["8:00 PM", "4:00 AM"]
+	},
+	{
+	  "name": "Carp",
+	  "behavior": "SMOOTH",
+	  "difficulty": 2,
+	  "rarity": "common",
+	  "min_value": 10,
+	  "max_value": 22,
+	  "seasons": [1, 2, 3],
+	  "weather": [0, 3],
+	  "time_range": ["7:00 AM", "6:00 PM"]
+	},
+	{
+	  "name": "Bluegill",
+	  "behavior": "DART",
+	  "difficulty": 2,
+	  "rarity": "common",
+	  "min_value": 8,
+	  "max_value": 18,
+	  "seasons": [0, 1, 2],
+	  "weather": [0],
+	  "time_range": ["6:00 AM", "6:00 PM"]
+	},
+	{
+	  "name": "Angelfish",
+	  "behavior": "SMOOTH",
+	  "difficulty": 3,
+	  "rarity": "rare",
+	  "min_value": 25,
+	  "max_value": 50,
+	  "seasons": [1, 2],
+	  "weather": [0, 1],
+	  "time_range": ["9:00 AM", "4:00 PM"]
+	},
+	{
+	  "name": "Salmon",
+	  "behavior": "MIXED",
+	  "difficulty": 3,
+	  "rarity": "uncommon",
+	  "min_value": 20,
+	  "max_value": 45,
+	  "seasons": [2, 3],
+	  "weather": [1, 3],
+	  "time_range": ["5:00 AM", "7:00 PM"]
+	},
+	{
+	  "name": "Smelt",
+	  "behavior": "RIGHTY",
+	  "difficulty": 2,
+	  "rarity": "uncommon",
+	  "min_value": 12,
+	  "max_value": 28,
+	  "seasons": [3],
+	  "weather": [0, 1],
+	  "time_range": ["4:00 AM", "2:00 PM"]
+	},
+	{
+	  "name": "Boot",
+	  "difficulty": 1,
+	  "rarity": "junk",
+	  "min_value": 1,
+	  "max_value": 3,
+	  "seasons": [],
+	  "weather": [],
+	  "time_range": ["12:00 AM", "11:59 PM"]
+	},
+	{
+	  "name": "Bottle",
+	  "difficulty": 1,
+	  "rarity": "junk",
+	  "min_value": 1,
+	  "max_value": 3,
+	  "seasons": [],
+	  "weather": [],
+	  "time_range": ["12:00 AM", "11:59 PM"]
+	},
+	{
+	  "name": "Can",
+	  "difficulty": 1,
+	  "rarity": "junk",
+	  "min_value": 1,
+	  "max_value": 2,
+	  "seasons": [],
+	  "weather": [],
+	  "time_range": ["12:00 AM", "11:59 PM"]
+	}
+  ],
+  "river": [
+	{
+	  "name": "Trout",
+	  "behavior": "SMOOTH",
+	  "difficulty": 2,
+	  "rarity": "common",
+	  "min_value": 8,
+	  "max_value": 20,
+	  "seasons": [0, 1],
+	  "weather": [0, 1],
+	  "time_range": ["5:00 AM", "7:00 PM"]
+	},
+	{
+	  "name": "Salmon",
+	  "behavior": "MIXED",
+	  "difficulty": 3,
+	  "rarity": "uncommon",
+	  "min_value": 20,
+	  "max_value": 45,
+	  "seasons": [2, 3],
+	  "weather": [1, 3],
+	  "time_range": ["6:00 AM", "6:00 PM"]
+	},
+	{
+	  "name": "Carp",
+	  "behavior": "SMOOTH",
+	  "difficulty": 2,
+	  "rarity": "common",
+	  "min_value": 10,
+	  "max_value": 22,
+	  "seasons": [1, 2, 3],
+	  "weather": [0],
+	  "time_range": ["7:00 AM", "6:00 PM"]
+	},
+	{
+	  "name": "Bass",
+	  "behavior": "MIXED",
+	  "difficulty": 2,
+	  "rarity": "common",
+	  "min_value": 10,
+	  "max_value": 25,
+	  "seasons": [0, 1, 2],
+	  "weather": [0, 3],
+	  "time_range": ["6:00 AM", "6:00 PM"]
+	},
+	{
+	  "name": "Catfish",
+	  "behavior": "LEFTY",
+	  "difficulty": 3,
+	  "rarity": "uncommon",
+	  "min_value": 15,
+	  "max_value": 35,
+	  "seasons": [2, 3],
+	  "weather": [0, 1],
+	  "time_range": ["8:00 PM", "4:00 AM"]
+	},
+	{
+	  "name": "Boot",
+	  "difficulty": 1,
+	  "rarity": "junk",
+	  "min_value": 1,
+	  "max_value": 3,
+	  "seasons": [],
+	  "weather": [],
+	  "time_range": ["12:00 AM", "11:59 PM"]
+	},
+	{
+	  "name": "Bottle",
+	  "difficulty": 1,
+	  "rarity": "junk",
+	  "min_value": 1,
+	  "max_value": 3,
+	  "seasons": [],
+	  "weather": [],
+	  "time_range": ["12:00 AM", "11:59 PM"]
+	},
+	{
+	  "name": "Can",
+	  "difficulty": 1,
+	  "rarity": "junk",
+	  "min_value": 1,
+	  "max_value": 2,
+	  "seasons": [],
+	  "weather": [],
+	  "time_range": ["12:00 AM", "11:59 PM"]
+	}
+  ],
+  "ocean": [
+	{
+	  "name": "Anchovy",
+	  "behavior": "RIGHTY",
+	  "difficulty": 1,
+	  "rarity": "common",
+	  "min_value": 5,
+	  "max_value": 12,
+	  "seasons": [0, 1],
+	  "weather": [0, 1],
+	  "time_range": ["6:00 AM", "8:00 PM"]
+	},
+	{
+	  "name": "Sardine",
+	  "behavior": "SMOOTH",
+	  "difficulty": 1,
+	  "rarity": "common",
+	  "min_value": 6,
+	  "max_value": 14,
+	  "seasons": [0, 1, 2],
+	  "weather": [0, 1],
+	  "time_range": ["6:00 AM", "6:00 PM"]
+	},
+	{
+	  "name": "Mackerel",
+	  "behavior": "MIXED",
+	  "difficulty": 2,
+	  "rarity": "common",
+	  "min_value": 10,
+	  "max_value": 22,
+	  "seasons": [1, 2],
+	  "weather": [0, 3],
+	  "time_range": ["6:00 AM", "7:00 PM"]
+	},
+	{
+	  "name": "Clown Fish",
+	  "behavior": "SMOOTH",
+	  "difficulty": 3,
+	  "rarity": "uncommon",
+	  "min_value": 15,
+	  "max_value": 30,
+	  "seasons": [0, 1],
+	  "weather": [0],
+	  "time_range": ["8:00 AM", "5:00 PM"]
+	},
+	{
+	  "name": "Pufferfish",
+	  "behavior": "DART",
+	  "difficulty": 4,
+	  "rarity": "rare",
+	  "min_value": 30,
+	  "max_value": 60,
+	  "seasons": [1, 2],
+	  "weather": [0, 3],
+	  "time_range": ["8:00 AM", "4:00 PM"]
+	},
+	{
+	  "name": "Flounder",
+	  "behavior": "LEFTY",
+	  "difficulty": 2,
+	  "rarity": "uncommon",
+	  "min_value": 15,
+	  "max_value": 32,
+	  "seasons": [2, 3],
+	  "weather": [0, 3],
+	  "time_range": ["7:00 AM", "7:00 PM"]
+	},
+	{
+	  "name": "Clam",
+	  "behavior": "SMOOTH",
+	  "difficulty": 1,
+	  "rarity": "common",
+	  "min_value": 8,
+	  "max_value": 15,
+	  "seasons": [0, 1, 2, 3],
+	  "weather": [0, 1],
+	  "time_range": ["12:00 AM", "11:59 PM"]
+	},
+	{
+	  "name": "Squid",
+	  "behavior": "RIGHTY",
+	  "difficulty": 3,
+	  "rarity": "uncommon",
+	  "min_value": 20,
+	  "max_value": 40,
+	  "seasons": [0, 1, 2],
+	  "weather": [0, 1],
+	  "time_range": ["6:00 PM", "12:00 AM"]
+	},
+	{
+	  "name": "Grouper",
+	  "behavior": "MIXED",
+	  "difficulty": 4,
+	  "rarity": "rare",
+	  "min_value": 35,
+	  "max_value": 70,
+	  "seasons": [1, 2],
+	  "weather": [0, 3],
+	  "time_range": ["7:00 AM", "6:00 PM"]
+	},
+	{
+	  "name": "Red Snapper",
+	  "behavior": "DART",
+	  "difficulty": 4,
+	  "rarity": "rare",
+	  "min_value": 30,
+	  "max_value": 60,
+	  "seasons": [0, 1, 2],
+	  "weather": [0, 3],
+	  "time_range": ["8:00 AM", "6:00 PM"]
+	},
+	{
+	  "name": "Seabass",
+	  "behavior": "SMOOTH",
+	  "difficulty": 3,
+	  "rarity": "uncommon",
+	  "min_value": 20,
+	  "max_value": 45,
+	  "seasons": [1, 2],
+	  "weather": [0, 1],
+	  "time_range": ["6:00 AM", "6:00 PM"]
+	},
+	{
+	  "name": "Tuna",
+	  "behavior": "MIXED",
+	  "difficulty": 5,
+	  "rarity": "rare",
+	  "min_value": 50,
+	  "max_value": 100,
+	  "seasons": [0, 1, 2],
+	  "weather": [0, 1, 3],
+	  "time_range": ["6:00 AM", "6:00 PM"]
+	},
+	{
+	  "name": "Seaweed",
+	  "difficulty": 1,
+	  "rarity": "junk",
+	  "min_value": 1,
+	  "max_value": 2,
+	  "seasons": [],
+	  "weather": [],
+	  "time_range": ["12:00 AM", "11:59 PM"]
+	},
+	{
+	  "name": "Boot",
+	  "difficulty": 1,
+	  "rarity": "junk",
+	  "min_value": 1,
+	  "max_value": 3,
+	  "seasons": [],
+	  "weather": [],
+	  "time_range": ["12:00 AM", "11:59 PM"]
+	},
+	{
+	  "name": "Bottle",
+	  "difficulty": 1,
+	  "rarity": "junk",
+	  "min_value": 1,
+	  "max_value": 3,
+	  "seasons": [],
+	  "weather": [],
+	  "time_range": ["12:00 AM", "11:59 PM"]
+	},
+	{
+	  "name": "Can",
+	  "difficulty": 1,
+	  "rarity": "junk",
+	  "min_value": 1,
+	  "max_value": 2,
+	  "seasons": [],
+	  "weather": [],
+	  "time_range": ["12:00 AM", "11:59 PM"]
+	}
+  ]
+}

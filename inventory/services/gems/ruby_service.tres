@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Service" load_steps=5 format=3 uid="uid://cany44iw1sbx2"]
+
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_eal4m"]
+[ext_resource type="Resource" uid="uid://b5uwrwakjjmw4" path="res://inventory/items/mining/gems/ruby.tres" id="2_eal4m"]
+[ext_resource type="Resource" uid="uid://buxn7w58ekcgg" path="res://inventory/items/mining/gems/ruby_uncut.tres" id="3_lur6f"]
+[ext_resource type="Script" uid="uid://b1mulsppjlsi6" path="res://inventory/shop/service.gd" id="4_jh5s4"]
+
+[resource]
+script = ExtResource("4_jh5s4")
+service_name = "Ruby"
+description = "cut ruby"
+required_items = Dictionary[ExtResource("1_eal4m"), int]({
+ExtResource("3_lur6f"): 1
+})
+gold_cost = 1
+output_items = Dictionary[ExtResource("1_eal4m"), int]({
+ExtResource("2_eal4m"): 1
+})
+metadata/_custom_type_script = "uid://b1mulsppjlsi6"

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Destructible" load_steps=4 format=3 uid="uid://cwsenurjf7htp"]
+
+[ext_resource type="Resource" uid="uid://ccbcn8wwcwggk" path="res://inventory/items/mining/gems/emerald_uncut.tres" id="1_jxh15"]
+[ext_resource type="Script" uid="uid://cnhsv28rd5ewj" path="res://destructibles/destructible_resource.gd" id="2_doonu"]
+[ext_resource type="Texture2D" uid="uid://76op6viggqs8" path="res://assets/Dungeon/Ore n Gems/Gems/emerald.png" id="3_doonu"]
+
+[resource]
+script = ExtResource("2_doonu")
+title = "Emerald Rock"
+texture = ExtResource("3_doonu")
+item = ExtResource("1_jxh15")
+health = 5.0
+amount = 1
+type = 9
+use_region = true
+rock_type = 0
+region_size = Vector2i(16, 16)
+metadata/_custom_type_script = "uid://cnhsv28rd5ewj"

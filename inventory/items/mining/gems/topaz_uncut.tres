@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://dk646652au8df"]
+
+[ext_resource type="Texture2D" uid="uid://brw5mw7r6we12" path="res://assets/Dungeon/Ore n Gems/Gems/topaz.png" id="1_lll1f"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="2_w15r5"]
+
+[resource]
+script = ExtResource("2_w15r5")
+name = "Uncut Topaz"
+description = ""
+icon = ExtResource("1_lll1f")
+actions = Array[String](["Use", "Drop", "Inspect"])
+stackable = true
+max_stack_size = 64
+rarity = 0
+item_type = 14
+value = 1
+use_region = true
+region_pos = Vector2i(64, 0)
+region_size = Vector2i(16, 16)
+placement_size = Vector2(1, 1)
+giftable = true
+effect_type = 0
+effect_value = 0
+metadata/_custom_type_script = "uid://uc5svyyewjf8"

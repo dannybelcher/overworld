@@ -1,0 +1,42 @@
+[gd_scene load_steps=3 format=3 uid="uid://cmrt3xyoyppsu"]
+
+[ext_resource type="Script" uid="uid://cwcjdu00dhsyl" path="res://inventory/shop/service_slot.gd" id="1_eo01c"]
+[ext_resource type="Texture2D" uid="uid://qs1bpfqyavhc" path="res://icons/note.png" id="2_78hys"]
+
+[node name="ServiceSlot" type="Button"]
+custom_minimum_size = Vector2(256, 48)
+anchors_preset = -1
+anchor_right = 0.2
+anchor_bottom = 0.133
+offset_right = -24.0
+offset_bottom = -7.94
+script = ExtResource("1_eo01c")
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 8.0
+offset_right = 152.0
+offset_bottom = 40.0
+text = "Aquamarine"
+vertical_alignment = 1
+
+[node name="Cost" type="Label" parent="."]
+layout_mode = 0
+offset_left = 192.0
+offset_right = 248.0
+offset_bottom = 48.0
+text = "$500"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_78hys")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

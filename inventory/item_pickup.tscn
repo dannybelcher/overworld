@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://cttrfjtwrihat"]
+
+[ext_resource type="Script" uid="uid://c77y05gaxenxn" path="res://inventory/item_pickup.gd" id="1_pdrhs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ml2i6"]
+size = Vector2(0, 0)
+
+[node name="ItemPickup" type="StaticBody2D"]
+collision_layer = 769
+script = ExtResource("1_pdrhs")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+region_rect = Rect2(16, 16, 0, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_ml2i6")

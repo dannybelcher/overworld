@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="SeedItem" load_steps=5 format=3 uid="uid://ipa7topl861v"]
+
+[ext_resource type="Script" uid="uid://rq4sfol453ub" path="res://resources/seed_item.gd" id="1_g1605"]
+[ext_resource type="Texture2D" uid="uid://de5j0e2w3xq2q" path="res://farming/Sprites/flowers/sunflower.png" id="1_gcjxg"]
+[ext_resource type="Texture2D" uid="uid://c0hyfkr4dorg5" path="res://farming/Sprites/misc.png" id="2_41ra6"]
+[ext_resource type="Resource" uid="uid://dgv620wcmra7l" path="res://inventory/items/farming/crops/sunflower.tres" id="4_8vc00"]
+
+[resource]
+script = ExtResource("1_g1605")
+animation = "sunflower"
+yield_item = ExtResource("4_8vc00")
+yield_amount = 1
+requires_watering = true
+valid_seasons = Array[int]([0])
+seed_icon = ExtResource("2_41ra6")
+use_region_seed = true
+region_pos_seed = Vector2i(0, 16)
+region_size_seed = Vector2i(16, 16)
+harvest_times = 1
+name = "Sunflower seeds"
+description = ""
+icon = ExtResource("1_gcjxg")
+actions = Array[String](["Use", "Drop", "Inspect"])
+stackable = true
+max_stack_size = 64
+rarity = 0
+item_type = 7
+value = 1
+use_region = true
+region_pos = Vector2i(0, 15)
+region_size = Vector2i(17, 17)
+giftable = true
+effect_type = 0
+effect_value = 0
+metadata/_custom_type_script = "uid://rq4sfol453ub"

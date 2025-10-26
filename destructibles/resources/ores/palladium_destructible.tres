@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Destructible" load_steps=4 format=3 uid="uid://g0idhq41s6sk"]
+
+[ext_resource type="Resource" uid="uid://cl2ai4il1vys7" path="res://inventory/items/mining/ores/palladium_uncut.tres" id="1_5j10h"]
+[ext_resource type="Script" uid="uid://cnhsv28rd5ewj" path="res://destructibles/destructible_resource.gd" id="2_k2u74"]
+[ext_resource type="Texture2D" uid="uid://cj4ltyhnvkff" path="res://assets/Dungeon/Ore n Gems/Ores/palladium.png" id="3_k2u74"]
+
+[resource]
+script = ExtResource("2_k2u74")
+title = "Palladium"
+texture = ExtResource("3_k2u74")
+item = ExtResource("1_5j10h")
+health = 5.0
+amount = 1
+type = 9
+use_region = true
+rock_type = 0
+region_size = Vector2i(16, 16)
+metadata/_custom_type_script = "uid://cnhsv28rd5ewj"

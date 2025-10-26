@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://crvqebed6y1xo"]
+
+[ext_resource type="Script" uid="uid://bqci6p888iveg" path="res://tilemap/tileset_controller.gd" id="1_fc11b"]
+
+[node name="Tilemap" type="Node2D" groups=["tilemap_area"]]
+script = ExtResource("1_fc11b")

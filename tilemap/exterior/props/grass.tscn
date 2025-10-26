@@ -1,0 +1,27 @@
+[gd_scene load_steps=6 format=3 uid="uid://dtaq81rbj7fn"]
+
+[ext_resource type="PackedScene" uid="uid://c5rvvquk1lpek" path="res://tilemap/exterior/decoration_layer.tscn" id="1_kl2qe"]
+[ext_resource type="Script" uid="uid://dko0y7rrbrs3x" path="res://tilemap/exterior/props/grass.gd" id="1_mw2ei"]
+[ext_resource type="Script" uid="uid://bqci6p888iveg" path="res://tilemap/tileset_controller.gd" id="3_2qnaq"]
+[ext_resource type="Script" uid="uid://cmmcmnjiu8y6l" path="res://base_entities/damage_boxes/hurtbox.gd" id="4_pmnf0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mw2ei"]
+size = Vector2(8, 8)
+
+[node name="Grass" type="Node2D"]
+script = ExtResource("1_mw2ei")
+
+[node name="Decoration" parent="." node_paths=PackedStringArray("seasonal_decoration_layer") instance=ExtResource("1_kl2qe")]
+position = Vector2(8, 11)
+tile_map_data = PackedByteArray(0, 0, 255, 255, 255, 255, 0, 0, 10, 0, 0, 0, 0, 0)
+script = ExtResource("3_2qnaq")
+seasonal_decoration_layer = NodePath(".")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+position = Vector2(0, 3)
+collision_layer = 16
+collision_mask = 16
+script = ExtResource("4_pmnf0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("RectangleShape2D_mw2ei")

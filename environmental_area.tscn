@@ -1,0 +1,38 @@
+[gd_scene load_steps=5 format=3 uid="uid://bfmvieacbyojj"]
+
+[ext_resource type="Script" uid="uid://bse7gg17rbc82" path="res://environmental_area.gd" id="1_xy4pb"]
+[ext_resource type="Script" uid="uid://bikrwtrm3yqxf" path="res://resources/stats.gd" id="2_4v7ru"]
+[ext_resource type="Script" uid="uid://k3u7ksqaxnfd" path="res://base_entities/damage_boxes/hitbox.gd" id="2_pvr21"]
+
+[sub_resource type="Resource" id="Resource_fqyku"]
+script = ExtResource("2_4v7ru")
+name = ""
+max_health = 3
+health = 3
+min_resonance = 0
+max_resonance = 100
+resonance = 0.0
+resonance_build = 1
+mode_switch_cost = 15
+damage = 5
+base_defense = 0
+defense = 0
+knockback = 0
+weakness = 0
+type = 0
+elemental_buff = 1
+gold = 0
+current_status_effects = Array[int]([])
+metadata/_custom_type_script = "uid://bikrwtrm3yqxf"
+
+[node name="EnvironmentalArea" type="Area2D"]
+collision_mask = 9
+script = ExtResource("1_xy4pb")
+stats = SubResource("Resource_fqyku")
+
+[node name="Hitbox" type="Area2D" parent="."]
+script = ExtResource("2_pvr21")
+metadata/_custom_type_script = "uid://k3u7ksqaxnfd"
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]

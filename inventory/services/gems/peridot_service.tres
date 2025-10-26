@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Service" load_steps=5 format=3 uid="uid://bdwcs01b2q3q7"]
+
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_gl3h4"]
+[ext_resource type="Resource" uid="uid://t75vu0d6toj1" path="res://inventory/items/mining/gems/peridot.tres" id="2_gl3h4"]
+[ext_resource type="Resource" uid="uid://bmqx6k6v43bif" path="res://inventory/items/mining/gems/peridot_uncut.tres" id="3_574gh"]
+[ext_resource type="Script" uid="uid://b1mulsppjlsi6" path="res://inventory/shop/service.gd" id="4_bcn2h"]
+
+[resource]
+script = ExtResource("4_bcn2h")
+service_name = "Peridot"
+description = "cut peridot"
+required_items = Dictionary[ExtResource("1_gl3h4"), int]({
+ExtResource("3_574gh"): 1
+})
+gold_cost = 1
+output_items = Dictionary[ExtResource("1_gl3h4"), int]({
+ExtResource("2_gl3h4"): 1
+})
+metadata/_custom_type_script = "uid://b1mulsppjlsi6"

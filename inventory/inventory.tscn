@@ -1,0 +1,223 @@
+[gd_scene load_steps=7 format=3 uid="uid://dxgroj1gepc06"]
+
+[ext_resource type="Script" uid="uid://cchw08y5vhkyp" path="res://inventory/inventory.gd" id="1_mrqgh"]
+[ext_resource type="PackedScene" uid="uid://b7kyh1eyhhrcn" path="res://inventory/slot.tscn" id="1_pohso"]
+[ext_resource type="Script" uid="uid://cvu28fmgbxt1h" path="res://inventory/hotbar.gd" id="3_5tt2m"]
+[ext_resource type="Script" uid="uid://cvpn63sngn527" path="res://inventory/cursor_item_display.gd" id="4_lhcfm"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_lhcfm"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_wbsyq"]
+font_size = 4
+
+[node name="Inventory" type="Control" node_paths=PackedStringArray("hotbar", "grid", "equipment")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_mrqgh")
+hotbar = NodePath("UI/Hotbar")
+grid = NodePath("UI/GridContainer")
+equipment = NodePath("UI/Equipment")
+
+[node name="UI" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="GridContainer" type="GridContainer" parent="UI"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -142.0
+offset_top = 108.0
+offset_right = 142.0
+offset_bottom = 152.0
+grow_horizontal = 2
+grow_vertical = 2
+columns = 12
+
+[node name="Slot" parent="UI/GridContainer" instance=ExtResource("1_pohso")]
+layout_mode = 2
+
+[node name="Slot17" parent="UI/GridContainer" instance=ExtResource("1_pohso")]
+layout_mode = 2
+
+[node name="Slot18" parent="UI/GridContainer" instance=ExtResource("1_pohso")]
+layout_mode = 2
+
+[node name="Slot19" parent="UI/GridContainer" instance=ExtResource("1_pohso")]
+layout_mode = 2
+
+[node name="Slot20" parent="UI/GridContainer" instance=ExtResource("1_pohso")]
+layout_mode = 2
+
+[node name="Slot21" parent="UI/GridContainer" instance=ExtResource("1_pohso")]
+layout_mode = 2
+
+[node name="Slot22" parent="UI/GridContainer" instance=ExtResource("1_pohso")]
+layout_mode = 2
+
+[node name="Slot23" parent="UI/GridContainer" instance=ExtResource("1_pohso")]
+layout_mode = 2
+
+[node name="Slot24" parent="UI/GridContainer" instance=ExtResource("1_pohso")]
+layout_mode = 2
+
+[node name="Slot2" parent="UI/GridContainer" instance=ExtResource("1_pohso")]
+layout_mode = 2
+
+[node name="Slot3" parent="UI/GridContainer" instance=ExtResource("1_pohso")]
+layout_mode = 2
+
+[node name="Slot4" parent="UI/GridContainer" instance=ExtResource("1_pohso")]
+layout_mode = 2
+
+[node name="Slot5" parent="UI/GridContainer" instance=ExtResource("1_pohso")]
+layout_mode = 2
+
+[node name="Slot6" parent="UI/GridContainer" instance=ExtResource("1_pohso")]
+layout_mode = 2
+
+[node name="Slot7" parent="UI/GridContainer" instance=ExtResource("1_pohso")]
+layout_mode = 2
+
+[node name="Slot8" parent="UI/GridContainer" instance=ExtResource("1_pohso")]
+layout_mode = 2
+
+[node name="Slot9" parent="UI/GridContainer" instance=ExtResource("1_pohso")]
+layout_mode = 2
+
+[node name="Slot10" parent="UI/GridContainer" instance=ExtResource("1_pohso")]
+layout_mode = 2
+
+[node name="Slot11" parent="UI/GridContainer" instance=ExtResource("1_pohso")]
+layout_mode = 2
+
+[node name="Slot12" parent="UI/GridContainer" instance=ExtResource("1_pohso")]
+layout_mode = 2
+
+[node name="Slot13" parent="UI/GridContainer" instance=ExtResource("1_pohso")]
+layout_mode = 2
+
+[node name="Slot14" parent="UI/GridContainer" instance=ExtResource("1_pohso")]
+layout_mode = 2
+
+[node name="Slot15" parent="UI/GridContainer" instance=ExtResource("1_pohso")]
+layout_mode = 2
+
+[node name="Slot16" parent="UI/GridContainer" instance=ExtResource("1_pohso")]
+layout_mode = 2
+
+[node name="Hotbar" type="HBoxContainer" parent="UI"]
+custom_minimum_size = Vector2(20, 20)
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -142.0
+offset_top = -24.0
+offset_right = 142.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 0
+script = ExtResource("3_5tt2m")
+
+[node name="Slot" parent="UI/Hotbar" instance=ExtResource("1_pohso")]
+layout_mode = 2
+
+[node name="Slot2" parent="UI/Hotbar" instance=ExtResource("1_pohso")]
+layout_mode = 2
+
+[node name="Slot3" parent="UI/Hotbar" instance=ExtResource("1_pohso")]
+layout_mode = 2
+
+[node name="Slot4" parent="UI/Hotbar" instance=ExtResource("1_pohso")]
+layout_mode = 2
+
+[node name="Slot5" parent="UI/Hotbar" instance=ExtResource("1_pohso")]
+layout_mode = 2
+
+[node name="Slot6" parent="UI/Hotbar" instance=ExtResource("1_pohso")]
+layout_mode = 2
+
+[node name="Slot7" parent="UI/Hotbar" instance=ExtResource("1_pohso")]
+layout_mode = 2
+
+[node name="Slot8" parent="UI/Hotbar" instance=ExtResource("1_pohso")]
+layout_mode = 2
+
+[node name="Slot9" parent="UI/Hotbar" instance=ExtResource("1_pohso")]
+layout_mode = 2
+
+[node name="Slot10" parent="UI/Hotbar" instance=ExtResource("1_pohso")]
+layout_mode = 2
+
+[node name="Slot11" parent="UI/Hotbar" instance=ExtResource("1_pohso")]
+layout_mode = 2
+
+[node name="Slot12" parent="UI/Hotbar" instance=ExtResource("1_pohso")]
+layout_mode = 2
+
+[node name="Gold" type="Label" parent="UI"]
+offset_left = 496.0
+offset_top = 8.0
+offset_right = 630.0
+offset_bottom = 31.0
+text = "Gold: 999999999"
+horizontal_alignment = 2
+
+[node name="CursorItemDisplay" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("4_lhcfm")
+
+[node name="Icon" type="TextureRect" parent="UI/CursorItemDisplay"]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 0
+offset_right = 16.0
+offset_bottom = 16.0
+texture = SubResource("PlaceholderTexture2D_lhcfm")
+
+[node name="Amount" type="Label" parent="UI/CursorItemDisplay"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 19.0
+offset_bottom = 23.0
+text = "1"
+label_settings = SubResource("LabelSettings_wbsyq")
+
+[node name="Equipment" type="GridContainer" parent="UI"]
+offset_left = 112.0
+offset_top = 288.0
+offset_right = 156.0
+offset_bottom = 356.0
+columns = 2
+
+[node name="HatSlot" parent="UI/Equipment" instance=ExtResource("1_pohso")]
+layout_mode = 2
+accepted_items = Array[int]([19])
+
+[node name="PantsSlot" parent="UI/Equipment" instance=ExtResource("1_pohso")]
+layout_mode = 2
+accepted_items = Array[int]([17])
+
+[node name="ArmorSlot" parent="UI/Equipment" instance=ExtResource("1_pohso")]
+layout_mode = 2
+accepted_items = Array[int]([1])
+
+[node name="BootsSlot" parent="UI/Equipment" instance=ExtResource("1_pohso")]
+layout_mode = 2
+accepted_items = Array[int]([18])
+
+[node name="RingSlot1" parent="UI/Equipment" instance=ExtResource("1_pohso")]
+layout_mode = 2
+accepted_items = Array[int]([20])
+
+[node name="RingSlot2" parent="UI/Equipment" instance=ExtResource("1_pohso")]
+layout_mode = 2
+accepted_items = Array[int]([20])
+
+[connection signal="equip" from="UI/Hotbar" to="." method="_on_hotbar_equip"]

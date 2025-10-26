@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Service" load_steps=5 format=3 uid="uid://cun8yg615gnhi"]
+
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_cgekk"]
+[ext_resource type="Resource" uid="uid://c81iog66neoai" path="res://inventory/items/mining/gems/aquamarine.tres" id="2_cgekk"]
+[ext_resource type="Resource" uid="uid://xvlwojudub1m" path="res://inventory/items/mining/gems/aquamarine_uncut.tres" id="3_6jbbd"]
+[ext_resource type="Script" uid="uid://b1mulsppjlsi6" path="res://inventory/shop/service.gd" id="4_ivko0"]
+
+[resource]
+script = ExtResource("4_ivko0")
+service_name = "Aquamarine"
+description = "cut aquamarine"
+required_items = Dictionary[ExtResource("1_cgekk"), int]({
+ExtResource("3_6jbbd"): 1
+})
+gold_cost = 1
+output_items = Dictionary[ExtResource("1_cgekk"), int]({
+ExtResource("2_cgekk"): 1
+})
+metadata/_custom_type_script = "uid://b1mulsppjlsi6"

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://bqel5nrus4ie"]
+
+[ext_resource type="Texture2D" uid="uid://bbbne6u6c0xtx" path="res://tilemap/dungeon/sprites/props/animated props/Chest/chest - epic.png" id="1_v1v7y"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="2_7kutc"]
+
+[resource]
+script = ExtResource("2_7kutc")
+name = "Epic chest"
+description = ""
+icon = ExtResource("1_v1v7y")
+actions = Array[String](["Use", "Drop", "Inspect"])
+stackable = true
+max_stack_size = 64
+rarity = 0
+item_type = 16
+value = 1
+use_region = true
+region_pos = Vector2i(8, 8)
+region_size = Vector2i(16, 16)
+placement_size = Vector2(1, 1)
+giftable = true
+collision_size = Vector2(16, 16)
+collision_offset = Vector2(0, 0)
+effect_type = 0
+effect_value = 0
+metadata/_custom_type_script = "uid://uc5svyyewjf8"

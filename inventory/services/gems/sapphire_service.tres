@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Service" load_steps=5 format=3 uid="uid://ceaujbt0ybkvr"]
+
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_5jy78"]
+[ext_resource type="Resource" uid="uid://c5bv58s0em05q" path="res://inventory/items/mining/gems/sapphire.tres" id="2_5jy78"]
+[ext_resource type="Resource" uid="uid://cdew3hsbpqpwt" path="res://inventory/items/mining/gems/sapphire_uncut.tres" id="3_yvsy7"]
+[ext_resource type="Script" uid="uid://b1mulsppjlsi6" path="res://inventory/shop/service.gd" id="4_ga3ym"]
+
+[resource]
+script = ExtResource("4_ga3ym")
+service_name = "Sapphire"
+description = "cut sapphire"
+required_items = Dictionary[ExtResource("1_5jy78"), int]({
+ExtResource("3_yvsy7"): 1
+})
+gold_cost = 1
+output_items = Dictionary[ExtResource("1_5jy78"), int]({
+ExtResource("2_5jy78"): 1
+})
+metadata/_custom_type_script = "uid://b1mulsppjlsi6"

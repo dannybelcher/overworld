@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://dlsnexinro26u"]
+
+[ext_resource type="Script" uid="uid://bqci6p888iveg" path="res://tilemap/tileset_controller.gd" id="1_dc43o"]
+[ext_resource type="PackedScene" uid="uid://c5rvvquk1lpek" path="res://tilemap/exterior/decoration_layer.tscn" id="2_8orbg"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_a4wg4"]
+radius = 4.0
+
+[node name="Large_bush" type="StaticBody2D" node_paths=PackedStringArray("seasonal_decoration_layer")]
+script = ExtResource("1_dc43o")
+seasonal_decoration_layer = NodePath("Decoration")
+
+[node name="Decoration" parent="." instance=ExtResource("2_8orbg")]
+position = Vector2(8, 6)
+tile_map_data = PackedByteArray(0, 0, 255, 255, 255, 255, 0, 0, 8, 0, 1, 0, 0, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 2)
+shape = SubResource("CircleShape2D_a4wg4")

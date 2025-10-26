@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Livestock" load_steps=3 format=3 uid="uid://nytsxtlna0h0"]
+
+[ext_resource type="Script" uid="uid://68oke0r378to" path="res://animals/livestock/livestock_resource.gd" id="1_8bo4r"]
+[ext_resource type="Resource" uid="uid://bovro46v513g6" path="res://inventory/items/animals/small_egg.tres" id="1_8ts8f"]
+
+[resource]
+script = ExtResource("1_8bo4r")
+days_to_harvest = 1
+days_to_mature = 1
+title = "Chicken"
+harvestable_item = ExtResource("1_8ts8f")
+type = "chicken_1"
+metadata/_custom_type_script = "uid://68oke0r378to"

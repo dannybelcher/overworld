@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://c8ragblwrwgdq"]
+
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_mp3qf"]
+[ext_resource type="Texture2D" uid="uid://c1i0ihtkgyljg" path="res://icons/square.png" id="1_qwc7c"]
+
+[resource]
+script = ExtResource("1_mp3qf")
+name = "Sickle"
+description = ""
+icon = ExtResource("1_qwc7c")
+actions = Array[String](["Use", "Drop", "Inspect"])
+stackable = false
+max_stack_size = 1
+rarity = 0
+item_type = 5
+value = 1
+use_region = false
+region_pos = Vector2i(0, 0)
+region_size = Vector2i(16, 16)
+giftable = false
+effect_type = 0
+effect_value = 0
+metadata/_custom_type_script = "uid://uc5svyyewjf8"

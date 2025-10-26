@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Services" load_steps=11 format=3 uid="uid://d0gkupequie61"]
+
+[ext_resource type="Script" uid="uid://ccrkk8bwqsb72" path="res://inventory/shop/character_services.gd" id="1_rufmg"]
+[ext_resource type="Script" uid="uid://b1mulsppjlsi6" path="res://inventory/shop/service.gd" id="2_xaype"]
+[ext_resource type="Resource" uid="uid://cjkh4nmsr5ged" path="res://inventory/services/gems/amethyst_service.tres" id="3_0los5"]
+[ext_resource type="Resource" uid="uid://cun8yg615gnhi" path="res://inventory/services/gems/aquamarine_service.tres" id="4_nk2g7"]
+[ext_resource type="Resource" uid="uid://bwdwxpg433a1o" path="res://inventory/services/gems/diamond_service.tres" id="5_73qu0"]
+[ext_resource type="Resource" uid="uid://baiosy65broxo" path="res://inventory/services/gems/emerald_service.tres" id="6_gah03"]
+[ext_resource type="Resource" uid="uid://bdwcs01b2q3q7" path="res://inventory/services/gems/peridot_service.tres" id="7_gme43"]
+[ext_resource type="Resource" uid="uid://cany44iw1sbx2" path="res://inventory/services/gems/ruby_service.tres" id="8_isop4"]
+[ext_resource type="Resource" uid="uid://ceaujbt0ybkvr" path="res://inventory/services/gems/sapphire_service.tres" id="9_0iqe4"]
+[ext_resource type="Resource" uid="uid://cubf13wh2blvy" path="res://inventory/services/gems/topaz_service.tres" id="10_1alix"]
+
+[resource]
+script = ExtResource("1_rufmg")
+services = Array[ExtResource("2_xaype")]([ExtResource("3_0los5"), ExtResource("4_nk2g7"), ExtResource("5_73qu0"), ExtResource("6_gah03"), ExtResource("7_gme43"), ExtResource("8_isop4"), ExtResource("9_0iqe4"), ExtResource("10_1alix")])
+metadata/_custom_type_script = "uid://ccrkk8bwqsb72"

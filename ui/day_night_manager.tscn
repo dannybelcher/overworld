@@ -1,0 +1,38 @@
+[gd_scene load_steps=4 format=3 uid="uid://b2768i681l2nr"]
+
+[ext_resource type="Script" uid="uid://bu8u4q5lgxqxi" path="res://ui/day_night_manager.gd" id="1_sn8oq"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_xy7pv"]
+font_size = 8
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ivud0"]
+font_size = 8
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[node name="DayNightManager" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_sn8oq")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="TimeLabel" type="Label" parent="CanvasLayer"]
+offset_left = 8.0
+offset_top = 46.0
+offset_right = 48.0
+offset_bottom = 58.0
+text = "time"
+label_settings = SubResource("LabelSettings_xy7pv")
+
+[node name="DateLabel" type="Label" parent="CanvasLayer"]
+offset_left = 8.0
+offset_top = 34.0
+offset_right = 48.0
+offset_bottom = 46.0
+text = "day"
+label_settings = SubResource("LabelSettings_ivud0")

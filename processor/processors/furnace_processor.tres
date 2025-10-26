@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="Processor" load_steps=19 format=3 uid="uid://ctv1miesspjsu"]
+
+[ext_resource type="Script" uid="uid://dvhtdqlk7yote" path="res://processor/processor_recipe.gd" id="1_v3lgq"]
+[ext_resource type="Resource" uid="uid://c2c57dljjd07x" path="res://processor/recipes/ores/processed_adamantite.tres" id="2_d8dv8"]
+[ext_resource type="Resource" uid="uid://cjykaoq02j8qu" path="res://processor/recipes/ores/processed_cobalt.tres" id="3_dsxor"]
+[ext_resource type="Script" uid="uid://bsvkmlgillue1" path="res://processor/processor_resource.gd" id="3_wx3ol"]
+[ext_resource type="Resource" uid="uid://b2iux7ij0apou" path="res://processor/recipes/ores/processed_copper.tres" id="4_kbqtt"]
+[ext_resource type="Resource" uid="uid://ba0668ql2ibtr" path="res://processor/recipes/ores/processed_gold.tres" id="5_kh76s"]
+[ext_resource type="Resource" uid="uid://bunikh3w4nm2c" path="res://processor/recipes/ores/processed_iron.tres" id="6_cafea"]
+[ext_resource type="Resource" uid="uid://dd8q2wtdc8f2a" path="res://processor/recipes/ores/processed_lead.tres" id="7_s2boo"]
+[ext_resource type="Resource" uid="uid://dcu4agsevabg3" path="res://processor/recipes/ores/processed_meteorite.tres" id="8_10ffh"]
+[ext_resource type="Resource" uid="uid://cfv40ychnsnox" path="res://processor/recipes/ores/processed_mythril.tres" id="9_cifbb"]
+[ext_resource type="Resource" uid="uid://bik8hmrsepku4" path="res://processor/recipes/ores/processed_palladium.tres" id="10_w0nem"]
+[ext_resource type="Resource" uid="uid://cc37ei3qkboap" path="res://processor/recipes/ores/processed_platinum.tres" id="11_vrv4v"]
+[ext_resource type="Resource" uid="uid://c5awiltdpi0e3" path="res://processor/recipes/ores/processed_silver.tres" id="12_ca8no"]
+[ext_resource type="Resource" uid="uid://dp623u4fegrhq" path="res://processor/recipes/ores/processed_tin.tres" id="13_tlrem"]
+[ext_resource type="Resource" uid="uid://dljf07v63ffe1" path="res://processor/recipes/ores/processed_titanium.tres" id="14_owj55"]
+[ext_resource type="Resource" uid="uid://d4fqc0xmghild" path="res://processor/recipes/ores/processed_tungsten.tres" id="15_6qotc"]
+[ext_resource type="Resource" uid="uid://c4e5m5hkiiu12" path="res://processor/recipes/ores/process_orichalcum.tres" id="16_owai6"]
+[ext_resource type="Resource" uid="uid://lx6hg3xhfg2m" path="res://inventory/items/placeables/processors/furnace_processor.tres" id="17_dsxor"]
+
+[resource]
+script = ExtResource("3_wx3ol")
+title = "Furnace"
+item_recipes = Array[ExtResource("1_v3lgq")]([ExtResource("2_d8dv8"), ExtResource("3_dsxor"), ExtResource("4_kbqtt"), ExtResource("5_kh76s"), ExtResource("6_cafea"), ExtResource("7_s2boo"), ExtResource("8_10ffh"), ExtResource("9_cifbb"), ExtResource("10_w0nem"), ExtResource("11_vrv4v"), ExtResource("12_ca8no"), ExtResource("13_tlrem"), ExtResource("14_owj55"), ExtResource("15_6qotc"), ExtResource("16_owai6")])
+speed_multiplier = 1.0
+size = Vector2i(8, 8)
+placed_item = ExtResource("17_dsxor")
+metadata/_custom_type_script = "uid://bsvkmlgillue1"

@@ -1,0 +1,174 @@
+extends Node2D
+
+@export var seed_item: SeedItem
+@export var item_pickup: PackedScene
+@onready var seed_sprite: Sprite2D = $SeedSprite
+
+var current_stage: int = -1
+var watered: bool = false
+var is_dead: bool = false
+var max_stage: int = 0
+
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var ground: AnimatedSprite2D = $Ground
+
+func _ready():
+	if not sprite:
+		push_error("AnimatedSprite2D child not found!")
+		return
+	sprite.visible = false
+	if seed_sprite:
+		seed_sprite.visible = false
+	ground.frame = 1
+	GameManager.day_changed.connect(_on_day_changed)
+
+func set_seed(new_seed_item: SeedItem) -> void:
+	if not new_seed_item:
+		return
+
+	seed_item = new_seed_item.duplicate()
+	if new_seed_item.resource_path != "":
+		seed_item.set_meta("original_path", new_seed_item.resource_path)
+
+	current_stage = -1
+	is_dead = false
+	if seed_item.seed_texture and seed_sprite:
+		seed_sprite.texture = seed_item.seed_texture
+		seed_sprite.visible = true
+	if sprite:
+		sprite.animation = seed_item.animation
+		sprite.stop()
+		max_stage = sprite.sprite_frames.get_frame_count(seed_item.animation)
+		sprite.visible = false
+
+func play_stage(stage: int):
+	if not sprite or not sprite.sprite_frames:
+		return
+	sprite.frame = clamp(stage, 0, max_stage - 1)
+
+func water():
+	watered = true
+	ground.frame = 2
+
+func harvest():
+	if seed_item != null:
+		if is_dead: 
+			clear_crop()
+			return false
+		if current_stage >= max_stage - 1:
+			Inventory.add_item(seed_item.yield_item, seed_item.yield_amount)
+			seed_item.harvest_times = seed_item.harvest_times - 1
+			if seed_item.harvest_times <= 0:
+				clear_crop()
+				return true
+			else:
+				current_stage = current_stage - 1
+				play_stage(current_stage)
+				return false
+		else:
+			return false
+	return false
+
+func clear_crop():
+	seed_item = null
+	current_stage = -1
+	is_dead = false
+	if seed_sprite:
+		seed_sprite.visible = false
+	if sprite:
+		sprite.visible = false
+
+func die(reason: String = ""):
+	is_dead = true
+	if sprite.sprite_frames.has_animation("withered"):
+		sprite.animation = "withered"
+		sprite.play()
+
+func _on_day_changed(new_day: int, new_day_of_week: int, new_week: int):
+	if seed_item != null and seed_item.requires_watering and not watered:
+		return
+
+	if seed_item != null and GameManager.season not in seed_item.valid_seasons:
+		die()
+		return
+
+	if seed_item != null and not is_dead and current_stage < max_stage - 1:
+		current_stage += 1
+		if current_stage == 0:
+			seed_sprite.visible = false
+			sprite.visible = true
+		play_stage(current_stage)
+
+	watered = false
+	ground.frame = 1
+
+	if seed_item == null:
+		queue_free()
+
+func get_save_data() -> Dictionary:
+	var save_data = {
+		"position": {
+			"x": position.x,
+			"y": position.y
+		},
+		"current_stage": current_stage,
+		"watered": watered,
+		"is_dead": is_dead,
+		"max_stage": max_stage
+	}
+	if seed_item != null:
+		var original_path: String = seed_item.get_meta("original_path", seed_item.resource_path)
+		save_data.seed_item = {
+			"resource_path": original_path,
+			"name": seed_item.name,
+			"harvest_times": seed_item.harvest_times,
+			"animation": seed_item.animation,
+			"requires_watering": seed_item.requires_watering,
+			"valid_seasons": seed_item.valid_seasons
+		}
+		if seed_item.has_method("get_yield_item"):
+			save_data.seed_item.yield_item_path = seed_item.yield_item.resource_path if seed_item.yield_item else ""
+		if seed_item.has_method("get_yield_amount"):
+			save_data.seed_item.yield_amount = seed_item.yield_amount
+		if seed_item.has_method("get_seed_texture"):
+			save_data.seed_item.seed_texture_path = seed_item.seed_texture.resource_path if seed_item.seed_texture else ""
+	else:
+		save_data.seed_item = null
+	return save_data
+
+func load_save_data(data: Dictionary):
+	current_stage = data.get("current_stage", -1)
+	watered = data.get("watered", false)
+	is_dead = data.get("is_dead", false)
+	max_stage = data.get("max_stage", 0)
+	if data.has("seed_item") and data.seed_item != null:
+		var seed_data = data.seed_item
+		if seed_data.has("resource_path") and seed_data.resource_path != "":
+			seed_item = load(seed_data.resource_path)
+			if seed_item:
+				seed_item = seed_item.duplicate()
+				seed_item.set_meta("original_path", seed_data.resource_path) # restore path
+				seed_item.harvest_times = seed_data.get("harvest_times", seed_item.harvest_times)
+				if seed_item.seed_texture and seed_sprite:
+					seed_sprite.texture = seed_item.seed_texture
+				if sprite and seed_item.animation:
+					sprite.animation = seed_item.animation
+					max_stage = sprite.sprite_frames.get_frame_count(seed_item.animation)
+				if current_stage >= 0:
+					if seed_sprite:
+						seed_sprite.visible = false
+					if sprite:
+						sprite.visible = true
+						play_stage(current_stage)
+				else:
+					if seed_sprite:
+						seed_sprite.visible = true
+					if sprite:
+						sprite.visible = false
+			else:
+				push_error("Could not load seed item from path: " + seed_data.resource_path)
+	if ground:
+		ground.frame = 2 if watered else 1
+	if is_dead and sprite and sprite.sprite_frames.has_animation("withered"):
+		sprite.animation = "withered"
+		sprite.play()

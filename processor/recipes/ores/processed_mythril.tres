@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ProcessorRecipe" load_steps=5 format=3 uid="uid://cfv40ychnsnox"]
+
+[ext_resource type="Resource" uid="uid://4tv7i5b5onyg" path="res://inventory/items/mining/ores/mythril_uncut.tres" id="1_42jbk"]
+[ext_resource type="Resource" uid="uid://6p3keegm3w6u" path="res://inventory/items/mining/ores/coal.tres" id="1_pimix"]
+[ext_resource type="Resource" uid="uid://pkolj35tsd60" path="res://inventory/items/mining/ores/mythril.tres" id="2_ea55u"]
+[ext_resource type="Script" uid="uid://dvhtdqlk7yote" path="res://processor/processor_recipe.gd" id="2_qq27u"]
+
+[resource]
+script = ExtResource("2_qq27u")
+input_item = ExtResource("1_42jbk")
+input_quantity = 5
+output_item = ExtResource("2_ea55u")
+output_quantity = 1
+required_fuel = ExtResource("1_pimix")
+fuel_quantity = 1
+speed = 1
+metadata/_custom_type_script = "uid://dvhtdqlk7yote"

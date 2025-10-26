@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Service" load_steps=5 format=3 uid="uid://cjkh4nmsr5ged"]
+
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_a0rwp"]
+[ext_resource type="Resource" uid="uid://dsg4fg8j1enxo" path="res://inventory/items/mining/gems/amethyst.tres" id="2_a0rwp"]
+[ext_resource type="Resource" uid="uid://djivh5132bac4" path="res://inventory/items/mining/gems/amethyst_uncut.tres" id="3_to185"]
+[ext_resource type="Script" uid="uid://b1mulsppjlsi6" path="res://inventory/shop/service.gd" id="4_pftey"]
+
+[resource]
+script = ExtResource("4_pftey")
+service_name = "Amethyst"
+description = "cut amethyst"
+required_items = Dictionary[ExtResource("1_a0rwp"), int]({
+ExtResource("3_to185"): 1
+})
+gold_cost = 1
+output_items = Dictionary[ExtResource("1_a0rwp"), int]({
+ExtResource("2_a0rwp"): 1
+})
+metadata/_custom_type_script = "uid://b1mulsppjlsi6"

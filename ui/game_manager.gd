@@ -1,0 +1,229 @@
+extends Node2D
+
+signal season_changed(new_season: int)
+signal music_mode_changed(new_mode: int)
+signal weather_changed(new_weather: int)
+signal week_changed(new_week: int)
+signal day_changed(new_day: int, new_day_of_week: int, new_week: int)
+signal save_game()
+signal toggle_crafting()
+
+enum Season { SPRING, SUMMER, FALL, WINTER }
+var season: int = Season.SPRING
+var day: int = 1
+var week_number: int = 1
+
+enum DayOfWeek { SUNDAY, MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY }
+var day_of_week: DayOfWeek = DayOfWeek.SUNDAY
+var time: String = ""
+var float_time: float = 0
+
+enum Weather { SUN, RAIN, SNOW, WIND, STORM, BLIZZARD }
+var weather: int = Weather.SUN
+
+var save_path = "res://save_data/game_data.json"
+
+var season_precip_chance := {
+	Season.SPRING: 0.15,
+	Season.SUMMER: 0.20,
+	Season.FALL:   0.15,
+	Season.WINTER: 0.20,
+}
+
+var season_storm_chance := {
+	Season.SPRING: 0.15,
+	Season.SUMMER: 0.20,
+	Season.FALL:   0.20,
+	Season.WINTER: 0.15,
+}
+
+var season_wind_chance:= {
+	Season.SPRING: 0.25,
+	Season.SUMMER: 0.20,
+	Season.FALL:   0.25,
+	Season.WINTER: 0.20,
+}
+
+enum MusicMode { MAJOR, MINOR }
+var music_mode: int = MusicMode.MAJOR
+
+enum Element { NORMAL, WATER, EARTH, AIR, FIRE }
+enum Tier { COMMON, UNCOMMON, RARE, EPIC, LEGENDARY }
+
+var normal_color = Color.BEIGE
+var water_color = Color.SKY_BLUE
+var earth_color = Color.ROSY_BROWN
+var air_color = Color.LIGHT_GRAY
+var fire_color = Color.ORANGE_RED
+var major_color = Color.GOLD
+var minor_color = Color.MEDIUM_PURPLE
+var surge_color = Color.WHITE_SMOKE
+
+var is_paused: bool = false
+
+func save_to_json():
+	var save_data = {
+		"season": season,
+		"day": day,
+		"weather": weather,
+		"music_mode": music_mode,
+	}
+	
+	var json_string = JSON.stringify(save_data)
+	var file = FileAccess.open(save_path, FileAccess.WRITE)
+	
+	if file:
+		file.store_string(json_string)
+		file.close()
+		
+	emit_signal("save_game")
+
+func load_from_json():
+	if not FileAccess.file_exists(save_path):
+		return false
+	
+	var file = FileAccess.open(save_path, FileAccess.READ)
+	if not file:
+		return false
+	
+	var json_string = file.get_as_text()
+	file.close()
+	
+	var json = JSON.new()
+	var parse_result = json.parse(json_string)
+	
+	if parse_result != OK:
+		return false
+	
+	var save_data = json.data
+	
+	season = save_data.get("season", season)
+	day = save_data.get("day", day)
+	weather = save_data.get("weather", weather)
+	music_mode = save_data.get("music_mode", music_mode)
+	day_of_week = (day - 1) % DayOfWeek.size()
+	week_number = int((day - 1) / 7) + 1
+	
+	if save_data.has("season_precip_chance"):
+		season_precip_chance = save_data["season_precip_chance"]
+	if save_data.has("season_storm_chance"):
+		season_storm_chance = save_data["season_storm_chance"]
+	if save_data.has("season_wind_chance"):
+		season_wind_chance = save_data["season_wind_chance"]
+	
+	emit_signal("season_changed", season)
+	emit_signal("music_mode_changed", music_mode)
+	emit_signal("weather_changed", weather)
+	emit_signal("week_changed", week_number)
+	emit_signal("day_changed", day, day_of_week, week_number)
+	
+	return true
+
+func set_season(i: int):
+	season = i
+	day = 1
+	week_number = 1
+	day_of_week = DayOfWeek.SUNDAY
+	emit_signal("season_changed", season)
+
+func set_music_mode(i: int):
+	music_mode = i
+	emit_signal("music_mode_changed", music_mode)
+
+func set_weather(i: int):
+	weather = i
+	emit_signal("weather_changed", weather)
+
+func try_switch_music_mode() -> bool:
+	var player = get_tree().get_first_node_in_group("player")
+	if not player or not player.stats:
+		return false
+	
+	if player.stats.resonance >= player.stats.mode_switch_cost:
+		set_music_mode((music_mode + 1) % MusicMode.size())
+		player.stats.set_resonance(player.stats.resonance - player.stats.mode_switch_cost)
+		return true
+	return false
+	
+func advance_day():
+	day += 1
+	
+	if day > 28:
+		day = 1
+		season = (season + 1) % Season.size()
+		emit_signal("season_changed", season)
+	
+	day_of_week = (day - 1) % DayOfWeek.size()
+	var new_week_number = int((day - 1) / 7) + 1
+	
+	if new_week_number != week_number:
+		week_number = new_week_number
+		emit_signal("week_changed", week_number)
+	
+	emit_signal("day_changed", day, day_of_week, week_number)
+	
+	var precip_chance = season_precip_chance.get(season, 0.1)
+	var storm_chance = season_storm_chance.get(season, 0.1)
+	var wind_chance = season_wind_chance.get(season, 0.1)
+	
+	if randf() < precip_chance:
+		if season == Season.WINTER:
+			if randf() < storm_chance:
+				set_weather(Weather.BLIZZARD)
+			else:
+				set_weather(Weather.SNOW)
+		else:
+			if randf() < storm_chance:
+				set_weather(Weather.STORM)
+			else:
+				set_weather(Weather.RAIN)
+	else:
+		if randf() < wind_chance:
+			set_weather(Weather.WIND)
+		else:
+			set_weather(Weather.SUN)
+			
+	#save_to_json()
+func set_is_paused(is_paused: bool):
+	GameManager.is_paused = is_paused
+
+func parse_time_string(time_str: String) -> int:
+	var parts = time_str.split(" ")
+	if parts.size() != 2:
+		push_error("Invalid time string: " + time_str)
+		return 0
+
+	var hm = parts[0].split(":")
+	var hours = int(hm[0])
+	var minutes = int(hm[1])
+	var period = parts[1].to_upper()
+
+	if period == "PM" and hours < 12:
+		hours += 12
+	elif period == "AM" and hours == 12:
+		hours = 0
+
+	return hours * 60 + minutes
+	
+func _ready() -> void:
+	if not load_from_json():
+		set_season(Season.SPRING)
+		set_music_mode(MusicMode.MAJOR)
+		set_weather(Weather.SUN)
+		emit_signal("day_changed", day, day_of_week, week_number)
+
+func _unhandled_input(event: InputEvent):
+	if event.is_action_pressed("change_season"):
+		Inventory.add_gold(100)
+		set_season((season + 1) % Season.size())
+	if event.is_action_pressed("switch_mode"):
+		try_switch_music_mode()
+	if event.is_action_pressed("save_game"):
+		save_to_json()
+	if event.is_action_pressed("toggle_crafting"):
+		emit_signal("toggle_crafting")
+	if event.is_action_pressed("toggle_inventory"):
+		print(ShopSystem.mode != ShopSystem.MODE.ON and ContainerManager.mode != ContainerManager.MODE.ON)
+		if ShopSystem.mode != ShopSystem.MODE.ON and ContainerManager.mode != ContainerManager.MODE.ON:
+			Inventory.toggle()
+		

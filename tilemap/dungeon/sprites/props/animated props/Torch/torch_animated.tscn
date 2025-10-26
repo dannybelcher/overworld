@@ -1,0 +1,135 @@
+[gd_scene load_steps=19 format=3 uid="uid://b7hfe4pyugcsa"]
+
+[ext_resource type="Texture2D" uid="uid://bsjy7ypl8fjwt" path="res://tilemap/dungeon/sprites/props/animated props/Torch/torch 1.png" id="1_4vc5u"]
+[ext_resource type="Texture2D" uid="uid://c7ny3m11jwkoa" path="res://tilemap/dungeon/sprites/props/animated props/Torch/torch 2.png" id="2_35f7p"]
+[ext_resource type="Script" uid="uid://uco4gfexplej" path="res://tilemap/dungeon/sprites/props/animated props/Torch/torch_animated.gd" id="3_35f7p"]
+[ext_resource type="Script" uid="uid://cmmcmnjiu8y6l" path="res://base_entities/damage_boxes/hurtbox.gd" id="4_sggae"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sggae"]
+atlas = ExtResource("1_4vc5u")
+region = Rect2(16, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ytryn"]
+atlas = ExtResource("1_4vc5u")
+region = Rect2(32, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lby07"]
+atlas = ExtResource("1_4vc5u")
+region = Rect2(48, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vmefd"]
+atlas = ExtResource("1_4vc5u")
+region = Rect2(64, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4vc5u"]
+atlas = ExtResource("1_4vc5u")
+region = Rect2(0, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8y2pf"]
+atlas = ExtResource("2_35f7p")
+region = Rect2(16, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c78bc"]
+atlas = ExtResource("2_35f7p")
+region = Rect2(32, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jot2k"]
+atlas = ExtResource("2_35f7p")
+region = Rect2(48, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7mdwi"]
+atlas = ExtResource("2_35f7p")
+region = Rect2(64, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5viir"]
+atlas = ExtResource("2_35f7p")
+region = Rect2(0, 0, 16, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7eopb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sggae")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ytryn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lby07")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vmefd")
+}],
+"loop": true,
+"name": &"torch_0",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4vc5u")
+}],
+"loop": true,
+"name": &"torch_0_off",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8y2pf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c78bc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jot2k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7mdwi")
+}],
+"loop": true,
+"name": &"torch_1",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5viir")
+}],
+"loop": true,
+"name": &"torch_1_off",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sggae"]
+
+[sub_resource type="Gradient" id="Gradient_sggae"]
+offsets = PackedFloat32Array(0, 0.4375, 0.566288)
+colors = PackedColorArray(1, 1, 1, 1, 0.07, 0.07, 0.07, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ytryn"]
+gradient = SubResource("Gradient_sggae")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="TorchAnimated" type="AnimatedSprite2D"]
+sprite_frames = SubResource("SpriteFrames_7eopb")
+animation = &"torch_0_off"
+script = ExtResource("3_35f7p")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 16
+script = ExtResource("4_sggae")
+metadata/_custom_type_script = "uid://cmmcmnjiu8y6l"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("RectangleShape2D_sggae")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+position = Vector2(0, 4)
+scale = Vector2(0.5, 0.5)
+color = Color(1, 0.466984, 0.38224, 1)
+energy = 0.25
+texture = SubResource("GradientTexture2D_ytryn")
+
+[connection signal="hurt" from="Hurtbox" to="." method="_on_hurtbox_hurt"]

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Destructible" load_steps=3 format=3 uid="uid://blkyoyly0n3ic"]
+
+[ext_resource type="Resource" uid="uid://dg3e7kd33a733" path="res://inventory/items/wood/spruce_log.tres" id="1_mnhwq"]
+[ext_resource type="Script" uid="uid://cnhsv28rd5ewj" path="res://destructibles/destructible_resource.gd" id="2_joruf"]
+
+[resource]
+script = ExtResource("2_joruf")
+title = "Tree"
+item = ExtResource("1_mnhwq")
+health = 5.0
+amount = 1
+type = 10
+use_region = false
+rock_type = 0
+region_size = Vector2i(16, 16)
+metadata/_custom_type_script = "uid://cnhsv28rd5ewj"

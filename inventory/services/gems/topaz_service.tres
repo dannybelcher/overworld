@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Service" load_steps=5 format=3 uid="uid://cubf13wh2blvy"]
+
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_4mrum"]
+[ext_resource type="Resource" uid="uid://b6x2ysee5oto1" path="res://inventory/items/mining/gems/topaz.tres" id="2_4mrum"]
+[ext_resource type="Resource" uid="uid://dk646652au8df" path="res://inventory/items/mining/gems/topaz_uncut.tres" id="3_rxxx5"]
+[ext_resource type="Script" uid="uid://b1mulsppjlsi6" path="res://inventory/shop/service.gd" id="4_ojm8e"]
+
+[resource]
+script = ExtResource("4_ojm8e")
+service_name = "Topaz"
+description = "cut topaz"
+required_items = Dictionary[ExtResource("1_4mrum"), int]({
+ExtResource("3_rxxx5"): 1
+})
+gold_cost = 1
+output_items = Dictionary[ExtResource("1_4mrum"), int]({
+ExtResource("2_4mrum"): 1
+})
+metadata/_custom_type_script = "uid://b1mulsppjlsi6"

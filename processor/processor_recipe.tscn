@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://ddd5det6hv7c3"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_12apc"]
+
+[node name="ProcessorRecipe" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = SubResource("PlaceholderTexture2D_12apc")

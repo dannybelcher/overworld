@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="SeedItem" load_steps=5 format=3 uid="uid://5hkbmm0spv6q"]
+
+[ext_resource type="Texture2D" uid="uid://daphesdqp6qih" path="res://farming/Sprites/crops/carrot.png" id="1_681a6"]
+[ext_resource type="Script" uid="uid://rq4sfol453ub" path="res://resources/seed_item.gd" id="2_681a6"]
+[ext_resource type="Texture2D" uid="uid://d0k32pwoktcj1" path="res://farming/Sprites/misc.png" id="3_1ol5p"]
+[ext_resource type="Resource" uid="uid://c6p1j0xntq3hy" path="res://inventory/items/farming/crops/carrot.tres" id="4_mpgy4"]
+
+[resource]
+script = ExtResource("2_681a6")
+animation = "carrot"
+yield_item = ExtResource("4_mpgy4")
+yield_amount = 2
+requires_watering = true
+valid_seasons = Array[int]([0])
+seed_icon = ExtResource("3_1ol5p")
+use_region_seed = true
+region_size_seed = Vector2i(16, 16)
+harvest_times = 3
+seed_type = 3
+name = "Carrot seeds"
+description = ""
+icon = ExtResource("1_681a6")
+actions = Array[String](["Use", "Drop", "Inspect"])
+stackable = true
+max_stack_size = 64
+rarity = 0
+item_type = 7
+value = 1
+use_region = true
+region_pos = Vector2i(0, 15)
+region_size = Vector2i(17, 17)
+placement_size = Vector2(1, 1)
+giftable = true
+collision_size = Vector2(16, 16)
+collision_offset = Vector2(0, 0)
+effect_type = 0
+effect_value = 0
+metadata/_custom_type_script = "uid://rq4sfol453ub"

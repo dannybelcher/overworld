@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Processor" load_steps=5 format=3 uid="uid://wi2i8uwgyq12"]
+
+[ext_resource type="Script" uid="uid://dvhtdqlk7yote" path="res://processor/processor_recipe.gd" id="1_vnku3"]
+[ext_resource type="Resource" uid="uid://ba0668ql2ibtr" path="res://processor/recipes/ores/processed_gold.tres" id="2_bj0pl"]
+[ext_resource type="Resource" uid="uid://cnky286dps057" path="res://inventory/items/placeables/processors/stove_processor.tres" id="3_bj0pl"]
+[ext_resource type="Script" uid="uid://bsvkmlgillue1" path="res://processor/processor_resource.gd" id="3_c85uh"]
+
+[resource]
+script = ExtResource("3_c85uh")
+title = "Stove"
+item_recipes = Array[ExtResource("1_vnku3")]([ExtResource("2_bj0pl")])
+speed_multiplier = 1.0
+size = Vector2i(16, 10)
+placed_item = ExtResource("3_bj0pl")
+metadata/_custom_type_script = "uid://bsvkmlgillue1"
