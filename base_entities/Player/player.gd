@@ -11,10 +11,11 @@ extends BaseEntity
 @onready var axe_sprite: Sprite2D = $AxeSprite
 @onready var pickaxe_sprite: Sprite2D = $PickaxeSprite
 @onready var attack_sprite: Sprite2D = $AttackSprite
-#@onready var armor_sprite: Sprite2D = $ArmorSprite
-#@onready var boots_sprite: Sprite2D = $BootsSprite
-#@onready var hat_sprite: Sprite2D = $HatSprite
-#@onready var gloves_sprite: Sprite2D = $GlovesSprite
+
+@export var glove_sprites: Array[Sprite2D]
+@export var armor_sprites: Array[Sprite2D]
+@onready var move_idle: Node2D = $EquipmentSprites/MoveIdle
+@onready var walk: Node2D = $EquipmentSprites/Walk
 
 const FISHING_MINIGAME = preload("res://animals/fishing/fishing_minigame.tscn")
 const FISHING_BOBBER = preload("res://animals/fishing/bobber.tscn")
@@ -99,18 +100,23 @@ func _physics_process(delta: float) -> void:
 		var dir = input_vector.normalized()
 		interact_raycast.target_position = dir * raycast_length
 		use_item_raycast.target_position = dir * raycast_length
+		
 func handle_idle_move_state(delta: float) -> void:
 	if input_vector != Vector2.ZERO:
 		hitbox.knockback_direction = input_vector.normalized()
 		last_input_vector = input_vector
-		sprite_2d.flip_h = velocity.x < 0
+		#sprite_2d.flip_h = velocity.x < 0
 		axe_sprite.flip_h = velocity.x < 0
 		pickaxe_sprite.flip_h = velocity.x < 0
 		attack_sprite.flip_h = velocity.x < 0
-		
 		var direction_vector: Vector2 = Vector2(input_vector.x, -input_vector.y)
 		update_blend_position(direction_vector)
-	
+		move_idle.visible = false
+		walk.visible = true
+	else: 
+		move_idle.visible = true
+		walk.visible = false
+		
 	if jump_just_pressed:
 		playback.travel("JumpState")
 		return
@@ -335,27 +341,28 @@ func cleanup_bobber():
 
 func equip(item: Item):
 	print("equipped: " + item.name)
-	#match item.item_type:
+	match item.item_type:
 		#Item.ItemType.HAT:
 			#hat_sprite.visible = true
 		#Item.ItemType.ARMOR:
 			#armor_sprite.visible = true
-		#Item.ItemType.GLOVES:
-			#gloves_sprite.visible = true
+		Item.ItemType.GLOVES:
+			for sprite in glove_sprites:
+				sprite.self_modulate = Color.AQUA
 		#Item.ItemType.BOOTS:
 			#boots_sprite.visible = true
 		#Item.ItemType.RING:
 			#pass	
 func unequip(item: Item):
 	print("unequipped: " + item.name)
-	#match item.item_type:
+	match item.item_type:
 		#Item.ItemType.HAT:
 			#hat_sprite.visible = false
 		#Item.ItemType.ARMOR:
 			#armor_sprite.visible = false
-		#Item.ItemType.GLOVES:
-			#gloves_sprite.visible = false
-		#Item.ItemType.BOOTS:
+		Item.ItemType.GLOVES:
+			for sprite in glove_sprites:
+				sprite.self_modulate = Color.TRANSPARENT
 			#boots_sprite.visible = false
 		#Item.ItemType.RING:
 			#pass	

@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("1_wq2yn")
-name = "Pants"
+name = "Gloves"
 description = ""
 icon = ExtResource("1_f6iw7")
 actions = Array[String](["Use", "Drop", "Inspect"])

@@ -725,9 +725,6 @@ position = Vector2(336, -126)
 y_sort_enabled = true
 
 [node name="Player" parent="Node2D" instance=ExtResource("1_glv2v")]
-JUMP_SPEED = 100.0
-FRICTION = 500.0
-OUTLINE_COLOR = Color(0, 0, 0, 1)
 
 [node name="Nathan" parent="Node2D" instance=ExtResource("14_j4qnp")]
 position = Vector2(88, 32)

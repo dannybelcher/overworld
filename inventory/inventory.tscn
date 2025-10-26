@@ -200,7 +200,7 @@ columns = 2
 layout_mode = 2
 accepted_items = Array[int]([19])
 
-[node name="PantsSlot" parent="UI/Equipment" instance=ExtResource("1_pohso")]
+[node name="GlovesSlot" parent="UI/Equipment" instance=ExtResource("1_pohso")]
 layout_mode = 2
 accepted_items = Array[int]([17])
 
