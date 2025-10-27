@@ -130,9 +130,6 @@ func handle_health_check() -> void:
 
 # --- Combat & Damage ---
 func take_hit(other_hitbox: Hitbox) -> void:
-	print("----------------")
-
-	print(other_hitbox.get_parent())
 	if stats.health > 0:
 		var damage_to_deal: float = other_hitbox.get_parent().stats.damage
 		if(stats.weakness != GameManager.Element.NORMAL and stats.weakness == other_hitbox.get_parent().stats.type):
@@ -140,13 +137,11 @@ func take_hit(other_hitbox: Hitbox) -> void:
 		
 		stats.health -= damage_to_deal
 		effect_animation_player.play("blink")
-		print(damage_to_deal)
 		if GameManager.music_mode == GameManager.MusicMode.MAJOR:
 			stats.add_resonance(stats.resonance_build)
 		else:
 			stats.add_resonance(stats.resonance_build * 2)
 		
-		print(other_hitbox.get_parent().stats.knockback)
 		if stats.health > 0:
 			velocity = other_hitbox.knockback_direction * other_hitbox.get_parent().stats.knockback
 			playback.start("HitState")

@@ -86,8 +86,6 @@ func _physics_process(delta: float) -> void:
 	if abs(new_velocity.x) > 0.1:
 		last_facing_direction = sign(new_velocity.x)
 
-	sprite_2d.scale.x = last_facing_direction
-
 	if navigation_agent_2d.avoidance_enabled:
 		navigation_agent_2d.set_velocity(new_velocity)
 	else:
@@ -264,21 +262,14 @@ func face_direction(direction: int) -> void:
 		3: dir_vector = Vector2(-1, 0)
 
 	update_blend_position(dir_vector)
-
-	if dir_vector.x < 0:
-		sprite_2d.scale.x = -1
-	elif dir_vector.x > 0:
-		sprite_2d.scale.x = 1
 		
 func face_player(player: Player) -> void:
 	var dir: Vector2 = global_position.direction_to(player.global_position)
 	update_blend_position(Vector2(dir.x, dir.y))
 
-	if abs(dir.x) > abs(dir.y):
-		sprite_2d.scale.x = -1 if dir.x < 0 else 1
-
 func _on_day_changed(new_day: int, new_day_of_week: int, new_week: int):
-	inventory = base_inventory.duplicate()
+	if base_inventory:
+		inventory = base_inventory.duplicate()
 
 func interact():
 	face_player(get_tree().get_first_node_in_group("player"))

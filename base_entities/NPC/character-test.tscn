@@ -1,4 +1,4 @@
-[gd_scene load_steps=120 format=3 uid="uid://dx2ibodqbxnj8"]
+[gd_scene load_steps=87 format=3 uid="uid://dx2ibodqbxnj8"]
 
 [ext_resource type="Script" uid="uid://dp6amx08c021s" path="res://base_entities/NPC/character.gd" id="1_84ewf"]
 [ext_resource type="Texture2D" uid="uid://b5kq1nqr4oaej" path="res://base_entities/Player/Sprites/Player_sprites.png" id="2_k7m71"]
@@ -13,41 +13,41 @@
 [ext_resource type="Texture2D" uid="uid://cusw01g4vw2fl" path="res://assets/animations/move_walk/walk-gloves.png" id="11_ti1lr"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_m2idh"]
-animation = &"attack_left"
+animation = &"run_right"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jkbqq"]
-animation = &"attack_right"
+animation = &"run_up"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qdy83"]
-animation = &"attack_up"
+animation = &"run_right"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ra7dw"]
-animation = &"attack_down"
+animation = &"run_down"
 
-[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_swy72"]
+[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_wnsg8"]
 blend_point_0/node = SubResource("AnimationNodeAnimation_m2idh")
 blend_point_0/pos = Vector2(-0.9, 0)
 blend_point_1/node = SubResource("AnimationNodeAnimation_jkbqq")
-blend_point_1/pos = Vector2(0.9, 0)
+blend_point_1/pos = Vector2(0, 1)
 blend_point_2/node = SubResource("AnimationNodeAnimation_qdy83")
-blend_point_2/pos = Vector2(0, 1)
+blend_point_2/pos = Vector2(0.9, 0)
 blend_point_3/node = SubResource("AnimationNodeAnimation_ra7dw")
 blend_point_3/pos = Vector2(0, -1)
 blend_mode = 1
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_yvibd"]
-animation = &"axe_right"
+animation = &"death_right"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_q33ga"]
-animation = &"axe_up"
+animation = &"death_up"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fckg5"]
-animation = &"axe_right"
+animation = &"death_right"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_yder2"]
-animation = &"axe_down"
+animation = &"death_down"
 
-[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_wnsg8"]
+[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_54p4c"]
 blend_point_0/node = SubResource("AnimationNodeAnimation_yvibd")
 blend_point_0/pos = Vector2(-0.9, 0)
 blend_point_1/node = SubResource("AnimationNodeAnimation_q33ga")
@@ -59,18 +59,18 @@ blend_point_3/pos = Vector2(0, -1)
 blend_mode = 1
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ti1lr"]
-animation = &"death_right"
+animation = &"hurt_right"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jdpnw"]
-animation = &"death_right"
+animation = &"hurt_right"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_6bt2y"]
-animation = &"death_up"
+animation = &"hurt_up"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ajhmn"]
-animation = &"death_down"
+animation = &"hurt_down"
 
-[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_7qyq2"]
+[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_kpqby"]
 blend_point_0/node = SubResource("AnimationNodeAnimation_ti1lr")
 blend_point_0/pos = Vector2(-0.9, 0)
 blend_point_1/node = SubResource("AnimationNodeAnimation_jdpnw")
@@ -82,18 +82,18 @@ blend_point_3/pos = Vector2(0, -1)
 blend_mode = 1
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3ppjo"]
-animation = &"hurt_right"
+animation = &"idle_left"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_7jc4l"]
-animation = &"hurt_right"
+animation = &"idle_right"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8ceky"]
-animation = &"hurt_up"
+animation = &"idle_up"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ymr3s"]
-animation = &"hurt_down"
+animation = &"idle_down"
 
-[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_dagc5"]
+[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_slxrd"]
 blend_point_0/node = SubResource("AnimationNodeAnimation_3ppjo")
 blend_point_0/pos = Vector2(-0.9, 0)
 blend_point_1/node = SubResource("AnimationNodeAnimation_7jc4l")
@@ -105,218 +105,74 @@ blend_point_3/pos = Vector2(0, -1)
 blend_mode = 1
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_7o8g6"]
-animation = &"jump_right"
+animation = &"walk_right"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_cf1p1"]
-animation = &"jump_up"
+animation = &"walk_left"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8v61p"]
-animation = &"jump_right"
+animation = &"walk_up"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4uisa"]
-animation = &"jump_down"
+animation = &"walk_down"
 
-[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_p46qh"]
+[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_wrlr8"]
 blend_point_0/node = SubResource("AnimationNodeAnimation_7o8g6")
 blend_point_0/pos = Vector2(-0.9, 0)
 blend_point_1/node = SubResource("AnimationNodeAnimation_cf1p1")
-blend_point_1/pos = Vector2(0, 1)
+blend_point_1/pos = Vector2(0.9, 0)
 blend_point_2/node = SubResource("AnimationNodeAnimation_8v61p")
-blend_point_2/pos = Vector2(0.9, 0)
+blend_point_2/pos = Vector2(0, 1)
 blend_point_3/node = SubResource("AnimationNodeAnimation_4uisa")
 blend_point_3/pos = Vector2(0, -1)
 blend_mode = 1
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4yat3"]
-animation = &"idle_left"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_b2x4d"]
-animation = &"idle_up"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tn38a"]
-animation = &"idle_right"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gv5nl"]
-animation = &"idle_down"
-
-[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_ve82l"]
-blend_point_0/node = SubResource("AnimationNodeAnimation_4yat3")
-blend_point_0/pos = Vector2(-0.9, 0)
-blend_point_1/node = SubResource("AnimationNodeAnimation_b2x4d")
-blend_point_1/pos = Vector2(0, 1)
-blend_point_2/node = SubResource("AnimationNodeAnimation_tn38a")
-blend_point_2/pos = Vector2(0.9, 0)
-blend_point_3/node = SubResource("AnimationNodeAnimation_gv5nl")
-blend_point_3/pos = Vector2(0, -1)
-blend_mode = 1
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4ujam"]
-animation = &"run_right"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_sq28g"]
-animation = &"run_up"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fox8h"]
-animation = &"run_right"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_sryha"]
-animation = &"run_down"
-
-[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_65p6p"]
-blend_point_0/node = SubResource("AnimationNodeAnimation_4ujam")
-blend_point_0/pos = Vector2(-0.9, 0)
-blend_point_1/node = SubResource("AnimationNodeAnimation_sq28g")
-blend_point_1/pos = Vector2(0, 1)
-blend_point_2/node = SubResource("AnimationNodeAnimation_fox8h")
-blend_point_2/pos = Vector2(0.9, 0)
-blend_point_3/node = SubResource("AnimationNodeAnimation_sryha")
-blend_point_3/pos = Vector2(0, -1)
-blend_mode = 1
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_1yi67"]
-animation = &"walk_left"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_e25nh"]
-animation = &"walk_up"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_b4bje"]
-animation = &"walk_right"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gr0vy"]
-animation = &"walk_down"
-
-[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_86gxa"]
-blend_point_0/node = SubResource("AnimationNodeAnimation_1yi67")
-blend_point_0/pos = Vector2(-0.9, 0)
-blend_point_1/node = SubResource("AnimationNodeAnimation_e25nh")
-blend_point_1/pos = Vector2(0, 1)
-blend_point_2/node = SubResource("AnimationNodeAnimation_b4bje")
-blend_point_2/pos = Vector2(0.9, 0)
-blend_point_3/node = SubResource("AnimationNodeAnimation_gr0vy")
-blend_point_3/pos = Vector2(0, -1)
-blend_mode = 1
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_5k01n"]
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_idrhs"]
 advance_mode = 2
+advance_expression = "can_see_player()"
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ry8fs"]
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_dn22x"]
 advance_mode = 2
-advance_expression = "input_vector.length() > 0.0"
+advance_expression = "!can_see_player() and !direction"
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_jcxr1"]
-advance_mode = 2
-advance_expression = "input_vector.length() == 0.0"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ve82l"]
-advance_mode = 2
-advance_expression = "is_run_pressed && input_vector.length() > 0.0"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_86gxa"]
-advance_mode = 2
-advance_expression = "!is_run_pressed || input_vector.length() == 0.0"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_p1oc2"]
-advance_mode = 2
-advance_expression = "!is_run_pressed"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_mfwwi"]
-advance_mode = 2
-advance_expression = "is_run_pressed"
-
-[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_mfwwi"]
-states/Idle/node = SubResource("AnimationNodeBlendSpace2D_ve82l")
-states/Idle/position = Vector2(474.5, 122)
-states/Run/node = SubResource("AnimationNodeBlendSpace2D_65p6p")
-states/Run/position = Vector2(633.37, 122.726)
-states/Start/position = Vector2(306, 122)
-states/Walk/node = SubResource("AnimationNodeBlendSpace2D_86gxa")
-states/Walk/position = Vector2(472.75, 238.5)
-transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_5k01n"), "Idle", "Walk", SubResource("AnimationNodeStateMachineTransition_ry8fs"), "Walk", "Idle", SubResource("AnimationNodeStateMachineTransition_jcxr1"), "Idle", "Run", SubResource("AnimationNodeStateMachineTransition_ve82l"), "Run", "Idle", SubResource("AnimationNodeStateMachineTransition_86gxa"), "Run", "Walk", SubResource("AnimationNodeStateMachineTransition_p1oc2"), "Walk", "Run", SubResource("AnimationNodeStateMachineTransition_mfwwi")]
-graph_offset = Vector2(120, 21.27)
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fkkgq"]
-animation = &"pickaxe_right"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_wah0w"]
-animation = &"pickaxe_right"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_1ncqf"]
-animation = &"pickaxe_down"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_38nsq"]
-animation = &"pickaxe_up"
-
-[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_5ydoo"]
-blend_point_0/node = SubResource("AnimationNodeAnimation_fkkgq")
-blend_point_0/pos = Vector2(-0.9, 0)
-blend_point_1/node = SubResource("AnimationNodeAnimation_wah0w")
-blend_point_1/pos = Vector2(0.9, 0)
-blend_point_2/node = SubResource("AnimationNodeAnimation_1ncqf")
-blend_point_2/pos = Vector2(0, 1)
-blend_point_3/node = SubResource("AnimationNodeAnimation_38nsq")
-blend_point_3/pos = Vector2(0, -1)
-blend_mode = 1
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_cs2k0"]
-advance_mode = 2
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_m6j64"]
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ep33s"]
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_2idpj"]
 switch_mode = 2
 advance_mode = 2
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_2kip3"]
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_0jhgp"]
-switch_mode = 2
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_yoyhb"]
 advance_mode = 2
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_dagc5"]
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_j8r53"]
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wnsg8"]
-switch_mode = 2
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_jcjdw"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_4b7a1"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_7yry1"]
 advance_mode = 2
+advance_expression = "direction != null"
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_l4pw4"]
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ubev3"]
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_1d166"]
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wo0do"]
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_yg7ny"]
-switch_mode = 2
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_563ih"]
 advance_mode = 2
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ma3ry"]
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_er5j2"]
-switch_mode = 2
-advance_mode = 2
+advance_expression = "direction == null"
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_p1oc2"]
-states/AttackState/node = SubResource("AnimationNodeBlendSpace2D_swy72")
-states/AttackState/position = Vector2(753.398, 122.457)
-states/AxeState/node = SubResource("AnimationNodeBlendSpace2D_wnsg8")
-states/AxeState/position = Vector2(355.937, 267.902)
-states/DeathState/node = SubResource("AnimationNodeBlendSpace2D_7qyq2")
-states/DeathState/position = Vector2(558.237, 39.281)
-states/HitState/node = SubResource("AnimationNodeBlendSpace2D_dagc5")
-states/HitState/position = Vector2(582.66, 253.91)
-states/JumpState/node = SubResource("AnimationNodeBlendSpace2D_p46qh")
-states/JumpState/position = Vector2(355.824, 38.315)
-states/MoveState/node = SubResource("AnimationNodeStateMachine_mfwwi")
-states/MoveState/position = Vector2(355.993, 139.282)
-states/PickaxeState/node = SubResource("AnimationNodeBlendSpace2D_5ydoo")
-states/PickaxeState/position = Vector2(576.198, 152.957)
-states/Start/position = Vector2(204, 138.932)
-transitions = ["Start", "MoveState", SubResource("AnimationNodeStateMachineTransition_cs2k0"), "MoveState", "AxeState", SubResource("AnimationNodeStateMachineTransition_m6j64"), "AxeState", "MoveState", SubResource("AnimationNodeStateMachineTransition_ep33s"), "MoveState", "JumpState", SubResource("AnimationNodeStateMachineTransition_2kip3"), "JumpState", "MoveState", SubResource("AnimationNodeStateMachineTransition_0jhgp"), "MoveState", "DeathState", SubResource("AnimationNodeStateMachineTransition_dagc5"), "HitState", "MoveState", SubResource("AnimationNodeStateMachineTransition_wnsg8"), "HitState", "DeathState", SubResource("AnimationNodeStateMachineTransition_l4pw4"), "JumpState", "DeathState", SubResource("AnimationNodeStateMachineTransition_ubev3"), "AxeState", "DeathState", SubResource("AnimationNodeStateMachineTransition_1d166"), "MoveState", "PickaxeState", SubResource("AnimationNodeStateMachineTransition_wo0do"), "PickaxeState", "MoveState", SubResource("AnimationNodeStateMachineTransition_yg7ny"), "MoveState", "AttackState", SubResource("AnimationNodeStateMachineTransition_ma3ry"), "AttackState", "MoveState", SubResource("AnimationNodeStateMachineTransition_er5j2")]
-graph_offset = Vector2(139.778, 49.8573)
+states/ChaseState/node = SubResource("AnimationNodeBlendSpace2D_wnsg8")
+states/ChaseState/position = Vector2(347.183, 258.902)
+states/DeathState/node = SubResource("AnimationNodeBlendSpace2D_54p4c")
+states/DeathState/position = Vector2(515.153, 256.585)
+states/HitState/node = SubResource("AnimationNodeBlendSpace2D_kpqby")
+states/HitState/position = Vector2(546.403, 140.454)
+states/IdleState/node = SubResource("AnimationNodeBlendSpace2D_slxrd")
+states/IdleState/position = Vector2(346.293, 141.298)
+states/MoveState/node = SubResource("AnimationNodeBlendSpace2D_wrlr8")
+states/MoveState/position = Vector2(347.081, 48.0847)
+states/Start/position = Vector2(185, 140.449)
+transitions = ["IdleState", "ChaseState", SubResource("AnimationNodeStateMachineTransition_idrhs"), "ChaseState", "IdleState", SubResource("AnimationNodeStateMachineTransition_dn22x"), "HitState", "IdleState", SubResource("AnimationNodeStateMachineTransition_2idpj"), "Start", "IdleState", SubResource("AnimationNodeStateMachineTransition_yoyhb"), "IdleState", "DeathState", SubResource("AnimationNodeStateMachineTransition_j8r53"), "ChaseState", "DeathState", SubResource("AnimationNodeStateMachineTransition_jcjdw"), "HitState", "DeathState", SubResource("AnimationNodeStateMachineTransition_4b7a1"), "IdleState", "MoveState", SubResource("AnimationNodeStateMachineTransition_7yry1"), "MoveState", "IdleState", SubResource("AnimationNodeStateMachineTransition_563ih")]
+graph_offset = Vector2(235.073, -11.2153)
 
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_hf1vv"]
-graph_offset = Vector2(-61.44, 137.28)
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_4yat3"]
+graph_offset = Vector2(-7.68, 86.4)
 nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_p1oc2")
 nodes/StateMachine/position = Vector2(70, 100)
 nodes/output/position = Vector2(350, 180)
@@ -2331,8 +2187,8 @@ _data = {
 &"blink": SubResource("Animation_lt1j7")
 }
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_0odjf"]
-radius = 6.0
+[sub_resource type="CircleShape2D" id="CircleShape2D_m2idh"]
+radius = 5.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8tg8t"]
 radius = 5.0
@@ -2354,7 +2210,6 @@ position = Vector2(-1, -2)
 texture = ExtResource("2_k7m71")
 hframes = 36
 vframes = 3
-frame = 3
 
 [node name="AxeSprite" type="Sprite2D" parent="."]
 visible = false
@@ -2418,18 +2273,14 @@ texture = ExtResource("11_ti1lr")
 hframes = 24
 
 [node name="AnimationTree" type="AnimationTree" parent="."]
-tree_root = SubResource("AnimationNodeBlendTree_hf1vv")
+tree_root = SubResource("AnimationNodeBlendTree_4yat3")
 advance_expression_base_node = NodePath("..")
 anim_player = NodePath("../AnimationPlayer")
-parameters/StateMachine/AttackState/blend_position = Vector2(-0.889919, -0.00813007)
-parameters/StateMachine/AxeState/blend_position = Vector2(0.190476, 0.013624)
-parameters/StateMachine/DeathState/blend_position = Vector2(0, 0)
-parameters/StateMachine/HitState/blend_position = Vector2(0, 0)
-parameters/StateMachine/JumpState/blend_position = Vector2(0, 0)
-parameters/StateMachine/MoveState/Idle/blend_position = Vector2(-0.904, -0.00813007)
-parameters/StateMachine/MoveState/Run/blend_position = Vector2(0, 0)
-parameters/StateMachine/MoveState/Walk/blend_position = Vector2(-0.9, -0.0160428)
-parameters/StateMachine/PickaxeState/blend_position = Vector2(-0.895921, -0.00817442)
+parameters/StateMachine/ChaseState/blend_position = Vector2(-0.899008, -0.0231729)
+parameters/StateMachine/DeathState/blend_position = Vector2(-0.0470588, -0.557932)
+parameters/StateMachine/HitState/blend_position = Vector2(-0.889991, -0.00891268)
+parameters/StateMachine/IdleState/blend_position = Vector2(0, 0)
+parameters/StateMachine/MoveState/blend_position = Vector2(-0.89914, 0.00272477)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
@@ -2452,8 +2303,8 @@ target_position = Vector2(8, 0)
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(-1, -2)
-shape = SubResource("CircleShape2D_0odjf")
+position = Vector2(-1, 0)
+shape = SubResource("CircleShape2D_m2idh")
 
 [node name="InteractArea" type="Area2D" parent="."]
 collision_layer = 32

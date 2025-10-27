@@ -1,4 +1,4 @@
-[gd_scene load_steps=42 format=4 uid="uid://ca45iv0sckhqs"]
+[gd_scene load_steps=38 format=4 uid="uid://ca45iv0sckhqs"]
 
 [ext_resource type="PackedScene" uid="uid://d2hh5cfhxje7q" path="res://base_entities/Player/Player.tscn" id="1_glv2v"]
 [ext_resource type="PackedScene" uid="uid://b3atv84x0m2ym" path="res://tilemap/navigation_layer.tscn" id="2_hri7i"]
@@ -17,7 +17,6 @@
 [ext_resource type="PackedScene" uid="uid://c2cwhjplgmx5" path="res://destructibles/resources/tree.tscn" id="13_ek63v"]
 [ext_resource type="Texture2D" uid="uid://dh5panqgu8nxd" path="res://icons/circle.png" id="13_fpfj3"]
 [ext_resource type="Texture2D" uid="uid://dqxdkeip2se5q" path="res://assets/Topdown Tileset/House/House.png" id="14_ac6pf"]
-[ext_resource type="PackedScene" uid="uid://cupbt2bhnxxkr" path="res://base_entities/NPC/character.tscn" id="14_j4qnp"]
 [ext_resource type="Script" uid="uid://bikrwtrm3yqxf" path="res://resources/stats.gd" id="15_fpfj3"]
 [ext_resource type="PackedScene" uid="uid://cypojjgepw4m2" path="res://tilemap/dungeon/dungeon.tscn" id="16_hri7i"]
 [ext_resource type="Texture2D" uid="uid://7qx7e46aukex" path="res://tilemap/dungeon/sprites/props/entrance - wooden.png" id="16_uy3go"]
@@ -33,8 +32,6 @@
 [ext_resource type="Resource" uid="uid://c0154mrc184bt" path="res://animals/livestock/pig_2.tres" id="30_4bst2"]
 [ext_resource type="PackedScene" uid="uid://djo081qyi3b68" path="res://ui/weather.tscn" id="30_5mvff"]
 [ext_resource type="PackedScene" uid="uid://dx2ibodqbxnj8" path="res://base_entities/NPC/character-test.tscn" id="35_o7g6l"]
-[ext_resource type="Resource" uid="uid://ceqtony7n7w5c" path="res://inventory/shop/gemcutter_inventory.tres" id="49_uy3go"]
-[ext_resource type="Resource" uid="uid://d0gkupequie61" path="res://inventory/shop/gemcutter_service.tres" id="51_yf3a2"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ek63v"]
 texture = ExtResource("14_ac6pf")
@@ -242,30 +239,9 @@ sources/1 = SubResource("TileSetAtlasSource_oaklg")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_j4qnp"]
 size = Vector2(32, 10.5)
 
-[sub_resource type="Resource" id="Resource_sc1dx"]
-script = ExtResource("15_fpfj3")
-name = "Nathan"
-max_health = 3
-health = 3
-min_resonance = 0
-max_resonance = 100
-resonance = 0.0
-resonance_build = 1
-mode_switch_cost = 15
-damage = 1
-base_defense = 0
-defense = 0
-knockback = 0
-weakness = 0
-type = 0
-elemental_buff = 1
-gold = 0
-current_status_effects = Array[int]([])
-metadata/_custom_type_script = "uid://bikrwtrm3yqxf"
-
 [sub_resource type="Resource" id="Resource_o7g6l"]
 script = ExtResource("15_fpfj3")
-name = "Joey"
+name = "Nathan"
 max_health = 3
 health = 3
 min_resonance = 0
@@ -293,7 +269,6 @@ visible = false
 [node name="DayNightManager" parent="." instance=ExtResource("18_kjvhd")]
 visible = false
 mouse_filter = 2
-cycle_length = 100.0
 
 [node name="UI" parent="." instance=ExtResource("3_hhcpw")]
 
@@ -748,15 +723,6 @@ y_sort_enabled = true
 
 [node name="Player" parent="Node2D" instance=ExtResource("1_glv2v")]
 
-[node name="Nathan" parent="Node2D" instance=ExtResource("14_j4qnp")]
-position = Vector2(88, 32)
-min_range = 8.0
-is_merchant = true
-inventory = ExtResource("49_uy3go")
-services = ExtResource("51_yf3a2")
-stats = SubResource("Resource_sc1dx")
-skin_tone = Color(0.501961, 1, 0.243137, 1)
-
 [node name="Cow" parent="Node2D" instance=ExtResource("25_mxvw5")]
 position = Vector2(-104, 32)
 livestock = ExtResource("24_38apo")
@@ -785,7 +751,7 @@ livestock = ExtResource("29_oaklg")
 position = Vector2(-168, 26)
 livestock = ExtResource("30_4bst2")
 
-[node name="Joey" parent="Node2D" instance=ExtResource("35_o7g6l")]
+[node name="Nathan" parent="Node2D" instance=ExtResource("35_o7g6l")]
 position = Vector2(56, 24)
 stats = SubResource("Resource_o7g6l")
-skin_tone = Color(0.618527, 0.000369933, 0.641073, 1)
+skin_tone = Color(0.630406, 0.367417, 0.191278, 1)
