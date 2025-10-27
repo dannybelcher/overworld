@@ -2193,16 +2193,13 @@ radius = 5.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_8tg8t"]
 radius = 5.0
 
-[node name="Character" type="CharacterBody2D" node_paths=PackedStringArray("glove_sprites", "armor_sprites", "boots_sprites")]
+[node name="Character" type="CharacterBody2D"]
 collision_layer = 32
 collision_mask = 5
 motion_mode = 1
 script = ExtResource("1_84ewf")
 min_range = 16.0
 OUTLINE_COLOR = Color(0.239886, 0.46276, 1, 1)
-glove_sprites = [NodePath("EquipmentSprites/MoveIdle/GlovesSprite"), NodePath("EquipmentSprites/Walk/GlovesSprite")]
-armor_sprites = [NodePath("EquipmentSprites/MoveIdle/ArmorSprite"), NodePath("EquipmentSprites/Walk/ArmorSprite")]
-boots_sprites = [NodePath("EquipmentSprites/MoveIdle/BootsSprite"), NodePath("EquipmentSprites/Walk/BootsSprite")]
 skin_tone = Color(0, 0.745098, 1, 1)
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
@@ -2210,6 +2207,7 @@ position = Vector2(-1, -2)
 texture = ExtResource("2_k7m71")
 hframes = 36
 vframes = 3
+frame = 3
 
 [node name="AxeSprite" type="Sprite2D" parent="."]
 visible = false

@@ -754,4 +754,5 @@ livestock = ExtResource("30_4bst2")
 [node name="Nathan" parent="Node2D" instance=ExtResource("35_o7g6l")]
 position = Vector2(56, 24)
 stats = SubResource("Resource_o7g6l")
+SPEED = 30.0
 skin_tone = Color(0.630406, 0.367417, 0.191278, 1)

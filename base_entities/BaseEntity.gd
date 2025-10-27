@@ -1,19 +1,16 @@
-# BaseEntity.gd
 class_name BaseEntity
 extends CharacterBody2D
 
-# --- Exports ---
 @export var stats: Stats
 @export var SPEED: float = 40.0
 @export var RUN_MULTIPLIER: float = 1.5
 @export var FRICTION: float = 500.0
 @export var OUTLINE_COLOR: Color
-
-@export var glove_sprites: Array[Sprite2D]
-@export var armor_sprites: Array[Sprite2D]
-@export var boots_sprites: Array[Sprite2D]
+@export var glove_sprites: Array[Node]
+@export var armor_sprites: Array[Node]
+@export var boots_sprites: Array[Node]
 @export var skin_tone: Color
-# --- Nodes ---
+
 @onready var sprite_2d: Sprite2D = $Sprite2D
 @onready var animation_tree: AnimationTree = $AnimationTree
 @onready var playback: AnimationNodeStateMachinePlayback = animation_tree.get("parameters/StateMachine/playback")
@@ -23,18 +20,18 @@ extends CharacterBody2D
 @onready var collision_shape_2d: CollisionShape2D = $Hitbox/CollisionShape2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
-# --- Input Variables ---
 var debug_add_resonance: bool = false
 var debug_subtract_resonance: bool = false
 var can_move: bool = true
 
-
-# --- Built-in Methods ---
 func _ready() -> void:
-	setup_material()
 	setup_stats()
 	setup_connections()
-	entity_ready() # Virtual method for child classes
+	entity_ready()
+	find_armor_sprites()
+	find_boots_sprites()
+	find_gloves_sprites()
+	setup_material()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey:
@@ -103,21 +100,20 @@ func handle_idle_move_state(delta: float) -> void:
 	apply_friction(delta)
 
 func handle_chase_state(delta: float) -> void:
-	pass # Override in child classes
+	pass
 
 func handle_attack_state(delta: float) -> void:
-	pass # Override in child classes
+	pass
 
 func handle_jump_state(delta: float) -> void:
-	pass # Override in child classes
+	pass
 
 func handle_axe_state(delta: float) -> void:
-	pass # Override in child classes
+	pass
 	
 func handle_hit_state(delta: float) -> void:
 	apply_friction(delta)
 
-# --- Common State Behaviors ---
 func apply_friction(delta: float) -> void:
 	if velocity != Vector2.ZERO:
 		update_blend_position(velocity.normalized())
@@ -128,7 +124,6 @@ func handle_health_check() -> void:
 	if stats.health <= 0:
 		on_no_health()
 
-# --- Combat & Damage ---
 func take_hit(other_hitbox: Hitbox) -> void:
 	if stats.health > 0:
 		var damage_to_deal: float = other_hitbox.get_parent().stats.damage
@@ -152,16 +147,22 @@ func take_hit(other_hitbox: Hitbox) -> void:
 func on_no_health() -> void:
 	playback.travel("DeathState")
 	collision_shape_2d.disabled = true
-	handle_death() # Virtual method for additional death behavior
+	handle_death()
 
 func handle_death() -> void:
-	pass # Override in child classes
+	pass
 
-# --- Helpers ---
 func get_player() -> Player:
 	return get_tree().get_first_node_in_group("player")
 
-# --- Animation Helpers ---
 func update_blend_position(direction_vector: Vector2) -> void:
-	# Basic implementation - override in child classes for specific needs
 	pass
+
+func find_gloves_sprites():
+	glove_sprites = find_children("GlovesSprite", "", true, false)
+
+func find_armor_sprites():
+	armor_sprites = find_children("ArmorSprite", "", true, false)
+
+func find_boots_sprites():
+	boots_sprites = find_children("BootsSprite", "", true, false)

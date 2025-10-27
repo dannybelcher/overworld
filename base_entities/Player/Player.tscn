@@ -17,11 +17,11 @@
 [ext_resource type="Texture2D" uid="uid://50i0avv3xl7l" path="res://assets/animations/move_walk/walk-boots.png" id="10_5ydoo"]
 [ext_resource type="Texture2D" uid="uid://cusw01g4vw2fl" path="res://assets/animations/move_walk/walk-gloves.png" id="10_yg7ny"]
 
-[sub_resource type="Resource" id="Resource_ry8fs"]
+[sub_resource type="Resource" id="Resource_wo0do"]
 script = ExtResource("2_iytxy")
-name = "Player"
-max_health = 100
-health = 100
+name = "player"
+max_health = 3
+health = 3
 min_resonance = 0
 max_resonance = 100
 resonance = 0.0
@@ -30,11 +30,11 @@ mode_switch_cost = 15
 damage = 1
 base_defense = 0
 defense = 0
-knockback = 20
-weakness = 4
+knockback = 0
+weakness = 0
 type = 0
 elemental_buff = 1
-gold = 350
+gold = 0
 current_status_effects = Array[int]([])
 metadata/_custom_type_script = "uid://bikrwtrm3yqxf"
 
@@ -2362,19 +2362,14 @@ _data = {
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ve82l"]
 size = Vector2(11, 9)
 
-[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("glove_sprites", "armor_sprites", "boots_sprites") groups=["player"]]
+[node name="Player" type="CharacterBody2D" groups=["player"]]
 light_mask = 0
 collision_layer = 2
 collision_mask = 1159
 motion_mode = 1
 script = ExtResource("1_m6j64")
-stats = SubResource("Resource_ry8fs")
-SPEED = 50.0
-RUN_MULTIPLIER = 1.75
-glove_sprites = [NodePath("EquipmentSprites/MoveIdle/GlovesSprite"), NodePath("EquipmentSprites/Walk/GlovesSprite")]
-armor_sprites = [NodePath("EquipmentSprites/MoveIdle/ArmorSprite"), NodePath("EquipmentSprites/Walk/ArmorSprite")]
-boots_sprites = [NodePath("EquipmentSprites/Walk/BootsSprite"), NodePath("EquipmentSprites/MoveIdle/BootsSprite")]
-skin_tone = Color(0.99757, 0.831383, 0.781525, 1)
+stats = SubResource("Resource_wo0do")
+skin_tone = Color(0.937505, 0.748814, 0.777576, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(-1, 0)
@@ -2385,7 +2380,7 @@ position = Vector2(-1, -2)
 texture = ExtResource("2_m6j64")
 hframes = 36
 vframes = 3
-frame = 2
+frame = 3
 
 [node name="AxeSprite" type="Sprite2D" parent="."]
 visible = false
