@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="Equipment" load_steps=3 format=3 uid="uid://cybrjf6074mml"]
+
+[ext_resource type="Script" uid="uid://c0dcnwmwacbp8" path="res://inventory/equipment.gd" id="1_0ouf5"]
+[ext_resource type="Texture2D" uid="uid://bk2igjvcpik7v" path="res://icons/coin.png" id="1_4w55d"]
+
+[resource]
+script = ExtResource("1_0ouf5")
+status_effects = Array[int]([])
+health_effect = 0
+resonance_effect = 0
+color = Color(0.356048, 0.555266, 1, 1)
+name = "Boots"
+description = ""
+icon = ExtResource("1_4w55d")
+actions = Array[String](["Use", "Drop", "Inspect"])
+stackable = false
+max_stack_size = 64
+tier = 0
+item_type = 18
+value = 1
+use_region = false
+region_pos = Vector2i(16, 16)
+region_size = Vector2i(16, 16)
+placement_size = Vector2(1, 1)
+giftable = true
+collision_size = Vector2(16, 16)
+collision_offset = Vector2(0, 0)
+effect_type = 0
+effect_value = 0
+metadata/_custom_type_script = "uid://uc5svyyewjf8"

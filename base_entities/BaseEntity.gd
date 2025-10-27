@@ -9,6 +9,10 @@ extends CharacterBody2D
 @export var FRICTION: float = 500.0
 @export var OUTLINE_COLOR: Color
 
+@export var glove_sprites: Array[Sprite2D]
+@export var armor_sprites: Array[Sprite2D]
+@export var boots_sprites: Array[Sprite2D]
+@export var skin_tone: Color
 # --- Nodes ---
 @onready var sprite_2d: Sprite2D = $Sprite2D
 @onready var animation_tree: AnimationTree = $AnimationTree
@@ -23,6 +27,8 @@ extends CharacterBody2D
 var debug_add_resonance: bool = false
 var debug_subtract_resonance: bool = false
 var can_move: bool = true
+
+
 # --- Built-in Methods ---
 func _ready() -> void:
 	setup_material()
@@ -50,15 +56,21 @@ func _physics_process(delta: float) -> void:
 
 # --- Setup Methods ---
 func setup_material() -> void:
-	if sprite_2d.material:
-		sprite_2d.material = sprite_2d.material.duplicate()
-		sprite_2d.material.set_shader_parameter("color", OUTLINE_COLOR)
+	print("SKIN:" + get_parent().name)
+	sprite_2d.self_modulate = skin_tone
+	for sprite in glove_sprites:
+		sprite.self_modulate = skin_tone
+	for sprite in armor_sprites:
+		sprite.self_modulate = skin_tone
+	for sprite in boots_sprites:
+		sprite.self_modulate = skin_tone
 
 func setup_stats() -> void:
 	stats = stats.duplicate()
 
 func setup_connections() -> void:
-	hurtbox.hurt.connect(take_hit.call_deferred)
+	if hurtbox:
+		hurtbox.hurt.connect(take_hit.call_deferred)
 	stats.no_health.connect(on_no_health)
 
 # --- Color Management ---

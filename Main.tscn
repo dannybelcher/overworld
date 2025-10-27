@@ -1,4 +1,4 @@
-[gd_scene load_steps=40 format=4 uid="uid://ca45iv0sckhqs"]
+[gd_scene load_steps=42 format=4 uid="uid://ca45iv0sckhqs"]
 
 [ext_resource type="PackedScene" uid="uid://d2hh5cfhxje7q" path="res://base_entities/Player/Player.tscn" id="1_glv2v"]
 [ext_resource type="PackedScene" uid="uid://b3atv84x0m2ym" path="res://tilemap/navigation_layer.tscn" id="2_hri7i"]
@@ -32,6 +32,7 @@
 [ext_resource type="Resource" uid="uid://cmwwgm7w71ycw" path="res://animals/livestock/horse_1.tres" id="29_oaklg"]
 [ext_resource type="Resource" uid="uid://c0154mrc184bt" path="res://animals/livestock/pig_2.tres" id="30_4bst2"]
 [ext_resource type="PackedScene" uid="uid://djo081qyi3b68" path="res://ui/weather.tscn" id="30_5mvff"]
+[ext_resource type="PackedScene" uid="uid://dx2ibodqbxnj8" path="res://base_entities/NPC/character-test.tscn" id="35_o7g6l"]
 [ext_resource type="Resource" uid="uid://ceqtony7n7w5c" path="res://inventory/shop/gemcutter_inventory.tres" id="49_uy3go"]
 [ext_resource type="Resource" uid="uid://d0gkupequie61" path="res://inventory/shop/gemcutter_service.tres" id="51_yf3a2"]
 
@@ -244,6 +245,27 @@ size = Vector2(32, 10.5)
 [sub_resource type="Resource" id="Resource_sc1dx"]
 script = ExtResource("15_fpfj3")
 name = "Nathan"
+max_health = 3
+health = 3
+min_resonance = 0
+max_resonance = 100
+resonance = 0.0
+resonance_build = 1
+mode_switch_cost = 15
+damage = 1
+base_defense = 0
+defense = 0
+knockback = 0
+weakness = 0
+type = 0
+elemental_buff = 1
+gold = 0
+current_status_effects = Array[int]([])
+metadata/_custom_type_script = "uid://bikrwtrm3yqxf"
+
+[sub_resource type="Resource" id="Resource_o7g6l"]
+script = ExtResource("15_fpfj3")
+name = "Joey"
 max_health = 3
 health = 3
 min_resonance = 0
@@ -733,6 +755,7 @@ is_merchant = true
 inventory = ExtResource("49_uy3go")
 services = ExtResource("51_yf3a2")
 stats = SubResource("Resource_sc1dx")
+skin_tone = Color(0.501961, 1, 0.243137, 1)
 
 [node name="Cow" parent="Node2D" instance=ExtResource("25_mxvw5")]
 position = Vector2(-104, 32)
@@ -761,3 +784,8 @@ livestock = ExtResource("29_oaklg")
 [node name="Pig" parent="Node2D" instance=ExtResource("25_mxvw5")]
 position = Vector2(-168, 26)
 livestock = ExtResource("30_4bst2")
+
+[node name="Joey" parent="Node2D" instance=ExtResource("35_o7g6l")]
+position = Vector2(56, 24)
+stats = SubResource("Resource_o7g6l")
+skin_tone = Color(0.618527, 0.000369933, 0.641073, 1)

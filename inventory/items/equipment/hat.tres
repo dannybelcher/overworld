@@ -1,13 +1,15 @@
-[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://c5mxqp4oldyjx"]
+[gd_resource type="Resource" script_class="Equipment" load_steps=2 format=3 uid="uid://c5mxqp4oldyjx"]
 
-[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_5l3tg"]
-[ext_resource type="Texture2D" uid="uid://ccmb8g00545mn" path="res://icons/hat.png" id="1_k8wvu"]
+[ext_resource type="Script" uid="uid://c0dcnwmwacbp8" path="res://inventory/equipment.gd" id="1_5l3tg"]
 
 [resource]
 script = ExtResource("1_5l3tg")
+status_effects = Array[int]([])
+health_effect = 0
+resonance_effect = 0
+color = Color(0, 0, 0, 1)
 name = "Hat"
 description = ""
-icon = ExtResource("1_k8wvu")
 actions = Array[String](["Use", "Drop", "Inspect"])
 stackable = false
 max_stack_size = 64

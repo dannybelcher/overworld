@@ -22,7 +22,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5kioo"]
 size = Vector2(664, 408)
 
-[sub_resource type="Resource" id="Resource_2cs5c"]
+[sub_resource type="Resource" id="Resource_at55a"]
 script = ExtResource("14_rgrt1")
 name = ""
 max_health = 3
@@ -35,10 +35,10 @@ mode_switch_cost = 15
 damage = 1
 base_defense = 0
 defense = 0
-knockback = 100
-weakness = 1
+knockback = 0
+weakness = 0
 type = 0
-elemental_buff = 10
+elemental_buff = 1
 gold = 0
 current_status_effects = Array[int]([])
 metadata/_custom_type_script = "uid://bikrwtrm3yqxf"
@@ -493,8 +493,9 @@ position = Vector2(152, 56)
 position = Vector2(168, 56)
 
 [node name="Enemy" parent="." instance=ExtResource("12_22bg4")]
-position = Vector2(192, 132)
-stats = SubResource("Resource_2cs5c")
+position = Vector2(128, 112)
+stats = SubResource("Resource_at55a")
+skin_tone = Color(0, 1, 0, 1)
 
 [node name="PointLight2D" type="PointLight2D" parent="."]
 position = Vector2(784, 616)

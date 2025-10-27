@@ -11,11 +11,6 @@ extends BaseEntity
 @onready var pickaxe_sprite: Sprite2D = $PickaxeSprite
 @onready var attack_sprite: Sprite2D = $AttackSprite
 
-@export var glove_sprites: Array[Sprite2D]
-@export var armor_sprites: Array[Sprite2D]
-@export var boots_sprites: Array[Sprite2D]
-@export var skin_tone: Color
-
 const FISHING_MINIGAME = preload("res://animals/fishing/fishing_minigame.tscn")
 const FISHING_BOBBER = preload("res://animals/fishing/bobber.tscn")
 
@@ -45,14 +40,6 @@ func entity_ready() -> void:
 			stats.set_elemental_buff((1 + instrument.element_modifier.tier))
 	if hitbox:
 		hitbox.hit_something.connect(on_hit_something)
-	
-	sprite_2d.self_modulate = skin_tone
-	for sprite in glove_sprites:
-		sprite.self_modulate = skin_tone
-	for sprite in armor_sprites:
-		sprite.self_modulate = skin_tone
-	for sprite in boots_sprites:
-		sprite.self_modulate = skin_tone
 		
 func _unhandled_input(event: InputEvent) -> void:
 	
@@ -331,23 +318,23 @@ func cleanup_bobber():
 		active_bobber = null
 
 
-func equip(item: Item):
+func equip(item: Equipment):
 	print("equipped: " + item.name)
 	match item.item_type:
 		#Item.ItemType.HAT:
 			#hat_sprite.visible = true
 		Item.ItemType.ARMOR:
 			for sprite in armor_sprites:
-				sprite.self_modulate = Color.LIGHT_GOLDENROD
+				sprite.self_modulate = Color.BROWN
 		Item.ItemType.GLOVES:
 			for sprite in glove_sprites:
-				sprite.self_modulate = Color.AQUA
+				sprite.self_modulate = Color.DARK_CYAN
 		Item.ItemType.BOOTS:
 			for sprite in boots_sprites:
-				sprite.self_modulate = Color.SADDLE_BROWN
+				sprite.self_modulate = item.color
 		#Item.ItemType.RING:
 			#pass	
-func unequip(item: Item):
+func unequip(item: Equipment):
 	print("unequipped: " + item.name)
 	match item.item_type:
 		#Item.ItemType.HAT:

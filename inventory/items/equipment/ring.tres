@@ -1,13 +1,15 @@
-[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://cu8e05xe7gdn0"]
+[gd_resource type="Resource" script_class="Equipment" load_steps=2 format=3 uid="uid://cu8e05xe7gdn0"]
 
-[ext_resource type="Texture2D" uid="uid://tnmlix8pjpoa" path="res://icons/ring.png" id="1_1k4wj"]
-[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_crbco"]
+[ext_resource type="Script" uid="uid://c0dcnwmwacbp8" path="res://inventory/equipment.gd" id="1_crbco"]
 
 [resource]
 script = ExtResource("1_crbco")
+status_effects = Array[int]([])
+health_effect = 0
+resonance_effect = 0
+color = Color(0, 0, 0, 1)
 name = "Ring"
 description = ""
-icon = ExtResource("1_1k4wj")
 actions = Array[String](["Use", "Drop", "Inspect"])
 stackable = false
 max_stack_size = 64

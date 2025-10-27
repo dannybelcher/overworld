@@ -24,8 +24,10 @@ var current_area_name: String = "overworld"
 var pending_destination = null
 
 func _ready() -> void:
+	super._ready()
 	call_deferred("_setup_navigation")
-	base_inventory = inventory.duplicate()
+	if inventory:
+		base_inventory = inventory.duplicate()
 	GameManager.day_changed.connect(_on_day_changed)
 
 func _setup_navigation() -> void:

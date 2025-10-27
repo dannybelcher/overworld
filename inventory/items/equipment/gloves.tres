@@ -1,13 +1,25 @@
-[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://bn4cojpxgou5f"]
+[gd_resource type="Resource" script_class="Equipment" load_steps=4 format=3 uid="uid://bn4cojpxgou5f"]
 
-[ext_resource type="Texture2D" uid="uid://be338ccvtrp13" path="res://icons/bobber.png" id="1_f6iw7"]
-[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_wq2yn"]
+[ext_resource type="Script" uid="uid://c0dcnwmwacbp8" path="res://inventory/equipment.gd" id="1_loi0n"]
+
+[sub_resource type="Gradient" id="Gradient_loi0n"]
+offsets = PackedFloat32Array(0.0170455, 1)
+colors = PackedColorArray(0, 0, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_86xx0"]
+gradient = SubResource("Gradient_loi0n")
+width = 16
+height = 16
 
 [resource]
-script = ExtResource("1_wq2yn")
+script = ExtResource("1_loi0n")
+status_effects = Array[int]([])
+health_effect = 0
+resonance_effect = 0
+color = Color(0, 0, 0, 1)
 name = "Gloves"
 description = ""
-icon = ExtResource("1_f6iw7")
+icon = SubResource("GradientTexture2D_86xx0")
 actions = Array[String](["Use", "Drop", "Inspect"])
 stackable = false
 max_stack_size = 64
