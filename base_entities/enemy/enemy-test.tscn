@@ -2570,7 +2570,6 @@ knockback_amount = 200.0
 metadata/_custom_type_script = "uid://k3u7ksqaxnfd"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
-position = Vector2(1, -8)
 disabled = true
 debug_color = Color(0.998638, 0, 0.1367, 0.42)
 

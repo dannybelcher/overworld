@@ -31,7 +31,6 @@ extends Panel
 		if item is Equipment:
 			$Icon.self_modulate = item.color
 
-
 @export var amount: int = 0:
 	set(value):
 		amount = value

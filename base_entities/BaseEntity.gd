@@ -153,13 +153,23 @@ func get_all_sprites(node: Node = null) -> Array[Sprite2D]:
 
 func blink_red_flash(times: int = 3, duration: float = 0.1) -> void:
 	var sprites = get_all_sprites()
+	
+	# Store original colors
+	var original_colors = {}
+	for sprite in sprites:
+		original_colors[sprite] = sprite.modulate
+	
 	for i in range(times):
+		# Flash red
 		for sprite in sprites:
 			sprite.modulate = Color(1, 0, 0)
 		await get_tree().create_timer(duration).timeout
+		
+		# Restore original color
 		for sprite in sprites:
-			sprite.modulate = sprite.self_modulate
+			sprite.modulate = original_colors[sprite]
 		await get_tree().create_timer(duration).timeout
+
 
 func on_no_health() -> void:
 	playback.travel("DeathState")

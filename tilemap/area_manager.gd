@@ -182,6 +182,18 @@ func set_active_area(area: Node2D) -> void:
 	current_area = area
 	update_camera_bounds(area)
 
+	#if current_area.has_node("YSort") and player:
+		#var ysort = current_area.get_node("YSort")
+#
+		#if player.get_parent() != ysort:
+			#var old_parent = player.get_parent()
+			#if old_parent:
+				#old_parent.remove_child(player)
+#
+			#ysort.call_deferred("add_child", player)
+#
+			#print("Moved player under:", ysort.get_parent().name)
+
 func update_camera_bounds(area: Node2D) -> void:
 	if not camera:
 		return
