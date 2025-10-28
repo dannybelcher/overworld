@@ -316,38 +316,3 @@ func cleanup_bobber():
 	if active_bobber:
 		active_bobber.cleanup()
 		active_bobber = null
-
-
-func equip(item: Equipment):
-	print("equipped: " + item.name)
-	match item.item_type:
-		#Item.ItemType.HAT:
-			#hat_sprite.visible = true
-		Item.ItemType.ARMOR:
-			for sprite in armor_sprites:
-				sprite.self_modulate = Color.BROWN
-		Item.ItemType.GLOVES:
-			for sprite in glove_sprites:
-				sprite.self_modulate = Color.DARK_CYAN
-		Item.ItemType.BOOTS:
-			for sprite in boots_sprites:
-				sprite.self_modulate = item.color
-		#Item.ItemType.RING:
-			#pass	
-func unequip(item: Equipment):
-	print("unequipped: " + item.name)
-	match item.item_type:
-		#Item.ItemType.HAT:
-			#hat_sprite.visible = false
-		Item.ItemType.ARMOR:
-			for sprite in armor_sprites:
-				sprite.self_modulate = skin_tone
-		Item.ItemType.GLOVES:
-			for sprite in glove_sprites:
-				sprite.self_modulate = skin_tone
-		Item.ItemType.BOOTS:
-			for sprite in boots_sprites:
-				sprite.self_modulate = skin_tone
-			#boots_sprite.visible = false
-		#Item.ItemType.RING:
-			#pass	

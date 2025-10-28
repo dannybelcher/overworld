@@ -23,11 +23,13 @@ extends Panel
 		if value == null:
 			$Icon.texture = null
 			$Amount.text = ""
+			$Icon.self_modulate = Color.WHITE
 			return
 
 		$Icon.texture = value.icon_texture
 		$Amount.visible = value.stackable
-
+		if item is Equipment:
+			$Icon.self_modulate = item.color
 
 
 @export var amount: int = 0:

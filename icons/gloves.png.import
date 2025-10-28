@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://caoxtk67e2ppd"
-path="res://.godot/imported/square-highlight.png-b100d7237bc532244a1888c8a81ef66e.ctex"
+path="res://.godot/imported/gloves.png-230e188819f871c91e6d09b5327cb514.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://icons/square-highlight.png"
-dest_files=["res://.godot/imported/square-highlight.png-b100d7237bc532244a1888c8a81ef66e.ctex"]
+source_file="res://icons/gloves.png"
+dest_files=["res://.godot/imported/gloves.png-230e188819f871c91e6d09b5327cb514.ctex"]
 
 [params]
 

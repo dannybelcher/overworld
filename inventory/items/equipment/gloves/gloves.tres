@@ -1,25 +1,17 @@
-[gd_resource type="Resource" script_class="Equipment" load_steps=4 format=3 uid="uid://bn4cojpxgou5f"]
+[gd_resource type="Resource" script_class="Equipment" load_steps=3 format=3 uid="uid://bn4cojpxgou5f"]
 
+[ext_resource type="Texture2D" uid="uid://caoxtk67e2ppd" path="res://icons/gloves.png" id="1_c4mjb"]
 [ext_resource type="Script" uid="uid://c0dcnwmwacbp8" path="res://inventory/equipment.gd" id="1_loi0n"]
-
-[sub_resource type="Gradient" id="Gradient_loi0n"]
-offsets = PackedFloat32Array(0.0170455, 1)
-colors = PackedColorArray(0, 0, 1, 1, 1, 1, 1, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_86xx0"]
-gradient = SubResource("Gradient_loi0n")
-width = 16
-height = 16
 
 [resource]
 script = ExtResource("1_loi0n")
 status_effects = Array[int]([])
 health_effect = 0
 resonance_effect = 0
-color = Color(0, 0, 0, 1)
+color = Color(0.966582, 0.666687, 1.15514e-06, 1)
 name = "Gloves"
 description = ""
-icon = SubResource("GradientTexture2D_86xx0")
+icon = ExtResource("1_c4mjb")
 actions = Array[String](["Use", "Drop", "Inspect"])
 stackable = false
 max_stack_size = 64

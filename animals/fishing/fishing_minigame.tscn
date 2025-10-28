@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dalg4lf5vudsa" path="res://animals/fishing/fishing_minigame.gd" id="1_cx6uu"]
 [ext_resource type="Texture2D" uid="uid://dxxc53bxny1qn" path="res://animals/sprites/Fish.png" id="2_lmc8y"]
-[ext_resource type="Texture2D" uid="uid://caoxtk67e2ppd" path="res://icons/square-highlight.png" id="3_edgh5"]
+[ext_resource type="Texture2D" uid="uid://caoxtk67e2ppd" path="res://icons/gloves.png" id="3_edgh5"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lmc8y"]
 bg_color = Color(0.134049, 0.676644, 0.722066, 1)

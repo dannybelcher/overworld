@@ -1,22 +1,23 @@
-[gd_resource type="Resource" script_class="Equipment" load_steps=3 format=3 uid="uid://cybrjf6074mml"]
+[gd_resource type="Resource" script_class="Equipment" load_steps=3 format=3 uid="uid://bt36ao7ufwd3f"]
 
-[ext_resource type="Script" uid="uid://c0dcnwmwacbp8" path="res://inventory/equipment.gd" id="1_0ouf5"]
-[ext_resource type="Texture2D" uid="uid://bk2igjvcpik7v" path="res://icons/coin.png" id="1_4w55d"]
+[ext_resource type="Texture2D" uid="uid://caoxtk67e2ppd" path="res://icons/gloves.png" id="1_oxoc4"]
+[ext_resource type="Script" uid="uid://c0dcnwmwacbp8" path="res://inventory/equipment.gd" id="2_6y6d3"]
 
 [resource]
-script = ExtResource("1_0ouf5")
+script = ExtResource("2_6y6d3")
 status_effects = Array[int]([])
 health_effect = 0
 resonance_effect = 0
-color = Color(0.356048, 0.555266, 1, 1)
-name = "Boots"
+is_primary_color = false
+equipment_set = 0
+name = "Bronze gloves"
 description = ""
-icon = ExtResource("1_4w55d")
+icon = ExtResource("1_oxoc4")
 actions = Array[String](["Use", "Drop", "Inspect"])
 stackable = false
 max_stack_size = 64
 tier = 0
-item_type = 18
+item_type = 17
 value = 1
 use_region = false
 region_pos = Vector2i(16, 16)

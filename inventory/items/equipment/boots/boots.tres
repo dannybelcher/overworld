@@ -1,26 +1,22 @@
-[gd_resource type="Resource" script_class="Equipment" load_steps=4 format=3 uid="uid://15oom86wjotk"]
+[gd_resource type="Resource" script_class="Equipment" load_steps=3 format=3 uid="uid://cf1vlgrsscpgk"]
 
-[ext_resource type="Script" uid="uid://c0dcnwmwacbp8" path="res://inventory/equipment.gd" id="1_7mqxg"]
-
-[sub_resource type="Gradient" id="Gradient_7mqxg"]
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_8oh7b"]
-gradient = SubResource("Gradient_7mqxg")
+[ext_resource type="Script" uid="uid://c0dcnwmwacbp8" path="res://inventory/equipment.gd" id="1_j0vdr"]
+[ext_resource type="Texture2D" uid="uid://dlmpnhcu0nnix" path="res://icons/boots.png" id="1_pn0gt"]
 
 [resource]
-script = ExtResource("1_7mqxg")
+script = ExtResource("1_j0vdr")
 status_effects = Array[int]([])
 health_effect = 0
 resonance_effect = 0
 color = Color(0, 0, 0, 1)
-name = "Armor"
+name = "Boots"
 description = ""
-icon = SubResource("GradientTexture2D_8oh7b")
+icon = ExtResource("1_pn0gt")
 actions = Array[String](["Use", "Drop", "Inspect"])
 stackable = false
 max_stack_size = 64
 tier = 0
-item_type = 1
+item_type = 18
 value = 1
 use_region = false
 region_pos = Vector2i(16, 16)

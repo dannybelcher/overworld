@@ -131,7 +131,8 @@ func take_hit(other_hitbox: Hitbox) -> void:
 			damage_to_deal += other_hitbox.get_parent().stats.elemental_buff
 		
 		stats.health -= damage_to_deal
-		effect_animation_player.play("blink")
+		blink_red_flash(3, 0.1)
+		
 		if GameManager.music_mode == GameManager.MusicMode.MAJOR:
 			stats.add_resonance(stats.resonance_build)
 		else:
@@ -143,6 +144,28 @@ func take_hit(other_hitbox: Hitbox) -> void:
 		else: 
 			velocity = other_hitbox.knockback_direction * other_hitbox.get_parent().stats.knockback / 2
 			on_no_health()
+
+
+func get_all_sprites(node: Node = null) -> Array[Sprite2D]:
+	if node == null:
+		node = self
+	var sprites: Array[Sprite2D] = []
+	for child in node.get_children():
+		if child is Sprite2D:
+			sprites.append(child)
+		sprites += get_all_sprites(child)
+	return sprites
+
+func blink_red_flash(times: int = 3, duration: float = 0.1) -> void:
+	var sprites = get_all_sprites()
+	for i in range(times):
+		for sprite in sprites:
+			sprite.modulate = Color(1, 0, 0)
+		await get_tree().create_timer(duration).timeout
+		for sprite in sprites:
+			sprite.modulate = sprite.self_modulate
+		await get_tree().create_timer(duration).timeout
+
 
 func on_no_health() -> void:
 	playback.travel("DeathState")
@@ -166,3 +189,35 @@ func find_armor_sprites():
 
 func find_boots_sprites():
 	boots_sprites = find_children("BootsSprite", "", true, false)
+
+func equip(item: Equipment):
+	match item.item_type:
+		#Item.ItemType.HAT:
+			#hat_sprite.visible = true
+		Item.ItemType.ARMOR:
+			for sprite in armor_sprites:
+				sprite.self_modulate = item.color
+		Item.ItemType.GLOVES:
+			for sprite in glove_sprites:
+				sprite.self_modulate = item.color
+		Item.ItemType.BOOTS:
+			for sprite in boots_sprites:
+				sprite.self_modulate = item.color
+		#Item.ItemType.RING:
+			#pass	
+func unequip(item: Equipment):
+	match item.item_type:
+		#Item.ItemType.HAT:
+			#hat_sprite.visible = false
+		Item.ItemType.ARMOR:
+			for sprite in armor_sprites:
+				sprite.self_modulate = skin_tone
+		Item.ItemType.GLOVES:
+			for sprite in glove_sprites:
+				sprite.self_modulate = skin_tone
+		Item.ItemType.BOOTS:
+			for sprite in boots_sprites:
+				sprite.self_modulate = skin_tone
+			#boots_sprite.visible = false
+		#Item.ItemType.RING:
+			#pass	

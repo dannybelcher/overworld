@@ -200,24 +200,24 @@ columns = 2
 layout_mode = 2
 accepted_items = Array[int]([19])
 
-[node name="GlovesSlot" parent="UI/Equipment" instance=ExtResource("1_pohso")]
-layout_mode = 2
-accepted_items = Array[int]([17])
-
 [node name="ArmorSlot" parent="UI/Equipment" instance=ExtResource("1_pohso")]
 layout_mode = 2
 accepted_items = Array[int]([1])
-
-[node name="BootsSlot" parent="UI/Equipment" instance=ExtResource("1_pohso")]
-layout_mode = 2
-accepted_items = Array[int]([18])
 
 [node name="RingSlot1" parent="UI/Equipment" instance=ExtResource("1_pohso")]
 layout_mode = 2
 accepted_items = Array[int]([20])
 
+[node name="GlovesSlot" parent="UI/Equipment" instance=ExtResource("1_pohso")]
+layout_mode = 2
+accepted_items = Array[int]([17])
+
 [node name="RingSlot2" parent="UI/Equipment" instance=ExtResource("1_pohso")]
 layout_mode = 2
 accepted_items = Array[int]([20])
+
+[node name="BootsSlot" parent="UI/Equipment" instance=ExtResource("1_pohso")]
+layout_mode = 2
+accepted_items = Array[int]([18])
 
 [connection signal="equip" from="UI/Hotbar" to="." method="_on_hotbar_equip"]

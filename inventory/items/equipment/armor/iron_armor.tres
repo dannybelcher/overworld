@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="Equipment" load_steps=3 format=3 uid="uid://2jc151k6qhr"]
+
+[ext_resource type="Texture2D" uid="uid://bu7xpegukkadv" path="res://icons/armor.png" id="1_wtfif"]
+[ext_resource type="Script" uid="uid://c0dcnwmwacbp8" path="res://inventory/equipment.gd" id="2_oa7dh"]
+
+[resource]
+script = ExtResource("2_oa7dh")
+status_effects = Array[int]([])
+health_effect = 0
+resonance_effect = 0
+equipment_set = 1
+name = "Armor"
+description = ""
+icon = ExtResource("1_wtfif")
+actions = Array[String](["Use", "Drop", "Inspect"])
+stackable = false
+max_stack_size = 64
+tier = 0
+item_type = 1
+value = 1
+use_region = false
+region_pos = Vector2i(16, 16)
+region_size = Vector2i(16, 16)
+placement_size = Vector2(1, 1)
+giftable = true
+collision_size = Vector2(16, 16)
+collision_offset = Vector2(0, 0)
+effect_type = 0
+effect_value = 0
+metadata/_custom_type_script = "uid://uc5svyyewjf8"

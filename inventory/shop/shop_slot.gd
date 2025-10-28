@@ -7,6 +7,8 @@ extends Button
 		item = value
 		$Icon.texture = value.icon_texture
 		$Price.text = "$" + str(value.value)
+		if item is Equipment:
+			$Icon.self_modulate = item.color
 		title.text = item.name
 @export var amount: int = 1:
 	set(value):

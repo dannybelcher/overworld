@@ -1,6 +1,7 @@
-[gd_scene load_steps=122 format=3 uid="uid://b4c4qctrvbtwc"]
+[gd_scene load_steps=124 format=3 uid="uid://b4c4qctrvbtwc"]
 
 [ext_resource type="Script" uid="uid://b3ia7vvyf65jh" path="res://base_entities/enemy/enemy.gd" id="1_ntigw"]
+[ext_resource type="Script" uid="uid://bikrwtrm3yqxf" path="res://resources/stats.gd" id="2_mrdoa"]
 [ext_resource type="Texture2D" uid="uid://b5kq1nqr4oaej" path="res://base_entities/Player/Sprites/Player_sprites.png" id="3_0xmpy"]
 [ext_resource type="Texture2D" uid="uid://chpa3x3el5t7l" path="res://assets/Base Character/Farming/axe.png" id="3_cndjl"]
 [ext_resource type="Texture2D" uid="uid://f80h8q5iol0u" path="res://assets/Base Character/Farming/pickaxe.png" id="4_mrdoa"]
@@ -13,6 +14,30 @@
 [ext_resource type="Texture2D" uid="uid://dhc5xxoqvhvpv" path="res://assets/animations/move_walk/walk-armor.png" id="9_dgc6c"]
 [ext_resource type="Texture2D" uid="uid://50i0avv3xl7l" path="res://assets/animations/move_walk/walk-boots.png" id="10_6r5mc"]
 [ext_resource type="Texture2D" uid="uid://cusw01g4vw2fl" path="res://assets/animations/move_walk/walk-gloves.png" id="11_pnfan"]
+
+[sub_resource type="Resource" id="Resource_g5qu7"]
+script = ExtResource("2_mrdoa")
+name = ""
+max_health = 3
+health = 3
+min_resonance = 0
+max_resonance = 100
+resonance = 0.0
+resonance_build = 1
+mode_switch_cost = 15
+damage = 10
+base_defense = 0
+defense = 0
+knockback = 0
+weakness = 0
+type = 0
+elemental_buff = 1
+gold = 0
+current_status_effects = Array[int]([])
+metadata/_custom_type_script = "uid://bikrwtrm3yqxf"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mrdoa"]
+radius = 5.0
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_d8uop"]
 animation = &"attack_left"
@@ -300,7 +325,7 @@ advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_p1oc2"]
 states/AttackState/node = SubResource("AnimationNodeBlendSpace2D_swy72")
-states/AttackState/position = Vector2(753.398, 122.457)
+states/AttackState/position = Vector2(758.398, 86.957)
 states/AxeState/node = SubResource("AnimationNodeBlendSpace2D_wnsg8")
 states/AxeState/position = Vector2(355.937, 267.902)
 states/DeathState/node = SubResource("AnimationNodeBlendSpace2D_7qyq2")
@@ -315,10 +340,10 @@ states/PickaxeState/node = SubResource("AnimationNodeBlendSpace2D_5ydoo")
 states/PickaxeState/position = Vector2(576.198, 152.957)
 states/Start/position = Vector2(204, 138.932)
 transitions = ["Start", "MoveState", SubResource("AnimationNodeStateMachineTransition_cs2k0"), "MoveState", "AxeState", SubResource("AnimationNodeStateMachineTransition_m6j64"), "AxeState", "MoveState", SubResource("AnimationNodeStateMachineTransition_ep33s"), "MoveState", "JumpState", SubResource("AnimationNodeStateMachineTransition_2kip3"), "JumpState", "MoveState", SubResource("AnimationNodeStateMachineTransition_0jhgp"), "MoveState", "DeathState", SubResource("AnimationNodeStateMachineTransition_dagc5"), "HitState", "MoveState", SubResource("AnimationNodeStateMachineTransition_wnsg8"), "HitState", "DeathState", SubResource("AnimationNodeStateMachineTransition_l4pw4"), "JumpState", "DeathState", SubResource("AnimationNodeStateMachineTransition_ubev3"), "AxeState", "DeathState", SubResource("AnimationNodeStateMachineTransition_1d166"), "MoveState", "PickaxeState", SubResource("AnimationNodeStateMachineTransition_wo0do"), "PickaxeState", "MoveState", SubResource("AnimationNodeStateMachineTransition_yg7ny"), "MoveState", "AttackState", SubResource("AnimationNodeStateMachineTransition_ma3ry"), "AttackState", "MoveState", SubResource("AnimationNodeStateMachineTransition_er5j2")]
-graph_offset = Vector2(67.778, 112.257)
+graph_offset = Vector2(157.8, 5.40006)
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_2v4gv"]
-graph_offset = Vector2(-61.44, 137.28)
+graph_offset = Vector2(-8.64, 101.76)
 nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_p1oc2")
 nodes/StateMachine/position = Vector2(70, 100)
 nodes/output/position = Vector2(350, 180)
@@ -614,9 +639,21 @@ tracks/23/keys = {
 "update": 0,
 "values": [Vector2(-2, -2)]
 }
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("Hitbox/CollisionShape2D:disabled")
+tracks/24/interp = 1
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dagc5"]
-size = Vector2(13, 7)
+size = Vector2(6.5, 17.75)
 
 [sub_resource type="Animation" id="Animation_65p6p"]
 resource_name = "attack_down"
@@ -694,6 +731,18 @@ tracks/5/keys = {
 "update": 1,
 "values": [true, false]
 }
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Hitbox/CollisionShape2D:disabled")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
 
 [sub_resource type="Animation" id="Animation_1mag2"]
 resource_name = "attack_left"
@@ -766,6 +815,18 @@ tracks/5/path = NodePath("Sprite2D:visible")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Hitbox/CollisionShape2D:disabled")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
 "times": PackedFloat32Array(0, 0.6),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
@@ -848,6 +909,18 @@ tracks/5/keys = {
 "update": 1,
 "values": [true, false]
 }
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Hitbox/CollisionShape2D:disabled")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
 
 [sub_resource type="Animation" id="Animation_f0hc3"]
 resource_name = "attack_up"
@@ -924,6 +997,18 @@ tracks/5/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [12, 13, 14, 15, 16, 17]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Hitbox/CollisionShape2D:disabled")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
 }
 
 [sub_resource type="Animation" id="Animation_yrx1h"]
@@ -2292,6 +2377,18 @@ tracks/1/keys = {
 "update": 1,
 "values": [false]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Hitbox/CollisionShape2D:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
 
 [sub_resource type="Animation" id="Animation_ph4ke"]
 resource_name = "attack"
@@ -2333,17 +2430,21 @@ _data = {
 &"blink": SubResource("Animation_lt1j7")
 }
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_cndjl"]
-radius = 5.0
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vrs3j"]
+size = Vector2(12, 12)
 
 [node name="Enemy" type="CharacterBody2D"]
 collision_layer = 4
-collision_mask = 5
+collision_mask = 3
 motion_mode = 1
 script = ExtResource("1_ntigw")
+stats = SubResource("Resource_g5qu7")
 OUTLINE_COLOR = Color(1, 0, 0, 1)
+skin_tone = Color(1, 0.254902, 0.439216, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1, 0)
+shape = SubResource("CircleShape2D_mrdoa")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(-1, -2)
@@ -2437,14 +2538,6 @@ libraries = {
 &"": SubResource("AnimationLibrary_ph4ke")
 }
 
-[node name="Collider" type="StaticBody2D" parent="."]
-collision_layer = 4
-collision_mask = 5
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Collider"]
-position = Vector2(-1, 0)
-shape = SubResource("CircleShape2D_cndjl")
-
 [node name="Hitbox" type="Area2D" parent="."]
 position = Vector2(-1, 0)
 collision_layer = 72
@@ -2454,6 +2547,7 @@ knockback_amount = 200.0
 metadata/_custom_type_script = "uid://k3u7ksqaxnfd"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+disabled = true
 debug_color = Color(0.998638, 0, 0.1367, 0.42)
 
 [node name="Hurtbox" type="Area2D" parent="."]

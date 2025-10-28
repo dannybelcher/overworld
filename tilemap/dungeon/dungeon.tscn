@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=4 uid="uid://cypojjgepw4m2"]
+[gd_scene load_steps=20 format=4 uid="uid://cypojjgepw4m2"]
 
 [ext_resource type="PackedScene" uid="uid://bykkhgl71ywya" path="res://tilemap/dungeon/dungeon_room.tscn" id="1_k0fkt"]
 [ext_resource type="Script" uid="uid://dgjmpshi13wyv" path="res://tilemap/dungeon/dungeon.gd" id="1_svgmg"]
@@ -12,8 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://dbpbqnavascpf" path="res://tilemap/dungeon/sprites/props/animated props/Trap/pressure_plate.tscn" id="8_3gsfx"]
 [ext_resource type="PackedScene" uid="uid://rdqyogdfvuij" path="res://tilemap/dungeon/pushable.tscn" id="10_1ua6u"]
 [ext_resource type="PackedScene" uid="uid://b4dyxa3q57wb1" path="res://destructibles/respawnable.tscn" id="11_7oxy6"]
-[ext_resource type="PackedScene" uid="uid://dknlns1dmctgb" path="res://base_entities/enemy/Enemy.tscn" id="12_22bg4"]
-[ext_resource type="Script" uid="uid://bikrwtrm3yqxf" path="res://resources/stats.gd" id="14_rgrt1"]
+[ext_resource type="PackedScene" uid="uid://b4c4qctrvbtwc" path="res://base_entities/enemy/enemy-test.tscn" id="14_iyh4r"]
 [ext_resource type="PackedScene" uid="uid://bfmvieacbyojj" path="res://tilemap/environmental_area.tscn" id="15_2cs5c"]
 [ext_resource type="Texture2D" uid="uid://b1t8kldlv5tvc" path="res://assets/white_square.png" id="16_5kioo"]
 [ext_resource type="PackedScene" uid="uid://dfrqks40a6fkj" path="res://tilemap/dungeon/sprites/props/animated props/Entrance/entrance_animated.tscn" id="17_iyh4r"]
@@ -21,27 +20,6 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5kioo"]
 size = Vector2(664, 408)
-
-[sub_resource type="Resource" id="Resource_at55a"]
-script = ExtResource("14_rgrt1")
-name = ""
-max_health = 3
-health = 3
-min_resonance = 0
-max_resonance = 100
-resonance = 0.0
-resonance_build = 1
-mode_switch_cost = 15
-damage = 1
-base_defense = 0
-defense = 0
-knockback = 0
-weakness = 0
-type = 0
-elemental_buff = 1
-gold = 0
-current_status_effects = Array[int]([])
-metadata/_custom_type_script = "uid://bikrwtrm3yqxf"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_te0ss"]
 size = Vector2(20, 14)
@@ -492,10 +470,8 @@ position = Vector2(152, 56)
 [node name="Respawnable80" parent="." instance=ExtResource("11_7oxy6")]
 position = Vector2(168, 56)
 
-[node name="Enemy" parent="." instance=ExtResource("12_22bg4")]
-position = Vector2(128, 112)
-stats = SubResource("Resource_at55a")
-skin_tone = Color(0.996014, 0.934661, 0.91956, 1)
+[node name="Enemy2" parent="." instance=ExtResource("14_iyh4r")]
+position = Vector2(96, 104)
 
 [node name="PointLight2D" type="PointLight2D" parent="."]
 position = Vector2(784, 616)
