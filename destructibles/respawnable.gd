@@ -6,72 +6,72 @@ enum TypeEnum { ONE, TWO, THREE, FOUR, FIVE, SIX, SEVEN, EIGHT }
 
 const TYPES := {
 	TypeEnum.ONE: {
-		"none": 300,
+		"none": 0,
 		"res://destructibles/resources/ores/stone_destructible.tres": 60,
 		"res://destructibles/resources/ores/coal_destructible.tres": 15,
 		"res://destructibles/resources/ores/tin_destructible.tres": 15,
 		"res://destructibles/resources/ores/copper_destructible.tres": 15,
-		"res://destructibles/resources/gems/aquamarine_destructible.tres": 5
+		"res://destructibles/resources/gems/aquamarine_destructible.tres": 20
 	},
 	TypeEnum.TWO: {
-		"none": 300,
+		"none": 0,
 		"res://destructibles/resources/ores/stone_destructible.tres": 60,
 		"res://destructibles/resources/ores/coal_destructible.tres": 15,
 		"res://destructibles/resources/ores/lead_destructible.tres": 15,
 		"res://destructibles/resources/ores/iron_destructible.tres": 15,
-		"res://destructibles/resources/gems/topaz_destructible.tres": 5
+		"res://destructibles/resources/gems/topaz_destructible.tres": 20
 
 	},
 	TypeEnum.THREE: {
-		"none": 300,
+		"none": 0,
 		"res://destructibles/resources/ores/stone_destructible.tres": 60,
 		"res://destructibles/resources/ores/coal_destructible.tres": 15,
 		"res://destructibles/resources/ores/tungsten_destructible.tres": 15,
 		"res://destructibles/resources/ores/gold_destructible.tres": 15,
-		"res://destructibles/resources/gems/amethyst_destructible.tres": 5
+		"res://destructibles/resources/gems/amethyst_destructible.tres": 20
 
 	},
 	TypeEnum.FOUR: {
-		"none": 300,
+		"none": 0,
 		"res://destructibles/resources/ores/stone_destructible.tres": 60,
 		"res://destructibles/resources/ores/coal_destructible.tres": 15,
 		"res://destructibles/resources/ores/silver_destructible.tres": 15,
 		"res://destructibles/resources/ores/platinum_destructible.tres": 15,
-		"res://destructibles/resources/gems/emerald_destructible.tres": 5
+		"res://destructibles/resources/gems/emerald_destructible.tres": 20
 
 	},
 	TypeEnum.FIVE: {
-		"none": 300,
+		"none": 0,
 		"res://destructibles/resources/ores/stone_destructible.tres": 60,
 		"res://destructibles/resources/ores/coal_destructible.tres": 15,
 		"res://destructibles/resources/ores/palladium_destructible.tres": 15,
 		"res://destructibles/resources/ores/orichalcum_destructible.tres": 15,
-		"res://destructibles/resources/gems/sapphire_destructible.tres": 5
+		"res://destructibles/resources/gems/sapphire_destructible.tres": 20
 
 	},
 	TypeEnum.SIX: {
-		"none": 300,
+		"none": 0,
 		"res://destructibles/resources/ores/stone_destructible.tres": 60,
 		"res://destructibles/resources/ores/coal_destructible.tres": 15,
 		"res://destructibles/resources/ores/cobalt_destructible.tres": 15,
 		"res://destructibles/resources/ores/mythril_destructible.tres": 15,
-		"res://destructibles/resources/gems/ruby_destructible.tres": 5
+		"res://destructibles/resources/gems/ruby_destructible.tres": 20
 	},
 	TypeEnum.SEVEN: {
-		"none": 300,
+		"none": 0,
 		"res://destructibles/resources/ores/stone_destructible.tres": 60,
 		"res://destructibles/resources/ores/coal_destructible.tres": 15,
 		"res://destructibles/resources/ores/titanium_destructible.tres": 15,
 		"res://destructibles/resources/ores/adamantite_destructible.tres": 15,
-		"res://destructibles/resources/gems/diamond_destructible.tres": 5
+		"res://destructibles/resources/gems/diamond_destructible.tres": 20
 	},
 	TypeEnum.EIGHT: {
 		"none": 150,
 		"res://destructibles/resources/ores/stone_destructible.tres": 30,
 		"res://destructibles/resources/ores/iron_destructible.tres": 15,
 		"res://destructibles/resources/ores/meteorite_destructible.tres": 15,
-		"res://destructibles/resources/gems/peridot_destructible.tres": 5,
-		"res://destructibles/resources/gems/diamond_destructible.tres": 5
+		"res://destructibles/resources/gems/peridot_destructible.tres": 20,
+		"res://destructibles/resources/gems/diamond_destructible.tres": 20
 	},
 }
 

@@ -125,7 +125,8 @@ func take_hit(other_hitbox: Hitbox) -> void:
 		if(stats.weakness != GameManager.Element.NORMAL and stats.weakness == other_hitbox.get_parent().stats.type):
 			damage_to_deal += other_hitbox.get_parent().stats.elemental_buff
 		
-		stats.health -= damage_to_deal
+		stats.health -= clampf(damage_to_deal - stats.defense, 1.0, damage_to_deal - stats.defense)
+		print(clampf(damage_to_deal - stats.defense, 1.0, damage_to_deal - stats.defense))
 		blink_red_flash(3, 0.1)
 		
 		if GameManager.music_mode == GameManager.MusicMode.MAJOR:
@@ -198,6 +199,8 @@ func equip(item: Equipment):
 				sprite.self_modulate = item.color
 		#Item.ItemType.RING:
 			#pass	
+	stats.defense += item.defense_effect
+	print(stats.defense)
 func unequip(item: Equipment):
 	match item.item_type:
 		#Item.ItemType.HAT:
@@ -214,3 +217,5 @@ func unequip(item: Equipment):
 			#boots_sprite.visible = false
 		#Item.ItemType.RING:
 			#pass	
+	stats.defense -= item.defense_effect
+	print(stats.defense)

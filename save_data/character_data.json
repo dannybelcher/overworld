@@ -253,7 +253,7 @@
 			"loves": [],
 			"neutral": []
 		},
-		"gifted_today": true,
+		"gifted_today": false,
 		"gifts_this_week": 0,
 		"has_bouquet": false,
 		"has_met": true,

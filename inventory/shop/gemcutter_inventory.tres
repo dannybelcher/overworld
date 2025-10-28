@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="CharacterInventory" load_steps=34 format=3 uid="uid://ceqtony7n7w5c"]
+[gd_resource type="Resource" script_class="CharacterInventory" load_steps=40 format=3 uid="uid://ceqtony7n7w5c"]
 
 [ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_xt4h7"]
 [ext_resource type="Script" uid="uid://d0d26ubldyk4y" path="res://inventory/shop/character_inventory.gd" id="2_bhrba"]
@@ -33,10 +33,34 @@
 [ext_resource type="Resource" uid="uid://biqfcx77p04e5" path="res://inventory/items/equipment/boots/gold_boots.tres" id="30_03j0l"]
 [ext_resource type="Resource" uid="uid://b85l6037s71gg" path="res://inventory/items/equipment/boots/iron_boots.tres" id="31_q1vgr"]
 [ext_resource type="Resource" uid="uid://c4s5o67x8cfc4" path="res://inventory/items/equipment/boots/platinum_boots.tres" id="32_j2frr"]
+[ext_resource type="Resource" uid="uid://cr8sxl1sjfgru" path="res://inventory/items/equipment/armor/cosmic_armor.tres" id="33_y4sbx"]
+[ext_resource type="Resource" uid="uid://deifig6x43hvy" path="res://inventory/items/equipment/armor/mer_armor.tres" id="34_k3ce8"]
+[ext_resource type="Resource" uid="uid://cvawqvlik3xhr" path="res://inventory/items/equipment/boots/mer_boots.tres" id="35_x3tc8"]
+[ext_resource type="Resource" uid="uid://cdk2wg12ocy76" path="res://inventory/items/equipment/boots/cosmic_boots.tres" id="36_03j0l"]
+[ext_resource type="Resource" uid="uid://crxot275g7ask" path="res://inventory/items/equipment/gloves/cosmic_gloves.tres" id="37_q1vgr"]
+[ext_resource type="Resource" uid="uid://dkx7jrjt1pdnr" path="res://inventory/items/equipment/gloves/mer_gloves.tres" id="38_j2frr"]
 
 [resource]
 script = ExtResource("2_bhrba")
 inventory = Dictionary[ExtResource("1_xt4h7"), int]({
+ExtResource("13_nffs1"): 1,
+ExtResource("12_mw5td"): 2,
+ExtResource("11_m818m"): 1,
+ExtResource("10_3hosn"): 10,
+ExtResource("9_3hosn"): 1,
+ExtResource("8_2n70a"): 10,
+ExtResource("7_mw5td"): 5,
+ExtResource("6_m818m"): 1,
+ExtResource("5_3hosn"): 5,
+ExtResource("4_2n70a"): 10,
+ExtResource("3_jlnb3"): 10,
+ExtResource("2_sful6"): 5,
+ExtResource("33_y4sbx"): 1,
+ExtResource("34_k3ce8"): 1,
+ExtResource("35_x3tc8"): 1,
+ExtResource("36_03j0l"): 1,
+ExtResource("37_q1vgr"): 1,
+ExtResource("38_j2frr"): 1,
 ExtResource("32_j2frr"): 1,
 ExtResource("31_q1vgr"): 1,
 ExtResource("30_03j0l"): 1,
@@ -55,18 +79,6 @@ ExtResource("18_suoba"): 1,
 ExtResource("17_7ak4u"): 1,
 ExtResource("16_wgpmr"): 1,
 ExtResource("15_v7f75"): 1,
-ExtResource("14_lno3p"): 1,
-ExtResource("13_nffs1"): 1,
-ExtResource("12_mw5td"): 2,
-ExtResource("11_m818m"): 1,
-ExtResource("10_3hosn"): 10,
-ExtResource("9_3hosn"): 1,
-ExtResource("8_2n70a"): 10,
-ExtResource("7_mw5td"): 5,
-ExtResource("6_m818m"): 1,
-ExtResource("5_3hosn"): 5,
-ExtResource("4_2n70a"): 10,
-ExtResource("3_jlnb3"): 10,
-ExtResource("2_sful6"): 5
+ExtResource("14_lno3p"): 1
 })
 metadata/_custom_type_script = "uid://d0d26ubldyk4y"
