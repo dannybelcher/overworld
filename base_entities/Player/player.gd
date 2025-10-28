@@ -92,7 +92,6 @@ func handle_idle_move_state(delta: float) -> void:
 		last_input_vector = input_vector
 		axe_sprite.flip_h = velocity.x < 0
 		pickaxe_sprite.flip_h = velocity.x < 0
-		attack_sprite.flip_h = velocity.x < 0
 		var direction_vector: Vector2 = Vector2(input_vector.x, -input_vector.y)
 		update_blend_position(direction_vector)
 		

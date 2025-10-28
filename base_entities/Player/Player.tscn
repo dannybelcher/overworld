@@ -342,7 +342,7 @@ states/PickaxeState/node = SubResource("AnimationNodeBlendSpace2D_5ydoo")
 states/PickaxeState/position = Vector2(576.198, 152.957)
 states/Start/position = Vector2(204, 138.932)
 transitions = ["Start", "MoveState", SubResource("AnimationNodeStateMachineTransition_cs2k0"), "MoveState", "AxeState", SubResource("AnimationNodeStateMachineTransition_m6j64"), "AxeState", "MoveState", SubResource("AnimationNodeStateMachineTransition_ep33s"), "MoveState", "JumpState", SubResource("AnimationNodeStateMachineTransition_2kip3"), "JumpState", "MoveState", SubResource("AnimationNodeStateMachineTransition_0jhgp"), "MoveState", "DeathState", SubResource("AnimationNodeStateMachineTransition_dagc5"), "HitState", "MoveState", SubResource("AnimationNodeStateMachineTransition_wnsg8"), "HitState", "DeathState", SubResource("AnimationNodeStateMachineTransition_l4pw4"), "JumpState", "DeathState", SubResource("AnimationNodeStateMachineTransition_ubev3"), "AxeState", "DeathState", SubResource("AnimationNodeStateMachineTransition_1d166"), "MoveState", "PickaxeState", SubResource("AnimationNodeStateMachineTransition_wo0do"), "PickaxeState", "MoveState", SubResource("AnimationNodeStateMachineTransition_yg7ny"), "MoveState", "AttackState", SubResource("AnimationNodeStateMachineTransition_ma3ry"), "AttackState", "MoveState", SubResource("AnimationNodeStateMachineTransition_er5j2")]
-graph_offset = Vector2(67.778, 112.257)
+graph_offset = Vector2(344.978, 78.657)
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_mfwwi"]
 nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_p1oc2")
@@ -640,6 +640,18 @@ tracks/23/keys = {
 "update": 0,
 "values": [Vector2(-2, -2)]
 }
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("AttackSprite:scale")
+tracks/24/interp = 1
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dagc5"]
 size = Vector2(13, 7)
@@ -796,6 +808,18 @@ tracks/5/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [false, true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("AttackSprite:scale")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-1, 1)]
 }
 
 [sub_resource type="Animation" id="Animation_it8hs"]
@@ -2345,7 +2369,7 @@ collision_mask = 1153
 motion_mode = 1
 script = ExtResource("1_m6j64")
 stats = SubResource("Resource_wo0do")
-skin_tone = Color(0.937505, 0.748814, 0.777576, 1)
+skin_tone = Color(0.968059, 0.869414, 0.883171, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(-1, 0)
@@ -2356,7 +2380,7 @@ position = Vector2(-1, -2)
 texture = ExtResource("2_m6j64")
 hframes = 36
 vframes = 3
-frame = 3
+frame = 2
 
 [node name="AxeSprite" type="Sprite2D" parent="."]
 visible = false
@@ -2451,6 +2475,7 @@ script = ExtResource("3_ep33s")
 metadata/_custom_type_script = "uid://k3u7ksqaxnfd"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(-8, 0)
 
 [node name="Hurtbox" type="Area2D" parent="."]
 position = Vector2(-2, -1)

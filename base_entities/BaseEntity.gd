@@ -42,7 +42,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			debug_subtract_resonance = key_event.pressed
 
 func _physics_process(delta: float) -> void:
-	# Handle debug input
 	if debug_add_resonance:
 		stats.add_resonance(5)
 	if debug_subtract_resonance:
@@ -51,9 +50,7 @@ func _physics_process(delta: float) -> void:
 	handle_health_check()
 	handle_state_machine(delta)
 
-# --- Setup Methods ---
 func setup_material() -> void:
-	print("SKIN:" + get_parent().name)
 	sprite_2d.self_modulate = skin_tone
 	for sprite in glove_sprites:
 		sprite.self_modulate = skin_tone
@@ -70,13 +67,11 @@ func setup_connections() -> void:
 		hurtbox.hurt.connect(take_hit.call_deferred)
 	stats.no_health.connect(on_no_health)
 
-# --- Color Management ---
 func set_outline_color(color: Color) -> void:
 	OUTLINE_COLOR = color
 	if sprite_2d and sprite_2d.material:
 		sprite_2d.material.set_shader_parameter("color", OUTLINE_COLOR)
 
-# --- Virtual Methods (Override in child classes) ---
 func entity_ready() -> void:
 	pass
 
@@ -145,7 +140,6 @@ func take_hit(other_hitbox: Hitbox) -> void:
 			velocity = other_hitbox.knockback_direction * other_hitbox.get_parent().stats.knockback / 2
 			on_no_health()
 
-
 func get_all_sprites(node: Node = null) -> Array[Sprite2D]:
 	if node == null:
 		node = self
@@ -165,7 +159,6 @@ func blink_red_flash(times: int = 3, duration: float = 0.1) -> void:
 		for sprite in sprites:
 			sprite.modulate = sprite.self_modulate
 		await get_tree().create_timer(duration).timeout
-
 
 func on_no_health() -> void:
 	playback.travel("DeathState")
