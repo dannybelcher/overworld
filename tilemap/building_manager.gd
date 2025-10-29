@@ -2,11 +2,17 @@ extends Node
 
 var used_tiles: Array = []
 var placed_objects: Array = []
-const SAVE_PATH := "res://save_data/building_layer_data.json"
+var SAVE_PATH = ""
+var initialized := false
 
-func _ready():
+func initialize() -> void:
+	if initialized:
+		return
+	initialized = true
+	SAVE_PATH = "res://save_data" + str(GameManager.save_number) + "/building_layer_data.json"
 	GameManager.save_game.connect(save_tiles)
 	call_deferred("load_tiles")
+
 
 func register_tiles(item: Item, tile_pos: Vector2):
 	for j in range(item.placement_size.y):

@@ -3,7 +3,7 @@ extends Control
 @onready var slot_node : PackedScene = preload("res://inventory/slot.tscn")
 var storage: Dictionary = {}
 var current_container: ContainerObject = null
-const SAVE_PATH = "res://save_data/container_data.json"
+var SAVE_PATH = ""
 enum MODE {
 	ON,
 	OFF
@@ -11,7 +11,14 @@ enum MODE {
 var mode = MODE.OFF
 var active_container: ContainerResource = null
 
-func _ready():
+var initialized := false
+
+func initialize() -> void:
+	if initialized:
+		return
+		
+	initialized = true
+	SAVE_PATH = "res://save_data" + str(GameManager.save_number) + "/container_data.json"
 	GameManager.save_game.connect(save_storage)
 	inventory.columns = 12
 	load_storage()

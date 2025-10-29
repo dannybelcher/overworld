@@ -114,16 +114,33 @@ var last_bounds_area: Node2D = null
 const PADDING_X := 16
 const PADDING_Y := 16
 
-func _ready() -> void:
+var initialized := false
+
+func initialize() -> void:
+	if initialized:
+		return
+	initialized = true
+
 	var players = get_tree().get_nodes_in_group("player")
 	if players.size() > 0:
 		player = players[0]
+
 	var cameras = get_tree().get_nodes_in_group("camera")
 	if cameras.size() > 0:
 		camera = cameras[0]
 		if camera:
 			camera.enabled = true
 
+	for area in get_tree().get_nodes_in_group("tilemap_area"):
+		area.visible = false
+
+	if player:
+		var start_area = get_area_under_player()
+		if start_area:
+			set_active_area(start_area)
+		else:
+			print("Warning: Player not over any area at start!")
+			
 func _process(delta: float) -> void:
 	if not player or not camera:
 		return
@@ -133,7 +150,6 @@ func _process(delta: float) -> void:
 	var new_area = get_area_under_player()
 	if new_area and new_area != current_area:
 		set_active_area(new_area)
-	# Recalculate bounds if area changed or if this is the first frame in current area
 	elif new_area and new_area != last_bounds_area:
 		update_camera_bounds(new_area)
 

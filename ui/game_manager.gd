@@ -21,7 +21,6 @@ var float_time: float = 0
 enum Weather { SUN, RAIN, SNOW, WIND, STORM, BLIZZARD }
 var weather: int = Weather.SUN
 
-var save_path = "res://save_data/game_data.json"
 
 var season_precip_chance := {
 	Season.SPRING: 0.15,
@@ -60,7 +59,22 @@ var minor_color = Color.MEDIUM_PURPLE
 var surge_color = Color.WHITE_SMOKE
 
 var is_paused: bool = false
+var save_number = 0
+var save_path = ""
 
+var initialized := false
+	
+func initialize() -> void:
+	if initialized:
+		return
+	initialized = true
+	save_path = "res://save_data" + str(save_number) + "/game_data.json"
+	if not load_from_json():
+		set_season(Season.SPRING)
+		set_music_mode(MusicMode.MAJOR)
+		set_weather(Weather.SUN)
+		emit_signal("day_changed", day, day_of_week, week_number)
+		
 func save_to_json():
 	var save_data = {
 		"season": season,
@@ -204,26 +218,19 @@ func parse_time_string(time_str: String) -> int:
 		hours = 0
 
 	return hours * 60 + minutes
-	
-func _ready() -> void:
-	if not load_from_json():
-		set_season(Season.SPRING)
-		set_music_mode(MusicMode.MAJOR)
-		set_weather(Weather.SUN)
-		emit_signal("day_changed", day, day_of_week, week_number)
 
 func _unhandled_input(event: InputEvent):
-	if event.is_action_pressed("change_season"):
-		Inventory.add_gold(100)
-		set_season((season + 1) % Season.size())
-	if event.is_action_pressed("switch_mode"):
-		try_switch_music_mode()
-	if event.is_action_pressed("save_game"):
-		save_to_json()
-	if event.is_action_pressed("toggle_crafting"):
-		emit_signal("toggle_crafting")
-	if event.is_action_pressed("toggle_inventory"):
-		print(ShopSystem.mode != ShopSystem.MODE.ON and ContainerManager.mode != ContainerManager.MODE.ON)
-		if ShopSystem.mode != ShopSystem.MODE.ON and ContainerManager.mode != ContainerManager.MODE.ON:
-			Inventory.toggle()
+	if Inventory.initialized and AreaManager.initialized:
+		if event.is_action_pressed("change_season"):
+			Inventory.add_gold(100)
+			set_season((season + 1) % Season.size())
+		if event.is_action_pressed("switch_mode"):
+			try_switch_music_mode()
+		if event.is_action_pressed("save_game"):
+			save_to_json()
+		if event.is_action_pressed("toggle_crafting"):
+			emit_signal("toggle_crafting")
+		if event.is_action_pressed("toggle_inventory"):
+			if ShopSystem.mode != ShopSystem.MODE.ON and ContainerManager.mode != ContainerManager.MODE.ON:
+				Inventory.toggle()
 		

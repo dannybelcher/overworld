@@ -25,11 +25,12 @@ func _draw():
 	draw_rect(Rect2( get_child(index).position, get_child(index).size), Color.WHITE, false, 1)
  
 func _input(event):
-	if event is InputEvent and event.is_pressed():
-		if event.is_action_pressed("hotbar_left"):
-			index -= 1
-		if event.is_action_pressed("hotbar_right"):
-			index += 1
+	if Inventory.initialized:
+		if event is InputEvent and event.is_pressed():
+			if event.is_action_pressed("hotbar_left"):
+				index -= 1
+			if event.is_action_pressed("hotbar_right"):
+				index += 1
  
 func update():
 	currently_equipped = get_child(index).item

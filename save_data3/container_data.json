@@ -1,0 +1,94 @@
+{
+	"@StaticBody2D@46": {
+		"inventory": {
+
+		},
+		"position": "(1288.0, -456.0)"
+	},
+	"@StaticBody2D@6": {
+		"inventory": {
+			"0": {
+				"amount": 35.0,
+				"item": "res://inventory/items/mining/ores/coal.tres"
+			},
+			"1": {
+				"amount": 64.0,
+				"item": "res://inventory/items/mining/ores/coal.tres"
+			},
+			"12": {
+				"amount": 1.0,
+				"item": "res://inventory/items/mining/ores/tin.tres"
+			},
+			"13": {
+				"amount": 3.0,
+				"item": "res://inventory/items/mining/ores/tin_uncut.tres"
+			},
+			"2": {
+				"amount": 36.0,
+				"item": "res://inventory/items/mining/ores/gold_uncut.tres"
+			},
+			"24": {
+				"amount": 4.0,
+				"item": "res://inventory/items/mining/ores/copper.tres"
+			},
+			"3": {
+				"amount": 64.0,
+				"item": "res://inventory/items/mining/ores/gold_uncut.tres"
+			},
+			"36": {
+				"amount": 2.0,
+				"item": "res://inventory/items/mining/ores/iron.tres"
+			},
+			"4": {
+				"amount": 7.0,
+				"item": "res://inventory/items/mining/ores/stone.tres"
+			},
+			"5": {
+				"amount": 2.0,
+				"item": "res://inventory/items/mining/gems/aquamarine.tres"
+			},
+			"6": {
+				"amount": 1.0,
+				"item": "res://inventory/items/mining/ores/iron_uncut.tres"
+			}
+		},
+		"position": "(1272.0, -408.0)"
+	},
+	"@StaticBody2D@63": {
+		"inventory": {
+
+		},
+		"position": "(1400.0, -456.0)"
+	},
+	"@StaticBody2D@95": {
+		"inventory": {
+			"0": {
+				"amount": 1.0,
+				"item": "res://inventory/items/farming/crops/radish.tres"
+			},
+			"1": {
+				"amount": 2.0,
+				"item": "res://inventory/items/farming/crops/carrot.tres"
+			}
+		},
+		"position": "(1272.0, -392.0)"
+	},
+	"Container2": {
+		"inventory": {
+
+		},
+		"position": "(176.0, 40.0)"
+	},
+	"Container3": {
+		"inventory": {
+
+		},
+		"position": "(200.0, 40.0)"
+	},
+	"Container4": {
+		"inventory": {
+
+		},
+		"position": "(224.0, 40.0)"
+	}
+}

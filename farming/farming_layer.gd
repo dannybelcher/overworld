@@ -14,7 +14,7 @@ func get_allowed_item_type(item: Item) -> bool:
 			return false
 
 func get_save_file_path() -> String:
-	return "res://save_data/farming_data.json"
+	return "res://save_data" + str(GameManager.save_number) + "/farming_data.json"
 
 func _ready() -> void:
 	super._ready()

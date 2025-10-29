@@ -8,6 +8,7 @@ var inventory : Dictionary = {
 @export var hotbar : HBoxContainer
 @export var grid : GridContainer
 @export var equipment : GridContainer
+@onready var ui: CanvasLayer = $UI
 
 @onready var gold: Label = $UI/Gold
 @onready var cursor_icon: Control = $UI/CursorItemDisplay
@@ -16,11 +17,21 @@ var cursor_item: Item = null
 var cursor_amount: int = 0
 var cursor_source: Node = null
 
-const SAVE_FILE_PATH = "res://save_data/inventory_data.json"
+var SAVE_FILE_PATH = ""
 
 signal inventory_changed
 
+var initialized := false
+
 func _ready() -> void:
+	ui.visible = false
+	
+func initialize() -> void:
+	if initialized:
+		return
+	initialized = true
+	SAVE_FILE_PATH = "res://save_data" + str(GameManager.save_number) + "/inventory_data.json"
+	ui.visible = true
 	grid.visible = false
 	equipment.visible = false
 	
@@ -39,10 +50,11 @@ func has_item(item: Item, amount: int = 1) -> bool:
 	return get_item_count(item) >= amount
 
 func toggle():
-	Inventory.grid.visible = !Inventory.grid.visible
-	Inventory.equipment.visible = !Inventory.equipment.visible
+	if initialized:
+		Inventory.grid.visible = !Inventory.grid.visible
+		Inventory.equipment.visible = !Inventory.equipment.visible
 
-	GameManager.set_is_paused(Inventory.grid.visible)
+		GameManager.set_is_paused(Inventory.grid.visible)
 
 func get_item_count(item: Item) -> int:
 	var count := 0

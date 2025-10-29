@@ -43,7 +43,6 @@
 [resource]
 script = ExtResource("2_bhrba")
 inventory = Dictionary[ExtResource("1_xt4h7"), int]({
-ExtResource("12_mw5td"): 2,
 ExtResource("11_m818m"): 1,
 ExtResource("10_3hosn"): 10,
 ExtResource("9_3hosn"): 1,
@@ -79,6 +78,7 @@ ExtResource("17_7ak4u"): 1,
 ExtResource("16_wgpmr"): 1,
 ExtResource("15_v7f75"): 1,
 ExtResource("14_lno3p"): 1,
-ExtResource("13_nffs1"): 1
+ExtResource("13_nffs1"): 1,
+ExtResource("12_mw5td"): 2
 })
 metadata/_custom_type_script = "uid://d0d26ubldyk4y"

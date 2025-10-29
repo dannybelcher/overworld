@@ -1,5 +1,6 @@
-[gd_scene load_steps=40 format=4 uid="uid://ca45iv0sckhqs"]
+[gd_scene load_steps=41 format=4 uid="uid://ca45iv0sckhqs"]
 
+[ext_resource type="Script" uid="uid://r1ec0sa5g4oi" path="res://main.gd" id="1_0rl1p"]
 [ext_resource type="PackedScene" uid="uid://d2hh5cfhxje7q" path="res://base_entities/Player/Player.tscn" id="1_glv2v"]
 [ext_resource type="PackedScene" uid="uid://b3atv84x0m2ym" path="res://tilemap/navigation_layer.tscn" id="2_hri7i"]
 [ext_resource type="PackedScene" uid="uid://ca67krhg3x366" path="res://tilemap/exterior/dirt_layer.tscn" id="2_trn2v"]
@@ -263,13 +264,13 @@ current_status_effects = Array[int]([])
 metadata/_custom_type_script = "uid://bikrwtrm3yqxf"
 
 [node name="Main" type="Node2D"]
+script = ExtResource("1_0rl1p")
 metadata/_edit_vertical_guides_ = [440.0, 3968.0]
 
 [node name="WeatherUI" parent="." instance=ExtResource("30_5mvff")]
 visible = false
 
 [node name="DayNightManager" parent="." instance=ExtResource("18_kjvhd")]
-visible = false
 mouse_filter = 2
 
 [node name="UI" parent="." instance=ExtResource("3_hhcpw")]

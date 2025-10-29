@@ -1,9 +1,16 @@
 extends Node
 
 var npcs: Dictionary = {}
-var path = "res://save_data/character_data.json"
+var path = ""
 
-func _ready() -> void:
+var initialized := false
+
+func initialize() -> void:
+	if initialized:
+		return
+	initialized = true
+	path = "res://save_data" + str(GameManager.save_number) + "/character_data.json"
+
 	load_npc_data(path)
 	GameManager.save_game.connect(save_npc_data)
 
