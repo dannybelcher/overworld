@@ -148,7 +148,8 @@ tile_map_data = PackedByteArray("AAAKAAUAAAAEAAEAAAAKAAQAAAAAAAEAAAAKAAMAAAAAAAA
 [node name="DungeonDecorationLayer" parent="dungeon_room9" instance=ExtResource("5_ufymn")]
 
 [node name="EnvironmentalArea" parent="dungeon_room9" instance=ExtResource("15_2cs5c")]
-position = Vector2(-560, -1120)
+position = Vector2(-912, -2216)
+type = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="dungeon_room9/EnvironmentalArea"]
 position = Vector2(468, 1244)
@@ -176,7 +177,8 @@ tile_map_data = PackedByteArray("AAD8/wcAAAAEAAEAAAD8/wYAAAAAAAEAAAD8/wUAAAAAAAE
 [node name="DungeonDecorationLayer" parent="dungeon_room8" instance=ExtResource("5_ufymn")]
 
 [node name="EnvironmentalArea" parent="dungeon_room8" instance=ExtResource("15_2cs5c")]
-position = Vector2(-560, -1120)
+position = Vector2(-912, -2216)
+type = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="dungeon_room8/EnvironmentalArea"]
 position = Vector2(472, 1264)
@@ -204,7 +206,8 @@ tile_map_data = PackedByteArray("AAD8/xQAAAAEAAEAAAD8/xMAAAAAAAEAAAD8/xIAAAAAAAA
 [node name="DungeonDecorationLayer" parent="dungeon_room7" instance=ExtResource("5_ufymn")]
 
 [node name="EnvironmentalArea" parent="dungeon_room7" instance=ExtResource("15_2cs5c")]
-position = Vector2(-560, -1120)
+position = Vector2(-912, -2216)
+type = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="dungeon_room7/EnvironmentalArea"]
 position = Vector2(472, 1264)
@@ -232,7 +235,8 @@ tile_map_data = PackedByteArray("AAAHABAAAAAEAAEAAAAHAA8AAAAAAAEAAAAHAA4AAAAAAAE
 [node name="DungeonDecorationLayer" parent="dungeon_room6" instance=ExtResource("5_ufymn")]
 
 [node name="EnvironmentalArea" parent="dungeon_room6" instance=ExtResource("15_2cs5c")]
-position = Vector2(-560, -1120)
+position = Vector2(-912, -2216)
+type = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="dungeon_room6/EnvironmentalArea"]
 position = Vector2(464, 1328)

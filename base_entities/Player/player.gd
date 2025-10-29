@@ -40,11 +40,26 @@ func entity_ready() -> void:
 			stats.set_elemental_buff((1 + instrument.element_modifier.tier))
 	if hitbox:
 		hitbox.hit_something.connect(on_hit_something)
-		
-func _unhandled_input(event: InputEvent) -> void:
 	
+func setup_stats():
+	super.setup_stats()
+
+	match GameManager.player_race:
+		Stats.Race.HUMAN:
+			stats.attack = 1
+			stats.defense = 1
+			stats.speed = 31
+		Stats.Race.ELF:
+			stats.speed = 33
+		Stats.Race.FROSTKIN:
+			stats.defense = 3
+		Stats.Race.MER:
+			stats.attack = 3
+	
+func _unhandled_input(event: InputEvent) -> void:
 	if GameManager.is_paused:
 		return
+		
 	super._unhandled_input(event)
 	
 	if event.is_action_pressed("toggle_light"):
@@ -100,9 +115,9 @@ func handle_idle_move_state(delta: float) -> void:
 		return
 	
 	if is_run_pressed:
-		velocity = input_vector * SPEED * RUN_MULTIPLIER
+		velocity = input_vector * stats.speed * RUN_MULTIPLIER
 	else:
-		velocity = input_vector * SPEED
+		velocity = input_vector * stats.speed
 	
 	move_and_slide()
 	for i in get_slide_collision_count():
@@ -116,18 +131,15 @@ func handle_idle_move_state(delta: float) -> void:
 func handle_jump_state(delta: float) -> void:
 	move_and_slide()
 
-# --- Player-specific Death Behavior ---
 func handle_death() -> void:
 	remove_from_group("player")
 
-# --- Combat Response ---
 func on_hit_something() -> void:
 	if GameManager.music_mode == GameManager.MusicMode.MAJOR:
 		stats.add_resonance(stats.resonance_build * 2)
 	else:
 		stats.add_resonance(stats.resonance_build)
 
-# --- Music Mode Response ---
 func on_music_mode_changed(music_mode: int) -> void:
 	match music_mode:
 		GameManager.MusicMode.MAJOR:
@@ -135,7 +147,6 @@ func on_music_mode_changed(music_mode: int) -> void:
 		GameManager.MusicMode.MINOR:
 			set_outline_color(GameManager.minor_color)
 
-# --- Animation Helpers ---
 func update_blend_position(direction_vector: Vector2) -> void:
 	# MOVE
 	animation_tree.set("parameters/StateMachine/MoveState/Idle/blend_position", direction_vector)

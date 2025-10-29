@@ -31,10 +31,10 @@
 			"neutral": []
 		},
 		"gifted_today": false,
-		"gifts_this_week": 0,
+		"gifts_this_week": 0.0,
 		"has_bouquet": false,
 		"has_met": false,
-		"hearts": 0,
+		"hearts": 0.0,
 		"is_marriageable": true,
 		"is_married": false,
 		"mood": {
@@ -254,10 +254,10 @@
 			"neutral": []
 		},
 		"gifted_today": false,
-		"gifts_this_week": 0,
+		"gifts_this_week": 0.0,
 		"has_bouquet": false,
-		"has_met": true,
-		"hearts": 0,
+		"has_met": false,
+		"hearts": 0.0,
 		"is_marriageable": true,
 		"is_married": false,
 		"mood": {
@@ -265,7 +265,7 @@
 			"length": 0.0
 		},
 		"name": "Nathan",
-		"relationship_level": 100.0,
+		"relationship_level": 0.0,
 		"relationships": {
 			"family": [],
 			"friends": [],
@@ -295,7 +295,7 @@
 			"fall": [
 				{
 					"area": "shop_1",
-					"direction": 2.0,
+					"direction": 3.0,
 					"marker": "marker_1",
 					"time": "9:30 AM"
 				},
@@ -307,7 +307,7 @@
 				},
 				{
 					"area": "shop_1",
-					"direction": 2.0,
+					"direction": 3.0,
 					"marker": "marker_1",
 					"time": "6:10 PM"
 				}
@@ -315,7 +315,7 @@
 			"rain": [
 				{
 					"area": "shop_1",
-					"direction": 2.0,
+					"direction": 3.0,
 					"marker": "marker_1",
 					"time": "9:30 AM"
 				},
@@ -327,7 +327,7 @@
 				},
 				{
 					"area": "shop_1",
-					"direction": 2.0,
+					"direction": 3.0,
 					"marker": "marker_1",
 					"time": "6:10 PM"
 				}
@@ -335,15 +335,27 @@
 			"spring": [
 				{
 					"area": "shop_1",
-					"direction": 2.0,
+					"direction": 3.0,
 					"marker": "marker_1",
 					"time": "9:30 AM"
+				},
+				{
+					"area": "overworld",
+					"direction": 0.0,
+					"marker": "marker_3",
+					"time": "1:10 PM"
+				},
+				{
+					"area": "shop_1",
+					"direction": 3.0,
+					"marker": "marker_1",
+					"time": "6:10 PM"
 				}
 			],
 			"spring_13": [
 				{
 					"area": "shop_1",
-					"direction": 2.0,
+					"direction": 3.0,
 					"marker": "marker_1",
 					"time": "9:30 AM"
 				},
@@ -439,10 +451,10 @@
 			"neutral": []
 		},
 		"gifted_today": false,
-		"gifts_this_week": 0,
+		"gifts_this_week": 0.0,
 		"has_bouquet": false,
 		"has_met": false,
-		"hearts": 0,
+		"hearts": 0.0,
 		"is_marriageable": true,
 		"is_married": false,
 		"mood": {

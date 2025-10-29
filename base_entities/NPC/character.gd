@@ -33,7 +33,7 @@ func _setup_navigation() -> void:
 	if navigation_agent_2d.velocity_computed.is_connected(_on_navigation_agent_2d_velocity_computed):
 		return
 	navigation_agent_2d.velocity_computed.connect(_on_navigation_agent_2d_velocity_computed)
-	navigation_agent_2d.max_speed = SPEED
+	navigation_agent_2d.max_speed = stats.speed
 
 func update_current_area() -> void:
 	current_area = AreaManager.get_area_under_position(global_position)
@@ -81,7 +81,7 @@ func _physics_process(delta: float) -> void:
 	var current_agent_position = global_position
 	var next_path_position = navigation_agent_2d.get_next_path_position()
 	direction = current_agent_position.direction_to(next_path_position)
-	var new_velocity = direction * SPEED
+	var new_velocity = direction * stats.speed
 
 	update_blend_position(Vector2(direction.x, direction.y))
 
@@ -94,7 +94,6 @@ func _physics_process(delta: float) -> void:
 		velocity = new_velocity
 		move_and_slide()
 
-# ⚡ New: helper so Door can teleport NPC with player
 func warp_to_position(pos: Vector2) -> void:
 	global_position = pos
 	navigation_agent_2d.target_position = pos
@@ -105,7 +104,7 @@ func handle_chase_state(delta: float) -> void:
 	var player = get_player()
 	if player:
 		var direction_vector: Vector2 = global_position.direction_to(player.global_position)
-		velocity = direction_vector * SPEED * RUN_MULTIPLIER
+		velocity = direction_vector * stats.speed * RUN_MULTIPLIER
 		update_blend_position(Vector2(direction_vector.x, -direction_vector.y))
 	else:
 		velocity = Vector2.ZERO

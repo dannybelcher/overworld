@@ -2,7 +2,6 @@ class_name BaseEntity
 extends CharacterBody2D
 
 @export var stats: Stats
-@export var SPEED: float = 40.0
 @export var RUN_MULTIPLIER: float = 1.5
 @export var FRICTION: float = 500.0
 @export var OUTLINE_COLOR: Color
@@ -70,7 +69,7 @@ func setup_material() -> void:
 
 func setup_stats() -> void:
 	stats = stats.duplicate()
-
+	
 func setup_connections() -> void:
 	if hurtbox:
 		hurtbox.hurt.connect(take_hit.call_deferred)
@@ -130,12 +129,13 @@ func handle_health_check() -> void:
 
 func take_hit(other_hitbox: Hitbox) -> void:
 	if stats.health > 0:
-		var damage_to_deal: float = other_hitbox.get_parent().stats.damage
+		#damage is attack stat + weapon damage
+		var damage_to_deal: float = other_hitbox.get_parent().stats.damage + other_hitbox.get_parent().stats.attack
+		
 		if(stats.weakness != GameManager.Element.NORMAL and stats.weakness == other_hitbox.get_parent().stats.type):
 			damage_to_deal += other_hitbox.get_parent().stats.elemental_buff
 		
 		stats.health -= clampf(damage_to_deal - stats.defense, 1.0, damage_to_deal - stats.defense)
-		print(clampf(damage_to_deal - stats.defense, 1.0, damage_to_deal - stats.defense))
 		blink_red_flash(3, 0.1)
 		
 		if GameManager.music_mode == GameManager.MusicMode.MAJOR:

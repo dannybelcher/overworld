@@ -26,9 +26,10 @@ resonance = 0.0
 resonance_build = 1
 mode_switch_cost = 15
 damage = 10
-base_defense = 90
-defense = 900
 knockback = 0
+speed = 30
+defense = 900
+attack = 0
 weakness = 0
 type = 0
 elemental_buff = 1
@@ -2474,7 +2475,6 @@ position = Vector2(-1, -2)
 texture = ExtResource("3_0xmpy")
 hframes = 36
 vframes = 3
-frame = 3
 
 [node name="AxeSprite" type="Sprite2D" parent="."]
 visible = false

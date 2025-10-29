@@ -1,6 +1,143 @@
-[gd_scene load_steps=2 format=3 uid="uid://cjofx7uarid47"]
+[gd_scene load_steps=21 format=3 uid="uid://cjofx7uarid47"]
 
 [ext_resource type="Script" uid="uid://eei05sec8nsg" path="res://start_screen.gd" id="1_ncxyx"]
+[ext_resource type="Texture2D" uid="uid://b7v13s68o0a5d" path="res://icons/bin.png" id="2_pevhg"]
+[ext_resource type="Texture2D" uid="uid://dy7g32g8dhdwh" path="res://base_entities/Player/Sprites/idle.png" id="4_k1na2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k1na2"]
+atlas = ExtResource("4_k1na2")
+region = Rect2(0, 80, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vdywr"]
+atlas = ExtResource("4_k1na2")
+region = Rect2(80, 80, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cdgt5"]
+atlas = ExtResource("4_k1na2")
+region = Rect2(160, 80, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l67vj"]
+atlas = ExtResource("4_k1na2")
+region = Rect2(240, 80, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_afy8x"]
+atlas = ExtResource("4_k1na2")
+region = Rect2(0, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_076lj"]
+atlas = ExtResource("4_k1na2")
+region = Rect2(80, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_udyin"]
+atlas = ExtResource("4_k1na2")
+region = Rect2(160, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7fqbt"]
+atlas = ExtResource("4_k1na2")
+region = Rect2(240, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6cmq0"]
+atlas = ExtResource("4_k1na2")
+region = Rect2(0, 160, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vvj22"]
+atlas = ExtResource("4_k1na2")
+region = Rect2(80, 160, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6r8yh"]
+atlas = ExtResource("4_k1na2")
+region = Rect2(160, 160, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i5u46"]
+atlas = ExtResource("4_k1na2")
+region = Rect2(240, 160, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_owqg3"]
+atlas = ExtResource("4_k1na2")
+region = Rect2(0, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hnejo"]
+atlas = ExtResource("4_k1na2")
+region = Rect2(80, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yp54a"]
+atlas = ExtResource("4_k1na2")
+region = Rect2(160, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8x8we"]
+atlas = ExtResource("4_k1na2")
+region = Rect2(240, 0, 80, 80)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_076lj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k1na2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vdywr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cdgt5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l67vj")
+}],
+"loop": true,
+"name": &"0",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_afy8x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_076lj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_udyin")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7fqbt")
+}],
+"loop": true,
+"name": &"1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6cmq0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vvj22")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6r8yh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i5u46")
+}],
+"loop": true,
+"name": &"2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_owqg3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hnejo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yp54a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8x8we")
+}],
+"loop": true,
+"name": &"3",
+"speed": 5.0
+}]
 
 [node name="StartScreen" type="Control"]
 layout_mode = 3
@@ -52,38 +189,60 @@ offset_right = 640.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="StartGameMenu"]
+[node name="HBoxContainer" type="HBoxContainer" parent="StartGameMenu"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
+offset_left = -43.0
+offset_top = -68.0
+offset_right = 43.0
+offset_bottom = 68.0
 grow_horizontal = 2
 grow_vertical = 2
+alignment = 1
 
-[node name="SaveGame1" type="Button" parent="StartGameMenu/VBoxContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="StartGameMenu/HBoxContainer"]
+layout_mode = 2
+
+[node name="SaveGame1" type="Button" parent="StartGameMenu/HBoxContainer/VBoxContainer"]
 layout_mode = 2
 text = "Save 1
 "
 
-[node name="SaveGame2" type="Button" parent="StartGameMenu/VBoxContainer"]
+[node name="SaveGame2" type="Button" parent="StartGameMenu/HBoxContainer/VBoxContainer"]
 layout_mode = 2
 text = "Save 2
 "
 
-[node name="SaveGame3" type="Button" parent="StartGameMenu/VBoxContainer"]
+[node name="SaveGame3" type="Button" parent="StartGameMenu/HBoxContainer/VBoxContainer"]
 layout_mode = 2
 text = "Save 3
 "
 
-[node name="Back" type="Button" parent="StartGameMenu/VBoxContainer"]
+[node name="Back" type="Button" parent="StartGameMenu/HBoxContainer/VBoxContainer"]
 layout_mode = 2
 text = "Back"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="StartGameMenu/HBoxContainer"]
+layout_mode = 2
+
+[node name="DeleteSave1" type="Button" parent="StartGameMenu/HBoxContainer/VBoxContainer2"]
+custom_minimum_size = Vector2(0, 31)
+layout_mode = 2
+icon = ExtResource("2_pevhg")
+
+[node name="DeleteSave2" type="Button" parent="StartGameMenu/HBoxContainer/VBoxContainer2"]
+custom_minimum_size = Vector2(0, 31)
+layout_mode = 2
+icon = ExtResource("2_pevhg")
+
+[node name="DeleteSave3" type="Button" parent="StartGameMenu/HBoxContainer/VBoxContainer2"]
+custom_minimum_size = Vector2(0, 31)
+layout_mode = 2
+icon = ExtResource("2_pevhg")
 
 [node name="NewGameMenu" type="Panel" parent="."]
 layout_mode = 1
@@ -95,35 +254,136 @@ offset_right = 1280.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="NewGameMenu"]
+[node name="HBoxContainer" type="HBoxContainer" parent="NewGameMenu"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
+offset_left = -72.5
+offset_top = -94.0
+offset_right = 72.5
+offset_bottom = 94.0
 grow_horizontal = 2
 grow_vertical = 2
+alignment = 1
 
-[node name="CustomizeCharacter" type="Button" parent="NewGameMenu/VBoxContainer"]
+[node name="Labels" type="VBoxContainer" parent="NewGameMenu/HBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="NewGameMenu/HBoxContainer/Labels"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Name"
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="NewGameMenu/HBoxContainer/Labels"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Race"
+vertical_alignment = 1
+
+[node name="Label4" type="Label" parent="NewGameMenu/HBoxContainer/Labels"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Pronouns"
+vertical_alignment = 1
+
+[node name="Label3" type="Label" parent="NewGameMenu/HBoxContainer/Labels"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Skin tone"
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="NewGameMenu/HBoxContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="TextEdit" type="TextEdit" parent="NewGameMenu/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(16, 48)
+layout_mode = 2
+placeholder_text = "Name"
+context_menu_enabled = false
+emoji_menu_enabled = false
+shortcut_keys_enabled = false
+selecting_enabled = false
+deselect_on_focus_loss_enabled = false
+drag_and_drop_selection_enabled = false
+virtual_keyboard_enabled = false
+middle_mouse_paste_enabled = false
+empty_selection_clipboard_enabled = false
+
+[node name="OptionButton" type="OptionButton" parent="NewGameMenu/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+item_count = 4
+popup/item_0/text = "Human"
+popup/item_0/id = 0
+popup/item_1/text = "Elf"
+popup/item_1/id = 1
+popup/item_2/text = "Frostkin"
+popup/item_2/id = 2
+popup/item_3/text = "Mer"
+popup/item_3/id = 3
+
+[node name="OptionButton2" type="OptionButton" parent="NewGameMenu/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+item_count = 3
+popup/item_0/text = "He/Him"
+popup/item_0/id = 0
+popup/item_1/text = "She/Her"
+popup/item_1/id = 1
+popup/item_2/text = "They/Them"
+popup/item_2/id = 2
+
+[node name="ColorPickerButton" type="ColorPickerButton" parent="NewGameMenu/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+color = Color(1, 1, 1, 1)
+edit_alpha = false
+
+[node name="CreateCharacter" type="Button" parent="NewGameMenu/HBoxContainer/VBoxContainer"]
 layout_mode = 2
 text = "Create Character"
 
-[node name="Back" type="Button" parent="NewGameMenu/VBoxContainer"]
+[node name="Back" type="Button" parent="NewGameMenu/HBoxContainer/VBoxContainer"]
 layout_mode = 2
 text = "Back"
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(321, 180)
 
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(1400, 136)
+scale = Vector2(5, 5)
+sprite_frames = SubResource("SpriteFrames_076lj")
+animation = &"3"
+autoplay = "0"
+
+[node name="RotateButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1368.0
+offset_top = 184.0
+offset_right = 1424.0
+offset_bottom = 215.0
+text = "rotate"
+
 [connection signal="pressed" from="MainMenu/VBoxContainer/Start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="MainMenu/VBoxContainer/Quit" to="." method="_on_quit_pressed"]
-[connection signal="pressed" from="StartGameMenu/VBoxContainer/SaveGame1" to="." method="_on_save_game_1_pressed"]
-[connection signal="pressed" from="StartGameMenu/VBoxContainer/SaveGame2" to="." method="_on_save_game_2_pressed"]
-[connection signal="pressed" from="StartGameMenu/VBoxContainer/SaveGame3" to="." method="_on_save_game_3_pressed"]
-[connection signal="pressed" from="StartGameMenu/VBoxContainer/Back" to="." method="_on_back_pressed"]
-[connection signal="pressed" from="NewGameMenu/VBoxContainer/Back" to="." method="_on_new_game_back_pressed"]
+[connection signal="pressed" from="StartGameMenu/HBoxContainer/VBoxContainer/SaveGame1" to="." method="_on_save_game_1_pressed"]
+[connection signal="pressed" from="StartGameMenu/HBoxContainer/VBoxContainer/SaveGame2" to="." method="_on_save_game_2_pressed"]
+[connection signal="pressed" from="StartGameMenu/HBoxContainer/VBoxContainer/SaveGame3" to="." method="_on_save_game_3_pressed"]
+[connection signal="pressed" from="StartGameMenu/HBoxContainer/VBoxContainer/Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="StartGameMenu/HBoxContainer/VBoxContainer2/DeleteSave1" to="." method="_on_delete_save_1_pressed"]
+[connection signal="pressed" from="StartGameMenu/HBoxContainer/VBoxContainer2/DeleteSave2" to="." method="_on_delete_save_2_pressed"]
+[connection signal="pressed" from="StartGameMenu/HBoxContainer/VBoxContainer2/DeleteSave3" to="." method="_on_delete_save_3_pressed"]
+[connection signal="text_changed" from="NewGameMenu/HBoxContainer/VBoxContainer/TextEdit" to="." method="_on_text_edit_text_changed"]
+[connection signal="text_set" from="NewGameMenu/HBoxContainer/VBoxContainer/TextEdit" to="." method="_on_text_edit_text_set"]
+[connection signal="item_selected" from="NewGameMenu/HBoxContainer/VBoxContainer/OptionButton" to="." method="_on_option_button_item_selected"]
+[connection signal="item_selected" from="NewGameMenu/HBoxContainer/VBoxContainer/OptionButton2" to="." method="_on_option_button_item_selected"]
+[connection signal="color_changed" from="NewGameMenu/HBoxContainer/VBoxContainer/ColorPickerButton" to="." method="_on_color_picker_button_color_changed"]
+[connection signal="pressed" from="NewGameMenu/HBoxContainer/VBoxContainer/CreateCharacter" to="." method="_on_create_character_pressed"]
+[connection signal="pressed" from="NewGameMenu/HBoxContainer/VBoxContainer/Back" to="." method="_on_new_game_back_pressed"]
+[connection signal="pressed" from="RotateButton" to="." method="_on_rotate_button_pressed"]

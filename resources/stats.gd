@@ -19,9 +19,11 @@ signal damage_changed(new_damage: int)
 @export var mode_switch_cost: = 15
 
 @export var damage: int = 1: set = set_damage
-@export var base_defense: int = 0
-@export var defense: int = 0
 @export var knockback: int = 0
+
+@export var speed: int = 0
+@export var defense: int = 0
+@export var attack: int = 0
 
 @export var weakness: GameManager.Element
 @export var type: GameManager.Element: set = set_type
@@ -32,8 +34,8 @@ signal damage_changed(new_damage: int)
 enum StatusEffect { HOT, COLD, POISON, HOT_RESIST, COLD_RESIST, POISON_RESIST}
 @export var current_status_effects: Array[StatusEffect] = []
 
-enum RACE { HUMAN, MER, ELF, FROSTKIN }
-# --- Setters ---
+enum Race { HUMAN, ELF, FROSTKIN, MER }
+
 func set_health(value: int) -> void:
 	var old_health = health
 	health = clamp(value, 0, max_health)

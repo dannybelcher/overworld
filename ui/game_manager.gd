@@ -60,8 +60,7 @@ var surge_color = Color.WHITE_SMOKE
 
 var player_name: String
 var player_skin_tone: Color
-var player_race: Stats.RACE
-
+var player_race: Stats.Race
 
 var is_paused: bool = false
 var save_number = 0
