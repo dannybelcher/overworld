@@ -58,6 +58,11 @@ var major_color = Color.GOLD
 var minor_color = Color.MEDIUM_PURPLE
 var surge_color = Color.WHITE_SMOKE
 
+var player_name: String
+var player_skin_tone: Color
+var player_race: Stats.RACE
+
+
 var is_paused: bool = false
 var save_number = 0
 var save_path = ""
@@ -81,7 +86,10 @@ func save_to_json():
 		"day": day,
 		"weather": weather,
 		"music_mode": music_mode,
-	}
+		"player_name": player_name,
+		"player_race": player_race,
+		"player_skin_tone": player_skin_tone.to_html()	
+		}
 	
 	var json_string = JSON.stringify(save_data)
 	var file = FileAccess.open(save_path, FileAccess.WRITE)
@@ -110,6 +118,10 @@ func load_from_json():
 		return false
 	
 	var save_data = json.data
+	
+	player_skin_tone = Color(save_data.get("player_skin_tone", player_skin_tone))
+	player_race = save_data.get("player_race", player_race)
+	player_name = save_data.get("player_name", player_name)
 	
 	season = save_data.get("season", season)
 	day = save_data.get("day", day)

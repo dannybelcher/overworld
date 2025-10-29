@@ -31,9 +31,17 @@ var mode : MODE = MODE.OFF:
 			Inventory.grid.show()
 			GameManager.set_is_paused(true)
 
-func _ready():
-	player = get_tree().get_first_node_in_group("player")
+var initialized := false
+
+func _ready() -> void:
 	$UI.hide()
+
+func initialize() -> void:
+	if initialized:
+		return
+	initialized = true
+	
+	player = get_tree().get_first_node_in_group("player")
 
 func _input(event):
 	if event is InputEventKey and event.is_pressed():

@@ -16,7 +16,7 @@ warnings/check_angle_interpolation_type_conflicting=false
 [application]
 
 config/name="Overworld"
-run/main_scene="uid://ca45iv0sckhqs"
+run/main_scene="uid://cjofx7uarid47"
 config/features=PackedStringArray("4.4", "GL Compatibility")
 
 [autoload]

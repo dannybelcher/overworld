@@ -24,7 +24,6 @@ var current_area_name: String = "overworld"
 var pending_destination = null
 
 func _ready() -> void:
-	super._ready()
 	call_deferred("_setup_navigation")
 	if inventory:
 		base_inventory = inventory.duplicate()

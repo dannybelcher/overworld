@@ -24,7 +24,13 @@ var debug_add_resonance: bool = false
 var debug_subtract_resonance: bool = false
 var can_move: bool = true
 
-func _ready() -> void:
+var initialized := false
+
+func initialize() -> void:
+	if initialized:
+		return
+	initialized = true
+	
 	setup_stats()
 	setup_connections()
 	entity_ready()
@@ -51,6 +57,9 @@ func _physics_process(delta: float) -> void:
 	handle_state_machine(delta)
 
 func setup_material() -> void:
+	if name == "Player":
+		skin_tone = GameManager.player_skin_tone
+
 	sprite_2d.self_modulate = skin_tone
 	for sprite in glove_sprites:
 		sprite.self_modulate = skin_tone

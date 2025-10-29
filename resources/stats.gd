@@ -32,6 +32,7 @@ signal damage_changed(new_damage: int)
 enum StatusEffect { HOT, COLD, POISON, HOT_RESIST, COLD_RESIST, POISON_RESIST}
 @export var current_status_effects: Array[StatusEffect] = []
 
+enum RACE { HUMAN, MER, ELF, FROSTKIN }
 # --- Setters ---
 func set_health(value: int) -> void:
 	var old_health = health

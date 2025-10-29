@@ -11,7 +11,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ncxyx")
 
-[node name="Panel" type="Panel" parent="."]
+[node name="MainMenu" type="Panel" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -19,7 +19,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Panel"]
+[node name="VBoxContainer" type="VBoxContainer" parent="MainMenu"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -33,18 +33,97 @@ offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="NewGame" type="Button" parent="Panel/VBoxContainer"]
+[node name="Start" type="Button" parent="MainMenu/VBoxContainer"]
 layout_mode = 2
-text = "New Game"
+text = "Start
+"
 
-[node name="LoadGame" type="Button" parent="Panel/VBoxContainer"]
-layout_mode = 2
-text = "Load Game"
-
-[node name="Quit" type="Button" parent="Panel/VBoxContainer"]
+[node name="Quit" type="Button" parent="MainMenu/VBoxContainer"]
 layout_mode = 2
 text = "Quit"
 
-[connection signal="pressed" from="Panel/VBoxContainer/NewGame" to="." method="_on_new_game_pressed"]
-[connection signal="pressed" from="Panel/VBoxContainer/LoadGame" to="." method="_on_load_game_pressed"]
-[connection signal="pressed" from="Panel/VBoxContainer/Quit" to="." method="_on_quit_pressed"]
+[node name="StartGameMenu" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 640.0
+offset_right = 640.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="StartGameMenu"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SaveGame1" type="Button" parent="StartGameMenu/VBoxContainer"]
+layout_mode = 2
+text = "Save 1
+"
+
+[node name="SaveGame2" type="Button" parent="StartGameMenu/VBoxContainer"]
+layout_mode = 2
+text = "Save 2
+"
+
+[node name="SaveGame3" type="Button" parent="StartGameMenu/VBoxContainer"]
+layout_mode = 2
+text = "Save 3
+"
+
+[node name="Back" type="Button" parent="StartGameMenu/VBoxContainer"]
+layout_mode = 2
+text = "Back"
+
+[node name="NewGameMenu" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1280.0
+offset_right = 1280.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="NewGameMenu"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CustomizeCharacter" type="Button" parent="NewGameMenu/VBoxContainer"]
+layout_mode = 2
+text = "Create Character"
+
+[node name="Back" type="Button" parent="NewGameMenu/VBoxContainer"]
+layout_mode = 2
+text = "Back"
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(321, 180)
+
+[connection signal="pressed" from="MainMenu/VBoxContainer/Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="MainMenu/VBoxContainer/Quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="StartGameMenu/VBoxContainer/SaveGame1" to="." method="_on_save_game_1_pressed"]
+[connection signal="pressed" from="StartGameMenu/VBoxContainer/SaveGame2" to="." method="_on_save_game_2_pressed"]
+[connection signal="pressed" from="StartGameMenu/VBoxContainer/SaveGame3" to="." method="_on_save_game_3_pressed"]
+[connection signal="pressed" from="StartGameMenu/VBoxContainer/Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="NewGameMenu/VBoxContainer/Back" to="." method="_on_new_game_back_pressed"]
