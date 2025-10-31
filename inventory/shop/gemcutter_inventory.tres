@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="CharacterInventory" load_steps=40 format=3 uid="uid://ceqtony7n7w5c"]
+[gd_resource type="Resource" script_class="CharacterInventory" load_steps=43 format=3 uid="uid://ceqtony7n7w5c"]
 
 [ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_xt4h7"]
 [ext_resource type="Script" uid="uid://d0d26ubldyk4y" path="res://inventory/shop/character_inventory.gd" id="2_bhrba"]
@@ -39,12 +39,13 @@
 [ext_resource type="Resource" uid="uid://cdk2wg12ocy76" path="res://inventory/items/equipment/boots/cosmic_boots.tres" id="36_03j0l"]
 [ext_resource type="Resource" uid="uid://crxot275g7ask" path="res://inventory/items/equipment/gloves/cosmic_gloves.tres" id="37_q1vgr"]
 [ext_resource type="Resource" uid="uid://dkx7jrjt1pdnr" path="res://inventory/items/equipment/gloves/mer_gloves.tres" id="38_j2frr"]
+[ext_resource type="Resource" uid="uid://cc4ko8bf13ylf" path="res://inventory/items/farming/axe.tres" id="39_03j0l"]
+[ext_resource type="Resource" uid="uid://br1nn7n5yi47a" path="res://inventory/items/farming/hoe.tres" id="40_q1vgr"]
+[ext_resource type="Resource" uid="uid://iacq8dr8fd6w" path="res://inventory/items/farming/fishing_rod.tres" id="41_j2frr"]
 
 [resource]
 script = ExtResource("2_bhrba")
 inventory = Dictionary[ExtResource("1_xt4h7"), int]({
-ExtResource("24_m27xl"): 1,
-ExtResource("23_0lcgd"): 1,
 ExtResource("22_vuq37"): 1,
 ExtResource("21_53ksh"): 1,
 ExtResource("20_wgpmr"): 1,
@@ -62,6 +63,9 @@ ExtResource("9_3hosn"): 1,
 ExtResource("8_2n70a"): 10,
 ExtResource("7_mw5td"): 5,
 ExtResource("6_m818m"): 1,
+ExtResource("39_03j0l"): 1,
+ExtResource("40_q1vgr"): 1,
+ExtResource("41_j2frr"): 1,
 ExtResource("5_3hosn"): 5,
 ExtResource("4_2n70a"): 10,
 ExtResource("3_jlnb3"): 10,
@@ -79,6 +83,8 @@ ExtResource("29_x3tc8"): 1,
 ExtResource("28_k3ce8"): 1,
 ExtResource("27_y4sbx"): 1,
 ExtResource("26_xhp0n"): 1,
-ExtResource("25_xcjs7"): 1
+ExtResource("25_xcjs7"): 1,
+ExtResource("24_m27xl"): 1,
+ExtResource("23_0lcgd"): 1
 })
 metadata/_custom_type_script = "uid://d0d26ubldyk4y"

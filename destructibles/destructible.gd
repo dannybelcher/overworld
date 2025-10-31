@@ -50,7 +50,10 @@ func on_destroyed() -> void:
 	if object_type:
 		Inventory.add_item(object_type.item, object_type.amount)
 	if get_parent():
-		get_parent().queue_free()
+		if get_parent() is Respawnable:
+			get_parent().spawned_object.queue_free()
+		else:
+			get_parent().queue_free()
 	else:
 		queue_free()
 

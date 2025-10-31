@@ -1,6 +1,13 @@
-[gd_scene load_steps=5 format=3 uid="uid://bb8rlu24m723b"]
+[gd_scene load_steps=12 format=3 uid="uid://bb8rlu24m723b"]
 
 [ext_resource type="Script" uid="uid://dwye4dqljhcgh" path="res://ui/stat_ui.gd" id="1_cdbkb"]
+[ext_resource type="Texture2D" uid="uid://deqa67jifo8u7" path="res://fa5.png" id="2_34jf4"]
+[ext_resource type="Texture2D" uid="uid://dtka7hgmdol1i" path="res://fa100.png" id="3_wou78"]
+[ext_resource type="Texture2D" uid="uid://ddtiinev5iax4" path="res://fa25.png" id="4_oxadb"]
+[ext_resource type="Texture2D" uid="uid://bf0yp6ci6g88j" path="res://fa46.png" id="5_7o741"]
+[ext_resource type="Texture2D" uid="uid://i1tvg7auk761" path="res://fa337.png" id="6_grn5x"]
+[ext_resource type="Texture2D" uid="uid://be4wjo8abhpn3" path="res://fa903.png" id="7_385f4"]
+[ext_resource type="Texture2D" uid="uid://c6rcosh4gixa1" path="res://fa251.png" id="8_3esu1"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_cdbkb"]
 font_size = 9
@@ -53,3 +60,94 @@ theme_override_styles/background = SubResource("StyleBoxFlat_cdbkb")
 theme_override_styles/fill = SubResource("StyleBoxFlat_mti2o")
 value = 50.0
 show_percentage = false
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 96.0
+offset_top = 16.0
+offset_right = 393.0
+offset_bottom = 56.0
+
+[node name="Combat" type="HBoxContainer" parent="HBoxContainer"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/Combat"]
+layout_mode = 2
+texture = ExtResource("2_34jf4")
+stretch_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/Combat"]
+layout_mode = 2
+text = "99"
+
+[node name="Magic" type="HBoxContainer" parent="HBoxContainer"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/Magic"]
+layout_mode = 2
+texture = ExtResource("3_wou78")
+stretch_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/Magic"]
+layout_mode = 2
+text = "99"
+
+[node name="Mining" type="HBoxContainer" parent="HBoxContainer"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/Mining"]
+layout_mode = 2
+texture = ExtResource("4_oxadb")
+stretch_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/Mining"]
+layout_mode = 2
+text = "99"
+
+[node name="Foraging" type="HBoxContainer" parent="HBoxContainer"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/Foraging"]
+layout_mode = 2
+texture = ExtResource("5_7o741")
+stretch_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/Foraging"]
+layout_mode = 2
+text = "99"
+
+[node name="Fishing" type="HBoxContainer" parent="HBoxContainer"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/Fishing"]
+layout_mode = 2
+texture = ExtResource("6_grn5x")
+stretch_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/Fishing"]
+layout_mode = 2
+text = "99"
+
+[node name="Crafting" type="HBoxContainer" parent="HBoxContainer"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/Crafting"]
+layout_mode = 2
+texture = ExtResource("7_385f4")
+stretch_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/Crafting"]
+layout_mode = 2
+text = "99"
+
+[node name="Farming" type="HBoxContainer" parent="HBoxContainer"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/Farming"]
+layout_mode = 2
+texture = ExtResource("8_3esu1")
+stretch_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/Farming"]
+layout_mode = 2
+text = "99"

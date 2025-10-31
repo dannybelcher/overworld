@@ -32,6 +32,15 @@ func entity_ready() -> void:
 	GameManager.music_mode_changed.connect(on_music_mode_changed)
 	on_music_mode_changed(GameManager.music_mode)
 	
+	var total_levels = 0
+	for lvl in stats.levels.values():
+		total_levels += lvl
+
+	if total_levels == 0:
+		stats.apply_racial_starting_levels()
+
+	GameManager.apply_pending_player_stats()
+
 	if instrument:
 		stats.set_damage(1 + instrument.string_type)
 		stats.set_resonance_build(1 + instrument.wood_type)
@@ -40,22 +49,11 @@ func entity_ready() -> void:
 			stats.set_elemental_buff((1 + instrument.element_modifier.tier))
 	if hitbox:
 		hitbox.hit_something.connect(on_hit_something)
-	
+
 func setup_stats():
 	super.setup_stats()
+	GameManager.apply_pending_player_stats()
 
-	match GameManager.player_race:
-		Stats.Race.HUMAN:
-			stats.attack = 1
-			stats.defense = 1
-			stats.speed = 31
-		Stats.Race.ELF:
-			stats.speed = 33
-		Stats.Race.FROSTKIN:
-			stats.defense = 3
-		Stats.Race.MER:
-			stats.attack = 3
-	
 func _unhandled_input(event: InputEvent) -> void:
 	if GameManager.is_paused:
 		return
@@ -177,7 +175,6 @@ func use_item():
 			cleanup_bobber()
 		return
 			
-	# TOOLS SUPERCEDE ALL
 	if currently_equipped:
 		match currently_equipped.item_type:
 			Item.ItemType.WATERING_CAN:
@@ -194,8 +191,10 @@ func use_item():
 				playback.travel("PickaxeState")
 				if use_item_raycast.is_colliding():
 					var target = use_item_raycast.get_collider()
+
 					if target.type == Item.ItemType.PICKAXE:
 						target.deal_damage(Item.ItemType.PICKAXE, 1, 0.35)
+						stats.add_experience(Stats.Skill.MINING, 1)
 				return
 			Item.ItemType.AXE:
 				playback.travel("AxeState")

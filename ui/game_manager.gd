@@ -65,6 +65,7 @@ var player_race: Stats.Race
 var is_paused: bool = false
 var save_number = 0
 var save_path = ""
+var pending_player_stats = null
 
 var initialized := false
 	
@@ -80,6 +81,21 @@ func initialize() -> void:
 		emit_signal("day_changed", day, day_of_week, week_number)
 		
 func save_to_json():
+	var player = get_tree().get_first_node_in_group("player")
+	var player_stats_data = {}
+
+	if player and player.stats:
+		player_stats_data = {
+			"max_health": player.stats.max_health,
+			"health": player.stats.health,
+			"resonance": player.stats.resonance,
+			"race": int(player.stats.race),
+			"levels": int(player.stats.levels),
+			"experience": player.stats.experience
+		}
+	else:
+		push_warning("No player found in group 'player' to save stats!")
+
 	var save_data = {
 		"season": season,
 		"day": day,
@@ -87,61 +103,65 @@ func save_to_json():
 		"music_mode": music_mode,
 		"player_name": player_name,
 		"player_race": player_race,
-		"player_skin_tone": player_skin_tone.to_html()	
-		}
-	
-	var json_string = JSON.stringify(save_data)
+		"player_skin_tone": player_skin_tone.to_html(),
+		"player_stats": player_stats_data
+	}
+
+	var json_string = JSON.stringify(save_data, "\t")
 	var file = FileAccess.open(save_path, FileAccess.WRITE)
-	
+
 	if file:
 		file.store_string(json_string)
 		file.close()
-		
+		print("[SAVE] Game and player stats saved to: ", save_path)
+	else:
+		push_error("[SAVE] Failed to open file for writing: " + save_path)
+
 	emit_signal("save_game")
 
 func load_from_json():
 	if not FileAccess.file_exists(save_path):
 		return false
-	
-	var file = FileAccess.open(save_path, FileAccess.READ)
+
+	var file := FileAccess.open(save_path, FileAccess.READ)
 	if not file:
 		return false
-	
-	var json_string = file.get_as_text()
+
+	var json_string := file.get_as_text()
 	file.close()
-	
-	var json = JSON.new()
-	var parse_result = json.parse(json_string)
-	
+
+	var json := JSON.new()
+	var parse_result := json.parse(json_string)
 	if parse_result != OK:
+		push_error("[LOAD] JSON parse error: " + json.get_error_message())
 		return false
-	
+
 	var save_data = json.data
-	
+
 	player_skin_tone = Color(save_data.get("player_skin_tone", player_skin_tone))
 	player_race = save_data.get("player_race", player_race)
 	player_name = save_data.get("player_name", player_name)
-	
+
 	season = save_data.get("season", season)
 	day = save_data.get("day", day)
 	weather = save_data.get("weather", weather)
 	music_mode = save_data.get("music_mode", music_mode)
 	day_of_week = (day - 1) % DayOfWeek.size()
 	week_number = int((day - 1) / 7) + 1
-	
-	if save_data.has("season_precip_chance"):
-		season_precip_chance = save_data["season_precip_chance"]
-	if save_data.has("season_storm_chance"):
-		season_storm_chance = save_data["season_storm_chance"]
-	if save_data.has("season_wind_chance"):
-		season_wind_chance = save_data["season_wind_chance"]
-	
+
 	emit_signal("season_changed", season)
 	emit_signal("music_mode_changed", music_mode)
 	emit_signal("weather_changed", weather)
 	emit_signal("week_changed", week_number)
 	emit_signal("day_changed", day, day_of_week, week_number)
-	
+
+	# Store player stats for later application
+	if save_data.has("player_stats"):
+		pending_player_stats = save_data["player_stats"]
+		print("[LOAD] Player stats cached, waiting for player to spawn.")
+	else:
+		pending_player_stats = null
+
 	return true
 
 func set_season(i: int):
@@ -245,3 +265,33 @@ func _unhandled_input(event: InputEvent):
 			if ShopSystem.mode != ShopSystem.MODE.ON and ContainerManager.mode != ContainerManager.MODE.ON:
 				Inventory.toggle()
 		
+func apply_pending_player_stats():
+	if pending_player_stats == null:
+		return
+
+	var player = get_tree().get_first_node_in_group("player")
+	if not player or not player.stats:
+		return
+
+	var pstats = pending_player_stats
+
+	player.stats.max_health = pstats.get("max_health", player.stats.max_health)
+	player.stats.health = pstats.get("health", player.stats.max_health)
+	player.stats.resonance = pstats.get("resonance", 0.0)
+	player.stats.race = player_race
+
+	var saved_levels = pstats.get("levels", {})
+	var saved_experience = pstats.get("experience", {})
+
+	for k in saved_levels.keys():
+		var key_int = int(k)
+		if player.stats.levels.has(key_int):
+			player.stats.levels[key_int] = saved_levels[k]
+
+	for k in saved_experience.keys():
+		var key_int = int(k)
+		if player.stats.experience.has(key_int):
+			player.stats.experience[key_int] = saved_experience[k]
+
+	player.stats.calculate_combat_stats()
+	pending_player_stats = null

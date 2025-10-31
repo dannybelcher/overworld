@@ -1,27 +1,26 @@
 class_name Stats
 extends Resource
 
-# --- Signals ---
 signal no_health
 signal health_changed(new_health: int)
 signal resonance_changed(new_resonance: int)
 signal damage_changed(new_damage: int)
+signal skill_level_changed(skill: Skill, new_level: int)
 
-# --- Exports ---
 @export var name: String = ""
 @export var max_health: int = 3
 @export var health: int = 3: set = set_health
 
-@export var min_resonance: = 0
-@export var max_resonance: = 100
-@export var resonance = 0.0: set = set_resonance
-@export var resonance_build: = 1: set = set_resonance_build
-@export var mode_switch_cost: = 15
+@export var min_resonance: int = 0
+@export var max_resonance: int = 100
+@export var resonance: float = 0.0: set = set_resonance
+@export var resonance_build: int = 1: set = set_resonance_build
+@export var mode_switch_cost: int = 15
 
 @export var damage: int = 1: set = set_damage
 @export var knockback: int = 0
 
-@export var speed: int = 0
+@export var speed: int = 30
 @export var defense: int = 0
 @export var attack: int = 0
 
@@ -34,7 +33,95 @@ signal damage_changed(new_damage: int)
 enum StatusEffect { HOT, COLD, POISON, HOT_RESIST, COLD_RESIST, POISON_RESIST}
 @export var current_status_effects: Array[StatusEffect] = []
 
-enum Race { HUMAN, ELF, FROSTKIN, MER }
+enum Race { HUMAN, ELF, FROSTKIN, MER, DURN }
+@export var race: Race
+
+enum Skill {
+	COMBAT,
+	MAGIC,
+	FORAGING,
+	MINING,
+	FISHING,
+	CRAFTING,
+	FARMING,
+	WOODCUTTING
+}
+
+var levels = {
+	Skill.COMBAT: 0,
+	Skill.MAGIC: 0,
+	Skill.FORAGING: 0,
+	Skill.MINING: 0,
+	Skill.FISHING: 0,
+	Skill.CRAFTING: 0,
+	Skill.FARMING: 0,
+	Skill.WOODCUTTING: 0
+}
+
+var experience = {
+	Skill.COMBAT: 0,
+	Skill.MAGIC: 0,
+	Skill.FORAGING: 0,
+	Skill.MINING: 0,
+	Skill.FISHING: 0,
+	Skill.CRAFTING: 0,
+	Skill.FARMING: 0,
+	Skill.WOODCUTTING: 0
+}
+
+# --- Racial XP modifiers (used for ongoing XP gain) ---
+var race_xp_modifiers = {
+	Race.HUMAN: {
+		Skill.COMBAT: 1.05,
+		Skill.MAGIC: 1.05,
+		Skill.FORAGING: 1.05,
+		Skill.MINING: 1.05,
+		Skill.FISHING: 1.05,
+		Skill.CRAFTING: 1.05,
+		Skill.FARMING: 1.05,
+		Skill.WOODCUTTING: 1.05
+	},
+	Race.ELF: {
+		Skill.COMBAT: 1.0,
+		Skill.MAGIC: 1.20,
+		Skill.FORAGING: 1.0,
+		Skill.MINING: 1.0,
+		Skill.FISHING: 1.0,
+		Skill.CRAFTING: 1.20,
+		Skill.FARMING: 1.0,
+		Skill.WOODCUTTING: 1.0
+	},
+	Race.FROSTKIN: {
+		Skill.COMBAT: 1.0,
+		Skill.MAGIC: 1.0,
+		Skill.FORAGING: 1.20,
+		Skill.MINING: 1.0,
+		Skill.FISHING: 1.0,
+		Skill.CRAFTING: 1.0,
+		Skill.FARMING: 1.0,
+		Skill.WOODCUTTING: 1.20
+	},
+	Race.MER: {
+		Skill.COMBAT: 1.20,
+		Skill.MAGIC: 1.0,
+		Skill.FORAGING: 1.0,
+		Skill.MINING: 1.0,
+		Skill.FISHING: 1.20,
+		Skill.CRAFTING: 1.0,
+		Skill.FARMING: 1.0,
+		Skill.WOODCUTTING: 1.0
+	},
+	Race.DURN: {
+		Skill.COMBAT: 1.0,
+		Skill.MAGIC: 1.0,
+		Skill.FORAGING: 1.0,
+		Skill.MINING: 1.20,
+		Skill.FISHING: 1.0,
+		Skill.CRAFTING: 1.0,
+		Skill.FARMING: 1.20,
+		Skill.WOODCUTTING: 1.0
+	}
+}
 
 func set_health(value: int) -> void:
 	var old_health = health
@@ -75,3 +162,58 @@ func add_health(i: int):
 			
 func add_resonance(i: float) -> void:
 	set_resonance(resonance + i)
+
+func get_xp_for_level(level: int) -> int:
+	return int(150 * pow(level, 1.7))
+
+func get_xp_modifier(skill: Skill) -> float:
+	return race_xp_modifiers[race][skill]
+
+func add_experience(skill: Skill, amount: int) -> void:
+	var modifier = get_xp_modifier(skill)
+	var adjusted_xp = round(amount * modifier)
+	experience[skill] += adjusted_xp
+	check_level_up(skill)
+
+func check_level_up(skill: Skill) -> void:
+	var current_level = levels[skill]
+	var xp_needed = get_xp_for_level(current_level)
+	while experience[skill] >= xp_needed:
+		experience[skill] -= xp_needed
+		levels[skill] += 1
+		current_level = levels[skill]
+		xp_needed = get_xp_for_level(current_level)
+	calculate_combat_stats()
+
+func get_level_progress(skill: Skill) -> float:
+	var xp_needed = get_xp_for_level(levels[skill])
+	return float(experience[skill]) / float(xp_needed)
+
+func get_xp_to_next_level(skill: Skill) -> int:
+	return get_xp_for_level(levels[skill]) - experience[skill]
+
+func apply_racial_starting_levels():
+	match GameManager.player_race:
+		Race.HUMAN:
+			for skill in Skill.values():
+				levels[skill] += 2
+		Race.ELF:
+			levels[Skill.MAGIC] += 8
+			levels[Skill.CRAFTING] += 8
+		Race.FROSTKIN:
+			levels[Skill.WOODCUTTING] += 8
+			levels[Skill.FORAGING] += 8
+		Race.MER:
+			levels[Skill.COMBAT] += 8
+			levels[Skill.FISHING] += 8
+		Race.DURN:
+			levels[Skill.MINING] += 8
+			levels[Skill.FARMING] += 8
+
+func calculate_combat_stats() -> void:
+	attack = int(pow(levels[Skill.COMBAT], 0.9) * 0.8 + pow(levels[Skill.CRAFTING], 0.9) * 0.3)
+	defense = int(pow(levels[Skill.MINING], 0.9) * 0.8 + pow(levels[Skill.WOODCUTTING], 0.9) * 0.3)
+	speed = 30 + int(pow(levels[Skill.FORAGING], 0.9) * 0.8 + pow(levels[Skill.FISHING], 0.9) * 0.3)
+
+	for skill in Skill.values():
+		skill_level_changed.emit(skill, levels[skill])

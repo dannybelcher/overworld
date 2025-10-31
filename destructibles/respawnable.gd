@@ -1,5 +1,5 @@
 extends Node2D
-
+class_name Respawnable
 enum TypeEnum { ONE, TWO, THREE, FOUR, FIVE, SIX, SEVEN, EIGHT }
 
 @export var type: TypeEnum = TypeEnum.ONE
@@ -88,8 +88,8 @@ func on_day_changed(new_day: int, new_day_of_week: int, new_week: int) -> void:
 	check_or_spawn()
 
 func check_or_spawn() -> void:
-	#if is_instance_valid(spawned_object):
-		#return
+	print(1)
+	print(spawned_object)
 	if spawned_object:
 		spawned_object.queue_free()
 
