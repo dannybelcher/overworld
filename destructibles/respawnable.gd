@@ -88,8 +88,6 @@ func on_day_changed(new_day: int, new_day_of_week: int, new_week: int) -> void:
 	check_or_spawn()
 
 func check_or_spawn() -> void:
-	print(1)
-	print(spawned_object)
 	if spawned_object:
 		spawned_object.queue_free()
 

@@ -317,7 +317,7 @@ empty_selection_clipboard_enabled = false
 [node name="OptionButton" type="OptionButton" parent="NewGameMenu/HBoxContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
-item_count = 4
+item_count = 5
 popup/item_0/text = "Human"
 popup/item_0/id = 0
 popup/item_1/text = "Elf"
@@ -326,8 +326,10 @@ popup/item_2/text = "Frostkin"
 popup/item_2/id = 2
 popup/item_3/text = "Mer"
 popup/item_3/id = 3
+popup/item_4/text = "Durn"
+popup/item_4/id = 4
 
-[node name="OptionButton2" type="OptionButton" parent="NewGameMenu/HBoxContainer/VBoxContainer"]
+[node name="PronounOptions" type="OptionButton" parent="NewGameMenu/HBoxContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 item_count = 3
@@ -338,11 +340,21 @@ popup/item_1/id = 1
 popup/item_2/text = "They/Them"
 popup/item_2/id = 2
 
-[node name="ColorPickerButton" type="ColorPickerButton" parent="NewGameMenu/HBoxContainer/VBoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="NewGameMenu/HBoxContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
-color = Color(1, 1, 1, 1)
-edit_alpha = false
+
+[node name="ButtonSkin1" type="TextureButton" parent="NewGameMenu/HBoxContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="ButtonSkin2" type="TextureButton" parent="NewGameMenu/HBoxContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="ButtonSkin3" type="TextureButton" parent="NewGameMenu/HBoxContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="ButtonSkin4" type="TextureButton" parent="NewGameMenu/HBoxContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
 
 [node name="CreateCharacter" type="Button" parent="NewGameMenu/HBoxContainer/VBoxContainer"]
 layout_mode = 2
@@ -382,8 +394,6 @@ text = "rotate"
 [connection signal="text_changed" from="NewGameMenu/HBoxContainer/VBoxContainer/TextEdit" to="." method="_on_text_edit_text_changed"]
 [connection signal="text_set" from="NewGameMenu/HBoxContainer/VBoxContainer/TextEdit" to="." method="_on_text_edit_text_set"]
 [connection signal="item_selected" from="NewGameMenu/HBoxContainer/VBoxContainer/OptionButton" to="." method="_on_option_button_item_selected"]
-[connection signal="item_selected" from="NewGameMenu/HBoxContainer/VBoxContainer/OptionButton2" to="." method="_on_option_button_item_selected"]
-[connection signal="color_changed" from="NewGameMenu/HBoxContainer/VBoxContainer/ColorPickerButton" to="." method="_on_color_picker_button_color_changed"]
 [connection signal="pressed" from="NewGameMenu/HBoxContainer/VBoxContainer/CreateCharacter" to="." method="_on_create_character_pressed"]
 [connection signal="pressed" from="NewGameMenu/HBoxContainer/VBoxContainer/Back" to="." method="_on_new_game_back_pressed"]
 [connection signal="pressed" from="RotateButton" to="." method="_on_rotate_button_pressed"]

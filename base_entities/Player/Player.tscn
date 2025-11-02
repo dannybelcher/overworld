@@ -37,6 +37,7 @@ type = 0
 elemental_buff = 1
 gold = 0
 current_status_effects = Array[int]([])
+race = 0
 metadata/_custom_type_script = "uid://bikrwtrm3yqxf"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ry8fs"]
@@ -2381,7 +2382,7 @@ position = Vector2(-1, -2)
 texture = ExtResource("2_m6j64")
 hframes = 36
 vframes = 3
-frame = 2
+frame = 1
 
 [node name="AxeSprite" type="Sprite2D" parent="."]
 visible = false

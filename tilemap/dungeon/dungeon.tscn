@@ -13,13 +13,36 @@
 [ext_resource type="PackedScene" uid="uid://rdqyogdfvuij" path="res://tilemap/dungeon/pushable.tscn" id="10_1ua6u"]
 [ext_resource type="PackedScene" uid="uid://b4dyxa3q57wb1" path="res://destructibles/respawnable.tscn" id="11_7oxy6"]
 [ext_resource type="PackedScene" uid="uid://b4c4qctrvbtwc" path="res://base_entities/enemy/enemy-test.tscn" id="14_iyh4r"]
-[ext_resource type="PackedScene" uid="uid://bfmvieacbyojj" path="res://tilemap/environmental_area.tscn" id="15_2cs5c"]
+[ext_resource type="Script" uid="uid://bikrwtrm3yqxf" path="res://resources/stats.gd" id="15_at55a"]
 [ext_resource type="Texture2D" uid="uid://b1t8kldlv5tvc" path="res://assets/white_square.png" id="16_5kioo"]
 [ext_resource type="PackedScene" uid="uid://dfrqks40a6fkj" path="res://tilemap/dungeon/sprites/props/animated props/Entrance/entrance_animated.tscn" id="17_iyh4r"]
 [ext_resource type="PackedScene" uid="uid://cq1jn084mhvrw" path="res://tilemap/portal.tscn" id="18_at55a"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_iyh4r"]
-size = Vector2(362, 250)
+[sub_resource type="Resource" id="Resource_iyh4r"]
+script = ExtResource("15_at55a")
+name = ""
+max_health = 3
+health = 3
+min_resonance = 0
+max_resonance = 100
+resonance = 0.0
+resonance_build = 1
+mode_switch_cost = 15
+damage = 1
+knockback = 0
+speed = 30
+defense = 0
+attack = 0
+weakness = 0
+type = 0
+elemental_buff = 1
+gold = 0
+current_status_effects = Array[int]([])
+race = 0
+is_enemy = true
+tier = 0
+level = 10
+metadata/_custom_type_script = "uid://bikrwtrm3yqxf"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_te0ss"]
 size = Vector2(20, 14)
@@ -324,19 +347,6 @@ position = Vector2(48, 136)
 type = 1
 is_on = false
 
-[node name="EnvironmentalArea" parent="dungeon_room1" instance=ExtResource("15_2cs5c")]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="dungeon_room1/EnvironmentalArea"]
-position = Vector2(99, 51)
-shape = SubResource("RectangleShape2D_iyh4r")
-
-[node name="ColorRect" type="ColorRect" parent="dungeon_room1/EnvironmentalArea"]
-offset_left = -664.0
-offset_top = -944.0
-offset_right = 1504.0
-offset_bottom = 760.0
-color = Color(1, 0.372549, 0.309804, 0.517647)
-
 [node name="Respawnable21" parent="." instance=ExtResource("11_7oxy6")]
 position = Vector2(168, 40)
 
@@ -429,6 +439,7 @@ position = Vector2(168, 56)
 
 [node name="Enemy2" parent="." instance=ExtResource("14_iyh4r")]
 position = Vector2(96, 104)
+stats = SubResource("Resource_iyh4r")
 
 [node name="PointLight2D" type="PointLight2D" parent="."]
 position = Vector2(784, 616)

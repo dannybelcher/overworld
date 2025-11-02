@@ -1,4 +1,4 @@
-[gd_scene load_steps=3 format=3 uid="uid://b7kyh1eyhhrcn"]
+[gd_scene load_steps=5 format=3 uid="uid://b7kyh1eyhhrcn"]
 
 [ext_resource type="Script" uid="uid://oa77xgqagbu" path="res://inventory/slot.gd" id="1_c24ra"]
 
@@ -9,13 +9,44 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
-[node name="Slot" type="Panel"]
+[sub_resource type="LabelSettings" id="LabelSettings_sthnt"]
+font_size = 8
+
+[sub_resource type="LabelSettings" id="LabelSettings_u4i3g"]
+font_size = 4
+
+[node name="Slot" type="Panel" node_paths=PackedStringArray("tooltip_label")]
 z_index = -1
 custom_minimum_size = Vector2(20, 20)
 offset_right = 20.0
 offset_bottom = 20.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_u4i3g")
 script = ExtResource("1_c24ra")
+tooltip_label = NodePath("TooltipPanel")
+
+[node name="TooltipPanel" type="Panel" parent="."]
+z_index = 1
+layout_mode = 0
+offset_left = 16.0
+offset_right = 64.0
+offset_bottom = 64.0
+
+[node name="NameLabel" type="Label" parent="TooltipPanel"]
+layout_mode = 0
+offset_right = 48.0
+offset_bottom = 16.0
+text = "NAME"
+label_settings = SubResource("LabelSettings_sthnt")
+autowrap_mode = 2
+
+[node name="DescriptionLabel" type="Label" parent="TooltipPanel"]
+layout_mode = 0
+offset_top = 16.0
+offset_right = 48.0
+offset_bottom = 64.0
+text = "This is an item description. This item is an item that has a description. It is a lovely item and description indeed."
+label_settings = SubResource("LabelSettings_u4i3g")
+autowrap_mode = 2
 
 [node name="Icon" type="TextureRect" parent="."]
 custom_minimum_size = Vector2(16, 16)

@@ -40,6 +40,36 @@ extends Panel
 
 @export var accepted_items: Array[Item.ItemType] = []
 
+@export var tooltip_label: Panel
+
+func _ready():
+	self.mouse_filter = MOUSE_FILTER_STOP
+	connect("mouse_entered", Callable(self, "_on_mouse_entered"))
+	connect("mouse_exited", Callable(self, "_on_mouse_exited"))
+	tooltip_label.visible = false
+
+func _process(delta):
+	if tooltip_label.visible:
+		var mouse_pos = get_global_mouse_position() + Vector2(8, 8)
+		var viewport_size = get_viewport().get_visible_rect().size
+		var tooltip_size = tooltip_label.get_size()
+
+		if mouse_pos.x + tooltip_size.x > viewport_size.x:
+			mouse_pos.x = viewport_size.x - tooltip_size.x
+		if mouse_pos.y + tooltip_size.y > viewport_size.y:
+			mouse_pos.y = viewport_size.y - tooltip_size.y
+
+		tooltip_label.global_position = mouse_pos
+		
+func _on_mouse_entered():
+	if item != null:
+		tooltip_label.visible = true
+		tooltip_label.get_child(0).text = item.name
+		#tooltip_label.get_child(1).text = item.description
+
+func _on_mouse_exited():
+	tooltip_label.visible = false
+
 func set_amount(value: int):
 	amount = value
 	update()

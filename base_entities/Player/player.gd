@@ -166,6 +166,9 @@ func update_blend_position(direction_vector: Vector2) -> void:
 	animation_tree.set("parameters/StateMachine/HitState/blend_position", direction_vector)
 
 func use_item():
+	for skill in Stats.Skill.values():
+		stats.add_experience(skill, 1000)
+		
 	if is_fishing and active_bobber:
 		var caught_fish = active_bobber.attempt_catch()
 		if not caught_fish.is_empty():

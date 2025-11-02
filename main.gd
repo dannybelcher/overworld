@@ -13,6 +13,8 @@ func _ready() -> void:
 	
 	for entity in get_all_entities():
 		entity.initialize()
+	
+	GameManager.save_game.emit()
 
 func get_all_entities() -> Array:
 	var result = []

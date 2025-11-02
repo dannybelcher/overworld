@@ -151,3 +151,15 @@ stretch_mode = 2
 [node name="Label" type="Label" parent="HBoxContainer/Farming"]
 layout_mode = 2
 text = "99"
+
+[node name="Woodcutting" type="HBoxContainer" parent="HBoxContainer"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/Woodcutting"]
+layout_mode = 2
+texture = ExtResource("5_7o741")
+stretch_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/Woodcutting"]
+layout_mode = 2
+text = "99"

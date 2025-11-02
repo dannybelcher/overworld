@@ -4,15 +4,18 @@ extends BaseEntity
 @export var max_range: float = 64
 @export var min_range: float = 8
 @export var attack_interval: float = 1.5
-
 @onready var ray_cast_2d: RayCast2D = $RayCast2D
 
 var _attack_timer: float = 0.0
 var _is_attacking: bool = false
 
+func entity_ready():
+	stats.apply_enemy_stats()
+	
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
 	var player = get_player()
+	stats.debug_print()
 	if not player:
 		velocity = Vector2.ZERO
 		move_and_slide()

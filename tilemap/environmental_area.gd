@@ -33,11 +33,11 @@ func _player_can_take_damage() -> bool:
 
 	var type_name = Type.keys()[type]
 	
-	if GameManager.player_race == Stats.Race.ELF and type_name == "HOT":
+	if player.stats.race == Stats.Race.ELF and type_name == "HOT":
 		return false
-	if GameManager.player_race == Stats.Race.FROSTKIN and type_name == "COLD":
+	if player.stats.race == Stats.Race.FROSTKIN and type_name == "COLD":
 		return false
-	if GameManager.player_race == Stats.Race.MER and type_name == "POISON":
+	if player.stats.race == Stats.Race.MER and type_name == "POISON":
 		return false
 		
 	return not player.stats.current_status_effects.has(type_name + "_RESIST")

@@ -21,7 +21,6 @@ var float_time: float = 0
 enum Weather { SUN, RAIN, SNOW, WIND, STORM, BLIZZARD }
 var weather: int = Weather.SUN
 
-
 var season_precip_chance := {
 	Season.SPRING: 0.15,
 	Season.SUMMER: 0.20,
@@ -90,11 +89,9 @@ func save_to_json():
 			"health": player.stats.health,
 			"resonance": player.stats.resonance,
 			"race": int(player.stats.race),
-			"levels": int(player.stats.levels),
+			"levels": player.stats.levels,
 			"experience": player.stats.experience
 		}
-	else:
-		push_warning("No player found in group 'player' to save stats!")
 
 	var save_data = {
 		"season": season,
@@ -113,10 +110,7 @@ func save_to_json():
 	if file:
 		file.store_string(json_string)
 		file.close()
-		print("[SAVE] Game and player stats saved to: ", save_path)
-	else:
-		push_error("[SAVE] Failed to open file for writing: " + save_path)
-
+		
 	emit_signal("save_game")
 
 func load_from_json():
@@ -133,7 +127,6 @@ func load_from_json():
 	var json := JSON.new()
 	var parse_result := json.parse(json_string)
 	if parse_result != OK:
-		push_error("[LOAD] JSON parse error: " + json.get_error_message())
 		return false
 
 	var save_data = json.data
@@ -155,10 +148,8 @@ func load_from_json():
 	emit_signal("week_changed", week_number)
 	emit_signal("day_changed", day, day_of_week, week_number)
 
-	# Store player stats for later application
 	if save_data.has("player_stats"):
 		pending_player_stats = save_data["player_stats"]
-		print("[LOAD] Player stats cached, waiting for player to spawn.")
 	else:
 		pending_player_stats = null
 
@@ -266,32 +257,35 @@ func _unhandled_input(event: InputEvent):
 				Inventory.toggle()
 		
 func apply_pending_player_stats():
-	if pending_player_stats == null:
-		return
-
 	var player = get_tree().get_first_node_in_group("player")
+	
 	if not player or not player.stats:
 		return
+	
+	if pending_player_stats != null:
+		var pstats = pending_player_stats	
+		player.stats.max_health = pstats.get("max_health", player.stats.max_health)
+		player.stats.health = pstats.get("health", player.stats.max_health)
+		player.stats.resonance = pstats.get("resonance", 0.0)
+		player.stats.race = player_race
 
-	var pstats = pending_player_stats
+		var saved_levels = pstats.get("levels", {})
+		var saved_experience = pstats.get("experience", {})
 
-	player.stats.max_health = pstats.get("max_health", player.stats.max_health)
-	player.stats.health = pstats.get("health", player.stats.max_health)
-	player.stats.resonance = pstats.get("resonance", 0.0)
-	player.stats.race = player_race
+		for k in saved_levels.keys():
+			var key_int = int(k)
+			if player.stats.levels.has(key_int):
+				player.stats.levels[key_int] = int(saved_levels[k])
 
-	var saved_levels = pstats.get("levels", {})
-	var saved_experience = pstats.get("experience", {})
+		for k in saved_experience.keys():
+			var key_int = int(k)
+			if player.stats.experience.has(key_int):
+				player.stats.experience[key_int] = saved_experience[k]
 
-	for k in saved_levels.keys():
-		var key_int = int(k)
-		if player.stats.levels.has(key_int):
-			player.stats.levels[key_int] = saved_levels[k]
-
-	for k in saved_experience.keys():
-		var key_int = int(k)
-		if player.stats.experience.has(key_int):
-			player.stats.experience[key_int] = saved_experience[k]
-
-	player.stats.calculate_combat_stats()
-	pending_player_stats = null
+		player.stats.calculate_combat_stats()
+		pending_player_stats = null
+	else:
+		player.stats.race = player_race
+		player.stats.max_health = 100
+		player.stats.health = 100
+		player.stats.resonance = 100

@@ -4,48 +4,39 @@ extends Control
 @onready var progress_bar: ProgressBar = $ProgressBar
 @onready var h_box_container: HBoxContainer = $HBoxContainer
 
-# Cache the skill label nodes
 var skill_labels := {}
 var player_stats: Stats
 
 func _ready() -> void:
-	print("[UI] _ready() called")
 	await get_tree().process_frame
 	
 	GameManager.music_mode_changed.connect(update_progress_bar_color)
 	update_progress_bar_color(GameManager.music_mode)
 	
-	# Cache skill label references
 	cache_skill_labels()
 	
 	var player = get_tree().get_first_node_in_group("player")
 	if player and player.stats:
 		player_stats = player.stats
-		print("[UI] Player stats found, connecting signals...")
+
 		player_stats.health_changed.connect(update_display)
 		player_stats.resonance_changed.connect(update_display)
 		player_stats.skill_level_changed.connect(update_skill_display)
-		print("[UI] skill_level_changed signal connected!")
+
 		setup_progress_bar()
 		update_display()
 		update_all_skill_displays()
 	else:
-		print("[UI] No player or player.stats found!")
 		show_placeholder()
 
 func cache_skill_labels() -> void:
-	print("[UI] Caching skill labels...")
 	for child in h_box_container.get_children():
 		var skill_name = str(child.name)
 		var label_node = child.get_child(1)
 		skill_labels[skill_name] = label_node
-		print("[UI] Cached label for: ", skill_name)
-	print("[UI] Total labels cached: ", skill_labels.size())
 
 func update_all_skill_displays() -> void:
-	print("[UI] update_all_skill_displays called")
 	if not player_stats: 
-		print("[UI] No player_stats!")
 		return
 	
 	for skill_name in skill_labels.keys():
@@ -53,19 +44,13 @@ func update_all_skill_displays() -> void:
 		if skill_enum != null:
 			var level = player_stats.levels[skill_enum]
 			skill_labels[skill_name].text = str(level)
-			print("[UI] Set ", skill_name, " to level ", level)
 
 func update_skill_display(skill: Stats.Skill, new_level: int) -> void:
-	print("[UI] *** update_skill_display called! *** Skill: ", Stats.Skill.keys()[skill], ", New Level: ", new_level)
 	var skill_name_upper = Stats.Skill.keys()[skill]
 	var skill_name_title = skill_name_upper.capitalize()
 	
 	if skill_labels.has(skill_name_title):
 		skill_labels[skill_name_title].text = str(new_level)
-		print("[UI] Updated ", skill_name_title, " label to: ", new_level)
-	else:
-		print("[UI] WARNING: No label found for ", skill_name_title)
-		print("[UI] Available labels: ", skill_labels.keys())
 
 func get_skill_enum_from_name(skill_name: String) -> Stats.Skill:
 	match skill_name:
@@ -76,14 +61,12 @@ func get_skill_enum_from_name(skill_name: String) -> Stats.Skill:
 		"Fishing": return Stats.Skill.FISHING
 		"Crafting": return Stats.Skill.CRAFTING
 		"Farming": return Stats.Skill.FARMING
-	print("[UI] WARNING: Unknown skill name: ", skill_name)
 	return Stats.Skill.COMBAT
 
 func _physics_process(_delta: float) -> void:
 	if not player_stats:
 		return
 	
-	# Only handle progress bar color changes here
 	if progress_bar.value >= progress_bar.max_value:
 		set_progress_bar_color(GameManager.surge_color)
 	else:

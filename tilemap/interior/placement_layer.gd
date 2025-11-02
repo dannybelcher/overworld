@@ -89,10 +89,8 @@ func _update_hover_panel() -> void:
 	var hover_size = _get_hover_size()
 	var can_place = _check_placement_valid(hover_size)
 
-	# Tint overlay (blue if valid, red if invalid)
 	style_box.bg_color = hover_color if can_place else invalid_color
 
-	# Resize + rotate
 	hover_panel.size = cell_size_pixels * Vector2(hover_size)
 	hover_panel.pivot_offset = hover_panel.size * 0.5
 	hover_panel.position = map_to_local(cell_pos) - hover_panel.pivot_offset

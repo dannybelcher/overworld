@@ -4,7 +4,7 @@ extends Control
 @onready var label = $Amount
 
 func _process(delta):
-	position = get_viewport().get_mouse_position() + Vector2(16, 16)
+	position = get_viewport().get_mouse_position() + Vector2(8, 8)
 	
 	if Inventory.cursor_item:
 		icon.texture = Inventory.cursor_item.icon_texture
