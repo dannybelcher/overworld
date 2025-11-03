@@ -138,7 +138,7 @@ func apply_enemy_stats():
 	var tier_multiplier = 1.0 + tier * 0.25
 	max_health = int(20 * level * tier_multiplier)
 	attack = int(5 * level * tier_multiplier)
-	defense = int(2 * level * tier_multiplier)
+	defense = int(1  * level * tier_multiplier)
 	speed = 30 + int(level * 0.5)
 	damage = attack
 	health = max_health
