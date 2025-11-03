@@ -129,14 +129,14 @@ func handle_health_check() -> void:
 
 func take_hit(other_hitbox: Hitbox) -> void:
 	var attacker = other_hitbox.get_parent()
-	
+
 	if stats.health > 0:
 		var damage_to_deal: float = attacker.stats.damage + attacker.stats.attack + attacker.stats.racial_bonus_damage
 		
 		if(stats.weakness != GameManager.Element.NORMAL and stats.weakness == attacker.stats.type):
 			damage_to_deal += attacker.stats.elemental_buff
 		
-		stats.health -= clampf(damage_to_deal - (stats.defense_bonus + stats.base_defense), 1.0, damage_to_deal - (stats.defense_bonus + stats.base_defense + stats.racial_bonus_defense))
+		stats.health -= clampf(damage_to_deal - (stats.defense_bonus + stats.defense), 1.0, damage_to_deal - (stats.defense_bonus + stats.racial_bonus_defense))
 		blink_red_flash(3, 0.1)
 		
 		if GameManager.music_mode == GameManager.MusicMode.MAJOR:
@@ -164,18 +164,15 @@ func get_all_sprites(node: Node = null) -> Array[Sprite2D]:
 func blink_red_flash(times: int = 3, duration: float = 0.1) -> void:
 	var sprites = get_all_sprites()
 	
-	# Store original colors
 	var original_colors = {}
 	for sprite in sprites:
 		original_colors[sprite] = sprite.modulate
 	
 	for i in range(times):
-		# Flash red
 		for sprite in sprites:
 			sprite.modulate = Color(1, 0, 0)
 		await get_tree().create_timer(duration).timeout
 		
-		# Restore original color
 		for sprite in sprites:
 			sprite.modulate = original_colors[sprite]
 		await get_tree().create_timer(duration).timeout

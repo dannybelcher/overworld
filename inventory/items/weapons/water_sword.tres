@@ -31,7 +31,7 @@ metadata/_custom_type_script = "uid://3vddn0i13m4v"
 
 [resource]
 script = ExtResource("3_urmta")
-damage = 1.0
+damage = 6.0
 resonance_build = 3.0
 speed = 0.0
 element_modifier = SubResource("Resource_18qwh")
