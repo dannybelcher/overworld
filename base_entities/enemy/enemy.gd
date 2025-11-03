@@ -15,7 +15,7 @@ func entity_ready():
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
 	var player = get_player()
-	stats.debug_print()
+
 	if not player:
 		velocity = Vector2.ZERO
 		move_and_slide()

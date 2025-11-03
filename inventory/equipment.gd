@@ -7,13 +7,9 @@ class_name Equipment
 
 @export var defense_effect: int:
 	get:
-		if item_type == ItemType.BOOTS or item_type == ItemType.GLOVES:
-			return equipment_set + 1
-		elif item_type == ItemType.ARMOR:
-			return equipment_set + 2
-		return 0
+		return equipment_set + 1
 
-enum EquipmentSet { BRONZE, IRON, GOLD, PLATINUM, MER, FROSTKIN, ELVEN, COSMIC }
+enum EquipmentSet { BRONZE, IRON, GOLD, PLATINUM, MER, FROSTKIN, ELVEN, DURN, COSMIC }
 @export var equipment_set: EquipmentSet = EquipmentSet.BRONZE
 
 var is_primary_color: bool:

@@ -31,6 +31,7 @@ mode_switch_cost = 15
 damage = 1
 knockback = 0
 speed = 30
+defense_bonus = 0
 defense = 0
 attack = 0
 weakness = 0
@@ -40,8 +41,8 @@ gold = 0
 current_status_effects = Array[int]([])
 race = 0
 is_enemy = true
-tier = 0
-level = 10
+tier = 4
+level = 10.0
 metadata/_custom_type_script = "uid://bikrwtrm3yqxf"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_te0ss"]
@@ -437,7 +438,7 @@ position = Vector2(152, 56)
 [node name="Respawnable80" parent="." instance=ExtResource("11_7oxy6")]
 position = Vector2(168, 56)
 
-[node name="Enemy2" parent="." instance=ExtResource("14_iyh4r")]
+[node name="Enemy" parent="." instance=ExtResource("14_iyh4r")]
 position = Vector2(96, 104)
 stats = SubResource("Resource_iyh4r")
 

@@ -128,14 +128,15 @@ func handle_health_check() -> void:
 		on_no_health()
 
 func take_hit(other_hitbox: Hitbox) -> void:
+	var attacker = other_hitbox.get_parent()
+	
 	if stats.health > 0:
-		#damage is attack stat + weapon damage
-		var damage_to_deal: float = other_hitbox.get_parent().stats.damage + other_hitbox.get_parent().stats.attack
+		var damage_to_deal: float = attacker.stats.damage + attacker.stats.attack + attacker.stats.racial_bonus_damage
 		
-		if(stats.weakness != GameManager.Element.NORMAL and stats.weakness == other_hitbox.get_parent().stats.type):
-			damage_to_deal += other_hitbox.get_parent().stats.elemental_buff
+		if(stats.weakness != GameManager.Element.NORMAL and stats.weakness == attacker.stats.type):
+			damage_to_deal += attacker.stats.elemental_buff
 		
-		stats.health -= clampf(damage_to_deal - stats.defense, 1.0, damage_to_deal - stats.defense)
+		stats.health -= clampf(damage_to_deal - (stats.defense_bonus + stats.base_defense), 1.0, damage_to_deal - (stats.defense_bonus + stats.base_defense + stats.racial_bonus_defense))
 		blink_red_flash(3, 0.1)
 		
 		if GameManager.music_mode == GameManager.MusicMode.MAJOR:
@@ -144,10 +145,10 @@ func take_hit(other_hitbox: Hitbox) -> void:
 			stats.add_resonance(stats.resonance_build * 2)
 		
 		if stats.health > 0:
-			velocity = other_hitbox.knockback_direction * other_hitbox.get_parent().stats.knockback
+			velocity = other_hitbox.knockback_direction * attacker.stats.knockback
 			playback.start("HitState")
 		else: 
-			velocity = other_hitbox.knockback_direction * other_hitbox.get_parent().stats.knockback / 2
+			velocity = other_hitbox.knockback_direction * attacker.stats.knockback / 2
 			on_no_health()
 
 func get_all_sprites(node: Node = null) -> Array[Sprite2D]:
@@ -218,8 +219,9 @@ func equip(item: Equipment):
 				sprite.self_modulate = item.color
 		#Item.ItemType.RING:
 			#pass	
-	stats.defense += item.defense_effect
-	print(stats.defense)
+	stats.defense_bonus += item.defense_effect
+	print(stats.defense_bonus + stats.defense + stats.racial_bonus_defense)
+	
 func unequip(item: Equipment):
 	match item.item_type:
 		#Item.ItemType.HAT:
@@ -236,5 +238,5 @@ func unequip(item: Equipment):
 			#boots_sprite.visible = false
 		#Item.ItemType.RING:
 			#pass	
-	stats.defense -= item.defense_effect
-	print(stats.defense)
+	stats.defense_bonus -= item.defense_effect
+	print(stats.defense_bonus + stats.defense + stats.racial_bonus_defense)

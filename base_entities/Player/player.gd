@@ -49,7 +49,8 @@ func entity_ready() -> void:
 			stats.set_elemental_buff((1 + instrument.element_modifier.tier))
 	if hitbox:
 		hitbox.hit_something.connect(on_hit_something)
-
+	
+	stats.calculate_combat_stats()
 func setup_stats():
 	super.setup_stats()
 	GameManager.apply_pending_player_stats()

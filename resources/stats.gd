@@ -22,8 +22,15 @@ signal skill_level_changed(skill: Skill, new_level: int)
 @export var knockback: int = 0
 
 @export var speed: int = 30
+@export var defense_bonus: int = 0
 @export var defense: int = 0
 @export var attack: int = 0
+
+var racial_bonus_health: int = 0
+var racial_bonus_resonance: int = 0
+var racial_bonus_speed: int = 0
+var racial_bonus_damage: int = 0
+var racial_bonus_defense: int = 0
 
 @export var weakness: GameManager.Element
 @export var type: GameManager.Element: set = set_type
@@ -85,7 +92,7 @@ var race_xp_modifiers := {
 enum EnemyTier { WEAK, NORMAL, STRONG, ELITE, BOSS } 
 @export var is_enemy: bool = false
 @export var tier: EnemyTier
-@export_range(1, 10, 1.0) var level: int = 1
+@export_range(1, 10, 1.0) var level: float = 1
 
 # --- Methods ---
 func set_health(value: int) -> void:
@@ -131,8 +138,8 @@ func apply_enemy_stats():
 	var tier_multiplier = 1.0 + tier * 0.25
 	max_health = int(20 * level * tier_multiplier)
 	attack = int(5 * level * tier_multiplier)
-	defense = int(3 * level * tier_multiplier)
-	speed = 20 + int(level * 0.5)
+	defense = int(2 * level * tier_multiplier)
+	speed = 30 + int(level * 0.5)
 	damage = attack
 	health = max_health
 
@@ -168,36 +175,37 @@ func get_xp_to_next_level(skill: Skill) -> int:
 func apply_racial_starting_levels():
 	if is_enemy:
 		return
+
 	match race:
-		Race.HUMAN:
-			for skill in Skill.values():
-				levels[skill] += 2
-		Race.ELF:
-			levels[Skill.MAGIC] += 8
-			levels[Skill.CRAFTING] += 8
-		Race.FROSTKIN:
-			levels[Skill.WOODCUTTING] += 8
-			levels[Skill.FORAGING] += 8
-		Race.MER:
-			levels[Skill.COMBAT] += 8
-			levels[Skill.FISHING] += 8
-		Race.DURN:
-			levels[Skill.MINING] += 8
-			levels[Skill.FARMING] += 8
+			Race.HUMAN:
+				racial_bonus_health = 10
+			Race.ELF:
+				racial_bonus_resonance = 20
+			Race.FROSTKIN:
+				racial_bonus_speed = 5
+			Race.MER:
+				racial_bonus_damage = 2
+			Race.DURN:
+				racial_bonus_defense = 2
 		   
 func calculate_combat_stats() -> void:
 	if is_enemy:
 		return
-	attack = int(levels[Skill.COMBAT] * 1.0 + levels[Skill.CRAFTING] * 0.5)
-	defense = int(levels[Skill.MINING] * 1.0 + levels[Skill.WOODCUTTING] * 0.5)
-	speed = 30 + int(levels[Skill.FORAGING] * 1.0 + levels[Skill.FISHING] * 0.5)
-	max_resonance = 100 + int(levels[Skill.MAGIC] * 1.5 + levels[Skill.FARMING] * 0.5)
+	
+	max_health = 50 + (10 * levels[Skill.COMBAT])
+	max_resonance = 100 + (10 * levels[Skill.MAGIC])
+	speed = 30 + (2 * levels[Skill.FORAGING])
 
+	max_health += racial_bonus_health
+	max_resonance += racial_bonus_resonance
+	speed += racial_bonus_speed
+
+	health = max_health
+
+	print("SPD: ", speed, " HP:", max_health, " MGK:", max_resonance)
 	for skill in Skill.values():
 		skill_level_changed.emit(skill, levels[skill])
 
-func debug_print():
-	print("Enemy L", level, " (", tier, ") => ATK:", attack, " DEF:", defense, " HP:", max_health)
 
 func add_health(i: int) -> void:
 	set_health(health + i)
