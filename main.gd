@@ -5,15 +5,16 @@ const BaseEntity = preload("res://base_entities/BaseEntity.gd")
 func _ready() -> void:
 	GameManager.initialize()
 	AreaManager.initialize()
-	Inventory.initialize()
 	ContainerManager.initialize()
 	BuildingManager.initialize()
-	NPCManager.initialize()
 	ShopSystem.initialize()
 	
 	for entity in get_all_entities():
 		entity.initialize()
 	
+	Inventory.initialize()
+	NPCManager.initialize()
+
 	GameManager.save_game.emit()
 
 func get_all_entities() -> Array:

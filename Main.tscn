@@ -1,4 +1,4 @@
-[gd_scene load_steps=42 format=4 uid="uid://ca45iv0sckhqs"]
+[gd_scene load_steps=42 format=4 uid="uid://6btlbjwqwq1e"]
 
 [ext_resource type="Script" uid="uid://r1ec0sa5g4oi" path="res://main.gd" id="1_0rl1p"]
 [ext_resource type="PackedScene" uid="uid://d2hh5cfhxje7q" path="res://base_entities/Player/Player.tscn" id="1_glv2v"]
@@ -259,12 +259,13 @@ speed = 30
 defense_bonus = 0
 defense = 0
 attack = 0
+gold = 0
+race = 0
+current_status_effects = Array[int]([])
+resistances = Array[int]([])
 weakness = 0
 type = 0
 elemental_buff = 1
-gold = 0
-current_status_effects = Array[int]([])
-race = 0
 is_enemy = false
 tier = 0
 level = 1.0
@@ -275,7 +276,6 @@ script = ExtResource("1_0rl1p")
 metadata/_edit_vertical_guides_ = [440.0, 3968.0]
 
 [node name="WeatherUI" parent="." instance=ExtResource("30_5mvff")]
-visible = false
 
 [node name="DayNightManager" parent="." instance=ExtResource("18_kjvhd")]
 visible = false
