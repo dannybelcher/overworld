@@ -14,7 +14,10 @@ enum StringType { NYLON, BRONZE, SILVER, GOLD, PLATINUM }
 @onready var label: Label = $Control/CanvasLayer/Label
 @onready var area_2d: Area2D = $Area2D
 @onready var collision_shape_2d: CollisionShape2D = $Area2D/CollisionShape2D
+
 const ENEMY = preload("res://base_entities/enemy/enemy-test.tscn")
+var max_summons: int = 3
+var current_summons: Array[BaseEntity]
 
 var is_equipped: bool = false
 var song_playing: bool = false
@@ -144,14 +147,26 @@ func play_song(song: Song) -> void:
 				return
 
 			var spawn = ENEMY.instantiate()
-			
 			var root = get_tree().get_current_scene()
 			root.add_child(spawn)
 			
-			var offset = Vector2(20, 0)
-			spawn.initialize()
+			var offset = Vector2(16, 0)
 			spawn.global_position = player.global_position + offset
+
+			if "initialize" in spawn:
+				spawn.initialize()
+
+			if current_summons == null:
+				current_summons = []
+
+			if current_summons.size() >= wood_type + 1:
+				var oldest = current_summons[0]
+				if oldest:
+					oldest.queue_free()
+				current_summons.remove_at(0)
 			
+			current_summons.append(spawn)
+
 func update_label() -> void:
 	if equipped_index >= 0 and equipped_index < songs.size():
 		var s: Song = songs[equipped_index]
