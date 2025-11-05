@@ -147,6 +147,7 @@ func serialize_inventory() -> Dictionary:
 	var save_data = {
 		"hotbar": [],
 		"grid": [],
+		"equipment": [],
 		"gold": gold_amount
 	}
 
@@ -166,6 +167,14 @@ func serialize_inventory() -> Dictionary:
 				"index": i,
 				"item_resource_path": slot.item.resource_path,
 				"amount": slot.amount
+			})
+
+	for i in range(equipment.get_child_count()):
+		var slot = equipment.get_child(i)
+		if slot.item != null:
+			save_data.equipment.append({
+				"index": i,
+				"item_resource_path": slot.item.resource_path
 			})
 
 	return save_data
@@ -228,6 +237,20 @@ func deserialize_inventory(save_data: Dictionary):
 					slot.item = item_resource
 					slot.amount = amount
 
+	if "equipment" in save_data:
+		var player = get_tree().get_first_node_in_group("player")
+		for item_data in save_data.equipment:
+			var index = item_data.get("index", 0)
+			var item_path = item_data.get("item_resource_path", "")
+			if index < equipment.get_child_count():
+				var item_resource = load(item_path)
+				if item_resource != null:
+					var slot = equipment.get_child(index)
+					slot.item = item_resource
+					slot.amount = 1
+					if player and player.has_method("equip"):
+						player.equip(item_resource)
+
 	if "gold" in save_data:
 		var player = get_tree().get_first_node_in_group("player")
 		if player is Player:
@@ -246,5 +269,6 @@ func clear_inventory():
 	for slot in grid.get_children():
 		slot.item = null
 		slot.amount = 0
+	for slot in equipment.get_children():
+		slot.item = null
 	emit_signal("inventory_changed")
-	

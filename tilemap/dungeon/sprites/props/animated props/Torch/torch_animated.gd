@@ -35,6 +35,10 @@ func _on_hurtbox_hurt(other_hitbox: Hitbox) -> void:
 	if other_hitbox.get_parent().stats.type == GameManager.Element.FIRE:
 		_toggle_torch()
 
+func on_magic_damage(type: GameManager.Element):
+	if type == GameManager.Element.FIRE:
+		_toggle_torch()
+	
 func _toggle_torch() -> void:
 	is_on = !is_on
 	if is_on:

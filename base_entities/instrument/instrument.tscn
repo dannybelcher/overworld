@@ -1,17 +1,18 @@
-[gd_scene load_steps=7 format=3 uid="uid://dqvher5kimyl1"]
+[gd_scene load_steps=8 format=3 uid="uid://dqvher5kimyl1"]
 
 [ext_resource type="Script" uid="uid://bimbj6yy5646x" path="res://base_entities/instrument/instrument.gd" id="1_81u6h"]
 [ext_resource type="Script" uid="uid://dampma8yygjmo" path="res://song.gd" id="2_qmw2g"]
-[ext_resource type="Resource" uid="uid://cintwlvldmofp" path="res://attack_song.tres" id="3_mne44"]
 [ext_resource type="Resource" uid="uid://do71cwajnl4yl" path="res://heal_song.tres" id="4_qkh5i"]
 [ext_resource type="Resource" uid="uid://djx8q48e4opjb" path="res://move_song.tres" id="5_k873s"]
+[ext_resource type="Resource" uid="uid://dt46r20adbpst" path="res://major_elemental_blast_song.tres" id="6_qkh5i"]
+[ext_resource type="Resource" uid="uid://jxgwoh4w4puw" path="res://minor_elemental_blast_song.tres" id="7_k873s"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1w6v4"]
 radius = 80.0
 
-[node name="Instrument" type="Node2D"]
+[node name="Instrument" type="Node2D" groups=["Instrument", "instrument"]]
 script = ExtResource("1_81u6h")
-songs = Array[ExtResource("2_qmw2g")]([ExtResource("3_mne44"), ExtResource("4_qkh5i"), ExtResource("5_k873s")])
+songs = Array[ExtResource("2_qmw2g")]([ExtResource("7_k873s"), ExtResource("6_qkh5i"), ExtResource("4_qkh5i"), ExtResource("5_k873s")])
 
 [node name="Area2D" type="Area2D" parent="."]
 collision_mask = 18545

@@ -32,18 +32,18 @@ var racial_bonus_speed: int = 0
 var racial_bonus_damage: int = 0
 var racial_bonus_defense: int = 0
 
+@export var gold: int = 0
+
+@export_group("Status & Race")
+enum Race { HUMAN, ELF, FROSTKIN, MER, DURN }
+@export var race: Race
+enum StatusEffect { HOT, COLD, POISON }
+@export var current_status_effects: Array[StatusEffect] = []
+@export var resistances: Array[GameManager.Element]
 @export var weakness: GameManager.Element
 @export var type: GameManager.Element: set = set_type
 @export var elemental_buff: int = 1: set = set_elemental_buff
 
-@export var gold: int = 0
-
-@export_group("Status & Race")
-enum StatusEffect { HOT, COLD, POISON, HOT_RESIST, COLD_RESIST, POISON_RESIST }
-@export var current_status_effects: Array[StatusEffect] = []
-
-enum Race { HUMAN, ELF, FROSTKIN, MER, DURN }
-@export var race: Race
 
 @export_group("Skills & XP")
 var max_skill_level = 10
@@ -205,8 +205,7 @@ func calculate_combat_stats() -> void:
 	print("SPD: ", speed, " HP:", max_health, " MGK:", max_resonance)
 	for skill in Skill.values():
 		skill_level_changed.emit(skill, levels[skill])
-
-
+	
 func add_health(i: int) -> void:
 	set_health(health + i)
 

@@ -4,7 +4,7 @@ class_name Instrument
 enum WoodType { OAK, MAPLE, ROSEWOOD, MAHOGANY, EBONY }
 enum StringType { NYLON, BRONZE, SILVER, GOLD, PLATINUM }
 
-@export var element_modifier: ElementModifier
+@export var element_modifier: ElementModifier: set = set_elemental_modifier
 @export var wood_type: WoodType
 @export var string_type: StringType
 
@@ -15,17 +15,26 @@ enum StringType { NYLON, BRONZE, SILVER, GOLD, PLATINUM }
 @onready var area_2d: Area2D = $Area2D
 @onready var collision_shape_2d: CollisionShape2D = $Area2D/CollisionShape2D
 
+var is_equipped: bool = false
 var song_playing: bool = false
 var playing_song: Song = null
 var loop_timer: float = 0.0
 var cooldown_timers: Dictionary = {}
-var player
+var player: Player
 
 var resonance_drain_timer: float = 0.0
 
-func _ready() -> void:
-	if element_modifier:
-		element_modifier = element_modifier.duplicate()
+var SAVE_PATH = ""
+
+var initialized := false
+
+func _ready() -> void:	
+	SAVE_PATH = "res://save_data" + str(GameManager.save_number) + "/instrument_data.json"
+	
+	load_instrument_data()
+	
+	GameManager.save_game.connect(_on_save_game)
+	
 	update_label()
 	player = get_tree().get_first_node_in_group("player")
 
@@ -35,6 +44,9 @@ func _ready() -> void:
 		t.wait_time = s.cooldown
 		add_child(t)
 		cooldown_timers[s] = t
+
+func _on_save_game() -> void:
+	save_instrument_data()
 
 func _process(delta: float) -> void:
 	if not player:
@@ -61,8 +73,8 @@ func _input(event: InputEvent) -> void:
 		if idx >= 0 and idx < songs.size():
 			equipped_index = idx
 			update_label()
-
-	if event.is_action_pressed("play_song"):
+			
+	if event.is_action_pressed("play_song") and is_equipped:
 		if equipped_index >= 0 and equipped_index < songs.size():
 			var s: Song = songs[equipped_index]
 
@@ -94,20 +106,30 @@ func can_remove_resonance(song: Song) -> bool:
 func play_song(song: Song) -> void:
 	if not song or not can_remove_resonance(song):
 		return
+		
+	var damage = song.damage_factor + (string_type + 1)
+	var element_type = get_element()
 
 	match song.type:
 		Song.Type.COMBAT:
-			if song.damage_factor > 0:
-				for area in area_2d.get_overlapping_areas():
-					var object = area.get_parent()
-					if object is DestructibleObject:
-						object.deal_damage(object.type, song.damage_factor)
-					if object is Enemy and area is Hurtbox:
-						object.take_hit(player.hitbox)
-
-			if song.heal_factor > 0:
-				if player.stats.health < player.stats.max_health:
-					player.stats.add_health(song.heal_factor)
+			for area in area_2d.get_overlapping_areas():
+				var object = area.get_parent()
+				if object is DestructibleObject:
+					object.deal_damage(object.type, damage)
+					
+				if object is Enemy and area is Hurtbox:
+							object.take_magic_damage(
+								player.hitbox,
+								damage,
+								element_type
+							)
+							
+				if object is TorchTrigger:
+					if element_modifier and song.damage_factor > 0:
+						object.on_magic_damage(element_modifier.element)
+						
+			if player.stats.health < player.stats.max_health:
+				player.stats.add_health(song.heal_factor)
 					
 		Song.Type.UTILITY:
 			if song.damage_factor == 0 and song.heal_factor == 0:
@@ -124,3 +146,70 @@ func update_label() -> void:
 	else:
 		label.text = "No Song"
 		collision_shape_2d.shape.radius = 0
+
+func set_elemental_modifier(em: ElementModifier):
+	element_modifier = em
+
+func get_element() -> GameManager.Element:
+	if element_modifier != null:
+		return element_modifier.element 
+	else:
+		return GameManager.Element.NORMAL
+
+func save_instrument_data() -> void:
+	var data := {
+		"wood_type": int(wood_type),
+		"string_type": int(string_type),
+		"equipped_index": equipped_index,
+		"element_modifier": "",
+		"songs": []
+	}
+
+	if element_modifier and element_modifier.resource_path != "":
+		data["element_modifier"] = element_modifier.resource_path
+
+	for s in songs:
+		if s and s.resource_path != "":
+			data["songs"].append(s.resource_path)
+
+	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+	if file:
+		file.store_string(JSON.stringify(data, "\t"))
+		file.close()
+
+func load_instrument_data() -> void:
+	if not FileAccess.file_exists(SAVE_PATH):
+		return
+	
+	var file := FileAccess.open(SAVE_PATH, FileAccess.READ)
+	if not file:
+		return
+	
+	var content := file.get_as_text()
+	file.close()
+
+	var result = JSON.parse_string(content)
+	if typeof(result) != TYPE_DICTIONARY:
+		return
+
+	if result.has("wood_type"):
+		wood_type = result["wood_type"]
+	if result.has("string_type"):
+		string_type = result["string_type"]
+	if result.has("equipped_index"):
+		equipped_index = result["equipped_index"]
+
+	if result.has("element_modifier") and result["element_modifier"] != "":
+		var em_path = result["element_modifier"]
+		var em_res := ResourceLoader.load(em_path)
+		if em_res:
+			element_modifier = em_res
+
+	if result.has("songs") and result["songs"] is Array:
+		songs.clear()
+		for s_path in result["songs"]:
+			var s_res := ResourceLoader.load(s_path)
+			if s_res:
+				songs.append(s_res)
+
+	update_label()

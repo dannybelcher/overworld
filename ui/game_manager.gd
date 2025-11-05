@@ -45,7 +45,7 @@ var season_wind_chance:= {
 enum MusicMode { MAJOR, MINOR }
 var music_mode: int = MusicMode.MAJOR
 
-enum Element { NORMAL, WATER, EARTH, AIR, FIRE }
+enum Element { NORMAL, WATER, EARTH, AIR, FIRE, ICE, POISON }
 enum Tier { COMMON, UNCOMMON, RARE, EPIC, LEGENDARY }
 
 var normal_color = Color.BEIGE

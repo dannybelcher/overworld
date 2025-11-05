@@ -1,4 +1,5 @@
 extends Panel
+class_name Slot
 
 @export var item: Item = null:
 	set(value):
@@ -30,7 +31,7 @@ extends Panel
 		$Amount.visible = value.stackable
 		if item is Equipment:
 			$Icon.self_modulate = item.color
-
+		print(item)
 @export var amount: int = 0:
 	set(value):
 		amount = value

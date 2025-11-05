@@ -1,0 +1,12 @@
+{
+	"element_modifier": "res://aquamarine_modifier.tres",
+	"equipped_index": 0,
+	"songs": [
+		"res://minor_elemental_blast_song.tres",
+		"res://major_elemental_blast_song.tres",
+		"res://heal_song.tres",
+		"res://move_song.tres"
+	],
+	"string_type": 0,
+	"wood_type": 4
+}

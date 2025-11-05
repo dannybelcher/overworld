@@ -52,6 +52,8 @@ func update_skill_display(skill: Stats.Skill, new_level: int) -> void:
 	if skill_labels.has(skill_name_title):
 		skill_labels[skill_name_title].text = str(new_level)
 
+	setup_progress_bar()
+	
 func get_skill_enum_from_name(skill_name: String) -> Stats.Skill:
 	match skill_name:
 		"Combat": return Stats.Skill.COMBAT

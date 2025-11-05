@@ -132,13 +132,31 @@ func take_hit(other_hitbox: Hitbox) -> void:
 
 	if stats.health > 0:
 		var damage_to_deal: float = attacker.stats.damage + attacker.stats.attack + attacker.stats.racial_bonus_damage
-		
-		if(stats.weakness != GameManager.Element.NORMAL and stats.weakness == attacker.stats.type):
-			damage_to_deal += attacker.stats.elemental_buff
-		
+
 		stats.health -= clampf(damage_to_deal - (stats.defense_bonus + stats.defense), 1.0, damage_to_deal - (stats.defense_bonus + stats.racial_bonus_defense))
 		blink_red_flash(3, 0.1)
+
+		if GameManager.music_mode == GameManager.MusicMode.MAJOR:
+			stats.add_resonance(stats.resonance_build)
+		else:
+			stats.add_resonance(stats.resonance_build * 2)
 		
+		if stats.health > 0:
+			velocity = other_hitbox.knockback_direction * attacker.stats.knockback
+			playback.start("HitState")
+		else: 
+			velocity = other_hitbox.knockback_direction * attacker.stats.knockback / 2
+			on_no_health()
+			
+func take_magic_damage(other_hitbox: Hitbox, damage: int, type: GameManager.Element):
+	var attacker = other_hitbox.get_parent()
+
+	if stats.health > 0:
+		var damage_to_deal: float = get_magic_damage(damage, type)
+
+		stats.health -= clampf(damage_to_deal - (stats.defense_bonus + stats.defense), 1.0, damage_to_deal - (stats.defense_bonus + stats.racial_bonus_defense))
+		blink_red_flash(3, 0.1)
+
 		if GameManager.music_mode == GameManager.MusicMode.MAJOR:
 			stats.add_resonance(stats.resonance_build)
 		else:
@@ -151,6 +169,22 @@ func take_hit(other_hitbox: Hitbox) -> void:
 			velocity = other_hitbox.knockback_direction * attacker.stats.knockback / 2
 			on_no_health()
 
+func get_magic_damage(damage: float, attack_element: GameManager.Element) -> float:
+	
+	var result = damage
+
+	if (attack_element != GameManager.Element.NORMAL):
+		if stats.weakness == attack_element:
+			result *= 1.5
+		
+		elif stats.type == attack_element:
+			result *= 0.75
+		
+		elif attack_element in stats.resistances:
+			result *= 0.5
+
+	return result
+	
 func get_all_sprites(node: Node = null) -> Array[Sprite2D]:
 	if node == null:
 		node = self
@@ -214,10 +248,11 @@ func equip(item: Equipment):
 		Item.ItemType.BOOTS:
 			for sprite in boots_sprites:
 				sprite.self_modulate = item.color
+		Item.ItemType.INSTRUMENT:
+			get_tree().get_first_node_in_group("instrument").is_equipped = true
 		#Item.ItemType.RING:
 			#pass	
 	stats.defense_bonus += item.defense_effect
-	print(stats.defense_bonus + stats.defense + stats.racial_bonus_defense)
 	
 func unequip(item: Equipment):
 	match item.item_type:
@@ -232,8 +267,8 @@ func unequip(item: Equipment):
 		Item.ItemType.BOOTS:
 			for sprite in boots_sprites:
 				sprite.self_modulate = skin_tone
-			#boots_sprite.visible = false
+		Item.ItemType.INSTRUMENT:
+			get_tree().get_first_node_in_group("instrument").is_equipped = false
 		#Item.ItemType.RING:
 			#pass	
 	stats.defense_bonus -= item.defense_effect
-	print(stats.defense_bonus + stats.defense + stats.racial_bonus_defense)

@@ -32,6 +32,7 @@ ShopSystem="*res://inventory/shop/shop_system.tscn"
 FishingManager="*res://animals/fishing/fishing_manager.gd"
 ContainerManager="*res://container/container_manager.tscn"
 BuildingManager="*res://tilemap/building_manager.gd"
+UpgradeManager="*res://upgrade_manager.tscn"
 
 [display]
 

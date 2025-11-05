@@ -27,7 +27,8 @@ const SAVE_FILE_NAMES = [
 	"farming_data.json",
 	"game_data.json",
 	"house_data.json",
-	"inventory_data.json"
+	"inventory_data.json",
+	"instrument_data.json"
 ]
 
 const CHARACTER_MASTER_SHEET = preload("res://base_entities/CHARACTER_MASTER_SHEET.json")

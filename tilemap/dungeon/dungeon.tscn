@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=4 uid="uid://cypojjgepw4m2"]
+[gd_scene load_steps=22 format=4 uid="uid://cypojjgepw4m2"]
 
 [ext_resource type="PackedScene" uid="uid://bykkhgl71ywya" path="res://tilemap/dungeon/dungeon_room.tscn" id="1_k0fkt"]
 [ext_resource type="Script" uid="uid://dgjmpshi13wyv" path="res://tilemap/dungeon/dungeon.gd" id="1_svgmg"]
@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://b1t8kldlv5tvc" path="res://assets/white_square.png" id="16_5kioo"]
 [ext_resource type="PackedScene" uid="uid://dfrqks40a6fkj" path="res://tilemap/dungeon/sprites/props/animated props/Entrance/entrance_animated.tscn" id="17_iyh4r"]
 [ext_resource type="PackedScene" uid="uid://cq1jn084mhvrw" path="res://tilemap/portal.tscn" id="18_at55a"]
+[ext_resource type="PackedScene" uid="uid://bfmvieacbyojj" path="res://tilemap/environmental_area.tscn" id="18_te0ss"]
 
 [sub_resource type="Resource" id="Resource_iyh4r"]
 script = ExtResource("15_at55a")
@@ -34,12 +35,13 @@ speed = 30
 defense_bonus = 0
 defense = 0
 attack = 0
+gold = 0
+race = 0
+current_status_effects = Array[int]([])
+resistances = Array[int]([4])
 weakness = 0
 type = 0
 elemental_buff = 1
-gold = 0
-current_status_effects = Array[int]([])
-race = 0
 is_enemy = true
 tier = 2
 level = 1.0
@@ -47,6 +49,9 @@ metadata/_custom_type_script = "uid://bikrwtrm3yqxf"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_te0ss"]
 size = Vector2(20, 14)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_at55a"]
+radius = 370.168
 
 [node name="Dungeon" type="Node2D"]
 script = ExtResource("1_svgmg")
@@ -463,3 +468,10 @@ shape = SubResource("RectangleShape2D_te0ss")
 
 [node name="Marker2D" type="Marker2D" parent="Portal"]
 position = Vector2(688, -152)
+
+[node name="EnvironmentalArea" parent="." instance=ExtResource("18_te0ss")]
+position = Vector2(-32, 24)
+type = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnvironmentalArea"]
+shape = SubResource("CircleShape2D_at55a")

@@ -212,9 +212,9 @@ accepted_items = Array[int]([20])
 layout_mode = 2
 accepted_items = Array[int]([17])
 
-[node name="RingSlot2" parent="UI/Equipment" instance=ExtResource("1_pohso")]
+[node name="InstrumentSlot" parent="UI/Equipment" instance=ExtResource("1_pohso")]
 layout_mode = 2
-accepted_items = Array[int]([20])
+accepted_items = Array[int]([21])
 
 [node name="BootsSlot" parent="UI/Equipment" instance=ExtResource("1_pohso")]
 layout_mode = 2

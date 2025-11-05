@@ -1,9 +1,7 @@
 extends Area2D
 class_name EnvironmentalArea
 
-enum Type { HOT, COLD, POISON }
-
-@export var type: Type
+@export var type: GameManager.Element
 @export var stats: Stats
 @export var damage_interval: float = 0.25
 @onready var hitbox: Hitbox = $Hitbox
@@ -28,16 +26,14 @@ func _on_area_exited(area: Area2D) -> void:
 		player = null
 
 func _player_can_take_damage() -> bool:
-	if not player or not player.stats:
+	if not player or not player.stats or type == GameManager.Element.NORMAL:
 		return false
-
-	var type_name = Type.keys()[type]
 	
-	if player.stats.race == Stats.Race.ELF and type_name == "HOT":
+	if player.stats.race == Stats.Race.ELF and type == GameManager.Element.FIRE:
 		return false
-	if player.stats.race == Stats.Race.FROSTKIN and type_name == "COLD":
+	if player.stats.race == Stats.Race.FROSTKIN and type == GameManager.Element.ICE:
 		return false
-	if player.stats.race == Stats.Race.MER and type_name == "POISON":
+	if player.stats.race == Stats.Race.MER and type == GameManager.Element.POISON:
 		return false
 		
-	return not player.stats.current_status_effects.has(type_name + "_RESIST")
+	return not player.stats.resisitances.has(type)
