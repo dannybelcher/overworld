@@ -181,13 +181,36 @@ func apply_racial_starting_levels():
 				racial_bonus_health = 10
 			Race.ELF:
 				racial_bonus_resonance = 20
+				add_resistance(GameManager.Element.FIRE)
 			Race.FROSTKIN:
 				racial_bonus_speed = 5
+				add_resistance(GameManager.Element.ICE)
 			Race.MER:
 				racial_bonus_damage = 2
+				add_resistance(GameManager.Element.WATER)
 			Race.DURN:
 				racial_bonus_defense = 2
-		   
+				add_resistance(GameManager.Element.POISON)
+
+func add_resistance(new_type: GameManager.Element):
+	if resistances.has(new_type):
+		return
+	else:
+		resistances.append(new_type)
+
+func remove_resistance(new_type: GameManager.Element):
+	if race == Race.ELF and new_type == GameManager.Element.FIRE:
+		return
+	if race == Race.FROSTKIN and new_type == GameManager.Element.ICE:
+		return
+	if race == Race.MER and new_type == GameManager.Element.WATER:
+		return
+	if race == Race.DURN and new_type == GameManager.Element.POISON:
+		return 
+	if not resistances.has(new_type):
+		return
+	resistances.erase(new_type)
+
 func calculate_combat_stats() -> void:
 	if is_enemy:
 		return
@@ -202,7 +225,6 @@ func calculate_combat_stats() -> void:
 
 	health = max_health
 
-	print("SPD: ", speed, " HP:", max_health, " MGK:", max_resonance)
 	for skill in Skill.values():
 		skill_level_changed.emit(skill, levels[skill])
 	

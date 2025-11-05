@@ -28,12 +28,5 @@ func _on_area_exited(area: Area2D) -> void:
 func _player_can_take_damage() -> bool:
 	if not player or not player.stats or type == GameManager.Element.NORMAL:
 		return false
-	
-	if player.stats.race == Stats.Race.ELF and type == GameManager.Element.FIRE:
-		return false
-	if player.stats.race == Stats.Race.FROSTKIN and type == GameManager.Element.ICE:
-		return false
-	if player.stats.race == Stats.Race.MER and type == GameManager.Element.POISON:
-		return false
-		
-	return not player.stats.resisitances.has(type)
+
+	return not player.stats.resistances.has(type)

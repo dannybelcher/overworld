@@ -248,12 +248,13 @@ func equip(item: Equipment):
 		Item.ItemType.BOOTS:
 			for sprite in boots_sprites:
 				sprite.self_modulate = item.color
+			stats.add_resistance(GameManager.Element.FIRE)
 		Item.ItemType.INSTRUMENT:
 			get_tree().get_first_node_in_group("instrument").is_equipped = true
 		#Item.ItemType.RING:
 			#pass	
 	stats.defense_bonus += item.defense_effect
-	
+	print(stats.resistances)
 func unequip(item: Equipment):
 	match item.item_type:
 		#Item.ItemType.HAT:
@@ -267,8 +268,11 @@ func unequip(item: Equipment):
 		Item.ItemType.BOOTS:
 			for sprite in boots_sprites:
 				sprite.self_modulate = skin_tone
+			stats.remove_resistance(GameManager.Element.FIRE)
+
 		Item.ItemType.INSTRUMENT:
 			get_tree().get_first_node_in_group("instrument").is_equipped = false
 		#Item.ItemType.RING:
 			#pass	
 	stats.defense_bonus -= item.defense_effect
+	print(stats.resistances)
