@@ -3,6 +3,8 @@ class_name Song
 
 @export var name: String
 @export var description: String
+@export var type: Type
+
 @export var resonance_cost: int
 @export var duration: float
 @export var looping: bool
@@ -13,8 +15,7 @@ class_name Song
 @export var use_region: bool = false
 @export var region_pos: Vector2i = Vector2i(16, 16)
 @export var region_size: Vector2i = Vector2i(16, 16)
-@export var type: Type
-enum Type { COMBAT, UTILITY }
+enum Type { COMBAT, UTILITY, SUMMON }
 @export var icon: Texture2D
 var icon_texture: Texture2D:
 	get:

@@ -1,5 +1,5 @@
 {
-	"element_modifier": "",
+	"element_modifier": "res://aquamarine_modifier.tres",
 	"equipped_index": 0,
 	"songs": [
 		"res://minor_elemental_blast_song.tres",

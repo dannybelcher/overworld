@@ -6,12 +6,14 @@
 script = ExtResource("1_ugmmh")
 name = "Heal"
 description = ""
+type = 2
 resonance_cost = 40
 duration = 0.0
 looping = false
 damage_factor = 0
 heal_factor = 5
 radius = 0
+cooldown = 0.5
 use_region = false
 region_pos = Vector2i(16, 16)
 region_size = Vector2i(16, 16)
