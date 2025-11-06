@@ -1,4 +1,4 @@
-[gd_scene load_steps=124 format=3 uid="uid://bmqsdbl1kmqjb"]
+[gd_scene load_steps=125 format=3 uid="uid://bmqsdbl1kmqjb"]
 
 [ext_resource type="Script" uid="uid://edg7075n44eb" path="res://base_entities/summon.gd" id="1_3c0r3"]
 [ext_resource type="Script" uid="uid://bikrwtrm3yqxf" path="res://resources/stats.gd" id="2_fvb2y"]
@@ -2463,13 +2463,15 @@ _data = {
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vrs3j"]
 size = Vector2(12, 12)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_4xkw1"]
+
 [node name="Summon" type="CharacterBody2D"]
 collision_layer = 32
 collision_mask = 5
 motion_mode = 1
 script = ExtResource("1_3c0r3")
 stats = SubResource("Resource_4xkw1")
-skin_tone = Color(0, 1, 0, 1)
+skin_tone = Color(0, 0.501961, 0, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(-1, 0)
@@ -2480,6 +2482,7 @@ position = Vector2(-1, -2)
 texture = ExtResource("3_a0l1u")
 hframes = 36
 vframes = 3
+frame = 3
 
 [node name="AxeSprite" type="Sprite2D" parent="."]
 visible = false
@@ -2596,3 +2599,10 @@ target_position = Vector2(8, 0)
 path_desired_distance = 1.0
 target_desired_distance = 1.0
 path_postprocessing = 1
+
+[node name="InteractArea" type="Area2D" parent="."]
+collision_layer = 256
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractArea"]
+shape = SubResource("CircleShape2D_4xkw1")

@@ -110,8 +110,8 @@ func give_gift(item: Item, npc_id: String) -> bool:
 
 	return false
 
-
 func on_end_dialogue(resource: DialogueResource) -> void:
+	print("qqqqqq")
 	GameManager.set_is_paused(false)
 	current_npc = {}
 

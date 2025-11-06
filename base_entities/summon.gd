@@ -73,6 +73,11 @@ func entity_ready():
 	choose_new_target()
 
 func _physics_process(delta: float) -> void:
+	if GameManager.is_paused:
+		velocity = Vector2.ZERO
+		move_and_slide()
+		return
+		
 	super._physics_process(delta)
 	
 	if not nav_agent:
@@ -390,3 +395,17 @@ func update_blend_position(direction_vector: Vector2) -> void:
 	animation_tree.set("parameters/StateMachine/HurtState/blend_position", direction_vector)
 	animation_tree.set("parameters/StateMachine/JumpState/blend_position", direction_vector)
 	animation_tree.set("parameters/StateMachine/DeathState/blend_position", direction_vector)
+
+func face_player(player: Player) -> void:
+	var dir: Vector2 = global_position.direction_to(player.global_position)
+	update_blend_position(Vector2(dir.x, dir.y))
+
+func interact():
+	face_player(get_tree().get_first_node_in_group("player"))
+	DialogueManager.show_dialogue_balloon(load("res://zombie.dialogue"), "start")
+	GameManager.set_is_paused(true)
+	SummonManager.selected_summon = self
+	return
+
+func use():
+	print(1)

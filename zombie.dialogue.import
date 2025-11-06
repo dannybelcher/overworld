@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://bcnd35tqqhtpi"
+path="res://.godot/imported/zombie.dialogue-567beff0b64d425d9ef7a76bb5bcb13e.tres"
+
+[deps]
+
+source_file="res://zombie.dialogue"
+dest_files=["res://.godot/imported/zombie.dialogue-567beff0b64d425d9ef7a76bb5bcb13e.tres"]
+
+[params]
+
+defaults=true

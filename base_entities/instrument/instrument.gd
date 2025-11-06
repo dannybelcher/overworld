@@ -16,7 +16,6 @@ enum StringType { NYLON, BRONZE, SILVER, GOLD, PLATINUM }
 @onready var collision_shape_2d: CollisionShape2D = $Area2D/CollisionShape2D
 const SUMMON = preload("res://base_entities/summon.tscn")
 var max_summons: int = 3
-var current_summons: Array[BaseEntity]
 
 var is_equipped: bool = false
 var song_playing: bool = false
@@ -295,13 +294,13 @@ func summon():
 	if "initialize" in spawn:
 		spawn.initialize()
 
-	if current_summons == null:
-		current_summons = []
+	if SummonManager.current_summons == null:
+		SummonManager.current_summons = []
 
-	if current_summons.size() >= (wood_type + 1) * 3:
-		var oldest = current_summons[0]
+	if SummonManager.current_summons.size() >= (wood_type + 1) * 3:
+		var oldest = SummonManager.current_summons[0]
 		if oldest:
 			oldest.queue_free()
-		current_summons.remove_at(0)
+		SummonManager.current_summons.remove_at(0)
 	
-	current_summons.append(spawn)
+	SummonManager.current_summons.append(spawn)
