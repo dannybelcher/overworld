@@ -1,22 +1,23 @@
-[gd_scene load_steps=124 format=3 uid="uid://b4c4qctrvbtwc"]
+[gd_scene load_steps=125 format=3 uid="uid://bmqsdbl1kmqjb"]
 
-[ext_resource type="Script" uid="uid://b3ia7vvyf65jh" path="res://base_entities/enemy/enemy.gd" id="1_ntigw"]
-[ext_resource type="Script" uid="uid://bikrwtrm3yqxf" path="res://resources/stats.gd" id="2_mrdoa"]
-[ext_resource type="Texture2D" uid="uid://b5kq1nqr4oaej" path="res://base_entities/Player/Sprites/Player_sprites.png" id="3_0xmpy"]
-[ext_resource type="Texture2D" uid="uid://chpa3x3el5t7l" path="res://assets/Base Character/Farming/axe.png" id="3_cndjl"]
-[ext_resource type="Texture2D" uid="uid://f80h8q5iol0u" path="res://assets/Base Character/Farming/pickaxe.png" id="4_mrdoa"]
-[ext_resource type="Script" uid="uid://k3u7ksqaxnfd" path="res://base_entities/damage_boxes/hitbox.gd" id="4_tkl3b"]
-[ext_resource type="Script" uid="uid://cmmcmnjiu8y6l" path="res://base_entities/damage_boxes/hurtbox.gd" id="5_et8l5"]
-[ext_resource type="Texture2D" uid="uid://ex2dvmt00rrf" path="res://assets/Base Character/Attack/sword-air.png" id="5_g5qu7"]
-[ext_resource type="Texture2D" uid="uid://cgahe5kxsfpaj" path="res://assets/animations/move_idle/idle-armor.png" id="6_sjs7w"]
-[ext_resource type="Texture2D" uid="uid://cflwdakr37ads" path="res://assets/animations/move_idle/idle-boots.png" id="7_t1ner"]
-[ext_resource type="Texture2D" uid="uid://i53dkusvu6f4" path="res://assets/animations/move_idle/idle-gloves.png" id="8_isr3n"]
-[ext_resource type="Texture2D" uid="uid://dhc5xxoqvhvpv" path="res://assets/animations/move_walk/walk-armor.png" id="9_dgc6c"]
-[ext_resource type="Texture2D" uid="uid://50i0avv3xl7l" path="res://assets/animations/move_walk/walk-boots.png" id="10_6r5mc"]
-[ext_resource type="Texture2D" uid="uid://cusw01g4vw2fl" path="res://assets/animations/move_walk/walk-gloves.png" id="11_pnfan"]
+[ext_resource type="Script" uid="uid://edg7075n44eb" path="res://base_entities/summon.gd" id="1_3c0r3"]
+[ext_resource type="Resource" uid="uid://5hkbmm0spv6q" path="res://inventory/items/farming/seeds/carrot_seeds.tres" id="2_caam7"]
+[ext_resource type="Script" uid="uid://bikrwtrm3yqxf" path="res://resources/stats.gd" id="2_fvb2y"]
+[ext_resource type="Texture2D" uid="uid://b5kq1nqr4oaej" path="res://base_entities/Player/Sprites/Player_sprites.png" id="3_a0l1u"]
+[ext_resource type="Texture2D" uid="uid://chpa3x3el5t7l" path="res://assets/Base Character/Farming/axe.png" id="4_nd1aw"]
+[ext_resource type="Texture2D" uid="uid://f80h8q5iol0u" path="res://assets/Base Character/Farming/pickaxe.png" id="5_pl4v6"]
+[ext_resource type="Texture2D" uid="uid://ex2dvmt00rrf" path="res://assets/Base Character/Attack/sword-air.png" id="6_0ftcx"]
+[ext_resource type="Texture2D" uid="uid://cgahe5kxsfpaj" path="res://assets/animations/move_idle/idle-armor.png" id="7_koyrc"]
+[ext_resource type="Texture2D" uid="uid://cflwdakr37ads" path="res://assets/animations/move_idle/idle-boots.png" id="8_a3v5o"]
+[ext_resource type="Texture2D" uid="uid://i53dkusvu6f4" path="res://assets/animations/move_idle/idle-gloves.png" id="9_1ikif"]
+[ext_resource type="Texture2D" uid="uid://dhc5xxoqvhvpv" path="res://assets/animations/move_walk/walk-armor.png" id="10_tq0ii"]
+[ext_resource type="Texture2D" uid="uid://50i0avv3xl7l" path="res://assets/animations/move_walk/walk-boots.png" id="11_tchj3"]
+[ext_resource type="Texture2D" uid="uid://cusw01g4vw2fl" path="res://assets/animations/move_walk/walk-gloves.png" id="12_605qw"]
+[ext_resource type="Script" uid="uid://k3u7ksqaxnfd" path="res://base_entities/damage_boxes/hitbox.gd" id="13_06l3p"]
+[ext_resource type="Script" uid="uid://cmmcmnjiu8y6l" path="res://base_entities/damage_boxes/hurtbox.gd" id="14_7sedf"]
 
-[sub_resource type="Resource" id="Resource_g5qu7"]
-script = ExtResource("2_mrdoa")
+[sub_resource type="Resource" id="Resource_4xkw1"]
+script = ExtResource("2_fvb2y")
 name = ""
 max_health = 3
 health = 3
@@ -2463,14 +2464,14 @@ _data = {
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vrs3j"]
 size = Vector2(12, 12)
 
-[node name="Enemy" type="CharacterBody2D"]
-collision_layer = 4
-collision_mask = 3
+[node name="Summon" type="CharacterBody2D"]
+collision_layer = 32
+collision_mask = 5
 motion_mode = 1
-script = ExtResource("1_ntigw")
-stats = SubResource("Resource_g5qu7")
-OUTLINE_COLOR = Color(1, 0, 0, 1)
-skin_tone = Color(1, 0.254902, 0.439216, 1)
+script = ExtResource("1_3c0r3")
+seed_to_plant = ExtResource("2_caam7")
+stats = SubResource("Resource_4xkw1")
+skin_tone = Color(0, 1, 0, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(-1, 0)
@@ -2478,22 +2479,22 @@ shape = SubResource("CircleShape2D_mrdoa")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(-1, -2)
-texture = ExtResource("3_0xmpy")
+texture = ExtResource("3_a0l1u")
 hframes = 36
 vframes = 3
-frame = 2
+frame = 3
 
 [node name="AxeSprite" type="Sprite2D" parent="."]
 visible = false
 position = Vector2(-2, -3)
-texture = ExtResource("3_cndjl")
+texture = ExtResource("4_nd1aw")
 hframes = 6
 vframes = 3
 
 [node name="PickaxeSprite" type="Sprite2D" parent="."]
 visible = false
 position = Vector2(-2, -3)
-texture = ExtResource("4_mrdoa")
+texture = ExtResource("5_pl4v6")
 hframes = 6
 vframes = 3
 frame = 6
@@ -2501,7 +2502,7 @@ frame = 6
 [node name="AttackSprite" type="Sprite2D" parent="."]
 visible = false
 position = Vector2(-2, -3)
-texture = ExtResource("5_g5qu7")
+texture = ExtResource("6_0ftcx")
 hframes = 6
 vframes = 3
 frame = 7
@@ -2513,17 +2514,17 @@ visible = false
 
 [node name="ArmorSprite" type="Sprite2D" parent="EquipmentSprites/MoveIdle"]
 position = Vector2(0, -2)
-texture = ExtResource("6_sjs7w")
+texture = ExtResource("7_koyrc")
 hframes = 12
 
 [node name="BootsSprite" type="Sprite2D" parent="EquipmentSprites/MoveIdle"]
 position = Vector2(-2, -2)
-texture = ExtResource("7_t1ner")
+texture = ExtResource("8_a3v5o")
 hframes = 12
 
 [node name="GlovesSprite" type="Sprite2D" parent="EquipmentSprites/MoveIdle"]
 position = Vector2(0, -1)
-texture = ExtResource("8_isr3n")
+texture = ExtResource("9_1ikif")
 hframes = 12
 
 [node name="Walk" type="Node2D" parent="EquipmentSprites"]
@@ -2531,17 +2532,17 @@ visible = false
 
 [node name="ArmorSprite" type="Sprite2D" parent="EquipmentSprites/Walk"]
 position = Vector2(-1, -2)
-texture = ExtResource("9_dgc6c")
+texture = ExtResource("10_tq0ii")
 hframes = 24
 
 [node name="BootsSprite" type="Sprite2D" parent="EquipmentSprites/Walk"]
 position = Vector2(-1, -2)
-texture = ExtResource("10_6r5mc")
+texture = ExtResource("11_tchj3")
 hframes = 24
 
 [node name="GlovesSprite" type="Sprite2D" parent="EquipmentSprites/Walk"]
 position = Vector2(-1, -2)
-texture = ExtResource("11_pnfan")
+texture = ExtResource("12_605qw")
 hframes = 24
 
 [node name="AnimationTree" type="AnimationTree" parent="."]
@@ -2572,7 +2573,7 @@ libraries = {
 position = Vector2(-1, 0)
 collision_layer = 72
 collision_mask = 72
-script = ExtResource("4_tkl3b")
+script = ExtResource("13_06l3p")
 knockback_amount = 200.0
 metadata/_custom_type_script = "uid://k3u7ksqaxnfd"
 
@@ -2584,7 +2585,7 @@ debug_color = Color(0.998638, 0, 0.1367, 0.42)
 position = Vector2(-1, 0)
 collision_layer = 16
 collision_mask = 16
-script = ExtResource("5_et8l5")
+script = ExtResource("14_7sedf")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
 position = Vector2(0, -2)
@@ -2593,3 +2594,8 @@ shape = SubResource("RectangleShape2D_vrs3j")
 [node name="RayCast2D" type="RayCast2D" parent="."]
 position = Vector2(-1, 0)
 target_position = Vector2(8, 0)
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
+path_desired_distance = 1.0
+target_desired_distance = 1.0
+path_postprocessing = 1

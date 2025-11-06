@@ -12,7 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://dbpbqnavascpf" path="res://tilemap/dungeon/sprites/props/animated props/Trap/pressure_plate.tscn" id="8_3gsfx"]
 [ext_resource type="PackedScene" uid="uid://rdqyogdfvuij" path="res://tilemap/dungeon/pushable.tscn" id="10_1ua6u"]
 [ext_resource type="PackedScene" uid="uid://b4dyxa3q57wb1" path="res://destructibles/respawnable.tscn" id="11_7oxy6"]
-[ext_resource type="PackedScene" uid="uid://b4c4qctrvbtwc" path="res://base_entities/enemy/enemy-test.tscn" id="14_iyh4r"]
+[ext_resource type="PackedScene" uid="uid://b4c4qctrvbtwc" path="res://base_entities/enemy/enemy.tscn" id="14_iyh4r"]
 [ext_resource type="Script" uid="uid://bikrwtrm3yqxf" path="res://resources/stats.gd" id="15_at55a"]
 [ext_resource type="Texture2D" uid="uid://b1t8kldlv5tvc" path="res://assets/white_square.png" id="16_5kioo"]
 [ext_resource type="PackedScene" uid="uid://dfrqks40a6fkj" path="res://tilemap/dungeon/sprites/props/animated props/Entrance/entrance_animated.tscn" id="17_iyh4r"]

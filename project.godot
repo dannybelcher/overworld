@@ -65,6 +65,7 @@ ui=""
 fishable_water=""
 dungeon_entry_room=""
 instrument=""
+navigation_area=""
 
 [input]
 

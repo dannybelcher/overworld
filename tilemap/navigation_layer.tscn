@@ -173,7 +173,7 @@ custom_data_layer_0/type = 0
 sources/0 = SubResource("TileSetAtlasSource_1v7uw")
 sources/1 = SubResource("TileSetAtlasSource_cv00k")
 
-[node name="Navigation" type="TileMapLayer"]
+[node name="Navigation" type="TileMapLayer" groups=["navigation_area"]]
 tile_set = SubResource("TileSet_cv00k")
 script = ExtResource("3_tardg")
 navigation_source_id = null

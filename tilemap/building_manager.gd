@@ -13,7 +13,6 @@ func initialize() -> void:
 	GameManager.save_game.connect(save_tiles)
 	call_deferred("load_tiles")
 
-
 func register_tiles(item: Item, tile_pos: Vector2):
 	for j in range(item.placement_size.y):
 		for i in range(item.placement_size.x):

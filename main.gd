@@ -12,10 +12,10 @@ func _ready() -> void:
 	for entity in get_all_entities():
 		entity.initialize()
 	
+	get_tree().get_first_node_in_group("farming_layer").initialize()
+	
 	Inventory.initialize()
 	NPCManager.initialize()
-
-	GameManager.save_game.emit()
 
 func get_all_entities() -> Array:
 	var result = []

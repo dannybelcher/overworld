@@ -17,19 +17,26 @@ var source_id: int
 var current_hover_size: Vector2i = Vector2i(1, 1)
 var hover_sprite: TextureRect
 
-# Virtual methods to be overridden by child classes
+var initialized := false
+
+func initialize() -> void:
+	if initialized:
+		return
+	initialized = true
+	
+	player = get_tree().get_first_node_in_group("player")
+	_setup_hover_panel()
+	GameManager.save_game.connect(_on_save_game)
+	call_deferred("load_data")
+	_layer_ready()
+	
+func _layer_ready():
+	pass
 func get_save_file_path() -> String:
 	return ""
 
 func get_allowed_item_type(item: Item) -> bool:
 	return item.item_type == Item.ItemType.FARM_PLACEABLE or item.item_type == Item.ItemType.SEED
-
-
-func _ready() -> void:
-	player = get_tree().get_first_node_in_group("player")
-	_setup_hover_panel()
-	GameManager.save_game.connect(_on_save_game)
-	call_deferred("load_data")
 
 func _setup_hover_panel() -> void:
 	hover_panel = Panel.new()

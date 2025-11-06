@@ -1,0 +1,321 @@
+extends BaseEntity
+class_name Summon
+
+enum Tier { ONE, TWO, THREE }
+@export var tier: Tier = Tier.ONE 
+@export var seed_to_plant: SeedItem
+@export var wander_interval: float = 2.0
+@export var move_speed: float = 10.0
+@export var search_interval: float = 1.0
+@export var action_range: float = 16.0
+
+@onready var nav_agent: NavigationAgent2D = $NavigationAgent2D
+
+var current_target: Vector2
+var _wander_timer: float = 0.0
+var _search_timer: float = 0.0
+var _spawn_area: Node2D = null
+var _farming_layer: PlacementLayerFarming = null
+var _current_task: String = "idle"
+var _target_farm_slot_pos: Vector2i
+
+func entity_ready():
+	stats.apply_enemy_stats()
+	
+	_spawn_area = AreaManager.get_area_under_position(global_position)
+	_farming_layer = get_tree().get_first_node_in_group("farming_layer")
+	
+	choose_new_target()
+
+func _physics_process(delta: float) -> void:
+	super._physics_process(delta)
+	
+	if not nav_agent:
+		return
+	
+	_search_timer -= delta
+	if _search_timer <= 0.0:
+		_search_timer = search_interval
+		if _current_task == "idle":
+			find_farming_task()
+	
+	match _current_task:
+		"moving_to_water":
+			handle_moving_to_target(delta, "watering")
+		"watering":
+			handle_watering()
+		"moving_to_plant":
+			handle_moving_to_target(delta, "planting")
+		"planting":
+			handle_planting()
+		"moving_to_harvest":
+			handle_moving_to_target(delta, "harvesting")
+		"harvesting":
+			handle_harvesting()
+		"idle":
+			handle_wandering(delta)
+
+func handle_moving_to_target(delta: float, next_task: String):
+	if nav_agent.is_navigation_finished():
+		var target_world_pos = _farming_layer.map_to_local(_target_farm_slot_pos)
+		if global_position.distance_to(target_world_pos) <= action_range:
+			_current_task = next_task
+		else:
+			_current_task = "idle"
+			choose_new_target()
+	else:
+		move_along_path(delta)
+
+func handle_watering():
+	if not _farming_layer:
+		_current_task = "idle"
+		return
+	
+	if not _farming_layer.farm_slots.has(_target_farm_slot_pos):
+		_current_task = "idle"
+		return
+	
+	var slot = _farming_layer.farm_slots[_target_farm_slot_pos]
+	
+	if slot.watered:
+		_current_task = "idle"
+		return
+	
+	if slot.has_method("water"):
+		slot.water()
+	
+	_current_task = "idle"
+	_search_timer = 0.0
+
+func handle_planting():
+	if not _farming_layer or not seed_to_plant:
+		_current_task = "idle"
+		return
+	
+	if not _farming_layer.farm_slots.has(_target_farm_slot_pos):
+		_current_task = "idle"
+		return
+	
+	var slot = _farming_layer.farm_slots[_target_farm_slot_pos]
+	if slot.seed_item != null:
+		_current_task = "idle"
+		return
+	
+	if not seed_to_plant.valid_seasons.has(GameManager.season):
+		_current_task = "idle"
+		return
+	
+	slot.set_seed(seed_to_plant)
+	
+	_current_task = "idle"
+	_search_timer = 0.0
+
+func handle_harvesting():
+	if not _farming_layer:
+		_current_task = "idle"
+		return
+	
+	if not _farming_layer.farm_slots.has(_target_farm_slot_pos):
+		_current_task = "idle"
+		return
+	
+	var slot = _farming_layer.farm_slots[_target_farm_slot_pos]
+	
+	if slot.seed_item == null or slot.current_stage < slot.max_stage - 1:
+		_current_task = "idle"
+		return
+	
+	if slot.has_method("harvest"):
+		slot.harvest()
+	
+	_current_task = "idle"
+	_search_timer = 0.0
+
+func handle_wandering(delta: float):
+	if nav_agent.is_navigation_finished():
+		_wander_timer -= delta
+		if _wander_timer <= 0.0:
+			choose_new_target()
+	else:
+		move_along_path(delta)
+
+func move_along_path(delta: float):
+	var next_path_point = nav_agent.get_next_path_position()
+	var direction = (next_path_point - global_position).normalized()
+	velocity = direction * move_speed
+	update_blend_position(direction)
+	hitbox.knockback_direction = direction
+	sprite_2d.scale.x = sign(direction.x) if direction.x != 0 else sprite_2d.scale.x
+	move_and_slide()
+
+func find_farming_task() -> bool:
+	if not _farming_layer:
+		return false
+	
+	match tier:
+		Tier.ONE:
+			if find_watering_task():
+				return true
+		
+		Tier.TWO:
+			if find_planting_task():
+				return true
+			if find_watering_task():
+				return true
+		
+		Tier.THREE:
+			if find_harvesting_task():
+				return true
+			if find_planting_task():
+				return true
+			if find_watering_task():
+				return true
+	
+	return false
+
+func find_watering_task() -> bool:
+	if not _farming_layer:
+		return false
+	
+	var closest_slot_pos: Vector2i
+	var closest_distance: float = INF
+	var found_slot: bool = false
+	
+	for slot_pos in _farming_layer.farm_slots.keys():
+		var slot = _farming_layer.farm_slots[slot_pos]
+		
+		if slot.watered:
+			continue
+		
+		if slot.seed_item == null:
+			continue
+		
+		var slot_world_pos = _farming_layer.map_to_local(slot_pos)
+		
+		if _spawn_area:
+			var slot_area = AreaManager.get_area_under_position(slot_world_pos)
+			if slot_area != _spawn_area:
+				continue
+		
+		var distance = global_position.distance_to(slot_world_pos)
+		if distance < closest_distance:
+			closest_distance = distance
+			closest_slot_pos = slot_pos
+			found_slot = true
+	
+	if found_slot:
+		_target_farm_slot_pos = closest_slot_pos
+		var target_world_pos = _farming_layer.map_to_local(_target_farm_slot_pos)
+		nav_agent.target_position = target_world_pos
+		_current_task = "moving_to_water"
+		return true
+	
+	return false
+
+func find_planting_task() -> bool:
+	if not _farming_layer or not seed_to_plant:
+		return false
+	
+	if not seed_to_plant.valid_seasons.has(GameManager.season):
+		return false
+	
+	var closest_slot_pos: Vector2i
+	var closest_distance: float = INF
+	var found_slot: bool = false
+	
+	for slot_pos in _farming_layer.farm_slots.keys():
+		var slot = _farming_layer.farm_slots[slot_pos]
+		
+		if slot.seed_item != null:
+			continue
+		
+		var slot_world_pos = _farming_layer.map_to_local(slot_pos)
+		
+		if _spawn_area:
+			var slot_area = AreaManager.get_area_under_position(slot_world_pos)
+			if slot_area != _spawn_area:
+				continue
+		
+		var distance = global_position.distance_to(slot_world_pos)
+		if distance < closest_distance:
+			closest_distance = distance
+			closest_slot_pos = slot_pos
+			found_slot = true
+	
+	if found_slot:
+		_target_farm_slot_pos = closest_slot_pos
+		var target_world_pos = _farming_layer.map_to_local(_target_farm_slot_pos)
+		nav_agent.target_position = target_world_pos
+		_current_task = "moving_to_plant"
+		return true
+	
+	return false
+
+func find_harvesting_task() -> bool:
+	if not _farming_layer:
+		return false
+	
+	var closest_slot_pos: Vector2i
+	var closest_distance: float = INF
+	var found_slot: bool = false
+	
+	for slot_pos in _farming_layer.farm_slots.keys():
+		var slot = _farming_layer.farm_slots[slot_pos]
+		
+		if slot.seed_item == null or slot.current_stage < slot.max_stage - 1:
+			continue
+		
+		if slot.is_dead:
+			continue
+		
+		var slot_world_pos = _farming_layer.map_to_local(slot_pos)
+		
+		if _spawn_area:
+			var slot_area = AreaManager.get_area_under_position(slot_world_pos)
+			if slot_area != _spawn_area:
+				continue
+		
+		var distance = global_position.distance_to(slot_world_pos)
+		if distance < closest_distance:
+			closest_distance = distance
+			closest_slot_pos = slot_pos
+			found_slot = true
+	
+	if found_slot:
+		_target_farm_slot_pos = closest_slot_pos
+		var target_world_pos = _farming_layer.map_to_local(_target_farm_slot_pos)
+		nav_agent.target_position = target_world_pos
+		_current_task = "moving_to_harvest"
+		return true
+	
+	return false
+
+func choose_new_target():
+	if not _spawn_area:
+		_spawn_area = AreaManager.get_area_under_position(global_position)
+	if not _spawn_area:
+		return
+	
+	var area_rect: Rect2 = AreaManager.get_area_rect(_spawn_area)
+	for i in range(10):
+		var random_point = Vector2(
+			randf_range(area_rect.position.x, area_rect.position.x + area_rect.size.x),
+			randf_range(area_rect.position.y, area_rect.position.y + area_rect.size.y)
+		)
+		
+		nav_agent.target_position = random_point
+		if nav_agent.is_target_reachable():
+			current_target = random_point
+			_wander_timer = wander_interval
+			return
+	
+	current_target = global_position
+	nav_agent.target_position = global_position
+	_wander_timer = wander_interval
+
+func update_blend_position(direction_vector: Vector2) -> void:
+	animation_tree.set("parameters/StateMachine/IdleState/blend_position", -direction_vector)
+	animation_tree.set("parameters/StateMachine/ChaseState/blend_position", direction_vector)
+	animation_tree.set("parameters/StateMachine/HurtState/blend_position", direction_vector)
+	animation_tree.set("parameters/StateMachine/JumpState/blend_position", direction_vector)
+	animation_tree.set("parameters/StateMachine/DeathState/blend_position", direction_vector)

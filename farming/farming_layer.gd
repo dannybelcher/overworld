@@ -16,8 +16,7 @@ func get_allowed_item_type(item: Item) -> bool:
 func get_save_file_path() -> String:
 	return "res://save_data" + str(GameManager.save_number) + "/farming_data.json"
 
-func _ready() -> void:
-	super._ready()
+func _layer_ready() -> void:
 	GameManager.day_changed.connect(_on_day_changed)
 	GameManager.weather_changed.connect(_on_weather_changed)
 

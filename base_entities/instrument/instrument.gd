@@ -14,8 +14,7 @@ enum StringType { NYLON, BRONZE, SILVER, GOLD, PLATINUM }
 @onready var label: Label = $Control/CanvasLayer/Label
 @onready var area_2d: Area2D = $Area2D
 @onready var collision_shape_2d: CollisionShape2D = $Area2D/CollisionShape2D
-
-const ENEMY = preload("res://base_entities/enemy/enemy-test.tscn")
+const SUMMON = preload("res://base_entities/summon.tscn")
 var max_summons: int = 3
 var current_summons: Array[BaseEntity]
 
@@ -141,32 +140,10 @@ func play_song(song: Song) -> void:
 					var object = area.get_parent()
 					if object is Pushable:
 						object.pull()
-
+						
 		Song.Type.SUMMON:
-			if not ENEMY:
-				return
-
-			var spawn = ENEMY.instantiate()
-			var root = get_tree().get_current_scene()
-			root.add_child(spawn)
+			summon()
 			
-			var offset = Vector2(16, 0)
-			spawn.global_position = player.global_position + offset
-
-			if "initialize" in spawn:
-				spawn.initialize()
-
-			if current_summons == null:
-				current_summons = []
-
-			if current_summons.size() >= wood_type + 1:
-				var oldest = current_summons[0]
-				if oldest:
-					oldest.queue_free()
-				current_summons.remove_at(0)
-			
-			current_summons.append(spawn)
-
 func update_label() -> void:
 	if equipped_index >= 0 and equipped_index < songs.size():
 		var s: Song = songs[equipped_index]
@@ -242,3 +219,89 @@ func load_instrument_data() -> void:
 				songs.append(s_res)
 
 	update_label()
+
+func summon():
+	if not SUMMON:
+		return
+
+	var spawn = SUMMON.instantiate() as Summon
+	spawn.tier = Summon.Tier.THREE
+	var root = get_tree().get_current_scene()
+	root.add_child(spawn)
+
+	var valid_pos = player.global_position
+	var nav_map: TileMapLayer = get_tree().get_first_node_in_group("navigation_area")
+	
+	if nav_map:
+		var current_area = null
+		var area_rect: Rect2
+		
+		if AreaManager.current_area:
+			current_area = AreaManager.current_area
+			area_rect = AreaManager.get_area_rect(current_area)
+		
+		var max_attempts = 30
+		var found_valid = false
+		
+		for attempt in range(max_attempts):
+			var offset = Vector2(randf_range(-128, 128), randf_range(-128, 128))
+			var desired_pos = player.global_position + offset
+			
+			if current_area and not area_rect.has_point(desired_pos):
+				continue
+			
+			var local_pos = nav_map.to_local(desired_pos)
+			var map_pos = nav_map.local_to_map(local_pos)
+			
+			if nav_map.get_cell_source_id(map_pos) != -1:
+				var tile_world_pos = nav_map.to_global(nav_map.map_to_local(map_pos))
+				if current_area and area_rect.has_point(tile_world_pos):
+					valid_pos = tile_world_pos
+					found_valid = true
+					break
+		
+		if not found_valid:
+			var player_local = nav_map.to_local(player.global_position)
+			var player_map_pos = nav_map.local_to_map(player_local)
+			var best_dist := INF
+			
+			for radius in range(1, 15):
+				for x_offset in range(-radius, radius + 1):
+					for y_offset in range(-radius, radius + 1):
+						if abs(x_offset) != radius and abs(y_offset) != radius:
+							continue
+						
+						var check_pos = player_map_pos + Vector2i(x_offset, y_offset)
+						
+						if nav_map.get_cell_source_id(check_pos) == -1:
+							continue
+						
+						var world_pos = nav_map.to_global(nav_map.map_to_local(check_pos))
+						
+						if current_area and not area_rect.has_point(world_pos):
+							continue
+						
+						var dist = player.global_position.distance_to(world_pos)
+						if dist < best_dist:
+							best_dist = dist
+							valid_pos = world_pos
+							found_valid = true
+				
+				if found_valid:
+					break
+	
+	spawn.global_position = valid_pos
+
+	if "initialize" in spawn:
+		spawn.initialize()
+
+	if current_summons == null:
+		current_summons = []
+
+	if current_summons.size() >= wood_type + 1:
+		var oldest = current_summons[0]
+		if oldest:
+			oldest.queue_free()
+		current_summons.remove_at(0)
+	
+	current_summons.append(spawn)
