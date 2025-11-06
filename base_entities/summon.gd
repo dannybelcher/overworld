@@ -21,10 +21,9 @@ var _target_farm_slot_pos: Vector2i
 
 func entity_ready():
 	stats.apply_enemy_stats()
-	
+	move_speed = 10 * (tier + 1)
 	_spawn_area = AreaManager.get_area_under_position(global_position)
 	_farming_layer = get_tree().get_first_node_in_group("farming_layer")
-	
 	choose_new_target()
 
 func _physics_process(delta: float) -> void:
@@ -61,6 +60,7 @@ func handle_moving_to_target(delta: float, next_task: String):
 		if global_position.distance_to(target_world_pos) <= action_range:
 			_current_task = next_task
 		else:
+			release_target_slot()
 			_current_task = "idle"
 			choose_new_target()
 	else:
@@ -68,66 +68,78 @@ func handle_moving_to_target(delta: float, next_task: String):
 
 func handle_watering():
 	if not _farming_layer:
+		release_target_slot()
 		_current_task = "idle"
 		return
 	
 	if not _farming_layer.farm_slots.has(_target_farm_slot_pos):
+		release_target_slot()
 		_current_task = "idle"
 		return
 	
 	var slot = _farming_layer.farm_slots[_target_farm_slot_pos]
 	
 	if slot.watered:
+		release_target_slot()
 		_current_task = "idle"
 		return
 	
 	if slot.has_method("water"):
 		slot.water()
 	
+	release_target_slot()
 	_current_task = "idle"
 	_search_timer = 0.0
 
 func handle_planting():
 	if not _farming_layer or not seed_to_plant:
+		release_target_slot()
 		_current_task = "idle"
 		return
 	
 	if not _farming_layer.farm_slots.has(_target_farm_slot_pos):
+		release_target_slot()
 		_current_task = "idle"
 		return
 	
 	var slot = _farming_layer.farm_slots[_target_farm_slot_pos]
 	if slot.seed_item != null:
+		release_target_slot()
 		_current_task = "idle"
 		return
 	
 	if not seed_to_plant.valid_seasons.has(GameManager.season):
+		release_target_slot()
 		_current_task = "idle"
 		return
 	
 	slot.set_seed(seed_to_plant)
-	
+	release_target_slot()
 	_current_task = "idle"
 	_search_timer = 0.0
 
 func handle_harvesting():
 	if not _farming_layer:
+		release_target_slot()
 		_current_task = "idle"
 		return
 	
 	if not _farming_layer.farm_slots.has(_target_farm_slot_pos):
+		release_target_slot()
 		_current_task = "idle"
 		return
 	
 	var slot = _farming_layer.farm_slots[_target_farm_slot_pos]
 	
 	if slot.seed_item == null or slot.current_stage < slot.max_stage - 1:
+		release_target_slot()
 		_current_task = "idle"
 		return
 	
 	if slot.has_method("harvest"):
 		slot.harvest()
 	
+	release_target_slot()
 	_current_task = "idle"
 	_search_timer = 0.0
 
@@ -173,21 +185,41 @@ func find_farming_task() -> bool:
 	
 	return false
 
+func claim_slot(slot: Node, slot_pos: Vector2i, task_name: String) -> bool:
+	if not slot.has_meta("targeted_by"):
+		slot.set_meta("targeted_by", null)
+	
+	if slot.get_meta("targeted_by") != null:
+		return false
+	
+	slot.set_meta("targeted_by", self)
+	_target_farm_slot_pos = slot_pos
+	var target_world_pos = _farming_layer.map_to_local(slot_pos)
+	nav_agent.target_position = target_world_pos
+	_current_task = task_name
+	return true
+
+func release_target_slot():
+	if _farming_layer and _farming_layer.farm_slots.has(_target_farm_slot_pos):
+		var slot = _farming_layer.farm_slots[_target_farm_slot_pos]
+		if slot.has_meta("targeted_by") and slot.get_meta("targeted_by") == self:
+			slot.set_meta("targeted_by", null)
+
 func find_watering_task() -> bool:
 	if not _farming_layer:
 		return false
 	
 	var closest_slot_pos: Vector2i
 	var closest_distance: float = INF
-	var found_slot: bool = false
+	var found_slot: Node = null
 	
 	for slot_pos in _farming_layer.farm_slots.keys():
 		var slot = _farming_layer.farm_slots[slot_pos]
 		
-		if slot.watered:
+		if slot.watered or slot.seed_item == null:
 			continue
 		
-		if slot.seed_item == null:
+		if slot.has_meta("targeted_by") and slot.get_meta("targeted_by") != null:
 			continue
 		
 		var slot_world_pos = _farming_layer.map_to_local(slot_pos)
@@ -201,13 +233,9 @@ func find_watering_task() -> bool:
 		if distance < closest_distance:
 			closest_distance = distance
 			closest_slot_pos = slot_pos
-			found_slot = true
+			found_slot = slot
 	
-	if found_slot:
-		_target_farm_slot_pos = closest_slot_pos
-		var target_world_pos = _farming_layer.map_to_local(_target_farm_slot_pos)
-		nav_agent.target_position = target_world_pos
-		_current_task = "moving_to_water"
+	if found_slot and claim_slot(found_slot, closest_slot_pos, "moving_to_water"):
 		return true
 	
 	return false
@@ -221,12 +249,15 @@ func find_planting_task() -> bool:
 	
 	var closest_slot_pos: Vector2i
 	var closest_distance: float = INF
-	var found_slot: bool = false
+	var found_slot: Node = null
 	
 	for slot_pos in _farming_layer.farm_slots.keys():
 		var slot = _farming_layer.farm_slots[slot_pos]
 		
 		if slot.seed_item != null:
+			continue
+		
+		if slot.has_meta("targeted_by") and slot.get_meta("targeted_by") != null:
 			continue
 		
 		var slot_world_pos = _farming_layer.map_to_local(slot_pos)
@@ -240,13 +271,9 @@ func find_planting_task() -> bool:
 		if distance < closest_distance:
 			closest_distance = distance
 			closest_slot_pos = slot_pos
-			found_slot = true
+			found_slot = slot
 	
-	if found_slot:
-		_target_farm_slot_pos = closest_slot_pos
-		var target_world_pos = _farming_layer.map_to_local(_target_farm_slot_pos)
-		nav_agent.target_position = target_world_pos
-		_current_task = "moving_to_plant"
+	if found_slot and claim_slot(found_slot, closest_slot_pos, "moving_to_plant"):
 		return true
 	
 	return false
@@ -257,16 +284,16 @@ func find_harvesting_task() -> bool:
 	
 	var closest_slot_pos: Vector2i
 	var closest_distance: float = INF
-	var found_slot: bool = false
+	var found_slot: Node = null
 	
 	for slot_pos in _farming_layer.farm_slots.keys():
 		var slot = _farming_layer.farm_slots[slot_pos]
 		
-		if slot.seed_item == null or slot.current_stage < slot.max_stage - 1:
+		if slot.seed_item == null or slot.current_stage < slot.max_stage - 1 or slot.is_dead:
 			continue
 		
-		if slot.is_dead:
-			continue
+		if slot.has_meta("targeted_by") and slot.get_meta("targeted_by") != null:
+			continue  # already claimed
 		
 		var slot_world_pos = _farming_layer.map_to_local(slot_pos)
 		
@@ -279,13 +306,9 @@ func find_harvesting_task() -> bool:
 		if distance < closest_distance:
 			closest_distance = distance
 			closest_slot_pos = slot_pos
-			found_slot = true
+			found_slot = slot
 	
-	if found_slot:
-		_target_farm_slot_pos = closest_slot_pos
-		var target_world_pos = _farming_layer.map_to_local(_target_farm_slot_pos)
-		nav_agent.target_position = target_world_pos
-		_current_task = "moving_to_harvest"
+	if found_slot and claim_slot(found_slot, closest_slot_pos, "moving_to_harvest"):
 		return true
 	
 	return false
