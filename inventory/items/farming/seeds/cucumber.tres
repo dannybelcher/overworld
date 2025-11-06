@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="SeedItem" load_steps=5 format=3 uid="uid://cfmeg63osu3sf"]
+
+[ext_resource type="Texture2D" uid="uid://7m877gf0jcap" path="res://farming/Sprites/crops/asparagus.png" id="1_l4dvd"]
+[ext_resource type="Script" uid="uid://rq4sfol453ub" path="res://resources/seed_item.gd" id="2_pbps5"]
+[ext_resource type="Texture2D" uid="uid://d0k32pwoktcj1" path="res://farming/Sprites/misc.png" id="3_761ja"]
+[ext_resource type="Resource" uid="uid://c33s0himxc4vk" path="res://inventory/items/farming/crops/cucumber.tres" id="4_l4dvd"]
+
+[resource]
+script = ExtResource("2_pbps5")
+animation = "cucumber"
+yield_item = ExtResource("4_l4dvd")
+yield_amount = 1
+requires_watering = true
+valid_seasons = Array[int]([0])
+seed_icon = ExtResource("3_761ja")
+use_region_seed = true
+region_size_seed = Vector2i(16, 16)
+harvest_times = 1
+seed_type = 0
+name = "cucumber"
+description = ""
+icon = ExtResource("1_l4dvd")
+actions = Array[String](["Use", "Drop", "Inspect"])
+stackable = true
+max_stack_size = 64
+tier = 0
+item_type = 7
+value = 1
+use_region = true
+region_pos = Vector2i(0, 15)
+region_size = Vector2i(17, 27)
+placement_size = Vector2(1, 1)
+giftable = true
+collision_size = Vector2(16, 16)
+collision_offset = Vector2(0, 0)
+effect_type = 0
+effect_value = 0
+metadata/_custom_type_script = "uid://rq4sfol453ub"

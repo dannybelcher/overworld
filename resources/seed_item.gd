@@ -35,6 +35,5 @@ var seed_texture: Texture2D:
 		else:
 			return seed_icon
 
-func _ready():
+func _init():
 	item_type = ItemType.SEED
-	print("Selected region: ", region_pos_seed)

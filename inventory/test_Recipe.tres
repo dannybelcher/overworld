@@ -5,7 +5,7 @@
 [ext_resource type="Resource" uid="uid://br1nn7n5yi47a" path="res://inventory/items/farming/hoe.tres" id="2_3ahbi"]
 [ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="2_ciqeh"]
 [ext_resource type="Resource" uid="uid://bgw7gjvenicw1" path="res://inventory/items/coin.tres" id="3_ygubq"]
-[ext_resource type="Resource" uid="uid://5hkbmm0spv6q" path="res://inventory/items/farming/seeds/carrot_seeds.tres" id="4_ygubq"]
+[ext_resource type="Resource" uid="uid://5hkbmm0spv6q" path="res://inventory/items/farming/seeds/carrot.tres" id="4_ygubq"]
 [ext_resource type="Resource" uid="uid://dog0upwqdp45k" path="res://inventory/items/farming/watering_can.tres" id="5_ciqeh"]
 
 [resource]

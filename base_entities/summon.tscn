@@ -1,7 +1,6 @@
-[gd_scene load_steps=125 format=3 uid="uid://bmqsdbl1kmqjb"]
+[gd_scene load_steps=124 format=3 uid="uid://bmqsdbl1kmqjb"]
 
 [ext_resource type="Script" uid="uid://edg7075n44eb" path="res://base_entities/summon.gd" id="1_3c0r3"]
-[ext_resource type="Resource" uid="uid://5hkbmm0spv6q" path="res://inventory/items/farming/seeds/carrot_seeds.tres" id="2_caam7"]
 [ext_resource type="Script" uid="uid://bikrwtrm3yqxf" path="res://resources/stats.gd" id="2_fvb2y"]
 [ext_resource type="Texture2D" uid="uid://b5kq1nqr4oaej" path="res://base_entities/Player/Sprites/Player_sprites.png" id="3_a0l1u"]
 [ext_resource type="Texture2D" uid="uid://chpa3x3el5t7l" path="res://assets/Base Character/Farming/axe.png" id="4_nd1aw"]
@@ -2469,7 +2468,6 @@ collision_layer = 32
 collision_mask = 5
 motion_mode = 1
 script = ExtResource("1_3c0r3")
-seed_to_plant = ExtResource("2_caam7")
 stats = SubResource("Resource_4xkw1")
 skin_tone = Color(0, 1, 0, 1)
 
@@ -2482,7 +2480,6 @@ position = Vector2(-1, -2)
 texture = ExtResource("3_a0l1u")
 hframes = 36
 vframes = 3
-frame = 1
 
 [node name="AxeSprite" type="Sprite2D" parent="."]
 visible = false

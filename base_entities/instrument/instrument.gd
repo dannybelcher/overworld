@@ -225,7 +225,7 @@ func summon():
 		return
 
 	var spawn = SUMMON.instantiate() as Summon
-	spawn.tier = randi() % Summon.Tier.size()
+	spawn.tier = Summon.Tier.THREE
 	var root = get_tree().get_current_scene()
 	root.add_child(spawn)
 

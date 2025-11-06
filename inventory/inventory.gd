@@ -106,6 +106,8 @@ func add_gold(value: int):
 	set_gold()
 	
 func add_item(item: Item, amount: int = 1) -> void:
+	if not item: 
+		return
 	if item.stackable:
 		for slot in hotbar.get_children():
 			if slot.item == item:

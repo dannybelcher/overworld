@@ -11,6 +11,52 @@ enum Tier { ONE, TWO, THREE }
 
 @onready var nav_agent: NavigationAgent2D = $NavigationAgent2D
 
+var seed_list: Array[String] = [
+"res://inventory/items/farming/seeds/asparagus.tres"
+,"res://inventory/items/farming/seeds/aster.tres"
+,"res://inventory/items/farming/seeds/beet.tres"
+,"res://inventory/items/farming/seeds/bell_pepper_green.tres"
+,"res://inventory/items/farming/seeds/bell_pepper_red.tres"
+,"res://inventory/items/farming/seeds/bell_pepper_yellow.tres"
+,"res://inventory/items/farming/seeds/bok_choy.tres"
+,"res://inventory/items/farming/seeds/cabbage.tres"
+,"res://inventory/items/farming/seeds/carrot.tres"
+,"res://inventory/items/farming/seeds/cauliflower.tres"
+,"res://inventory/items/farming/seeds/corn.tres"
+,"res://inventory/items/farming/seeds/cucumber.tres"
+,"res://inventory/items/farming/seeds/daffodil.tres"
+,"res://inventory/items/farming/seeds/dahlia.tres"
+,"res://inventory/items/farming/seeds/daisy.tres"
+,"res://inventory/items/farming/seeds/eggplant.tres"
+,"res://inventory/items/farming/seeds/garlic.tres"
+,"res://inventory/items/farming/seeds/honeydew.tres"
+,"res://inventory/items/farming/seeds/lavender.tres"
+,"res://inventory/items/farming/seeds/leek.tres"
+,"res://inventory/items/farming/seeds/lily.tres"
+,"res://inventory/items/farming/seeds/marguerite.tres"
+,"res://inventory/items/farming/seeds/marigold.tres"
+,"res://inventory/items/farming/seeds/onion.tres"
+,"res://inventory/items/farming/seeds/pineapple.tres"
+,"res://inventory/items/farming/seeds/potato.tres"
+,"res://inventory/items/farming/seeds/pumpkin.tres"
+,"res://inventory/items/farming/seeds/radish.tres"
+,"res://inventory/items/farming/seeds/rose_pink.tres"
+,"res://inventory/items/farming/seeds/rose_red.tres"
+,"res://inventory/items/farming/seeds/rose_white.tres"
+,"res://inventory/items/farming/seeds/shallot.tres"
+,"res://inventory/items/farming/seeds/snowdrop.tres"
+,"res://inventory/items/farming/seeds/soybean.tres"
+,"res://inventory/items/farming/seeds/spinach.tres"
+,"res://inventory/items/farming/seeds/strawberry.tres"
+,"res://inventory/items/farming/seeds/sunflower.tres"
+,"res://inventory/items/farming/seeds/tomato.tres"
+,"res://inventory/items/farming/seeds/tulip.tres"
+,"res://inventory/items/farming/seeds/turnip.tres"
+,"res://inventory/items/farming/seeds/watermelon.tres"
+,"res://inventory/items/farming/seeds/wheat.tres"
+,"res://inventory/items/farming/seeds/yam.tres"
+]
+
 var current_target: Vector2
 var _wander_timer: float = 0.0
 var _search_timer: float = 0.0
@@ -91,7 +137,7 @@ func handle_watering():
 	_current_task = "idle"
 	_search_timer = 0.0
 
-func handle_planting():
+func handle_planting():	
 	if not _farming_layer or not seed_to_plant:
 		release_target_slot()
 		_current_task = "idle"
@@ -241,6 +287,8 @@ func find_watering_task() -> bool:
 	return false
 
 func find_planting_task() -> bool:
+	seed_to_plant = load(seed_list[randi() % seed_list.size()])
+
 	if not _farming_layer or not seed_to_plant:
 		return false
 	

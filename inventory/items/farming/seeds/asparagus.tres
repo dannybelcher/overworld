@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="SeedItem" load_steps=5 format=3 uid="uid://clvdnkn2p7rm5"]
+
+[ext_resource type="Texture2D" uid="uid://7m877gf0jcap" path="res://farming/Sprites/crops/asparagus.png" id="1_tq1jo"]
+[ext_resource type="Script" uid="uid://rq4sfol453ub" path="res://resources/seed_item.gd" id="2_nmwws"]
+[ext_resource type="Texture2D" uid="uid://d0k32pwoktcj1" path="res://farming/Sprites/misc.png" id="3_10mhi"]
+[ext_resource type="Resource" uid="uid://botoggj04xvcy" path="res://inventory/items/farming/crops/asparagus.tres" id="4_7h58n"]
+
+[resource]
+script = ExtResource("2_nmwws")
+animation = "asparagus"
+yield_item = ExtResource("4_7h58n")
+yield_amount = 1
+requires_watering = true
+valid_seasons = Array[int]([0])
+seed_icon = ExtResource("3_10mhi")
+use_region_seed = true
+region_size_seed = Vector2i(16, 16)
+harvest_times = 1
+seed_type = 0
+name = "asparagus"
+description = ""
+icon = ExtResource("1_tq1jo")
+actions = Array[String](["Use", "Drop", "Inspect"])
+stackable = true
+max_stack_size = 64
+tier = 0
+item_type = 7
+value = 1
+use_region = true
+region_pos = Vector2i(0, 15)
+region_size = Vector2i(17, 27)
+placement_size = Vector2(1, 1)
+giftable = true
+collision_size = Vector2(16, 16)
+collision_offset = Vector2(0, 0)
+effect_type = 0
+effect_value = 0
+metadata/_custom_type_script = "uid://rq4sfol453ub"
