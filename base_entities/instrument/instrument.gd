@@ -225,7 +225,7 @@ func summon():
 		return
 
 	var spawn = SUMMON.instantiate() as Summon
-	spawn.tier = Summon.Tier.THREE
+	spawn.tier = randi() % Summon.Tier.size()
 	var root = get_tree().get_current_scene()
 	root.add_child(spawn)
 
@@ -298,7 +298,7 @@ func summon():
 	if current_summons == null:
 		current_summons = []
 
-	if current_summons.size() >= wood_type + 1:
+	if current_summons.size() >= (wood_type + 1) * 3:
 		var oldest = current_summons[0]
 		if oldest:
 			oldest.queue_free()
