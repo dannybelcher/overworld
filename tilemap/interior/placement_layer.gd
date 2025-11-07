@@ -270,28 +270,3 @@ func load_data() -> bool:
 			)
 
 	return true
-
-func _draw() -> void:
-	var map_bounds = get_used_rect()
-	
-	for x in range(map_bounds.position.x, map_bounds.position.x + map_bounds.size.x):
-		for y in range(map_bounds.position.y, map_bounds.position.y + map_bounds.size.y):
-			var tile_pos = Vector2i(x, y)
-			var tile_center = map_to_local(tile_pos)
-			var top_left = tile_center - cell_size_pixels * 0.5
-			
-			draw_string(ThemeDB.fallback_font, tile_center, str(tile_pos), HORIZONTAL_ALIGNMENT_CENTER, -1, 8)
-			
-			var color: Color = Color(0, 1, 0, 0.3)
-			
-			if placed_objects.has(tile_pos):
-				color = Color(1, 0, 0, 0.5)
-			elif not _is_valid_tile(tile_pos):
-				color = Color(1, 1, 0, 0.3)
-			
-			draw_rect(Rect2(top_left, cell_size_pixels), color, false, 2.0) # Draw outline only
-			
-	# Draw a crosshair at (0,0) to see the origin
-	var origin = map_to_local(Vector2i(0, 0))
-	draw_line(origin - Vector2(10, 0), origin + Vector2(10, 0), Color.RED, 2.0)
-	draw_line(origin - Vector2(0, 10), origin + Vector2(0, 10), Color.RED, 2.0)

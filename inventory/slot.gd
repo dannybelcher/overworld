@@ -31,7 +31,6 @@ class_name Slot
 		$Amount.visible = value.stackable
 		if item is Equipment:
 			$Icon.self_modulate = item.color
-		print(item)
 @export var amount: int = 0:
 	set(value):
 		amount = value
@@ -219,8 +218,14 @@ func _clear_cursor_source_if_needed():
 func _on_gui_input(event):
 	if event is InputEventMouseButton and ShopSystem.mode == ShopSystem.MODE.ON:
 		if event.is_pressed():
-			ShopSystem.sell_item(item)
-			if item:
-				amount -= 1
-	if event is InputEventMouseButton and event.is_pressed():
+			var is_right = event.button_index == MOUSE_BUTTON_RIGHT
+			if not is_right:
+				ShopSystem.sell_item(item)
+				if item:
+					amount -= 1
+			else:
+				ShopSystem.sell_all_item(item, amount)
+				if item:
+					amount = 0
+	elif event is InputEventMouseButton and event.is_pressed():
 		_handle_click(event)

@@ -4948,4 +4948,9 @@ shape = SubResource("CircleShape2D_nuh3y")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_uvh85")
-animation = &"sheep_1_walk"
+animation = &"chick_walk"
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
+path_desired_distance = 1.0
+target_desired_distance = 1.0
+path_postprocessing = 1

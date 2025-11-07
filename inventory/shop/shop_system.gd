@@ -78,6 +78,26 @@ func sell_item(item : Item):
 	shop_slot.item = item
 	shop_slot.amount = 1
 
+func sell_all_item(item : Item, amount: int):
+	if item == null:
+		return
+	
+	Inventory.add_gold(item.value * amount)
+	if shop_items.has(item):
+		shop_items[item] += amount
+	else:
+		shop_items[item] = amount
+	
+	for shop_slot in shop_container.get_children():
+		if shop_slot.item == item:
+			shop_slot.add_amount(amount)
+			return
+	
+	var shop_slot = shop_slot_node.instantiate()
+	shop_container.add_child(shop_slot)
+	shop_slot.item = item
+	shop_slot.amount = amount
+
 func buy_item(item : Item) -> bool:
 	if item == null:
 		return false

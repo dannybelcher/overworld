@@ -254,7 +254,6 @@ func equip(item: Equipment):
 		#Item.ItemType.RING:
 			#pass	
 	stats.defense_bonus += item.defense_effect
-	print(stats.resistances)
 func unequip(item: Equipment):
 	match item.item_type:
 		#Item.ItemType.HAT:
@@ -275,4 +274,3 @@ func unequip(item: Equipment):
 		#Item.ItemType.RING:
 			#pass	
 	stats.defense_bonus -= item.defense_effect
-	print(stats.resistances)
