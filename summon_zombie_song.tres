@@ -1,10 +1,10 @@
 [gd_resource type="Resource" script_class="Song" load_steps=2 format=3 uid="uid://do71cwajnl4yl"]
 
-[ext_resource type="Script" uid="uid://dampma8yygjmo" path="res://song.gd" id="1_ugmmh"]
+[ext_resource type="Script" uid="uid://dampma8yygjmo" path="res://song.gd" id="1_6gxft"]
 
 [resource]
-script = ExtResource("1_ugmmh")
-name = "Heal"
+script = ExtResource("1_6gxft")
+name = "Summon Zombie"
 description = ""
 type = 2
 resonance_cost = 40

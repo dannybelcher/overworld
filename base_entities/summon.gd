@@ -8,8 +8,11 @@ enum Tier { ONE, TWO, THREE }
 @export var move_speed: float = 10.0
 @export var search_interval: float = 1.0
 @export var action_range: float = 16.0
+@export var task_completion_delay: float = 0.6
 
 @onready var nav_agent: NavigationAgent2D = $NavigationAgent2D
+
+const TILE_OFFSET_PX := 12.0
 
 var seed_list: Array[String] = [
 "res://inventory/items/farming/seeds/asparagus.tres"
@@ -60,6 +63,7 @@ var seed_list: Array[String] = [
 var current_target: Vector2
 var _wander_timer: float = 0.0
 var _search_timer: float = 0.0
+var _delay_timer: float = 0.0
 var _spawn_area: Node2D = null
 var _farming_layer: PlacementLayerFarming = null
 var _current_task: String = "idle"
@@ -81,6 +85,14 @@ func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
 	
 	if not nav_agent:
+		return
+	
+	# Handle delay after completing a task
+	if _current_task == "delaying":
+		_delay_timer -= delta
+		if _delay_timer <= 0.0:
+			_current_task = "idle"
+			_search_timer = 0.0  # Search immediately after delay
 		return
 	
 	_search_timer -= delta
@@ -108,91 +120,96 @@ func _physics_process(delta: float) -> void:
 func handle_moving_to_target(delta: float, next_task: String):
 	if nav_agent.is_navigation_finished():
 		var target_world_pos = _farming_layer.map_to_local(_target_farm_slot_pos)
-		if global_position.distance_to(target_world_pos) <= action_range:
+		var offset = get_directional_offset(global_position, target_world_pos)
+		if global_position.distance_to(target_world_pos + offset) <= action_range:
 			_current_task = next_task
 		else:
 			release_target_slot()
-			_current_task = "idle"
-			choose_new_target()
+			start_delay()
 	else:
 		move_along_path(delta)
 
 func handle_watering():
 	if not _farming_layer:
 		release_target_slot()
-		_current_task = "idle"
+		start_delay()
 		return
 	
 	if not _farming_layer.farm_slots.has(_target_farm_slot_pos):
 		release_target_slot()
-		_current_task = "idle"
+		start_delay()
 		return
 	
 	var slot = _farming_layer.farm_slots[_target_farm_slot_pos]
-	
 	if slot.watered:
 		release_target_slot()
-		_current_task = "idle"
+		start_delay()
 		return
 	
 	if slot.has_method("water"):
+		var target_world_pos = _farming_layer.map_to_local(_target_farm_slot_pos)
+		update_blend_position((target_world_pos - global_position).normalized())
+		playback.travel("WaterState")
 		slot.water()
 	
 	release_target_slot()
-	_current_task = "idle"
-	_search_timer = 0.0
+	start_delay()
 
 func handle_planting():	
 	if not _farming_layer or not seed_to_plant:
 		release_target_slot()
-		_current_task = "idle"
+		start_delay()
 		return
 	
 	if not _farming_layer.farm_slots.has(_target_farm_slot_pos):
 		release_target_slot()
-		_current_task = "idle"
+		start_delay()
 		return
 	
 	var slot = _farming_layer.farm_slots[_target_farm_slot_pos]
 	if slot.seed_item != null:
 		release_target_slot()
-		_current_task = "idle"
+		start_delay()
 		return
 	
 	if not seed_to_plant.valid_seasons.has(GameManager.season):
 		release_target_slot()
-		_current_task = "idle"
+		start_delay()
 		return
 	
+	var target_world_pos = _farming_layer.map_to_local(_target_farm_slot_pos)
+	update_blend_position((target_world_pos - global_position).normalized())
+	playback.travel("PlantState")
 	slot.set_seed(seed_to_plant)
 	release_target_slot()
-	_current_task = "idle"
-	_search_timer = 0.0
+	start_delay()
 
 func handle_harvesting():
 	if not _farming_layer:
 		release_target_slot()
-		_current_task = "idle"
+		start_delay()
 		return
 	
 	if not _farming_layer.farm_slots.has(_target_farm_slot_pos):
 		release_target_slot()
-		_current_task = "idle"
+		start_delay()
 		return
 	
 	var slot = _farming_layer.farm_slots[_target_farm_slot_pos]
-	
 	if slot.seed_item == null or slot.current_stage < slot.max_stage - 1:
 		release_target_slot()
-		_current_task = "idle"
+		start_delay()
 		return
 	
 	if slot.has_method("harvest"):
 		slot.harvest()
 	
 	release_target_slot()
-	_current_task = "idle"
-	_search_timer = 0.0
+	start_delay()
+
+func start_delay():
+	_current_task = "delaying"
+	_delay_timer = task_completion_delay
 
 func handle_wandering(delta: float):
 	if nav_agent.is_navigation_finished():
@@ -246,7 +263,8 @@ func claim_slot(slot: Node, slot_pos: Vector2i, task_name: String) -> bool:
 	slot.set_meta("targeted_by", self)
 	_target_farm_slot_pos = slot_pos
 	var target_world_pos = _farming_layer.map_to_local(slot_pos)
-	nav_agent.target_position = target_world_pos
+	var offset = get_directional_offset(global_position, target_world_pos)
+	nav_agent.target_position = target_world_pos + offset
 	_current_task = task_name
 	return true
 
@@ -266,20 +284,15 @@ func find_watering_task() -> bool:
 	
 	for slot_pos in _farming_layer.farm_slots.keys():
 		var slot = _farming_layer.farm_slots[slot_pos]
-		
 		if slot.watered or slot.seed_item == null:
 			continue
-		
 		if slot.has_meta("targeted_by") and slot.get_meta("targeted_by") != null:
 			continue
-		
 		var slot_world_pos = _farming_layer.map_to_local(slot_pos)
-		
 		if _spawn_area:
 			var slot_area = AreaManager.get_area_under_position(slot_world_pos)
 			if slot_area != _spawn_area:
 				continue
-		
 		var distance = global_position.distance_to(slot_world_pos)
 		if distance < closest_distance:
 			closest_distance = distance
@@ -293,10 +306,8 @@ func find_watering_task() -> bool:
 
 func find_planting_task() -> bool:
 	seed_to_plant = load(seed_list[randi() % seed_list.size()])
-
 	if not _farming_layer or not seed_to_plant:
 		return false
-	
 	if not seed_to_plant.valid_seasons.has(GameManager.season):
 		return false
 	
@@ -306,20 +317,15 @@ func find_planting_task() -> bool:
 	
 	for slot_pos in _farming_layer.farm_slots.keys():
 		var slot = _farming_layer.farm_slots[slot_pos]
-		
 		if slot.seed_item != null:
 			continue
-		
 		if slot.has_meta("targeted_by") and slot.get_meta("targeted_by") != null:
 			continue
-		
 		var slot_world_pos = _farming_layer.map_to_local(slot_pos)
-		
 		if _spawn_area:
 			var slot_area = AreaManager.get_area_under_position(slot_world_pos)
 			if slot_area != _spawn_area:
 				continue
-		
 		var distance = global_position.distance_to(slot_world_pos)
 		if distance < closest_distance:
 			closest_distance = distance
@@ -341,20 +347,15 @@ func find_harvesting_task() -> bool:
 	
 	for slot_pos in _farming_layer.farm_slots.keys():
 		var slot = _farming_layer.farm_slots[slot_pos]
-		
 		if slot.seed_item == null or slot.current_stage < slot.max_stage - 1 or slot.is_dead:
 			continue
-		
 		if slot.has_meta("targeted_by") and slot.get_meta("targeted_by") != null:
-			continue  # already claimed
-		
+			continue
 		var slot_world_pos = _farming_layer.map_to_local(slot_pos)
-		
 		if _spawn_area:
 			var slot_area = AreaManager.get_area_under_position(slot_world_pos)
 			if slot_area != _spawn_area:
 				continue
-		
 		var distance = global_position.distance_to(slot_world_pos)
 		if distance < closest_distance:
 			closest_distance = distance
@@ -378,7 +379,6 @@ func choose_new_target():
 			randf_range(area_rect.position.x, area_rect.position.x + area_rect.size.x),
 			randf_range(area_rect.position.y, area_rect.position.y + area_rect.size.y)
 		)
-		
 		nav_agent.target_position = random_point
 		if nav_agent.is_target_reachable():
 			current_target = random_point
@@ -395,6 +395,8 @@ func update_blend_position(direction_vector: Vector2) -> void:
 	animation_tree.set("parameters/StateMachine/HurtState/blend_position", direction_vector)
 	animation_tree.set("parameters/StateMachine/JumpState/blend_position", direction_vector)
 	animation_tree.set("parameters/StateMachine/DeathState/blend_position", direction_vector)
+	animation_tree.set("parameters/StateMachine/PlantState/blend_position", direction_vector)
+	animation_tree.set("parameters/StateMachine/WaterState/blend_position", direction_vector)
 
 func face_player(player: Player) -> void:
 	var dir: Vector2 = global_position.direction_to(player.global_position)
@@ -409,3 +411,8 @@ func interact():
 
 func use():
 	print(1)
+
+# ---- Offset helper ----
+func get_directional_offset(from: Vector2, to: Vector2) -> Vector2:
+	var dir := (to - from).normalized()
+	return dir * -TILE_OFFSET_PX

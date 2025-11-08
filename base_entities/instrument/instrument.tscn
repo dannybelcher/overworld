@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bimbj6yy5646x" path="res://base_entities/instrument/instrument.gd" id="1_81u6h"]
 [ext_resource type="Script" uid="uid://dampma8yygjmo" path="res://song.gd" id="2_qmw2g"]
-[ext_resource type="Resource" uid="uid://do71cwajnl4yl" path="res://heal_song.tres" id="4_qkh5i"]
+[ext_resource type="Resource" uid="uid://do71cwajnl4yl" path="res://summon_zombie_song.tres" id="4_qkh5i"]
 [ext_resource type="Resource" uid="uid://djx8q48e4opjb" path="res://move_song.tres" id="5_k873s"]
 [ext_resource type="Resource" uid="uid://dt46r20adbpst" path="res://major_elemental_blast_song.tres" id="6_qkh5i"]
 [ext_resource type="Resource" uid="uid://jxgwoh4w4puw" path="res://minor_elemental_blast_song.tres" id="7_k873s"]
@@ -29,6 +29,8 @@ offset_bottom = 40.0
 [node name="CanvasLayer" type="CanvasLayer" parent="Control"]
 
 [node name="Label" type="Label" parent="Control/CanvasLayer"]
-offset_top = 120.0
-offset_right = 112.0
-offset_bottom = 143.0
+offset_left = 416.0
+offset_top = 32.0
+offset_right = 632.0
+offset_bottom = 55.0
+horizontal_alignment = 2

@@ -165,6 +165,8 @@ func update_blend_position(direction_vector: Vector2) -> void:
 	
 	# HIT
 	animation_tree.set("parameters/StateMachine/HitState/blend_position", direction_vector)
+	animation_tree.set("parameters/StateMachine/WaterState/blend_position", direction_vector)
+	animation_tree.set("parameters/StateMachine/PlantState/blend_position", direction_vector)
 
 func use_item():
 	for skill in Stats.Skill.values():
@@ -182,6 +184,7 @@ func use_item():
 	if currently_equipped:
 		match currently_equipped.item_type:
 			Item.ItemType.WATERING_CAN:
+				playback.travel("WaterState")
 				get_tree().get_first_node_in_group("farming_layer").water_seed()
 				return
 			Item.ItemType.HOE:
@@ -190,6 +193,7 @@ func use_item():
 			Item.ItemType.SEED:
 				if get_tree().get_first_node_in_group("farming_layer").plant_specific_seed(currently_equipped as SeedItem):
 					Inventory.use_stackable_item()
+					playback.travel("PlantState")
 					return
 			Item.ItemType.PICKAXE:
 				playback.travel("PickaxeState")

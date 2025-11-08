@@ -1,6 +1,6 @@
 extends Node
 
-var current_summons: Array[BaseEntity]
+var current_summons: Array[Summon]
 var selected_summon: Summon
 
 func dismiss_selected_summon():
