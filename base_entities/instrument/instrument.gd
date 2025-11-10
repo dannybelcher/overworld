@@ -88,8 +88,9 @@ func _input(event: InputEvent) -> void:
 				var cooldown_timer: Timer = cooldown_timers.get(s)
 				if cooldown_timer and not cooldown_timer.is_stopped():
 					return
-				play_song(s)
-				player.stats.add_resonance(-s.resonance_cost)
+				if can_remove_resonance(s):
+					player.stats.add_resonance(-s.resonance_cost)
+					play_song(s)
 				if cooldown_timer:
 					cooldown_timer.start()
 
@@ -102,6 +103,8 @@ func can_remove_resonance(song: Song) -> bool:
 	if not player:
 		return false
 	if song.resonance_cost > 0 and player.stats.resonance <= 0:
+		return false
+	if song.locations.size() > 0 and not song.locations.has(AreaManager.get_area_under_player().name):
 		return false
 	return true
 
@@ -141,8 +144,8 @@ func play_song(song: Song) -> void:
 						object.pull()
 						
 		Song.Type.SUMMON:
-			summon()
-			
+				summon()
+
 func update_label() -> void:
 	if equipped_index >= 0 and equipped_index < songs.size():
 		var s: Song = songs[equipped_index]

@@ -27,3 +27,4 @@ var icon_texture: Texture2D:
 			return atlas
 		else:
 			return icon
+@export var locations: Array[String]

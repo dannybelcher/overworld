@@ -412,7 +412,6 @@ func interact():
 func use():
 	print(1)
 
-# ---- Offset helper ----
 func get_directional_offset(from: Vector2, to: Vector2) -> Vector2:
 	var dir := (to - from).normalized()
 	return dir * -TILE_OFFSET_PX
