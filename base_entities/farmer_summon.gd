@@ -86,7 +86,6 @@ func handle_moving_to_target(delta: float, next_task: String):
 		var target_world_pos = _farming_layer.map_to_local(_target_farm_slot_pos)
 		var offset = get_directional_offset(global_position, target_world_pos)
 		if global_position.distance_to(target_world_pos + offset) <= action_range:
-			# Update blend position based on final direction to target
 			var direction = (target_world_pos - global_position).normalized()
 			update_blend_position(direction)
 			_current_task = next_task
@@ -261,8 +260,8 @@ func update_blend_position(direction: Vector2):
 	direction = direction.normalized()
 	
 	print(direction)
-	animation_tree.set("parameters/Idle/blend_position", direction)
-	animation_tree.set("parameters/Walk/blend_position", direction)
-	animation_tree.set("parameters/WaterState/blend_position", direction)
-	animation_tree.set("parameters/PlantState/blend_position", direction)
-	animation_tree.set("parameters/HarvestState/blend_position", direction)
+	animation_tree.set("parameters/StateMachine/MoveState/Idle/blend_position", -direction)
+	animation_tree.set("parameters/StateMachine/MoveState/Walk/blend_position", direction)
+	animation_tree.set("parameters/StateMachine/WaterState/blend_position", direction)
+	animation_tree.set("parameters/StateMachine/PlantState/blend_position", direction)
+	animation_tree.set("parameters/StateMachine/HarvestState/blend_position", direction)

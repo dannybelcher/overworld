@@ -13,6 +13,7 @@ enum TreeType { PINE, SPRUCE, BIRCH, MAPLE }
 
 var tree_nodes: Dictionary
 var is_stump: bool = false
+var targeted_by: Node = null
 
 const SPRUCE_TREE_DESTRUCTIBLE = preload("res://destructibles/resources/spruce_tree_destructible.tres")
 const BIRCH_TREE_DESTRUCTIBLE = preload("res://destructibles/resources/birch_tree_destructible.tres")
@@ -165,14 +166,23 @@ func on_day_changed(new_day: int, new_day_of_week: int, new_week: int):
 		days_to_mature -= 1
 		if days_to_mature <= 0:
 			is_sapling = false
+			on_season_changed(GameManager.season)
+			on_week_changed(GameManager.week_number)
 
-	if is_stump and not is_sapling:
-		var chance := 0.20
+	if is_stump:
+		var chance := .22
 		if randf() < chance:
 			is_sapling = true
 			is_stump = false
 			days_to_mature = 28
+			
+			health = 5.0
+			
+			if SummonManager and self in SummonManager.claimed_trees:
+				SummonManager.claimed_trees.erase(self)
+			
 			var selected_tree: Node2D = tree_nodes[tree_type]
 			if selected_tree:
 				_hide_all_layers(selected_tree)
-				_show_layer_if_exists(selected_tree, "Sapling/SpringTree") # Show initial sapling tree layer
+				on_season_changed(GameManager.season)
+				on_week_changed(GameManager.week_number)

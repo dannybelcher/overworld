@@ -14,7 +14,7 @@ enum StringType { NYLON, BRONZE, SILVER, GOLD, PLATINUM }
 @onready var label: Label = $Control/CanvasLayer/Label
 @onready var area_2d: Area2D = $Area2D
 @onready var collision_shape_2d: CollisionShape2D = $Area2D/CollisionShape2D
-const SUMMON = preload("res://base_entities/FarmerSummon.tscn")
+const SUMMON = preload("res://base_entities/WoodcutterSummon.tscn")
 var max_summons: int = 3
 
 var is_equipped: bool = false
