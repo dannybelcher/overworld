@@ -14,7 +14,7 @@ enum StringType { NYLON, BRONZE, SILVER, GOLD, PLATINUM }
 @onready var label: Label = $Control/CanvasLayer/Label
 @onready var area_2d: Area2D = $Area2D
 @onready var collision_shape_2d: CollisionShape2D = $Area2D/CollisionShape2D
-const SUMMON = preload("res://base_entities/WoodcutterSummon.tscn")
+
 var max_summons: int = 3
 
 var is_equipped: bool = false
@@ -144,7 +144,7 @@ func play_song(song: Song) -> void:
 						object.pull()
 						
 		Song.Type.SUMMON:
-				summon()
+				summon(song.summon_scene)
 
 func update_label() -> void:
 	if equipped_index >= 0 and equipped_index < songs.size():
@@ -222,11 +222,12 @@ func load_instrument_data() -> void:
 
 	update_label()
 
-func summon():
-	if not SUMMON:
+func summon(summon: PackedScene):
+	if not summon:
 		return
 
-	var spawn = SUMMON.instantiate() as Summon
+	var spawn = summon.instantiate()
+	
 	spawn.tier = Summon.Tier.THREE
 	var root = get_tree().get_current_scene()
 	root.add_child(spawn)

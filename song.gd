@@ -28,3 +28,4 @@ var icon_texture: Texture2D:
 		else:
 			return icon
 @export var locations: Array[String]
+@export var summon_scene: PackedScene

@@ -2866,24 +2866,28 @@ size = Vector2(12, 12)
 [sub_resource type="CircleShape2D" id="CircleShape2D_rvwq6"]
 
 [node name="WoodcutterSummon" type="CharacterBody2D"]
+modulate = Color(4.62055e-06, 0.724606, 0.529404, 1)
 collision_layer = 0
 collision_mask = 0
 script = ExtResource("1_3cddx")
 stats = SubResource("Resource_256nu")
+skin_tone = Color(0.466667, 1, 0.466667, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(-1, 0)
 shape = SubResource("CircleShape2D_ldvx6")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
+self_modulate = Color(0.466667, 1, 0.466667, 1)
 position = Vector2(-1, -2)
 texture = ExtResource("2_hdqlc")
 hframes = 36
 vframes = 3
+frame = 1
 
 [node name="AxeSprite" type="Sprite2D" parent="."]
 visible = false
-self_modulate = Color(0, 0.501961, 0, 1)
+self_modulate = Color(0.466667, 1, 0.466667, 1)
 position = Vector2(-2, -3)
 texture = ExtResource("3_albyb")
 hframes = 6
@@ -2891,7 +2895,7 @@ vframes = 3
 
 [node name="PickaxeSprite" type="Sprite2D" parent="."]
 visible = false
-self_modulate = Color(0, 0.501961, 0, 1)
+self_modulate = Color(0.466667, 1, 0.466667, 1)
 position = Vector2(-2, -3)
 texture = ExtResource("4_mo7xn")
 hframes = 6
@@ -2900,6 +2904,7 @@ frame = 6
 
 [node name="AttackSprite" type="Sprite2D" parent="."]
 visible = false
+self_modulate = Color(0.466667, 1, 0.466667, 1)
 position = Vector2(-2, -3)
 texture = ExtResource("5_k7twh")
 hframes = 6
@@ -2908,14 +2913,14 @@ frame = 7
 
 [node name="PlantingSprite" type="Sprite2D" parent="."]
 visible = false
-self_modulate = Color(0, 0.501961, 0, 1)
+self_modulate = Color(0.466667, 1, 0.466667, 1)
 texture = ExtResource("6_3dd6u")
 hframes = 4
 vframes = 3
 
 [node name="WateringSprite" type="Sprite2D" parent="."]
 visible = false
-self_modulate = Color(0, 0.501961, 0, 1)
+self_modulate = Color(0.466667, 1, 0.466667, 1)
 texture = ExtResource("7_jw3ct")
 hframes = 6
 vframes = 3
