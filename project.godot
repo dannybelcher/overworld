@@ -33,7 +33,7 @@ FishingManager="*res://animals/fishing/fishing_manager.gd"
 ContainerManager="*res://container/container_manager.tscn"
 BuildingManager="*res://tilemap/building_manager.gd"
 UpgradeManager="*res://upgrade_manager.tscn"
-SummonManager="*res://SummonManager.gd"
+SummonManager="*res://base_entities/SummonManager.gd"
 
 [display]
 
