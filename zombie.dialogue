@@ -1,7 +1,7 @@
 ~ start
 Zombie: (What would you like to do?)
 - Talk
-	Zombie: [[The zombie is not much for words. It grunts a bit before heading back to its task.|The zombie tries to smile, it's almost...cute?|The zombie stares blankly ahead.]]
+	Zombie: ([[The zombie is not much for words. It grunts a bit before heading back to its task.|The zombie tries to smile, it's almost...cute?|The zombie stares blankly ahead.]])
 	=> start
 - Dismiss Summon
 	do SummonManager.dismiss_selected_summon()

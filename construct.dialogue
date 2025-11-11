@@ -1,0 +1,8 @@
+~ start
+Construct: (What would you like to do?)
+- Talk
+	Construct: [[The construct hums with a faint energy that resonates with the very earth itself.|The construct bangs its arms together, making a loud clang. It seems annoyed.|The construct's crystals reflect light beautifully. You've never seen such marvelous colors.]]
+	=> start
+- Dismiss Summon
+	do SummonManager.dismiss_selected_summon()
+=> END

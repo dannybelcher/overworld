@@ -1,0 +1,8 @@
+~ start
+Dryad: (What would you like to do?)
+- Talk
+	Dryad: ([[The dryad cuts the wood effortlessly as it maintains a steady rhythm.|The dryad appears sad to be cutting down its forest home. You promise it you will help the trees regrow.|The dryad sings a quiet tune to itself while working. It sounds vaguely familiar.]])
+	=> start
+- Dismiss Summon
+	do SummonManager.dismiss_selected_summon()
+=> END

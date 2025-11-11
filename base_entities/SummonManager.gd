@@ -3,6 +3,7 @@ extends Node
 var current_summons: Array[Summon]
 var selected_summon: Summon
 var claimed_trees: Array = []
+var claimed_ores: Array = []
 
 func _ready() -> void:
 	pass

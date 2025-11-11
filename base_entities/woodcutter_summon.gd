@@ -1,5 +1,5 @@
 extends Summon
-class_name WoodcuttingSummon
+class_name WoodcutterSummon
 
 var _target_tree: DestructibleObject = null
 
@@ -84,3 +84,6 @@ func release_tree():
 	if _target_tree in SummonManager.claimed_trees:
 		SummonManager.claimed_trees.erase(_target_tree)
 	_target_tree = null
+
+func interact():
+	talk(load("res://dryad.dialogue"))

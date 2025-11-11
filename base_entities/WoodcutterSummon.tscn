@@ -2866,7 +2866,6 @@ size = Vector2(12, 12)
 [sub_resource type="CircleShape2D" id="CircleShape2D_rvwq6"]
 
 [node name="WoodcutterSummon" type="CharacterBody2D"]
-modulate = Color(4.62055e-06, 0.724606, 0.529404, 1)
 collision_layer = 0
 collision_mask = 0
 script = ExtResource("1_3cddx")
@@ -2883,7 +2882,7 @@ position = Vector2(-1, -2)
 texture = ExtResource("2_hdqlc")
 hframes = 36
 vframes = 3
-frame = 1
+frame = 2
 
 [node name="AxeSprite" type="Sprite2D" parent="."]
 visible = false

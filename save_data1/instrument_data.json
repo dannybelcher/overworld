@@ -6,6 +6,7 @@
 		"res://major_elemental_blast_song.tres",
 		"res://summon_farmer_song.tres",
 		"res://summon_woodcutter_song.tres",
+		"res://summon_miner_song.tres",
 		"res://move_song.tres"
 	],
 	"string_type": 0,

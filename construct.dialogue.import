@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://dbu783khsr55g"
+path="res://.godot/imported/construct.dialogue-9a06c955ba9d0c4586abd099ea54adb1.tres"
+
+[deps]
+
+source_file="res://construct.dialogue"
+dest_files=["res://.godot/imported/construct.dialogue-9a06c955ba9d0c4586abd099ea54adb1.tres"]
+
+[params]
+
+defaults=true

@@ -3,6 +3,6 @@
 [ext_resource type="Script" uid="uid://cvu66ufsi2k22" path="res://destructibles/respawnable.gd" id="1_34yle"]
 [ext_resource type="PackedScene" uid="uid://dsiiejt0410bq" path="res://destructibles/destructible.tscn" id="2_hvy8l"]
 
-[node name="Respawnable" type="Node2D"]
+[node name="Respawnable" type="Node2D" groups=["ore"]]
 script = ExtResource("1_34yle")
 object = ExtResource("2_hvy8l")

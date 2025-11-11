@@ -1,5 +1,5 @@
 extends Summon
-class_name FarmingSummon
+class_name FarmerSummon
 
 @export var seed_to_plant: SeedItem
 
@@ -265,3 +265,6 @@ func update_blend_position(direction: Vector2):
 	animation_tree.set("parameters/StateMachine/WaterState/blend_position", direction)
 	animation_tree.set("parameters/StateMachine/PlantState/blend_position", direction)
 	animation_tree.set("parameters/StateMachine/HarvestState/blend_position", direction)
+
+func interact():
+	talk(load("res://zombie.dialogue"))

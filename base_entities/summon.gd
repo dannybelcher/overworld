@@ -110,3 +110,8 @@ func get_directional_offset(from: Vector2, to: Vector2) -> Vector2:
 
 func update_blend_position(direction_vector: Vector2) -> void:
 	pass
+
+func talk(dialogue_res: DialogueResource):
+	SummonManager.selected_summon = self
+	GameManager.set_is_paused(true)
+	DialogueManager.show_dialogue_balloon(dialogue_res)
