@@ -25,11 +25,13 @@ angle_max = 720.0
 direction = Vector3(1, 1, 0)
 angular_velocity_min = -1.60933e-05
 angular_velocity_max = 60.0
-gravity = Vector3(-50, 100, 0)
+gravity = Vector3(0, -25, 0)
 linear_accel_min = -2.23517e-06
 linear_accel_max = 100.0
 turbulence_enabled = true
+turbulence_noise_strength = 20.0
 turbulence_noise_speed = Vector3(0, 10, 0)
+turbulence_noise_speed_random = 4.0
 turbulence_influence_min = 0.0
 turbulence_influence_max = 0.328
 turbulence_initial_displacement_min = -100.0
@@ -46,6 +48,7 @@ turbulence_enabled = true
 script = ExtResource("1_xxsnm")
 
 [node name="RainParticles" type="GPUParticles2D" parent="."]
+visible = false
 position = Vector2(416, 160)
 amount = 250
 texture = ExtResource("3_qpm5h")
@@ -54,6 +57,7 @@ preprocess = 1.2
 process_material = SubResource("ParticleProcessMaterial_ctfxl")
 
 [node name="StormParticles" type="GPUParticles2D" parent="."]
+visible = false
 position = Vector2(416, 160)
 amount = 1000
 texture = ExtResource("3_qpm5h")
@@ -62,6 +66,7 @@ preprocess = 1.2
 process_material = SubResource("ParticleProcessMaterial_3q1fr")
 
 [node name="SnowParticles" type="GPUParticles2D" parent="."]
+visible = false
 position = Vector2(416, 160)
 amount = 500
 lifetime = 1.2
@@ -69,6 +74,7 @@ preprocess = 1.2
 process_material = SubResource("ParticleProcessMaterial_qlgg4")
 
 [node name="BlizzardParticles" type="GPUParticles2D" parent="."]
+visible = false
 position = Vector2(416, 160)
 amount = 10000
 lifetime = 1.2
