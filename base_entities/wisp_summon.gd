@@ -24,7 +24,7 @@ var float_offset: float = 0.0
 
 func entity_ready() -> void:
 	super.entity_ready()
-	move_speed = 150.0
+	move_speed = 1500.0
 	player = get_tree().get_first_node_in_group("player")
 	
 	circle_angle = randf() * TAU
@@ -35,7 +35,7 @@ func entity_ready() -> void:
 	
 	if SummonManager:
 		SummonManager.current_summons.append(self)
-
+	
 func _physics_process(delta: float) -> void:	
 	if is_follower and player and is_instance_valid(player):
 		handle_follow_behavior(delta)

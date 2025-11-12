@@ -58,14 +58,14 @@ func _physics_process(delta: float) -> void:
 func setup_material() -> void:
 	if name == "Player":
 		skin_tone = GameManager.player_skin_tone
-
-	sprite_2d.self_modulate = skin_tone
-	for sprite in glove_sprites:
-		sprite.self_modulate = skin_tone
-	for sprite in armor_sprites:
-		sprite.self_modulate = skin_tone
-	for sprite in boots_sprites:
-		sprite.self_modulate = skin_tone
+	if sprite_2d:
+		sprite_2d.self_modulate = skin_tone
+		for sprite in glove_sprites:
+			sprite.self_modulate = skin_tone
+		for sprite in armor_sprites:
+			sprite.self_modulate = skin_tone
+		for sprite in boots_sprites:
+			sprite.self_modulate = skin_tone
 
 func setup_stats() -> void:
 	stats = stats.duplicate()
