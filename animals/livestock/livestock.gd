@@ -76,7 +76,6 @@ var harvest_pools := {
 	"sheep": wool_items
 }
 
-
 func _ready() -> void:
 	if not livestock:
 		push_warning("Livestock not assigned.")
@@ -94,7 +93,6 @@ func _ready() -> void:
 		wander_radius *= 0.5
 
 	choose_next_behavior()
-
 
 func _physics_process(delta: float) -> void:
 	if GameManager.is_paused:
@@ -115,8 +113,6 @@ func _physics_process(delta: float) -> void:
 	else:
 		move_along_path(delta)
 
-
-# --- BEHAVIOR CYCLE ---
 func choose_next_behavior() -> void:
 	var behavior = pick_weighted_behavior()
 	match behavior:
@@ -127,7 +123,6 @@ func choose_next_behavior() -> void:
 		"wander":
 			choose_new_wander_target()
 
-
 func pick_weighted_behavior() -> String:
 	var total_weight = 0.0
 	for w in behavior_weights.values():
@@ -137,10 +132,8 @@ func pick_weighted_behavior() -> String:
 		r -= behavior_weights[b]
 		if r <= 0:
 			return b
-	return "wander" # fallback
-
-
-# --- MOVEMENT ---
+	return "wander"
+	
 func choose_new_wander_target() -> void:
 	if not _spawn_area:
 		_spawn_area = AreaManager.get_area_under_position(global_position)
@@ -164,9 +157,7 @@ func choose_new_wander_target() -> void:
 			_timer = randf_range(wander_interval_range.x, wander_interval_range.y)
 			return
 
-	# fallback: idle if can’t find a valid spot
 	start_idling()
-
 
 func move_along_path(delta: float) -> void:
 	var next_path_point = navigation_agent_2d.get_next_path_position()
@@ -184,14 +175,11 @@ func move_along_path(delta: float) -> void:
 		_is_walking = false
 		_set_idle_animation()
 
-
-# --- EATING / IDLING ---
 func start_eating() -> void:
 	_is_eating = true
 	_timer = randf_range(eat_duration_range.x, eat_duration_range.y)
 	_is_walking = false
 	_play_eat_animation()
-
 
 func start_idling() -> void:
 	_is_idling = true
@@ -199,8 +187,6 @@ func start_idling() -> void:
 	_is_walking = false
 	_set_idle_animation()
 
-
-# --- ANIMATIONS ---
 func _play_walk_animation() -> void:
 	if not livestock:
 		return
@@ -245,12 +231,9 @@ func _set_idle_animation() -> void:
 func _update_animation() -> void:
 	_set_idle_animation()
 
-
-# --- MATURITY & HARVEST ---
 func mature() -> void:
 	is_mature = true
 	_update_animation()
-
 
 func use() -> bool:
 	var player = get_tree().get_first_node_in_group("player")
@@ -271,7 +254,6 @@ func use() -> bool:
 			return true
 	return false
 
-
 func _get_random_harvest_item() -> Resource:
 	var t := livestock.type.to_lower()
 	for animal_type in harvest_pools.keys():
@@ -287,12 +269,10 @@ func _get_random_harvest_item() -> Resource:
 					return item
 	return null
 
-
 func interact() -> void:
 	print("Days to harvest:", livestock.days_to_harvest)
 	print("Days to mature:", livestock.days_to_mature)
 	print("Fed:", is_fed)
-
 
 func on_day_changed(_day: int, _day_of_week: int, _week: int) -> void:
 	if not livestock:

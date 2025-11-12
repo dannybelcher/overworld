@@ -45,9 +45,6 @@ tier = 0
 level = 1.0
 metadata/_custom_type_script = "uid://bikrwtrm3yqxf"
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_ldvx6"]
-radius = 5.0
-
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_l2hlt"]
 animation = &"attack_left"
 
@@ -2860,6 +2857,9 @@ _data = {
 &"blink": SubResource("Animation_lt1j7")
 }
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_ldvx6"]
+radius = 5.0
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_m6a7b"]
 size = Vector2(12, 12)
 
@@ -2870,14 +2870,10 @@ collision_layer = 0
 collision_mask = 0
 script = ExtResource("1_k03vp")
 stats = SubResource("Resource_7c3e4")
-skin_tone = Color(0.541176, 0.541176, 0.541176, 0.752941)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(-1, 0)
-shape = SubResource("CircleShape2D_ldvx6")
+skin_tone = Color(0.541176, 0.541176, 0.541176, 0.541176)
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-self_modulate = Color(0.541176, 0.541176, 0.541176, 0.752941)
+self_modulate = Color(0.541176, 0.541176, 0.541176, 0.541176)
 position = Vector2(-1, -2)
 texture = ExtResource("3_tg8ud")
 hframes = 36
@@ -2885,7 +2881,7 @@ vframes = 3
 
 [node name="AxeSprite" type="Sprite2D" parent="."]
 visible = false
-self_modulate = Color(0.541176, 0.541176, 0.541176, 0.752941)
+self_modulate = Color(0.541176, 0.541176, 0.541176, 0.541176)
 position = Vector2(-2, -3)
 texture = ExtResource("4_grh0v")
 hframes = 6
@@ -2893,7 +2889,7 @@ vframes = 3
 
 [node name="PickaxeSprite" type="Sprite2D" parent="."]
 visible = false
-self_modulate = Color(0.541176, 0.541176, 0.541176, 0.752941)
+self_modulate = Color(0.541176, 0.541176, 0.541176, 0.541176)
 position = Vector2(-2, -3)
 texture = ExtResource("5_2l33b")
 hframes = 6
@@ -2902,7 +2898,7 @@ frame = 6
 
 [node name="AttackSprite" type="Sprite2D" parent="."]
 visible = false
-self_modulate = Color(0.541176, 0.541176, 0.541176, 0.752941)
+self_modulate = Color(0.541176, 0.541176, 0.541176, 0.541176)
 position = Vector2(-2, -3)
 texture = ExtResource("6_aptn6")
 hframes = 6
@@ -2911,34 +2907,38 @@ frame = 7
 
 [node name="PlantingSprite" type="Sprite2D" parent="."]
 visible = false
-self_modulate = Color(0.541176, 0.541176, 0.541176, 0.752941)
+self_modulate = Color(0.541176, 0.541176, 0.541176, 0.541176)
 texture = ExtResource("7_ihg5e")
 hframes = 4
 vframes = 3
 
 [node name="WateringSprite" type="Sprite2D" parent="."]
 visible = false
-self_modulate = Color(0.541176, 0.541176, 0.541176, 0.752941)
+self_modulate = Color(0.541176, 0.541176, 0.541176, 0.541176)
 texture = ExtResource("8_5ao7f")
 hframes = 6
 vframes = 3
 
 [node name="EquipmentSprites" type="Node2D" parent="."]
+self_modulate = Color(0.541176, 0.541176, 0.541176, 0.541176)
 
 [node name="MoveIdle" type="Node2D" parent="EquipmentSprites"]
 visible = false
 
 [node name="ArmorSprite" type="Sprite2D" parent="EquipmentSprites/MoveIdle"]
+self_modulate = Color(0.541176, 0.541176, 0.541176, 0.541176)
 position = Vector2(0, -2)
 texture = ExtResource("9_vldtv")
 hframes = 12
 
 [node name="BootsSprite" type="Sprite2D" parent="EquipmentSprites/MoveIdle"]
+self_modulate = Color(0.541176, 0.541176, 0.541176, 0.541176)
 position = Vector2(-2, -2)
 texture = ExtResource("10_x1qj5")
 hframes = 12
 
 [node name="GlovesSprite" type="Sprite2D" parent="EquipmentSprites/MoveIdle"]
+self_modulate = Color(0.541176, 0.541176, 0.541176, 0.541176)
 position = Vector2(0, -1)
 texture = ExtResource("11_s3ea7")
 hframes = 12
@@ -2947,16 +2947,19 @@ hframes = 12
 visible = false
 
 [node name="ArmorSprite" type="Sprite2D" parent="EquipmentSprites/Walk"]
+self_modulate = Color(0.541176, 0.541176, 0.541176, 0.541176)
 position = Vector2(-1, -2)
 texture = ExtResource("12_rf0ka")
 hframes = 24
 
 [node name="BootsSprite" type="Sprite2D" parent="EquipmentSprites/Walk"]
+self_modulate = Color(0.541176, 0.541176, 0.541176, 0.541176)
 position = Vector2(-1, -2)
 texture = ExtResource("13_kmy3a")
 hframes = 24
 
 [node name="GlovesSprite" type="Sprite2D" parent="EquipmentSprites/Walk"]
+self_modulate = Color(0.541176, 0.541176, 0.541176, 0.541176)
 position = Vector2(-1, -2)
 texture = ExtResource("14_h7ynk")
 hframes = 24
@@ -2987,7 +2990,13 @@ libraries = {
 &"": SubResource("AnimationLibrary_ph4ke")
 }
 
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+position = Vector2(-1, 0)
+shape = SubResource("CircleShape2D_ldvx6")
+
 [node name="Hitbox" type="Area2D" parent="."]
+visible = false
 position = Vector2(-1, 0)
 collision_layer = 72
 collision_mask = 72
@@ -3000,6 +3009,7 @@ disabled = true
 debug_color = Color(0.998638, 0, 0.1367, 0.42)
 
 [node name="Hurtbox" type="Area2D" parent="."]
+visible = false
 position = Vector2(-1, 0)
 collision_layer = 16
 collision_mask = 16
@@ -3010,6 +3020,7 @@ position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_m6a7b")
 
 [node name="RayCast2D" type="RayCast2D" parent="."]
+visible = false
 position = Vector2(-1, 0)
 target_position = Vector2(8, 0)
 
@@ -3019,6 +3030,7 @@ target_desired_distance = 1.0
 path_postprocessing = 1
 
 [node name="InteractArea" type="Area2D" parent="."]
+visible = false
 collision_layer = 256
 collision_mask = 0
 

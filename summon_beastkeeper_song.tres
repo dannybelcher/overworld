@@ -18,6 +18,6 @@ cooldown = 0.5
 use_region = false
 region_pos = Vector2i(16, 16)
 region_size = Vector2i(16, 16)
-locations = Array[String](["FarmTilemap", "ForestTilemap"])
+locations = Array[String](["FarmTilemap"])
 summon_scene = ExtResource("2_tn248")
 metadata/_custom_type_script = "uid://dampma8yygjmo"

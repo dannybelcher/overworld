@@ -7,6 +7,7 @@
 		"res://summon_farmer_song.tres",
 		"res://summon_woodcutter_song.tres",
 		"res://summon_miner_song.tres",
+		"res://summon_fisher_song.tres",
 		"res://summon_beastkeeper_song.tres",
 		"res://move_song.tres"
 	],

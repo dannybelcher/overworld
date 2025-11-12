@@ -5,6 +5,7 @@ var selected_summon: Summon
 var claimed_trees: Array = []
 var claimed_ores: Array = []
 var claimed_livestock: Array = []
+var claimed_waters: Array = []
 
 func _ready() -> void:
 	pass
