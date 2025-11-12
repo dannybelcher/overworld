@@ -4939,7 +4939,7 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="Livestock" type="StaticBody2D"]
+[node name="Livestock" type="StaticBody2D" groups=["livestock"]]
 collision_layer = 256
 script = ExtResource("1_yj05v")
 

@@ -1,5 +1,5 @@
 {
-	"day": 5,
+	"day": 7,
 	"music_mode": 0,
 	"player_name": "Player",
 	"player_race": 2,
@@ -31,5 +31,5 @@
 		"resonance": 200.0
 	},
 	"season": 0,
-	"weather": 1
+	"weather": 0
 }
