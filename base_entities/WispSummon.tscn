@@ -2881,18 +2881,19 @@ collision_layer = 0
 collision_mask = 0
 script = ExtResource("1_oh30w")
 stats = SubResource("Resource_cqb6u")
+skin_tone = Color(1, 0.372549, 0.298039, 0.498039)
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-self_modulate = Color(0.541176, 0.541176, 0.541176, 0.541176)
+self_modulate = Color(1, 0.372549, 0.298039, 0.498039)
 position = Vector2(-1, -2)
 texture = ExtResource("3_dhy5k")
 hframes = 36
 vframes = 3
-frame = 2
+frame = 1
 
 [node name="AxeSprite" type="Sprite2D" parent="."]
 visible = false
-self_modulate = Color(0.541176, 0.541176, 0.541176, 0.541176)
+self_modulate = Color(1, 0.372549, 0.298039, 0.498039)
 position = Vector2(-2, -3)
 texture = ExtResource("4_40w0j")
 hframes = 6
@@ -2900,7 +2901,7 @@ vframes = 3
 
 [node name="PickaxeSprite" type="Sprite2D" parent="."]
 visible = false
-self_modulate = Color(0.541176, 0.541176, 0.541176, 0.541176)
+self_modulate = Color(1, 0.372549, 0.298039, 0.498039)
 position = Vector2(-2, -3)
 texture = ExtResource("5_xlq8q")
 hframes = 6
@@ -2909,7 +2910,7 @@ frame = 6
 
 [node name="AttackSprite" type="Sprite2D" parent="."]
 visible = false
-self_modulate = Color(0.541176, 0.541176, 0.541176, 0.541176)
+self_modulate = Color(1, 0.372549, 0.298039, 0.498039)
 position = Vector2(-2, -3)
 texture = ExtResource("6_4c0a1")
 hframes = 6
@@ -2918,19 +2919,20 @@ frame = 7
 
 [node name="PlantingSprite" type="Sprite2D" parent="."]
 visible = false
-self_modulate = Color(0.541176, 0.541176, 0.541176, 0.541176)
+self_modulate = Color(1, 0.372549, 0.298039, 0.498039)
 texture = ExtResource("7_jylib")
 hframes = 4
 vframes = 3
 
 [node name="WateringSprite" type="Sprite2D" parent="."]
 visible = false
-self_modulate = Color(0.541176, 0.541176, 0.541176, 0.541176)
+self_modulate = Color(1, 0.372549, 0.298039, 0.498039)
 texture = ExtResource("8_5a26x")
 hframes = 6
 vframes = 3
 
 [node name="EquipmentSprites" type="Node2D" parent="."]
+visible = false
 self_modulate = Color(0.541176, 0.541176, 0.541176, 0.541176)
 
 [node name="MoveIdle" type="Node2D" parent="EquipmentSprites"]
