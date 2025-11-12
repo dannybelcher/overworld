@@ -2,17 +2,21 @@ extends Summon
 class_name WispSummon
 
 @export var is_follower: bool = true
-@export var circle_radius: float = 80.0
+@export var circle_radius: float = 24.0
 @export var circle_speed: float = 2.0
 @export var float_amplitude: float = 5.0
 @export var float_speed: float = 3.0
-@export var follow_distance: float = 100.0
-@export var light_intensity: float = 1.0
+@export var follow_distance: float = 40.0
+@export var light_intensity: float = .25
+
+@export var flicker_strength: float = 0.15
+@export var flicker_speed: float = 15.0
+var _flicker_timer: float = 0.0
+var _phase_offset: float = 0.0
 
 var player: CharacterBody2D = null
 var circle_angle: float = 0.0
 var float_offset: float = 0.0
-var time_alive: float = 0.0
 
 @onready var light: PointLight2D = $PointLight2D if has_node("PointLight2D") else null
 @onready var sprite: Sprite2D = $Sprite2D if has_node("Sprite2D") else null
@@ -32,18 +36,17 @@ func entity_ready() -> void:
 	if SummonManager:
 		SummonManager.current_summons.append(self)
 
-func _physics_process(delta: float) -> void:
-	time_alive += delta
-	
+func _physics_process(delta: float) -> void:	
 	if is_follower and player and is_instance_valid(player):
 		handle_follow_behavior(delta)
 	else:
 		handle_idle_behavior(delta)
 	
 	apply_float_animation(delta)
-	
-	move_and_slide()
+	apply_flicker(delta)
 
+	move_and_slide()
+	
 func handle_follow_behavior(delta: float) -> void:
 	var distance_to_player = global_position.distance_to(player.global_position)
 	
@@ -79,11 +82,8 @@ func apply_float_animation(delta: float) -> void:
 func set_follower(follow: bool) -> void:
 	is_follower = follow
 
-func dismiss() -> void:
-	if SummonManager and self in SummonManager.current_summons:
-		SummonManager.current_summons.erase(self)
-	queue_free()
-
-func _exit_tree() -> void:
-	if SummonManager and self in SummonManager.current_summons:
-		SummonManager.current_summons.erase(self)
+func apply_flicker(delta: float) -> void:
+	_flicker_timer += delta * flicker_speed
+	var flicker = sin(_flicker_timer + _phase_offset) * 0.5 + 0.5
+	var random_variation = randf_range(-0.5, 0.5) * flicker_strength
+	light.energy = 1.0 + (flicker - 0.5) * flicker_strength + random_variation

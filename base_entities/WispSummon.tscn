@@ -1,4 +1,4 @@
-[gd_scene load_steps=149 format=3 uid="uid://byqtltrs0kox5"]
+[gd_scene load_steps=151 format=3 uid="uid://byqtltrs0kox5"]
 
 [ext_resource type="Script" uid="uid://d04yqg33girhu" path="res://base_entities/wisp_summon.gd" id="1_oh30w"]
 [ext_resource type="Script" uid="uid://bikrwtrm3yqxf" path="res://resources/stats.gd" id="2_0nw8t"]
@@ -2865,6 +2865,17 @@ size = Vector2(12, 12)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_rvwq6"]
 
+[sub_resource type="Gradient" id="Gradient_sggae"]
+offsets = PackedFloat32Array(0, 0.4375, 0.566288)
+colors = PackedColorArray(1, 1, 1, 1, 0.07, 0.07, 0.07, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_cqb6u"]
+gradient = SubResource("Gradient_sggae")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
 [node name="WispSummon" type="CharacterBody2D"]
 collision_layer = 0
 collision_mask = 0
@@ -2877,6 +2888,7 @@ position = Vector2(-1, -2)
 texture = ExtResource("3_dhy5k")
 hframes = 36
 vframes = 3
+frame = 2
 
 [node name="AxeSprite" type="Sprite2D" parent="."]
 visible = false
@@ -3035,3 +3047,12 @@ collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractArea"]
 shape = SubResource("CircleShape2D_rvwq6")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="."]
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+position = Vector2(0, 4)
+scale = Vector2(0.5, 0.5)
+color = Color(1, 0.466984, 0.38224, 1)
+energy = 0.25
+texture = SubResource("GradientTexture2D_cqb6u")
