@@ -22,6 +22,7 @@ func _ready():
 		seed_sprite.visible = false
 	ground.frame = 1
 	GameManager.day_changed.connect(_on_day_changed)
+	fertilized = PlacementLayerFarming.Fertilizer.NONE
 
 func set_seed(new_seed_item: SeedItem) -> void:
 	if not new_seed_item:
@@ -51,6 +52,13 @@ func water():
 	watered = true
 	ground.frame = 2
 
+func fertilize(f: PlacementLayerFarming.Fertilizer) -> bool:
+	if current_stage >= max_stage - 1 or is_dead:
+		return false
+		
+	fertilized = f
+	return true
+
 func harvest():
 	if seed_item != null:
 		if is_dead: 
@@ -66,6 +74,7 @@ func harvest():
 			seed_item.harvest_times -= 1
 			if seed_item.harvest_times <= 0:
 				clear_crop()
+				fertilized = PlacementLayerFarming.Fertilizer.NONE
 				return true
 			else:
 				current_stage -= 1
@@ -216,7 +225,7 @@ func load_save_data(data: Dictionary):
 			seed_item = load(seed_data.resource_path)
 			if seed_item:
 				seed_item = seed_item.duplicate()
-				seed_item.set_meta("original_path", seed_data.resource_path) # restore path
+				seed_item.set_meta("original_path", seed_data.resource_path)
 				seed_item.harvest_times = seed_data.get("harvest_times", seed_item.harvest_times)
 				if seed_item.seed_texture and seed_sprite:
 					seed_sprite.texture = seed_item.seed_texture
@@ -241,3 +250,16 @@ func load_save_data(data: Dictionary):
 	if is_dead and sprite and sprite.sprite_frames.has_animation("withered"):
 		sprite.animation = "withered"
 		sprite.play()
+
+func interact():
+	harvest()
+
+func _on_mouse_entered():
+	print(0)
+
+func _on_mouse_exited():
+	print(1)
+
+func _input(event: InputEvent) -> void:
+	if event.is_action("jump"):
+		print(fertilize(2))

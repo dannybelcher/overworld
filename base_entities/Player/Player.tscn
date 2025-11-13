@@ -2883,6 +2883,7 @@ position = Vector2(-1, -2)
 texture = ExtResource("2_m6j64")
 hframes = 36
 vframes = 3
+frame = 3
 
 [node name="AxeSprite" type="Sprite2D" parent="."]
 visible = false
@@ -3012,11 +3013,9 @@ limit_right = 200
 limit_bottom = 200
 
 [node name="Instrument" parent="." instance=ExtResource("7_86gxa")]
-visible = false
 wood_type = 4
 
 [node name="PointLight2D" type="PointLight2D" parent="."]
-visible = false
 position = Vector2(-2, -3)
 color = Color(1, 0.684822, 0.311869, 1)
 energy = 0.5
@@ -3024,11 +3023,9 @@ texture = ExtResource("9_ry8fs")
 texture_scale = 1.25
 
 [node name="InteractRaycast" type="RayCast2D" parent="."]
-visible = false
 target_position = Vector2(16, 0)
 collision_mask = 17696
 
 [node name="UseItemRaycast" type="RayCast2D" parent="."]
-visible = false
 target_position = Vector2(16, 0)
 collision_mask = 10240

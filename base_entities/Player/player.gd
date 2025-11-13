@@ -67,9 +67,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		use_item()
 	if event.is_action_pressed("do_action"):
 		do_action()
-		
+		 
 	if can_move:
-		if event.is_action_pressed("jump"):
+		if event.is_action_pressed("jump"):				
 			jump_just_pressed = true
 		
 		if event.is_action_pressed("run") or event.is_action_released("run"):
@@ -251,10 +251,6 @@ func use_item():
 				if get_tree().get_first_node_in_group("house_layer"):
 					get_tree().get_first_node_in_group("house_layer").start_selection(currently_equipped, true)
 					holding_pickup = true
-			_:
-				get_tree().get_first_node_in_group("farming_layer").harvest_seed()
-	else:
-		get_tree().get_first_node_in_group("farming_layer").harvest_seed()
 
 func do_action():
 	if can_interact:

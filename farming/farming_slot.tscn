@@ -1,4 +1,4 @@
-[gd_scene load_steps=223 format=3 uid="uid://c1spdh7kj3c8p"]
+[gd_scene load_steps=224 format=3 uid="uid://c1spdh7kj3c8p"]
 
 [ext_resource type="Texture2D" uid="uid://d0k32pwoktcj1" path="res://farming/Sprites/misc.png" id="1_ac6lm"]
 [ext_resource type="Texture2D" uid="uid://7m877gf0jcap" path="res://farming/Sprites/crops/asparagus.png" id="3_4uw7e"]
@@ -1502,7 +1502,12 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="FarmingSlot" type="Node2D"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4uw7e"]
+size = Vector2(16, 16)
+
+[node name="FarmingSlot" type="StaticBody2D"]
+collision_layer = 256
+collision_mask = 0
 script = ExtResource("3_samkg")
 
 [node name="Ground" type="AnimatedSprite2D" parent="."]
@@ -1516,3 +1521,9 @@ sprite_frames = SubResource("SpriteFrames_5pf1a")
 animation = &"asparagus"
 
 [node name="SeedSprite" type="Sprite2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_4uw7e")
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
