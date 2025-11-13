@@ -3,7 +3,6 @@ class_name Slot
 
 @export var item: Item = null:
 	set(value):
-		# Reject if type not accepted
 		if value != null and accepted_items.size() > 0 and value.item_type not in accepted_items:
 			return
 
@@ -24,22 +23,12 @@ class_name Slot
 			$Icon.texture = null
 			$Amount.text = ""
 			$Icon.self_modulate = Color.WHITE
-			quality_icon.visible = false
 			quality = -1
 			return
 
 		$Icon.texture = value.icon_texture
 		$Amount.visible = value.stackable
 
-		if quality <= 0:
-			quality = value.quality
-
-		if quality >= 0:
-			quality_icon.self_modulate = GameManager.QUALITY_COLORS.get(quality, Color.WHITE)
-			quality_icon.visible = true
-		else:
-			quality_icon.visible = false
-		
 		if item is Equipment:
 			$Icon.self_modulate = item.color
 			
@@ -49,13 +38,22 @@ class_name Slot
 		$Amount.text = str(value)
 		if amount <= 0:
 			item = null
+			quality = -1
 
 @export var accepted_items: Array[Item.ItemType] = []
 
 @export var tooltip_label: Panel
 @onready var quality_icon: TextureRect = $QualityIcon
 
-var quality := -1
+@export var quality: int = -1:
+	set(value):
+		quality = value
+		if quality >= 0:
+			quality_icon.self_modulate = GameManager.QUALITY_COLORS.get(quality, Color.WHITE)
+			quality_icon.visible = true
+		else:
+			quality_icon.visible = false
+			
 
 func _ready():
 	self.mouse_filter = MOUSE_FILTER_STOP
@@ -100,38 +98,40 @@ func _handle_click(event: InputEventMouseButton):
 	var is_right = event.button_index == MOUSE_BUTTON_RIGHT
 	var is_left = event.button_index == MOUSE_BUTTON_LEFT
 
+	# If cursor is empty and slot has an item → pick it up
 	if Inventory.cursor_item == null and item != null:
 		Inventory.cursor_source = self
 		if is_left:
+			# Pick up full stack
 			Inventory.cursor_item = item
 			Inventory.cursor_amount = amount
+			Inventory.cursor_quality = quality
 			item = null
 			amount = 0
+			quality = -1
 			_clear_cursor_source_if_needed()
 			update()
 		elif is_right:
+			var to_pick = 1
 			if is_shift:
-				var to_pick = int(amount / 2)
+				to_pick = int(amount / 2)
 				if to_pick <= 0:
 					return
-				Inventory.cursor_item = item
-				Inventory.cursor_amount = to_pick
-				add_amount(-to_pick)
-				if amount <= 0:
-					item = null
-				_clear_cursor_source_if_needed()
-				update()
-			else:
-				Inventory.cursor_item = item
-				Inventory.cursor_amount = 1
-				add_amount(-1)
-				if amount <= 0:
-					item = null
-				_clear_cursor_source_if_needed()
-				update()
+			Inventory.cursor_item = item
+			Inventory.cursor_amount = to_pick
+			Inventory.cursor_quality = quality
+			add_amount(-to_pick)
+			if amount <= 0:
+				item = null
+				quality = -1
+			_clear_cursor_source_if_needed()
+			update()
+		return
 
-	elif Inventory.cursor_item != null:
-		if item != null and item == Inventory.cursor_item and item.stackable:
+	# If cursor has an item
+	if Inventory.cursor_item != null:
+		# If same item and stackable → add to slot
+		if item != null and item == Inventory.cursor_item and item.stackable and quality == Inventory.cursor_quality:
 			var max_stack = item.max_stack_size
 			var space_left = max_stack - amount
 			if is_left:
@@ -140,81 +140,57 @@ func _handle_click(event: InputEventMouseButton):
 				Inventory.cursor_amount -= to_add
 				if Inventory.cursor_amount <= 0:
 					Inventory.cursor_item = null
+					Inventory.cursor_quality = -1
 					Inventory.cursor_source = null
 				update()
-			elif is_right:
-				if is_shift:
-					var half_pick = int(amount / 2)
-					if half_pick <= 0:
-						return
-					Inventory.cursor_amount += half_pick
-					add_amount(-half_pick)
-					if amount <= 0:
-						item = null
-					_clear_cursor_source_if_needed()
-					update()
-				else:
-					if space_left >= 1 and Inventory.cursor_amount > 0:
-						add_amount(1)
-						Inventory.cursor_amount -= 1
-						if Inventory.cursor_amount <= 0:
-							Inventory.cursor_item = null
-							Inventory.cursor_source = null
-						update()
-			return
-
-		if item != null and item.stackable and item == Inventory.cursor_item and is_right and Inventory.cursor_amount == 0:
-			if is_shift:
-				var half_pick = int(amount / 2)
-				if half_pick <= 0:
-					return
-				Inventory.cursor_item = item
-				Inventory.cursor_amount = half_pick
-				add_amount(-half_pick)
-				if amount <= 0:
-					item = null
-				_clear_cursor_source_if_needed()
-				update()
-			else:
-				Inventory.cursor_item = item
-				Inventory.cursor_amount = 1
-				add_amount(-1)
-				if amount <= 0:
-					item = null
-				_clear_cursor_source_if_needed()
+			elif is_right and Inventory.cursor_amount > 0:
+				add_amount(1)
+				Inventory.cursor_amount -= 1
+				if Inventory.cursor_amount <= 0:
+					Inventory.cursor_item = null
+					Inventory.cursor_quality = -1
+					Inventory.cursor_source = null
 				update()
 			return
 
+		# If slot empty → place item
 		if item == null:
 			if accepted_items.size() > 0 and Inventory.cursor_item.item_type not in accepted_items:
 				return
 
-			if is_shift and is_right:
-				var half_cursor = int(Inventory.cursor_amount / 2)
-				item = Inventory.cursor_item
-				amount = half_cursor
-				Inventory.cursor_amount -= half_cursor
+			var to_place = Inventory.cursor_amount
+			if is_right and is_shift:
+				to_place = int(Inventory.cursor_amount / 2)
+				if to_place <= 0:
+					to_place = 1
 			elif is_right:
-				item = Inventory.cursor_item
-				amount = 1
-				Inventory.cursor_amount -= 1
-			else:
-				item = Inventory.cursor_item
-				amount = Inventory.cursor_amount
+				to_place = 1
+
+			item = Inventory.cursor_item
+			amount = to_place
+			quality = Inventory.cursor_quality
+			Inventory.cursor_amount -= to_place
+			if Inventory.cursor_amount <= 0:
 				Inventory.cursor_item = null
-				Inventory.cursor_amount = 0
-			Inventory.cursor_source = null
+				Inventory.cursor_quality = -1
+				Inventory.cursor_source = null
 			update()
 			return
 
 		var temp_item = item
 		var temp_amount = amount
+		var temp_quality = quality
+
 		item = Inventory.cursor_item
 		amount = Inventory.cursor_amount
+		quality = Inventory.cursor_quality
+
 		Inventory.cursor_item = temp_item
 		Inventory.cursor_amount = temp_amount
+		Inventory.cursor_quality = temp_quality
 		Inventory.cursor_source = null
 		update()
+
 
 func update():
 	if get_parent() and get_parent().has_method("update"):

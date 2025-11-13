@@ -15,6 +15,7 @@ var inventory : Dictionary = {
 
 var cursor_item: Item = null
 var cursor_amount: int = 0
+var cursor_quality: int = 0
 var cursor_source: Node = null
 
 var SAVE_FILE_PATH = ""
