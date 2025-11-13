@@ -3,6 +3,7 @@ class_name Slot
 
 @export var item: Item = null:
 	set(value):
+		# Reject if type not accepted
 		if value != null and accepted_items.size() > 0 and value.item_type not in accepted_items:
 			return
 
@@ -14,10 +15,8 @@ class_name Slot
 			
 		if get_parent().name == "Equipment":
 			var player = get_tree().get_first_node_in_group("player")
-
 			if old_item != null and old_item != value:
 				player.unequip(old_item)
-
 			if value != null:
 				player.equip(value)
 
@@ -26,12 +25,20 @@ class_name Slot
 			$Amount.text = ""
 			$Icon.self_modulate = Color.WHITE
 			quality_icon.visible = false
+			quality = -1
 			return
 
 		$Icon.texture = value.icon_texture
 		$Amount.visible = value.stackable
-		quality_icon.self_modulate = GameManager.QUALITY_COLORS.get(value.quality)
-		quality_icon.visible = true
+
+		if quality <= 0:
+			quality = value.quality
+
+		if quality >= 0:
+			quality_icon.self_modulate = GameManager.QUALITY_COLORS.get(quality, Color.WHITE)
+			quality_icon.visible = true
+		else:
+			quality_icon.visible = false
 		
 		if item is Equipment:
 			$Icon.self_modulate = item.color
@@ -47,6 +54,8 @@ class_name Slot
 
 @export var tooltip_label: Panel
 @onready var quality_icon: TextureRect = $QualityIcon
+
+var quality := -1
 
 func _ready():
 	self.mouse_filter = MOUSE_FILTER_STOP

@@ -53,7 +53,6 @@ func toggle():
 	if initialized:
 		Inventory.grid.visible = !Inventory.grid.visible
 		Inventory.equipment.visible = !Inventory.equipment.visible
-
 		GameManager.set_is_paused(Inventory.grid.visible)
 
 func get_item_count(item: Item) -> int:
@@ -66,31 +65,33 @@ func get_item_count(item: Item) -> int:
 			count += slot.amount
 	return count
 
-func remove_item(item: Item, amount: int = 1) -> void:
+func remove_item(item: Item, amount: int = 1, quality: int = 0) -> void:
 	var to_remove = amount
 
 	for slot in hotbar.get_children():
 		if to_remove <= 0:
 			break
-		if slot.item == item:
+		if slot.item == item and slot.quality == quality:
 			var remove_now = min(slot.amount, to_remove)
 			slot.amount -= remove_now
 			if slot.amount <= 0:
 				slot.item = null
+				slot.quality = 0
 			to_remove -= remove_now
 
 	for slot in grid.get_children():
 		if to_remove <= 0:
 			break
-		if slot.item == item:
+		if slot.item == item and slot.quality == quality:
 			var remove_now = min(slot.amount, to_remove)
 			slot.amount -= remove_now
 			if slot.amount <= 0:
 				slot.item = null
+				slot.quality = 0
 			to_remove -= remove_now
 
 	if to_remove > 0:
-		push_warning("Tried to remove more items than available: %s" % item)
+		push_warning("Tried to remove more items than available: %s (quality %d)" % [item, quality])
 
 	emit_signal("inventory_changed")
 		
@@ -102,41 +103,26 @@ func set_gold():
 func add_gold(value: int):
 	var player = get_tree().get_first_node_in_group("player")
 	if player is Player:
-		player.stats.gold = player.stats.gold + value
+		player.stats.gold += value
 	set_gold()
 	
-func add_item(item: Item, amount: int = 1) -> void:
+func add_item(item: Item, amount: int = 1, quality: int = 0) -> void:
 	if not item:
 		return
-
-	if item.stackable:
-		for slot in hotbar.get_children():
-			if slot.item != null:
-				if slot.item.resource_path == item.resource_path and slot.item.quality == item.quality:
-					slot.add_amount(amount)
-					emit_signal("inventory_changed")
-					return
-
-		for slot in grid.get_children():
-			if slot.item != null:
-				if slot.item.resource_path == item.resource_path and slot.item.quality == item.quality:
-					slot.add_amount(amount)
-					emit_signal("inventory_changed")
-					return
-
-	for slot in hotbar.get_children():
-		if slot.item == null:
-			slot.item = item.duplicate()
-			slot.item.quality = item.quality
-			slot.set_amount(amount)
+	quality = randi() % 3
+	# Try to stack first
+	for slot in hotbar.get_children() + grid.get_children():
+		if slot.item != null and slot.item.resource_path == item.resource_path and slot.quality == quality:
+			slot.amount += amount
 			emit_signal("inventory_changed")
 			return
 
-	for slot in grid.get_children():
+	# Place in first empty slot
+	for slot in hotbar.get_children() + grid.get_children():
 		if slot.item == null:
-			slot.item = item.duplicate()
-			slot.item.quality = item.quality
-			slot.set_amount(amount)
+			slot.item = item
+			slot.amount = amount
+			slot.quality = quality
 			emit_signal("inventory_changed")
 			return
 
@@ -163,27 +149,30 @@ func serialize_inventory() -> Dictionary:
 	for i in range(hotbar.get_child_count()):
 		var slot = hotbar.get_child(i)
 		if slot.item != null:
-			save_data.hotbar.append({
+			save_data["hotbar"].append({
 				"index": i,
 				"item_resource_path": slot.item.resource_path,
-				"amount": slot.amount
+				"amount": slot.amount,
+				"quality": slot.quality
 			})
 
 	for i in range(grid.get_child_count()):
 		var slot = grid.get_child(i)
 		if slot.item != null:
-			save_data.grid.append({
+			save_data["grid"].append({
 				"index": i,
 				"item_resource_path": slot.item.resource_path,
-				"amount": slot.amount
+				"amount": slot.amount,
+				"quality": slot.quality
 			})
 
 	for i in range(equipment.get_child_count()):
 		var slot = equipment.get_child(i)
 		if slot.item != null:
-			save_data.equipment.append({
+			save_data["equipment"].append({
 				"index": i,
-				"item_resource_path": slot.item.resource_path
+				"item_resource_path": slot.item.resource_path,
+				"quality": slot.quality
 			})
 
 	return save_data
@@ -193,8 +182,7 @@ func save_inventory():
 	var save_file = FileAccess.open(SAVE_FILE_PATH, FileAccess.WRITE)
 	if save_file == null:
 		return
-	var json_string = JSON.stringify(save_data)
-	save_file.store_string(json_string)
+	save_file.store_string(JSON.stringify(save_data))
 	save_file.close()
 
 func load_inventory():
@@ -212,58 +200,66 @@ func load_inventory():
 	save_file.close()
 
 	var json = JSON.new()
-	var parse_result = json.parse(json_string)
-	if parse_result != OK:
+	if json.parse(json_string) != OK:
 		return
 
-	var save_data = json.data
-	deserialize_inventory(save_data)
+	deserialize_inventory(json.data)
 
 func deserialize_inventory(save_data: Dictionary):
 	clear_inventory()
 
+	# HOTBAR
 	if "hotbar" in save_data:
-		for item_data in save_data.hotbar:
+		for item_data in save_data["hotbar"]:
 			var index = item_data.get("index", 0)
 			var item_path = item_data.get("item_resource_path", "")
 			var amount = item_data.get("amount", 1)
-			if index < hotbar.get_child_count():
+			var quality = item_data.get("quality", 0)
+			if index < hotbar.get_child_count() and item_path != "":
 				var item_resource = load(item_path)
 				if item_resource != null:
 					var slot = hotbar.get_child(index)
 					slot.item = item_resource
 					slot.amount = amount
+					slot.quality = quality
 
+	# GRID
 	if "grid" in save_data:
-		for item_data in save_data.grid:
+		for item_data in save_data["grid"]:
 			var index = item_data.get("index", 0)
 			var item_path = item_data.get("item_resource_path", "")
 			var amount = item_data.get("amount", 1)
-			if index < grid.get_child_count():
+			var quality = item_data.get("quality", 0)
+			if index < grid.get_child_count() and item_path != "":
 				var item_resource = load(item_path)
 				if item_resource != null:
 					var slot = grid.get_child(index)
 					slot.item = item_resource
 					slot.amount = amount
+					slot.quality = quality
 
+	# EQUIPMENT
 	if "equipment" in save_data:
 		var player = get_tree().get_first_node_in_group("player")
-		for item_data in save_data.equipment:
+		for item_data in save_data["equipment"]:
 			var index = item_data.get("index", 0)
 			var item_path = item_data.get("item_resource_path", "")
-			if index < equipment.get_child_count():
+			var quality = item_data.get("quality", 0)
+			if index < equipment.get_child_count() and item_path != "":
 				var item_resource = load(item_path)
 				if item_resource != null:
 					var slot = equipment.get_child(index)
 					slot.item = item_resource
 					slot.amount = 1
+					slot.quality = quality
 					if player and player.has_method("equip"):
 						player.equip(item_resource)
 
+	# GOLD
 	if "gold" in save_data:
 		var player = get_tree().get_first_node_in_group("player")
 		if player is Player:
-			player.stats.gold = int(save_data.gold)
+			player.stats.gold = int(save_data["gold"])
 			set_gold()
 
 	if hotbar:
@@ -275,9 +271,13 @@ func clear_inventory():
 	for slot in hotbar.get_children():
 		slot.item = null
 		slot.amount = 0
+		slot.quality = 0
 	for slot in grid.get_children():
 		slot.item = null
 		slot.amount = 0
+		slot.quality = 0
 	for slot in equipment.get_children():
 		slot.item = null
+		slot.amount = 0
+		slot.quality = 0
 	emit_signal("inventory_changed")
