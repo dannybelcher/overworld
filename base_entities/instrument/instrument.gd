@@ -228,7 +228,7 @@ func summon(summon: PackedScene):
 
 	var spawn = summon.instantiate()
 	
-	spawn.tier = Summon.Tier.ONE
+	spawn.tier = Summon.Tier.THREE
 	var root = get_tree().get_current_scene()
 	root.add_child(spawn)
 

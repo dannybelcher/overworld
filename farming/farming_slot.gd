@@ -1,4 +1,5 @@
 extends Node2D
+class_name FarmingSlot
 
 @export var seed_item: SeedItem
 @export var item_pickup: PackedScene
@@ -12,6 +13,7 @@ var max_stage: int = 0
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var ground: AnimatedSprite2D = $Ground
+@onready var area_2d: Area2D = $Area2D
 
 func _ready():
 	if not sprite:
@@ -85,6 +87,12 @@ func harvest():
 	return false
 
 func get_weighted_quality(player) -> int:
+	var touching_wisp: WispSummon = null
+	for area in area_2d.get_overlapping_areas():
+		if area.get_parent() is WispSummon:
+			touching_wisp = area.get_parent()
+			break
+	
 	var farming_level = clamp(player.stats.levels[Stats.Skill.FARMING], 0, 10)
 
 	var bronze_chance = 0
@@ -102,7 +110,7 @@ func get_weighted_quality(player) -> int:
 		if total < 100:
 			var deficit = 100 - total
 			silver_chance += deficit
-
+			
 	elif fertilized == PlacementLayerFarming.Fertilizer.PREMIUM:
 		platinum_chance = farming_level * 5
 		bronze_chance = max(0, 77 - farming_level * 8)
@@ -113,7 +121,7 @@ func get_weighted_quality(player) -> int:
 		if total < 100:
 			var deficit = 100 - total
 			silver_chance += deficit
-
+			
 	else:
 		bronze_chance = max(10, 90 - farming_level * 6)
 		silver_chance = 8 + farming_level * 3
@@ -125,6 +133,66 @@ func get_weighted_quality(player) -> int:
 			var deficit = 100 - total
 			silver_chance += deficit
 
+	if touching_wisp:
+		var wisp_bonus = 0
+		match touching_wisp.tier:
+			WispSummon.Tier.ONE:
+				wisp_bonus = 10
+			WispSummon.Tier.TWO:
+				wisp_bonus = 20
+			WispSummon.Tier.THREE:
+				wisp_bonus = 30
+		
+		var bronze_reduction = min(bronze_chance, wisp_bonus)
+		bronze_chance -= bronze_reduction
+		
+		match touching_wisp.tier:
+			WispSummon.Tier.ONE:
+				silver_chance += bronze_reduction
+				
+			WispSummon.Tier.TWO:
+				silver_chance += int(bronze_reduction * 0.60)
+				gold_chance += int(bronze_reduction * 0.40)
+				
+			WispSummon.Tier.THREE:
+				silver_chance += int(bronze_reduction * 0.40)
+				gold_chance += int(bronze_reduction * 0.30)
+				platinum_chance += int(bronze_reduction * 0.30)
+		
+		var total = bronze_chance + silver_chance + gold_chance + platinum_chance
+		if total != 100:
+			var adjustment = 100 - total
+			
+			if adjustment > 0:
+				if bronze_chance > 0:
+					bronze_chance += adjustment
+				elif silver_chance > 0:
+					silver_chance += adjustment
+				elif gold_chance > 0:
+					gold_chance += adjustment
+				else:
+					platinum_chance += adjustment
+			else:
+				var remaining = abs(adjustment)
+				
+				if bronze_chance > 0:
+					var deduct = min(bronze_chance, remaining)
+					bronze_chance -= deduct
+					remaining -= deduct
+				
+				if remaining > 0 and silver_chance > 0:
+					var deduct = min(silver_chance, remaining)
+					silver_chance -= deduct
+					remaining -= deduct
+				
+				if remaining > 0 and gold_chance > 0:
+					var deduct = min(gold_chance, remaining)
+					gold_chance -= deduct
+					remaining -= deduct
+				
+				if remaining > 0 and platinum_chance > 0:
+					platinum_chance -= remaining
+
 	var chance = {
 		GameManager.Quality.BRONZE: bronze_chance,
 		GameManager.Quality.SILVER: silver_chance,
@@ -132,6 +200,7 @@ func get_weighted_quality(player) -> int:
 		GameManager.Quality.PLATINUM: platinum_chance
 	}
 
+	print(chance)
 	var total_weight = 0
 	for w in chance.values():
 		total_weight += w
