@@ -6,6 +6,7 @@ extends Node2D
 
 var current_stage: int = -1
 var watered: bool = false
+var fertilized: PlacementLayerFarming.Fertilizer
 var is_dead: bool = false
 var max_stage: int = 0
 
@@ -55,24 +56,61 @@ func harvest():
 		if is_dead: 
 			clear_crop()
 			return false
+
 		if current_stage >= max_stage - 1:
 			for i in 10:
-				#quality determined by used fertilizer, farming level, and if wisp was touching when grown
 				var seed = seed_item.yield_item.duplicate()
-				seed.quality = randi() % GameManager.Quality.size()
+				seed.quality = get_weighted_quality(get_tree().get_first_node_in_group("player"))
 				Inventory.add_item(seed, seed_item.yield_amount)
-				
-			seed_item.harvest_times = seed_item.harvest_times - 1
+
+			seed_item.harvest_times -= 1
 			if seed_item.harvest_times <= 0:
 				clear_crop()
 				return true
 			else:
-				current_stage = current_stage - 1
+				current_stage -= 1
 				play_stage(current_stage)
 				return false
 		else:
 			return false
 	return false
+
+func get_weighted_quality(player) -> int:
+	var farming_level = clamp(player.stats.levels[Stats.Skill.FARMING], 0, 10)
+
+	var bronze_chance = max(10, 90 - farming_level * 6)
+	var silver_chance = 8 + farming_level * 3
+	var gold_chance = 2 + farming_level * 2
+	var platinum_chance = 0
+
+	if fertilized == PlacementLayerFarming.Fertilizer.BASIC:
+		silver_chance += 5
+		gold_chance += 3
+	elif fertilized == PlacementLayerFarming.Fertilizer.PREMIUM:
+		silver_chance += 8
+		gold_chance += 5
+		platinum_chance = 1 + farming_level
+
+	var chance = {
+		GameManager.Quality.BRONZE: bronze_chance,
+		GameManager.Quality.SILVER: silver_chance,
+		GameManager.Quality.GOLD: gold_chance,
+		GameManager.Quality.PLATINUM: platinum_chance
+	}
+
+	var total_weight = 0
+	for w in chance.values():
+		total_weight += w
+
+	var random_pick = randi() % total_weight
+	var cumulative = 0
+
+	for quality in chance.keys():
+		cumulative += chance[quality]
+		if random_pick < cumulative:
+			return quality
+
+	return GameManager.Quality.BRONZE
 
 func clear_crop():
 	seed_item = null

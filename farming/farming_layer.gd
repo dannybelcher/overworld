@@ -3,7 +3,11 @@ class_name PlacementLayerFarming
 
 @export var farming_slot: PackedScene
 @export var can_farm: bool = true
-
+enum Fertilizer {
+	NONE,
+	BASIC,
+	PREMIUM
+}
 var farm_slots := {}
 
 func get_allowed_item_type(item: Item) -> bool:
