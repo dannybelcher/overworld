@@ -25,12 +25,17 @@ class_name Slot
 			$Icon.texture = null
 			$Amount.text = ""
 			$Icon.self_modulate = Color.WHITE
+			quality_icon.visible = false
 			return
 
 		$Icon.texture = value.icon_texture
 		$Amount.visible = value.stackable
+		quality_icon.self_modulate = GameManager.QUALITY_COLORS.get(value.quality)
+		quality_icon.visible = true
+		
 		if item is Equipment:
 			$Icon.self_modulate = item.color
+			
 @export var amount: int = 0:
 	set(value):
 		amount = value
@@ -41,6 +46,7 @@ class_name Slot
 @export var accepted_items: Array[Item.ItemType] = []
 
 @export var tooltip_label: Panel
+@onready var quality_icon: TextureRect = $QualityIcon
 
 func _ready():
 	self.mouse_filter = MOUSE_FILTER_STOP
@@ -64,7 +70,7 @@ func _process(delta):
 func _on_mouse_entered():
 	if item != null:
 		tooltip_label.visible = true
-		tooltip_label.get_child(0).text = item.name
+		tooltip_label.get_child(0).text = item.name 
 		#tooltip_label.get_child(1).text = item.description
 
 func _on_mouse_exited():

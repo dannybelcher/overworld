@@ -106,29 +106,36 @@ func add_gold(value: int):
 	set_gold()
 	
 func add_item(item: Item, amount: int = 1) -> void:
-	if not item: 
+	if not item:
 		return
+
 	if item.stackable:
 		for slot in hotbar.get_children():
-			if slot.item == item:
-				slot.add_amount(amount)
-				emit_signal("inventory_changed")
-				return
+			if slot.item != null:
+				if slot.item.resource_path == item.resource_path and slot.item.quality == item.quality:
+					slot.add_amount(amount)
+					emit_signal("inventory_changed")
+					return
+
 		for slot in grid.get_children():
-			if slot.item == item:
-				slot.add_amount(amount)
-				emit_signal("inventory_changed")
-				return
+			if slot.item != null:
+				if slot.item.resource_path == item.resource_path and slot.item.quality == item.quality:
+					slot.add_amount(amount)
+					emit_signal("inventory_changed")
+					return
 
 	for slot in hotbar.get_children():
 		if slot.item == null:
-			slot.item = item
+			slot.item = item.duplicate()
+			slot.item.quality = item.quality
 			slot.set_amount(amount)
 			emit_signal("inventory_changed")
 			return
+
 	for slot in grid.get_children():
 		if slot.item == null:
-			slot.item = item
+			slot.item = item.duplicate()
+			slot.item.quality = item.quality
 			slot.set_amount(amount)
 			emit_signal("inventory_changed")
 			return

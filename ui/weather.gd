@@ -23,7 +23,6 @@ func _ready():
 func _process(delta):
 	visible = AreaManager.current_area.is_in_group("overworld")
 
-
 func _on_weather_changed(weather: int):
 	for p in weather_particles.values():
 		p.emitting = false

@@ -1,6 +1,7 @@
-[gd_scene load_steps=5 format=3 uid="uid://b7kyh1eyhhrcn"]
+[gd_scene load_steps=6 format=3 uid="uid://b7kyh1eyhhrcn"]
 
 [ext_resource type="Script" uid="uid://oa77xgqagbu" path="res://inventory/slot.gd" id="1_c24ra"]
+[ext_resource type="Texture2D" uid="uid://cmpc2rx2e4sm8" path="res://icons/circle1.png" id="2_sthnt"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u4i3g"]
 bg_color = Color(0.525845, 0.293637, 0.17271, 1)
@@ -63,6 +64,23 @@ offset_bottom = 8.0
 grow_horizontal = 2
 grow_vertical = 2
 expand_mode = 5
+
+[node name="QualityIcon" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(4, 4)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 5.0
+offset_top = -9.0
+offset_right = 9.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_sthnt")
+expand_mode = 1
 
 [node name="Amount" type="Label" parent="."]
 layout_mode = 1

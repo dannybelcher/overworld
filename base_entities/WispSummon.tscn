@@ -1,7 +1,8 @@
-[gd_scene load_steps=152 format=3 uid="uid://byqtltrs0kox5"]
+[gd_scene load_steps=154 format=3 uid="uid://byqtltrs0kox5"]
 
 [ext_resource type="Script" uid="uid://d04yqg33girhu" path="res://base_entities/wisp_summon.gd" id="1_oh30w"]
 [ext_resource type="Script" uid="uid://bikrwtrm3yqxf" path="res://resources/stats.gd" id="2_0nw8t"]
+[ext_resource type="Texture2D" uid="uid://b5kq1nqr4oaej" path="res://base_entities/Player/Sprites/Player_sprites.png" id="3_cqb6u"]
 [ext_resource type="Texture2D" uid="uid://chpa3x3el5t7l" path="res://assets/Base Character/Farming/axe.png" id="4_40w0j"]
 [ext_resource type="Texture2D" uid="uid://f80h8q5iol0u" path="res://assets/Base Character/Farming/pickaxe.png" id="5_xlq8q"]
 [ext_resource type="Texture2D" uid="uid://ex2dvmt00rrf" path="res://assets/Base Character/Attack/sword-air.png" id="6_4c0a1"]
@@ -2380,12 +2381,26 @@ height = 256
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_cqb6u"]
+
 [node name="WispSummon" type="CharacterBody2D"]
 collision_layer = 0
 collision_mask = 0
 script = ExtResource("1_oh30w")
+is_follower = false
+light_intensity = 0.5
 stats = SubResource("Resource_cqb6u")
 skin_tone = Color(1, 0.372549, 0.298039, 0.498039)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+self_modulate = Color(1, 0.478431, 0.27451, 0.576471)
+position = Vector2(-1, -2)
+rotation = 3.14159
+scale = Vector2(1, -1)
+texture = ExtResource("3_cqb6u")
+hframes = 36
+vframes = 3
+frame = 1
 
 [node name="AxeSprite" type="Sprite2D" parent="."]
 visible = false
@@ -2557,6 +2572,10 @@ process_material = SubResource("ParticleProcessMaterial_cqb6u")
 [node name="PointLight2D" type="PointLight2D" parent="."]
 position = Vector2(0, 4)
 scale = Vector2(0.5, 0.5)
-color = Color(1, 0.466984, 0.38224, 1)
-energy = 0.25
+color = Color(1, 0.617967, 0.449299, 1)
 texture = SubResource("GradientTexture2D_cqb6u")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_cqb6u")

@@ -56,7 +56,12 @@ func harvest():
 			clear_crop()
 			return false
 		if current_stage >= max_stage - 1:
-			Inventory.add_item(seed_item.yield_item, seed_item.yield_amount)
+			for i in 10:
+				#quality determined by used fertilizer, farming level, and if wisp was touching when grown
+				var seed = seed_item.yield_item.duplicate()
+				seed.quality = randi() % GameManager.Quality.size()
+				Inventory.add_item(seed, seed_item.yield_amount)
+				
 			seed_item.harvest_times = seed_item.harvest_times - 1
 			if seed_item.harvest_times <= 0:
 				clear_crop()
@@ -91,14 +96,15 @@ func _on_day_changed(new_day: int, new_day_of_week: int, new_week: int):
 	if seed_item != null and GameManager.season not in seed_item.valid_seasons:
 		die()
 		return
-
+		
 	if seed_item != null and not is_dead and current_stage < max_stage - 1:
 		current_stage += 1
 		if current_stage == 0:
 			seed_sprite.visible = false
 			sprite.visible = true
 		play_stage(current_stage)
-
+		if current_stage == max_stage - 1:
+			pass
 	watered = false
 	ground.frame = 1
 

@@ -228,7 +228,7 @@ func summon(summon: PackedScene):
 
 	var spawn = summon.instantiate()
 	
-	spawn.tier = Summon.Tier.THREE
+	spawn.tier = Summon.Tier.ONE
 	var root = get_tree().get_current_scene()
 	root.add_child(spawn)
 
@@ -293,7 +293,7 @@ func summon(summon: PackedScene):
 				if found_valid:
 					break
 	
-	spawn.global_position = valid_pos
+	spawn.global_position = player.global_position
 
 	if "initialize" in spawn:
 		spawn.initialize()

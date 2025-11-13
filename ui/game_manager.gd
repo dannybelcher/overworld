@@ -47,7 +47,13 @@ var music_mode: int = MusicMode.MAJOR
 
 enum Element { NORMAL, WATER, EARTH, AIR, FIRE, ICE, POISON }
 enum Tier { COMMON, UNCOMMON, RARE, EPIC, LEGENDARY }
-
+enum Quality {BRONZE, SILVER, GOLD, PLATINUM }
+const QUALITY_COLORS = {
+	Quality.BRONZE: Color(0.8, 0.5, 0.2),
+	Quality.SILVER: Color(0.7, 0.7, 0.7),
+	Quality.GOLD: Color(1.0, 0.84, 0.0),
+	Quality.PLATINUM: Color(0.9, 0.9, 1.0),
+}
 var normal_color = Color.BEIGE
 var water_color = Color.SKY_BLUE
 var earth_color = Color.ROSY_BROWN

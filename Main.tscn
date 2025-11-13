@@ -281,7 +281,8 @@ metadata/_edit_vertical_guides_ = [440.0, 3968.0]
 [node name="DayNightManager" parent="." instance=ExtResource("18_kjvhd")]
 visible = false
 mouse_filter = 2
-cycle_length = 1000.0
+start_phase = 3
+cycle_length = 10.0
 
 [node name="UI" parent="." instance=ExtResource("3_hhcpw")]
 
