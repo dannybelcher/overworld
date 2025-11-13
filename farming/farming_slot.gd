@@ -86,10 +86,12 @@ func get_weighted_quality(player) -> int:
 	if fertilized == PlacementLayerFarming.Fertilizer.BASIC:
 		silver_chance += 5
 		gold_chance += 3
+		bronze_chance = max(0, bronze_chance - 8)
 	elif fertilized == PlacementLayerFarming.Fertilizer.PREMIUM:
 		silver_chance += 8
 		gold_chance += 5
-		platinum_chance = 1 + farming_level
+		platinum_chance = farming_level * 5
+		bronze_chance = max(0, bronze_chance - 13 - (farming_level * 5))
 
 	var chance = {
 		GameManager.Quality.BRONZE: bronze_chance,
@@ -111,7 +113,7 @@ func get_weighted_quality(player) -> int:
 			return quality
 
 	return GameManager.Quality.BRONZE
-
+	
 func clear_crop():
 	seed_item = null
 	current_stage = -1
