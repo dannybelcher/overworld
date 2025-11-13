@@ -78,20 +78,43 @@ func harvest():
 func get_weighted_quality(player) -> int:
 	var farming_level = clamp(player.stats.levels[Stats.Skill.FARMING], 0, 10)
 
-	var bronze_chance = max(10, 90 - farming_level * 6)
-	var silver_chance = 8 + farming_level * 3
-	var gold_chance = 2 + farming_level * 2
+	var bronze_chance = 0
+	var silver_chance = 0
+	var gold_chance = 0
 	var platinum_chance = 0
 
 	if fertilized == PlacementLayerFarming.Fertilizer.BASIC:
-		silver_chance += 5
-		gold_chance += 3
-		bronze_chance = max(0, bronze_chance - 8)
+		bronze_chance = max(0, 82 - farming_level * 6)
+		silver_chance = 13 + farming_level * 3
+		gold_chance = 5 + farming_level * 2
+		platinum_chance = 0
+		
+		var total = bronze_chance + silver_chance + gold_chance
+		if total < 100:
+			var deficit = 100 - total
+			silver_chance += deficit
+
 	elif fertilized == PlacementLayerFarming.Fertilizer.PREMIUM:
-		silver_chance += 8
-		gold_chance += 5
 		platinum_chance = farming_level * 5
-		bronze_chance = max(0, bronze_chance - 13 - (farming_level * 5))
+		bronze_chance = max(0, 77 - farming_level * 8)
+		silver_chance = 16 + farming_level * 2
+		gold_chance = 7 + farming_level * 1
+		
+		var total = bronze_chance + silver_chance + gold_chance + platinum_chance
+		if total < 100:
+			var deficit = 100 - total
+			silver_chance += deficit
+
+	else:
+		bronze_chance = max(10, 90 - farming_level * 6)
+		silver_chance = 8 + farming_level * 3
+		gold_chance = 2 + farming_level * 2
+		platinum_chance = 0
+		
+		var total = bronze_chance + silver_chance + gold_chance
+		if total < 100:
+			var deficit = 100 - total
+			silver_chance += deficit
 
 	var chance = {
 		GameManager.Quality.BRONZE: bronze_chance,
