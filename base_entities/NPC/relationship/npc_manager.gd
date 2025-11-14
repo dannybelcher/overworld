@@ -55,25 +55,19 @@ func load_npc_data(path: String) -> void:
 			"schedule": npc_data.get("schedule", {})
 		}
 
-	print("NPCs loaded: ", npcs.keys())
-
 func save_npc_data() -> void:
 	var file := FileAccess.open(path, FileAccess.WRITE)
 	if not file:
-		push_error("Failed to open NPC JSON for writing: %s" % path)
 		return
 
 	var json_text = JSON.stringify(npcs, "\t")
 	file.store_string(json_text)
 	file.close()
-	print("NPC data saved to: ", path)
 
-# Helper functions for accessing NPC data
 func get_npc(npc_id: String) -> Dictionary:
 	if npcs.has(npc_id):
 		return npcs[npc_id]
 	else:
-		push_error("NPC not found: " + npc_id)
 		return {}
 
 func npc_exists(npc_id: String) -> bool:

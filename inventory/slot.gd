@@ -60,6 +60,7 @@ func _ready():
 	connect("mouse_entered", Callable(self, "_on_mouse_entered"))
 	connect("mouse_exited", Callable(self, "_on_mouse_exited"))
 	tooltip_label.visible = false
+	quality = -1
 
 func _process(delta):
 	if tooltip_label.visible:

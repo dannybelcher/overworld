@@ -69,9 +69,8 @@ func harvest():
 
 		if current_stage >= max_stage - 1:
 			for i in 10:
-				var seed = seed_item.yield_item.duplicate()
-				seed.quality = get_weighted_quality(get_tree().get_first_node_in_group("player"))
-				Inventory.add_item(seed, seed_item.yield_amount)
+				var quality  = get_weighted_quality(get_tree().get_first_node_in_group("player"))
+				Inventory.add_item(seed_item.yield_item, seed_item.yield_amount, quality)
 
 			seed_item.harvest_times -= 1
 			if seed_item.harvest_times <= 0:

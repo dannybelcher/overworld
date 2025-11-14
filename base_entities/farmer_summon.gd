@@ -259,7 +259,6 @@ func update_blend_position(direction: Vector2):
 		return
 	direction = direction.normalized()
 	
-	print(direction)
 	animation_tree.set("parameters/StateMachine/MoveState/Idle/blend_position", -direction)
 	animation_tree.set("parameters/StateMachine/MoveState/Walk/blend_position", direction)
 	animation_tree.set("parameters/StateMachine/WaterState/blend_position", direction)

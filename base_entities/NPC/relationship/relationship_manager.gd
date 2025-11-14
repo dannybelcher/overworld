@@ -21,9 +21,6 @@ func _ready() -> void:
 
 func start_dialogue(npc_id: String) -> void:
 	GameManager.set_is_paused(true)
-	print("Attempting to start dialogue with: ", npc_id)
-	print("Available NPCs: ", NPCManager.npcs.keys())
-
 	var npc_key = npc_id.to_lower()
 	if npc_key == "":
 		return
@@ -45,10 +42,6 @@ func start_dialogue(npc_id: String) -> void:
 func set_npc_flag(npc_id: String, flag: String, value: bool) -> void:
 	if NPCManager.has(npc_id):
 		NPCManager[npc_id]["flags"][flag] = value
-		print("Set flag '%s' for %s to %s" % [flag, npc_id, str(value)])
-	else:
-		push_error("NPC not found: " + npc_id)
-
 
 func has_npc_flag(npc_id: String, flag: String) -> bool:
 	if NPCManager.has(npc_id):

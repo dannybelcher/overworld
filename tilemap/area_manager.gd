@@ -32,8 +32,6 @@ func initialize() -> void:
 		var start_area = get_area_under_player()
 		if start_area:
 			set_active_area(start_area)
-		else:
-			print("Warning: Player not over any area at start!")
 			
 func _process(delta: float) -> void:
 	if not player or not camera:

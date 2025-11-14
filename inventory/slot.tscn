@@ -26,6 +26,7 @@ script = ExtResource("1_c24ra")
 tooltip_label = NodePath("TooltipPanel")
 
 [node name="TooltipPanel" type="Panel" parent="."]
+visible = false
 z_index = 1
 layout_mode = 0
 offset_left = 16.0
@@ -66,6 +67,7 @@ grow_vertical = 2
 expand_mode = 5
 
 [node name="QualityIcon" type="TextureRect" parent="."]
+visible = false
 custom_minimum_size = Vector2(4, 4)
 layout_mode = 1
 anchors_preset = 8

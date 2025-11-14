@@ -107,18 +107,16 @@ func add_gold(value: int):
 		player.stats.gold += value
 	set_gold()
 	
-func add_item(item: Item, amount: int = 1, quality: int = 0) -> void:
+func add_item(item: Item, amount: int = 1, quality: int = -1) -> void:
 	if not item:
 		return
-	quality = randi() % 3
-	# Try to stack first
+
 	for slot in hotbar.get_children() + grid.get_children():
 		if slot.item != null and slot.item.resource_path == item.resource_path and slot.quality == quality:
 			slot.amount += amount
 			emit_signal("inventory_changed")
 			return
 
-	# Place in first empty slot
 	for slot in hotbar.get_children() + grid.get_children():
 		if slot.item == null:
 			slot.item = item
@@ -209,13 +207,12 @@ func load_inventory():
 func deserialize_inventory(save_data: Dictionary):
 	clear_inventory()
 
-	# HOTBAR
 	if "hotbar" in save_data:
 		for item_data in save_data["hotbar"]:
-			var index = item_data.get("index", 0)
+			var index = item_data.index
 			var item_path = item_data.get("item_resource_path", "")
-			var amount = item_data.get("amount", 1)
-			var quality = item_data.get("quality", 0)
+			var amount = item_data.amount
+			var quality = item_data.quality
 			if index < hotbar.get_child_count() and item_path != "":
 				var item_resource = load(item_path)
 				if item_resource != null:
@@ -223,14 +220,12 @@ func deserialize_inventory(save_data: Dictionary):
 					slot.item = item_resource
 					slot.amount = amount
 					slot.quality = quality
-
-	# GRID
 	if "grid" in save_data:
 		for item_data in save_data["grid"]:
-			var index = item_data.get("index", 0)
+			var index = item_data.index
 			var item_path = item_data.get("item_resource_path", "")
-			var amount = item_data.get("amount", 1)
-			var quality = item_data.get("quality", 0)
+			var amount = item_data.amount
+			var quality = item_data.quality
 			if index < grid.get_child_count() and item_path != "":
 				var item_resource = load(item_path)
 				if item_resource != null:
@@ -238,14 +233,12 @@ func deserialize_inventory(save_data: Dictionary):
 					slot.item = item_resource
 					slot.amount = amount
 					slot.quality = quality
-
-	# EQUIPMENT
 	if "equipment" in save_data:
 		var player = get_tree().get_first_node_in_group("player")
 		for item_data in save_data["equipment"]:
-			var index = item_data.get("index", 0)
+			var index = item_data.index
 			var item_path = item_data.get("item_resource_path", "")
-			var quality = item_data.get("quality", 0)
+			var quality = item_data.quality
 			if index < equipment.get_child_count() and item_path != "":
 				var item_resource = load(item_path)
 				if item_resource != null:
@@ -256,7 +249,6 @@ func deserialize_inventory(save_data: Dictionary):
 					if player and player.has_method("equip"):
 						player.equip(item_resource)
 
-	# GOLD
 	if "gold" in save_data:
 		var player = get_tree().get_first_node_in_group("player")
 		if player is Player:
@@ -272,13 +264,13 @@ func clear_inventory():
 	for slot in hotbar.get_children():
 		slot.item = null
 		slot.amount = 0
-		slot.quality = 0
+		slot.quality = -1
 	for slot in grid.get_children():
 		slot.item = null
 		slot.amount = 0
-		slot.quality = 0
+		slot.quality = -1
 	for slot in equipment.get_children():
 		slot.item = null
 		slot.amount = 0
-		slot.quality = 0
+		slot.quality = -1
 	emit_signal("inventory_changed")

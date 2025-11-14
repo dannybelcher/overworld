@@ -19,7 +19,7 @@ var icon_texture: Texture2D:
 @export var stackable: bool = true
 @export var max_stack_size: int = 64
 @export var tier: GameManager.Tier = GameManager.Tier.COMMON
-@export var quality: GameManager.Quality = GameManager.Quality.BRONZE
+@export var quality: GameManager.Quality = -1
 @export var item_type: ItemType = ItemType.MISC
 @export var value: int = 1
 @export var use_region: bool = false
