@@ -187,10 +187,10 @@ func apply_racial_starting_levels():
 				add_resistance(GameManager.Element.ICE)
 			Race.MER:
 				racial_bonus_damage = 2
-				add_resistance(GameManager.Element.WATER)
+				add_resistance(GameManager.Element.POISON)
 			Race.DURN:
 				racial_bonus_defense = 2
-				add_resistance(GameManager.Element.POISON)
+				add_resistance(GameManager.Element.EARTH)
 
 func add_resistance(new_type: GameManager.Element):
 	if resistances.has(new_type):
