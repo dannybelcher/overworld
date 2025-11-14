@@ -66,29 +66,29 @@ func get_item_count(item: Item) -> int:
 			count += slot.amount
 	return count
 
-func remove_item(item: Item, amount: int = 1, quality: int = 0) -> void:
+func remove_item(item: Item, amount: int = 1, quality: int = -1) -> void:
 	var to_remove = amount
 
 	for slot in hotbar.get_children():
 		if to_remove <= 0:
 			break
-		if slot.item == item and slot.quality == quality:
+		if slot.item == item and (quality == -1 or slot.quality == quality):
 			var remove_now = min(slot.amount, to_remove)
 			slot.amount -= remove_now
 			if slot.amount <= 0:
 				slot.item = null
-				slot.quality = 0
+				slot.quality = -1
 			to_remove -= remove_now
 
 	for slot in grid.get_children():
 		if to_remove <= 0:
 			break
-		if slot.item == item and slot.quality == quality:
+		if slot.item == item and (quality == -1 or slot.quality == quality):
 			var remove_now = min(slot.amount, to_remove)
 			slot.amount -= remove_now
 			if slot.amount <= 0:
 				slot.item = null
-				slot.quality = 0
+				slot.quality = -1
 			to_remove -= remove_now
 
 	emit_signal("inventory_changed")
