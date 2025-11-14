@@ -58,31 +58,14 @@ func open_shop(merchant: Character):
 	
 	mode = MODE.ON
 
-func sell_item(item : Item):
+func sell_item(item: Item, amount: int, quality: int):
 	if item == null:
 		return
 	
-	Inventory.add_gold(item.value)
-	if shop_items.has(item):
-		shop_items[item] += 1
-	else:
-		shop_items[item] = 1
+	var multiplier = _get_sell_multiplier(quality)
+	var gold_earned = round(item.value * multiplier * amount)
+	Inventory.add_gold(gold_earned)
 	
-	for shop_slot in shop_container.get_children():
-		if shop_slot.item == item:
-			shop_slot.add_amount(1)
-			return
-	
-	var shop_slot = shop_slot_node.instantiate()
-	shop_container.add_child(shop_slot)
-	shop_slot.item = item
-	shop_slot.amount = 1
-
-func sell_all_item(item : Item, amount: int):
-	if item == null:
-		return
-	
-	Inventory.add_gold(item.value * amount)
 	if shop_items.has(item):
 		shop_items[item] += amount
 	else:
@@ -97,6 +80,19 @@ func sell_all_item(item : Item, amount: int):
 	shop_container.add_child(shop_slot)
 	shop_slot.item = item
 	shop_slot.amount = amount
+
+func _get_sell_multiplier(quality: int) -> float:
+	match quality:
+		-1, 1:
+			return 1.0
+		2:
+			return 1.25
+		3:
+			return 1.5
+		4:
+			return 1.75
+		_:
+			return 1.0
 
 func buy_item(item : Item) -> bool:
 	if item == null:

@@ -3023,7 +3023,7 @@ texture = ExtResource("9_ry8fs")
 texture_scale = 1.25
 
 [node name="InteractRaycast" type="RayCast2D" parent="."]
-target_position = Vector2(16, 0)
+target_position = Vector2(48, 0)
 collision_mask = 17696
 
 [node name="UseItemRaycast" type="RayCast2D" parent="."]

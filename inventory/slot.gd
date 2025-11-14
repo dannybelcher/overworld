@@ -205,11 +205,11 @@ func _on_gui_input(event):
 		if event.is_pressed():
 			var is_right = event.button_index == MOUSE_BUTTON_RIGHT
 			if not is_right:
-				ShopSystem.sell_item(item)
+				ShopSystem.sell_item(item, 1, quality)
 				if item:
 					amount -= 1
 			else:
-				ShopSystem.sell_all_item(item, amount)
+				ShopSystem.sell_item(item, amount, quality)
 				if item:
 					amount = 0
 	elif event is InputEventMouseButton and event.is_pressed():

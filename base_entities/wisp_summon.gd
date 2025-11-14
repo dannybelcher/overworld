@@ -2,7 +2,7 @@ extends Summon
 class_name WispSummon
 
 @export var is_follower: bool = true
-@export var circle_radius: float = 24.0
+@export var circle_radius: float = 20.0
 @export var circle_speed: float = 2.0
 @export var float_amplitude: float = 5.0
 @export var float_speed: float = 3.0

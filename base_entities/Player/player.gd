@@ -18,7 +18,7 @@ var input_vector: Vector2 = Vector2.ZERO
 var last_input_vector: Vector2 = Vector2.ZERO
 var is_run_pressed: bool = false
 var currently_equipped: Item = null
-var raycast_length: int = 16
+var raycast_length: int = 18
 var holding_pickup: bool = false
 
 var active_bobber: Node2D = null
