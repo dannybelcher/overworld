@@ -5,7 +5,7 @@ signal crafted(recipe: CraftingRecipe)
 @export var recipes: Array[CraftingRecipe]
 
 func _ready() -> void:
-	recipes.append(preload("res://inventory/test_Recipe.tres"))
+	recipes.append(preload("res://inventory/basic_container_recipe.tres"))
 	
 func can_craft(recipe: CraftingRecipe) -> bool:
 	for item in recipe.ingredients.keys():

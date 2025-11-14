@@ -1,4 +1,22 @@
 {
-	"placed_objects": [],
-	"used_tiles": []
+	"placed_objects": [
+		{
+			"item_path": "res://inventory/items/placeables/containers/basic_chest_container.tres",
+			"item_type": 16,
+			"placement_size": [
+				1.0,
+				1.0
+			],
+			"tile_pos": [
+				86.0,
+				-29.0
+			]
+		}
+	],
+	"used_tiles": [
+		[
+			86,
+			-29
+		]
+	]
 }
