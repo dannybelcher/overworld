@@ -2352,6 +2352,7 @@ radius = 5.0
 size = Vector2(12, 12)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_rvwq6"]
+radius = 12.0
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_cqb6u"]
 particle_flag_disable_z = true
@@ -2384,8 +2385,8 @@ fill_from = Vector2(0.5, 0.5)
 [sub_resource type="CircleShape2D" id="CircleShape2D_cqb6u"]
 
 [node name="WispSummon" type="CharacterBody2D"]
-collision_layer = 0
-collision_mask = 0
+collision_layer = 32
+collision_mask = 5
 script = ExtResource("1_oh30w")
 is_follower = false
 light_intensity = 0.5
@@ -2554,9 +2555,8 @@ target_desired_distance = 1.0
 path_postprocessing = 1
 
 [node name="InteractArea" type="Area2D" parent="."]
-visible = false
 collision_layer = 256
-collision_mask = 0
+collision_mask = 256
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractArea"]
 shape = SubResource("CircleShape2D_rvwq6")
@@ -2576,6 +2576,7 @@ color = Color(1, 0.617967, 0.449299, 1)
 texture = SubResource("GradientTexture2D_cqb6u")
 
 [node name="Area2D" type="Area2D" parent="."]
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 shape = SubResource("CircleShape2D_cqb6u")

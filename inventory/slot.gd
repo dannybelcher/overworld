@@ -53,7 +53,6 @@ class_name Slot
 			quality_icon.visible = true
 		else:
 			quality_icon.visible = false
-			
 
 func _ready():
 	self.mouse_filter = MOUSE_FILTER_STOP
@@ -99,11 +98,9 @@ func _handle_click(event: InputEventMouseButton):
 	var is_right = event.button_index == MOUSE_BUTTON_RIGHT
 	var is_left = event.button_index == MOUSE_BUTTON_LEFT
 
-	# If cursor is empty and slot has an item → pick it up
 	if Inventory.cursor_item == null and item != null:
 		Inventory.cursor_source = self
 		if is_left:
-			# Pick up full stack
 			Inventory.cursor_item = item
 			Inventory.cursor_amount = amount
 			Inventory.cursor_quality = quality
@@ -129,9 +126,7 @@ func _handle_click(event: InputEventMouseButton):
 			update()
 		return
 
-	# If cursor has an item
 	if Inventory.cursor_item != null:
-		# If same item and stackable → add to slot
 		if item != null and item == Inventory.cursor_item and item.stackable and quality == Inventory.cursor_quality:
 			var max_stack = item.max_stack_size
 			var space_left = max_stack - amount
@@ -154,7 +149,6 @@ func _handle_click(event: InputEventMouseButton):
 				update()
 			return
 
-		# If slot empty → place item
 		if item == null:
 			if accepted_items.size() > 0 and Inventory.cursor_item.item_type not in accepted_items:
 				return
@@ -191,7 +185,6 @@ func _handle_click(event: InputEventMouseButton):
 		Inventory.cursor_quality = temp_quality
 		Inventory.cursor_source = null
 		update()
-
 
 func update():
 	if get_parent() and get_parent().has_method("update"):

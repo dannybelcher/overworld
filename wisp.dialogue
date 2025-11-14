@@ -1,0 +1,12 @@
+~ start
+Wisp: (What would you like to do?)
+- Talk
+	Wisp: ([[The wisp floats carelessly in the wind|The wisp flickers with a soft, ethereal glow|The wisp darts happily back and forth as you give it attention.]])
+	=> start
+- Follow [if not SummonManager.selected_summon.is_follower]
+	do SummonManager.follow()
+- Unfollow [if SummonManager.selected_summon.is_follower]
+	do SummonManager.unfollow()
+- Dismiss Summon
+	do SummonManager.dismiss_selected_summon()
+=> END

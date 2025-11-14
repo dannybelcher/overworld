@@ -106,3 +106,6 @@ func apply_flicker(delta: float) -> void:
 	var random_variation = randf_range(-0.5, 0.5) * flicker_strength
 	if light:
 		light.energy = light_intensity + (flicker - 0.5) * flicker_strength + random_variation
+
+func interact():
+	talk(load("res://wisp.dialogue"))

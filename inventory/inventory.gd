@@ -91,9 +91,6 @@ func remove_item(item: Item, amount: int = 1, quality: int = 0) -> void:
 				slot.quality = 0
 			to_remove -= remove_now
 
-	if to_remove > 0:
-		push_warning("Tried to remove more items than available: %s (quality %d)" % [item, quality])
-
 	emit_signal("inventory_changed")
 		
 func set_gold():
