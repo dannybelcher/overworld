@@ -1,7 +1,11 @@
-[gd_scene load_steps=5 format=3 uid="uid://cvrsy8fhd3n06"]
+[gd_scene load_steps=13 format=3 uid="uid://cvrsy8fhd3n06"]
 
 [ext_resource type="Texture2D" uid="uid://rwv171eiwuab" path="res://tilemap/exterior/sprites/Tileset/Seasonal/Water/spring.png" id="1_clpoa"]
 [ext_resource type="Script" uid="uid://bswvcynjel6bq" path="res://tilemap/exterior/water_layer.gd" id="2_a07r0"]
+[ext_resource type="Texture2D" uid="uid://bxe5rstrssfrv" path="res://assets/Topdown Tileset/Tileset/Water/Waterfall/spring/waterfall1.png" id="2_vlvkq"]
+[ext_resource type="Texture2D" uid="uid://2i6wncdxmg61" path="res://assets/Topdown Tileset/Tileset/Water/Waterfall/spring/waterfall2.png" id="3_2nihx"]
+[ext_resource type="Texture2D" uid="uid://dyg0npv4ctsws" path="res://assets/Topdown Tileset/Tileset/Water/Waterfall/spring/waterfall3.png" id="4_6fonm"]
+[ext_resource type="Texture2D" uid="uid://b333gqjbps575" path="res://assets/Topdown Tileset/Tileset/Water/Waterfall/spring/waterfall4.png" id="5_vrxuc"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cm0pq"]
 texture = ExtResource("1_clpoa")
@@ -70,6 +74,62 @@ texture = ExtResource("1_clpoa")
 4:2/0 = 0
 4:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 0, -8, 0, 0, 8, 4, 8, 8, 0, 8, 0, 4, -8, 0)
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_401vn"]
+texture = ExtResource("2_vlvkq")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fmor3"]
+texture = ExtResource("3_2nihx")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jdol0"]
+texture = ExtResource("4_6fonm")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_s6s1x"]
+texture = ExtResource("5_vrxuc")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+1:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+
 [sub_resource type="TileSet" id="TileSet_fos0i"]
 physics_layer_0/collision_layer = 8705
 physics_layer_0/collision_mask = 8705
@@ -77,6 +137,10 @@ terrain_set_0/mode = 1
 terrain_set_0/terrain_0/name = "Water"
 terrain_set_0/terrain_0/color = Color(0.501961, 1, 0.25098, 1)
 sources/0 = SubResource("TileSetAtlasSource_cm0pq")
+sources/1 = SubResource("TileSetAtlasSource_401vn")
+sources/2 = SubResource("TileSetAtlasSource_fmor3")
+sources/3 = SubResource("TileSetAtlasSource_jdol0")
+sources/4 = SubResource("TileSetAtlasSource_s6s1x")
 
 [node name="Water" type="TileMapLayer" groups=["fishable_water"]]
 tile_set = SubResource("TileSet_fos0i")
