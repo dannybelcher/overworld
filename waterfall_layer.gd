@@ -20,10 +20,10 @@ const WATERFALL_FRAMES = {
 		"res://assets/Topdown Tileset/Tileset/Water/Waterfall/fall/waterfall4.png",
 	],
 	3: [
-		"res://assets/Topdown Tileset/Tileset/Water/Waterfall/spring/waterfall1.png",
-		"res://assets/Topdown Tileset/Tileset/Water/Waterfall/spring/waterfall2.png",
-		"res://assets/Topdown Tileset/Tileset/Water/Waterfall/spring/waterfall3.png",
-		"res://assets/Topdown Tileset/Tileset/Water/Waterfall/spring/waterfall4.png",
+		"res://assets/Topdown Tileset/Tileset/Water/Waterfall/summer/waterfall1.png",
+		"res://assets/Topdown Tileset/Tileset/Water/Waterfall/summer/waterfall2.png",
+		"res://assets/Topdown Tileset/Tileset/Water/Waterfall/summer/waterfall3.png",
+		"res://assets/Topdown Tileset/Tileset/Water/Waterfall/summer/waterfall4.png",
 	]
 }
 

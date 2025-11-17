@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b16sa3wt56hwh"
-path="res://.godot/imported/water - summer - deep3.png-1b6a63d16e6ea554523f738dee9d8c6f.ctex"
+uid="uid://wtvkcgovvg5u"
+path="res://.godot/imported/water - summer - deep6.png-252f74ff06378bbeeebd734243bbb9d3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Topdown Tileset/Tileset/Water/Summer - Winter/Deep/water - summer - deep3.png"
-dest_files=["res://.godot/imported/water - summer - deep3.png-1b6a63d16e6ea554523f738dee9d8c6f.ctex"]
+source_file="res://assets/Topdown Tileset/Tileset/Water/Summer/Deep/water - summer - deep6.png"
+dest_files=["res://.godot/imported/water - summer - deep6.png-252f74ff06378bbeeebd734243bbb9d3.ctex"]
 
 [params]
 
