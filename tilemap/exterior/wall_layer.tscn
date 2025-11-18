@@ -1,9 +1,64 @@
-[gd_scene load_steps=10 format=3 uid="uid://bps8ngda1c88e"]
+[gd_scene load_steps=12 format=3 uid="uid://bps8ngda1c88e"]
 
+[ext_resource type="Texture2D" uid="uid://dnn2li07ltvc3" path="res://assets/Topdown Tileset/Props/Bridge/Deck post.png" id="1_a1qv6"]
 [ext_resource type="Texture2D" uid="uid://bxpbmei7xgq5r" path="res://tilemap/exterior/sprites/Tileset/Extras/steps.png" id="2_387gt"]
 [ext_resource type="Texture2D" uid="uid://lue0ajmtauoo" path="res://tilemap/exterior/sprites/Props/Bridge - wood.png" id="3_ra4uo"]
 [ext_resource type="Texture2D" uid="uid://drufoeegce82y" path="res://assets/Topdown Tileset/Tileset/Dirt/dirt wall - dark.png" id="3_rof3i"]
 [ext_resource type="Texture2D" uid="uid://cdn5ipl6st1a7" path="res://assets/Topdown Tileset/Tileset/Dirt/dirt wall.png" id="4_a1qv6"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_p100t"]
+texture = ExtResource("1_a1qv6")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+8:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+8:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+6:2/0 = 0
+7:2/0 = 0
+8:2/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+5:3/0 = 0
+6:3/0 = 0
+7:3/0 = 0
+8:3/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+4:4/0 = 0
+5:4/0 = 0
+6:4/0 = 0
+7:4/0 = 0
+8:4/0 = 0
+1:5/0 = 0
+2:5/0 = 0
+3:5/0 = 0
+4:5/0 = 0
+5:5/0 = 0
+6:5/0 = 0
+7:5/0 = 0
+8:5/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_h4g7l"]
 texture = ExtResource("2_387gt")
@@ -156,6 +211,7 @@ sources/1 = SubResource("TileSetAtlasSource_h4g7l")
 sources/2 = SubResource("TileSetAtlasSource_ugq48")
 sources/3 = SubResource("TileSetAtlasSource_qwyfo")
 sources/4 = SubResource("TileSetAtlasSource_d00ov")
+sources/0 = SubResource("TileSetAtlasSource_p100t")
 
 [node name="Walls" type="TileMapLayer"]
 tile_set = SubResource("TileSet_4o6f8")

@@ -1,0 +1,46 @@
+[gd_scene load_steps=7 format=3 uid="uid://do72yjobljar4"]
+
+[ext_resource type="Texture2D" uid="uid://dnn2li07ltvc3" path="res://assets/Topdown Tileset/Props/Bridge/Deck post.png" id="1_urxsn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3ssfm"]
+atlas = ExtResource("1_urxsn")
+region = Rect2(16, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xx4ei"]
+atlas = ExtResource("1_urxsn")
+region = Rect2(32, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u0kig"]
+atlas = ExtResource("1_urxsn")
+region = Rect2(48, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_thul5"]
+atlas = ExtResource("1_urxsn")
+region = Rect2(64, 0, 16, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4behk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3ssfm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xx4ei")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u0kig")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_thul5")
+}],
+"loop": true,
+"name": &"spring_deep",
+"speed": 5.0
+}]
+
+[node name="DeckPost" type="Node2D"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_4behk")
+animation = &"spring_deep"
+frame_progress = 0.540389
