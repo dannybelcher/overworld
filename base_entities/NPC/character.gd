@@ -45,8 +45,8 @@ func update_current_area() -> void:
 	else:
 		current_area_name = "overworld"
 		
-	if current_area.has_node("YSort"):
-		current_area.get_node("YSort").add_child(self)
+	#if current_area.has_node("YSort"):
+		#current_area.get_node("YSort").add_child(self)
 		
 func _physics_process(delta: float) -> void:
 	if GameManager.is_paused:

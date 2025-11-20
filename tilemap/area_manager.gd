@@ -5,8 +5,8 @@ var current_area: Node2D = null
 var override_area: Node2D = null
 var previous_area: Node2D = null
 var last_bounds_area: Node2D = null
-const PADDING_X := 16
-const PADDING_Y := 16
+const PADDING_X := 0
+const PADDING_Y := 0
 
 var initialized := false
 

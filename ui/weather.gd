@@ -21,7 +21,8 @@ func _ready():
 	_on_weather_changed(GameManager.weather)
 
 func _process(delta):
-	visible = AreaManager.current_area.is_in_group("overworld")
+	if AreaManager.current_area:
+		visible = AreaManager.current_area.is_in_group("overworld")
 
 func _on_weather_changed(weather: int):
 	for p in weather_particles.values():
