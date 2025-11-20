@@ -2,28 +2,28 @@
 	"Container": {
 		"inventory": {
 			"0": {
-				"amount": 1,
+				"amount": 1.0,
 				"item": "res://inventory/items/lute.tres"
 			},
 			"1": {
-				"amount": 3,
-				"item": "res://inventory/items/farming/crops/bell pepper - green.tres"
-			},
-			"2": {
-				"amount": 6,
-				"item": "res://inventory/items/farming/crops/bell pepper - green.tres"
-			},
-			"3": {
-				"amount": 3,
-				"item": "res://inventory/items/farming/crops/bell pepper - green.tres"
-			},
-			"4": {
-				"amount": 15,
+				"amount": 3.0,
 				"item": "res://inventory/items/farming/crops/bell pepper - green.tres"
 			},
 			"11": {
-				"amount": 10,
+				"amount": 10.0,
 				"item": "res://inventory/items/farming/seeds/bell_pepper_green.tres"
+			},
+			"2": {
+				"amount": 6.0,
+				"item": "res://inventory/items/farming/crops/bell pepper - green.tres"
+			},
+			"3": {
+				"amount": 3.0,
+				"item": "res://inventory/items/farming/crops/bell pepper - green.tres"
+			},
+			"4": {
+				"amount": 15.0,
+				"item": "res://inventory/items/farming/crops/bell pepper - green.tres"
 			}
 		},
 		"position": "(1384.0, -456.0)"
