@@ -3,6 +3,7 @@ class_name GroundLayer
 
 @export var is_path: bool = false
 @export var is_dark: bool = false
+@export var is_dirt: bool = false
 
 const GROUND_TEXTURES = {
 	0: { # SPRING
@@ -36,6 +37,12 @@ const GROUND_TEXTURES = {
 		"path_dark": preload("res://assets/Topdown Tileset/Tileset/Winter/winter path - dark.png"),
 		"path2": preload("res://assets/Topdown Tileset/Tileset/Winter/winter path 2.png"),
 		"path2_dark": preload("res://assets/Topdown Tileset/Tileset/Winter/winter path 2 - dark.png")
+	},
+	4: { # WINTER
+		"regular": preload("res://assets/Topdown Tileset/Tileset/Dirt/dirt.png"),
+		"dark": preload("res://assets/Topdown Tileset/Tileset/Dirt/dirt - dark.png"),
+		"path": preload("res://assets/Topdown Tileset/Tileset/Dirt/dirt path.png"),
+		"path_dark": preload("res://assets/Topdown Tileset/Tileset/Dirt/dirt path - dark.png"),
 	}
 }
 
@@ -56,7 +63,7 @@ func _update_tileset():
 	if tile_set == null:
 		return
 
-	var season_textures = GROUND_TEXTURES[current_season]
+	var season_textures = GROUND_TEXTURES[current_season] if not is_dirt else GROUND_TEXTURES[4]
 	var key = ""
 
 	if is_path and is_dark:
