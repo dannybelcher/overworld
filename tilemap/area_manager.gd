@@ -4,6 +4,7 @@ var camera: Camera2D = null
 var current_area: Node2D = null
 var override_area: Node2D = null
 var previous_area: Node2D = null
+var previous_area_resource: PackedScene = null
 var last_bounds_area: Node2D = null
 const PADDING_X := 0
 const PADDING_Y := 0
@@ -29,6 +30,7 @@ func initialize() -> void:
 		area.visible = false
 
 	if player:
+		print("***************")
 		var start_area = get_area_under_player()
 		if start_area:
 			set_active_area(start_area)
@@ -44,7 +46,7 @@ func _process(delta: float) -> void:
 		set_active_area(new_area)
 	elif new_area and new_area != last_bounds_area:
 		update_camera_bounds(new_area)
-
+	
 func get_area_under_player() -> Node2D:
 	var pos = player.global_position
 	for area in get_tree().get_nodes_in_group("tilemap_area"):
@@ -86,8 +88,14 @@ func get_area_rect(area: Node2D) -> Rect2:
 
 func set_active_area(area: Node2D) -> void:
 	for node in get_tree().get_nodes_in_group("tilemap_area"):
+		pass
 		node.visible = (node == area)
+		
+	
+	previous_area = current_area if current_area != null else area
 	current_area = area
+
+	print(current_area, previous_area)
 	update_camera_bounds(area)
 
 	#if current_area.has_node("YSort") and player:
