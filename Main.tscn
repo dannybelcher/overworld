@@ -1,4 +1,4 @@
-[gd_scene load_steps=46 format=4 uid="uid://6btlbjwqwq1e"]
+[gd_scene load_steps=47 format=4 uid="uid://6btlbjwqwq1e"]
 
 [ext_resource type="Script" uid="uid://r1ec0sa5g4oi" path="res://main.gd" id="1_0rl1p"]
 [ext_resource type="PackedScene" uid="uid://d2hh5cfhxje7q" path="res://base_entities/Player/Player.tscn" id="1_glv2v"]
@@ -25,6 +25,7 @@
 [ext_resource type="PackedScene" uid="uid://cumnpa4ayaiwt" path="res://tilemap/layers/ForestTilemap1Layers.tscn" id="23_c2s76"]
 [ext_resource type="Resource" uid="uid://d0bq7fq6l0mol" path="res://animals/livestock/cow_2.tres" id="24_38apo"]
 [ext_resource type="PackedScene" uid="uid://dmaurwngngdfx" path="res://tilemap/layers/ForestTilemap2Layers.tscn" id="24_f4ese"]
+[ext_resource type="PackedScene" uid="uid://l08whrsdr6be" path="res://observatory.tscn" id="24_jt61w"]
 [ext_resource type="Resource" uid="uid://nytsxtlna0h0" path="res://animals/livestock/chicken_1.tres" id="24_sqvbp"]
 [ext_resource type="PackedScene" uid="uid://chr2e5jvk52iy" path="res://animals/livestock/livestock.tscn" id="25_mxvw5"]
 [ext_resource type="PackedScene" uid="uid://do72yjobljar4" path="res://deck_post.tscn" id="26_5mkgo"]
@@ -233,6 +234,18 @@ tile_map_data = PackedByteArray("AAD8/6D/AAABAAEAAAD8/6H/AAABAAEAAAD8/6L/AAABAAE
 
 [node name="Layers" parent="WorldTilemap/ForestTilemap1/Layers" instance=ExtResource("23_c2s76")]
 
+[node name="ObservatoryDoor" parent="WorldTilemap/ForestTilemap1" node_paths=PackedStringArray("entry_point", "exit_point", "exit_area") instance=ExtResource("10_c6i3y")]
+position = Vector2(-960, -992)
+entry_point = NodePath("../../Observatory/observatory_entry")
+exit_point = NodePath("observatory_exit")
+exit_area = NodePath("../../Observatory/observatory_exit_area")
+
+[node name="observatory_marker_entry" type="Marker2D" parent="WorldTilemap/ForestTilemap1/ObservatoryDoor" groups=["schedule_marker"]]
+position = Vector2(0, 16)
+
+[node name="observatory_exit" type="Marker2D" parent="WorldTilemap/ForestTilemap1/ObservatoryDoor" groups=["schedule_marker"]]
+position = Vector2(0, 24)
+
 [node name="ForestTilemap2" type="Node2D" parent="WorldTilemap" groups=["overworld", "tilemap_area"]]
 
 [node name="Dirt" parent="WorldTilemap/ForestTilemap2" instance=ExtResource("2_trn2v")]
@@ -369,6 +382,24 @@ position = Vector2(96, 88)
 
 [node name="YSort" type="Node2D" parent="WorldTilemap/house"]
 y_sort_enabled = true
+
+[node name="Observatory" parent="WorldTilemap" instance=ExtResource("24_jt61w")]
+position = Vector2(3008, -880)
+
+[node name="observatory_exit_area" type="Area2D" parent="WorldTilemap/Observatory"]
+position = Vector2(-544, 466)
+collision_layer = 1025
+collision_mask = 35
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldTilemap/Observatory/observatory_exit_area"]
+position = Vector2(648, -336)
+shape = SubResource("RectangleShape2D_j4qnp")
+
+[node name="observatory_marker_exit" type="Marker2D" parent="WorldTilemap/Observatory"]
+position = Vector2(104, 124)
+
+[node name="observatory_entry" type="Marker2D" parent="WorldTilemap/Observatory"]
+position = Vector2(104, 106)
 
 [node name="dungeon" parent="WorldTilemap" instance=ExtResource("16_hri7i")]
 position = Vector2(4576, -976)
