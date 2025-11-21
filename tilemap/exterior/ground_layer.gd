@@ -38,7 +38,7 @@ const GROUND_TEXTURES = {
 		"path2": preload("res://assets/Topdown Tileset/Tileset/Winter/winter path 2.png"),
 		"path2_dark": preload("res://assets/Topdown Tileset/Tileset/Winter/winter path 2 - dark.png")
 	},
-	4: { # WINTER
+	4: { # DIRT
 		"regular": preload("res://assets/Topdown Tileset/Tileset/Dirt/dirt.png"),
 		"dark": preload("res://assets/Topdown Tileset/Tileset/Dirt/dirt - dark.png"),
 		"path": preload("res://assets/Topdown Tileset/Tileset/Dirt/dirt path.png"),
