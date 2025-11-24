@@ -7,8 +7,10 @@ class_name Equipment
 
 @export var defense_effect: int:
 	get:
-		return equipment_set + 1
-
+		if item_type != ItemType.INSTRUMENT:
+			return equipment_set + 1
+		return 0
+		
 enum EquipmentSet { BRONZE, IRON, GOLD, PLATINUM, MER, FROSTKIN, ELVEN, DURN, COSMIC }
 @export var equipment_set: EquipmentSet = EquipmentSet.BRONZE
 

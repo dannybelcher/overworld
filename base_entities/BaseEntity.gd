@@ -156,8 +156,17 @@ func take_magic_damage(knockback_direction: Vector2, knockback: int, damage: int
 
 	if stats.health > 0:
 		var damage_to_deal: float = get_magic_damage(damage, type)
+		var total_defense = stats.defense_bonus + stats.defense + stats.racial_bonus_defense
+		var raw_damage = damage_to_deal - total_defense
 
-		stats.health -= clampf(damage_to_deal - (stats.defense_bonus + stats.defense), 1.0, damage_to_deal - (stats.defense_bonus + stats.racial_bonus_defense))
+		var clamped_damage = clampf(
+			raw_damage,
+			1.0,
+			damage_to_deal - (stats.defense_bonus + stats.racial_bonus_defense)
+		)
+
+		stats.health -= clamped_damage
+
 		blink_red_flash(3, 0.1)
 
 		if GameManager.music_mode == GameManager.MusicMode.MAJOR:
@@ -173,7 +182,6 @@ func take_magic_damage(knockback_direction: Vector2, knockback: int, damage: int
 			on_no_health()
 
 func get_magic_damage(damage: float, attack_element: GameManager.Element) -> float:
-	
 	var result = damage
 
 	if (attack_element != GameManager.Element.NORMAL):
@@ -199,20 +207,21 @@ func get_all_sprites(node: Node = null) -> Array[Sprite2D]:
 	return sprites
 
 func blink_red_flash(times: int = 3, duration: float = 0.1) -> void:
-	var sprites = get_all_sprites()
-	
-	var original_colors = {}
-	for sprite in sprites:
-		original_colors[sprite] = sprite.modulate
-	
-	for i in range(times):
-		for sprite in sprites:
-			sprite.modulate = Color(1, 0, 0)
-		await get_tree().create_timer(duration).timeout
-		
-		for sprite in sprites:
-			sprite.modulate = original_colors[sprite]
-		await get_tree().create_timer(duration).timeout
+	pass
+	#var sprites = get_all_sprites()
+	#
+	#var original_colors = {}
+	#for sprite in sprites:
+		#original_colors[sprite] = sprite.modulate
+	#
+	#for i in range(times):
+		#for sprite in sprites:
+			#sprite.modulate = Color(1, 0, 0)
+		#await get_tree().create_timer(duration).timeout
+		#
+		#for sprite in sprites:
+			#sprite.modulate = original_colors[sprite]
+		#await get_tree().create_timer(duration).timeout
 
 
 func on_no_health() -> void:
@@ -257,6 +266,7 @@ func equip(item: Equipment):
 		#Item.ItemType.RING:
 			#pass	
 	stats.defense_bonus += item.defense_effect
+	
 func unequip(item: Equipment):
 	match item.item_type:
 		#Item.ItemType.HAT:

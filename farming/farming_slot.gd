@@ -199,7 +199,6 @@ func get_weighted_quality(player) -> int:
 		GameManager.Quality.PLATINUM: platinum_chance
 	}
 
-	print(chance)
 	var total_weight = 0
 	for w in chance.values():
 		total_weight += w
@@ -330,4 +329,4 @@ func _on_mouse_exited():
 
 func _input(event: InputEvent) -> void:
 	if event.is_action("jump"):
-		print(fertilize(2))
+		fertilize(2)

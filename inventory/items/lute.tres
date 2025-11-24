@@ -17,6 +17,7 @@ actions = Array[String](["Use", "Drop", "Inspect"])
 stackable = false
 max_stack_size = 64
 tier = 0
+quality = -1
 item_type = 21
 value = 1
 use_region = false

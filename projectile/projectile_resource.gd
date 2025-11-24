@@ -16,9 +16,10 @@ var icon_texture: Texture2D:
 @export var use_region: bool = false
 @export var region_pos: Vector2i = Vector2i(16, 16)
 @export var region_size: Vector2i = Vector2i(16, 16)
-@export var damage: int
+@export var damage: int = 10
 @export var element: GameManager.Element
 @export var size: Vector2i
 @export var speed: int
-@export var duration: float
-@export var knockback: int = 1000
+@export var duration: float = 10.0
+@export var knockback: int = 100
+@export var cooldown: float = 3.0

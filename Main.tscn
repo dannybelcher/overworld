@@ -1,4 +1,4 @@
-[gd_scene load_steps=49 format=4 uid="uid://6btlbjwqwq1e"]
+[gd_scene load_steps=47 format=4 uid="uid://6btlbjwqwq1e"]
 
 [ext_resource type="Script" uid="uid://r1ec0sa5g4oi" path="res://main.gd" id="1_0rl1p"]
 [ext_resource type="PackedScene" uid="uid://d2hh5cfhxje7q" path="res://base_entities/Player/Player.tscn" id="1_glv2v"]
@@ -43,8 +43,6 @@
 [ext_resource type="Resource" uid="uid://d0gkupequie61" path="res://inventory/shop/gemcutter_service.tres" id="33_sph85"]
 [ext_resource type="PackedScene" uid="uid://dx2ibodqbxnj8" path="res://base_entities/NPC/character.tscn" id="35_o7g6l"]
 [ext_resource type="PackedScene" uid="uid://ksgfsrdk1ds4" path="res://processor/upgrade_station.tscn" id="36_ok6jj"]
-[ext_resource type="PackedScene" uid="uid://c4c68r6ef6lo3" path="res://projectile/projectile.tscn" id="44_y1tbi"]
-[ext_resource type="Resource" uid="uid://bp17ohfitw02e" path="res://projectile/test_projectile.tres" id="45_c2s76"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5mkgo"]
 
@@ -460,7 +458,3 @@ tile_map_data = PackedByteArray("AAC//2b/BAABAAEAAAC//2f/BAABAAEAAAC//2j/BAABAAE
 [node name="Water" parent="." instance=ExtResource("12_sc1dx")]
 
 [node name="UpgradeStation" parent="." instance=ExtResource("36_ok6jj")]
-
-[node name="Projectile" parent="." instance=ExtResource("44_y1tbi")]
-position = Vector2(-208, -320)
-projectile = ExtResource("45_c2s76")
