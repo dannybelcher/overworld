@@ -1,21 +1,21 @@
 [gd_scene load_steps=7 format=3 uid="uid://do72yjobljar4"]
 
-[ext_resource type="Texture2D" uid="uid://dnn2li07ltvc3" path="res://assets/Topdown Tileset/Props/Bridge/Deck post.png" id="1_urxsn"]
+[ext_resource type="Texture2D" uid="uid://dnn2li07ltvc3" path="res://assets/Topdown Tileset/Props/Bridge/Deck post.png" id="1_r6fit"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3ssfm"]
-atlas = ExtResource("1_urxsn")
+atlas = ExtResource("1_r6fit")
 region = Rect2(16, 0, 16, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xx4ei"]
-atlas = ExtResource("1_urxsn")
+atlas = ExtResource("1_r6fit")
 region = Rect2(32, 0, 16, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_u0kig"]
-atlas = ExtResource("1_urxsn")
+atlas = ExtResource("1_r6fit")
 region = Rect2(48, 0, 16, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_thul5"]
-atlas = ExtResource("1_urxsn")
+atlas = ExtResource("1_r6fit")
 region = Rect2(64, 0, 16, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_4behk"]

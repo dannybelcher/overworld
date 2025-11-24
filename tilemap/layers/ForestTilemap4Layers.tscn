@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=4 uid="uid://cqikyjqv3yt2c"]
 
 [ext_resource type="PackedScene" uid="uid://cvrsy8fhd3n06" path="res://tilemap/exterior/water_layer.tscn" id="1_ylgl5"]
-[ext_resource type="PackedScene" uid="uid://c6ixjs31qaqe7" path="res://waterfall_layer.tscn" id="2_cbbj6"]
+[ext_resource type="PackedScene" uid="uid://c6ixjs31qaqe7" path="res://tilemap/waterfall_layer.tscn" id="2_cbbj6"]
 [ext_resource type="PackedScene" uid="uid://ohru73ocit3c" path="res://tilemap/exterior/ground_layer.tscn" id="3_1t56j"]
 [ext_resource type="PackedScene" uid="uid://bps8ngda1c88e" path="res://tilemap/exterior/wall_layer.tscn" id="4_v1mk3"]
 

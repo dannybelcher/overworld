@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bps8ngda1c88e" path="res://tilemap/exterior/wall_layer.tscn" id="1_4gqrw"]
 [ext_resource type="PackedScene" uid="uid://cvrsy8fhd3n06" path="res://tilemap/exterior/water_layer.tscn" id="2_a1bph"]
 [ext_resource type="PackedScene" uid="uid://ohru73ocit3c" path="res://tilemap/exterior/ground_layer.tscn" id="3_uu6g5"]
-[ext_resource type="PackedScene" uid="uid://do72yjobljar4" path="res://deck_post.tscn" id="4_qanpr"]
+[ext_resource type="PackedScene" uid="uid://do72yjobljar4" path="res://tilemap/deck_post.tscn" id="4_qanpr"]
 
 [node name="Layers" type="Node2D" groups=["layers"]]
 

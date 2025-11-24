@@ -1,12 +1,12 @@
 [gd_scene load_steps=8 format=4 uid="uid://deibmbv4ivmkf"]
 
 [ext_resource type="PackedScene" uid="uid://cvrsy8fhd3n06" path="res://tilemap/exterior/water_layer.tscn" id="1_n7kcl"]
-[ext_resource type="PackedScene" uid="uid://c6ixjs31qaqe7" path="res://waterfall_layer.tscn" id="2_gvh5i"]
+[ext_resource type="PackedScene" uid="uid://c6ixjs31qaqe7" path="res://tilemap/waterfall_layer.tscn" id="2_gvh5i"]
 [ext_resource type="PackedScene" uid="uid://ohru73ocit3c" path="res://tilemap/exterior/ground_layer.tscn" id="3_v2r1f"]
 [ext_resource type="PackedScene" uid="uid://ca67krhg3x366" path="res://tilemap/exterior/dirt_layer.tscn" id="4_438qm"]
 [ext_resource type="PackedScene" uid="uid://c5rvvquk1lpek" path="res://tilemap/exterior/decoration_layer.tscn" id="5_26vrr"]
 [ext_resource type="PackedScene" uid="uid://bps8ngda1c88e" path="res://tilemap/exterior/wall_layer.tscn" id="6_y1my0"]
-[ext_resource type="PackedScene" uid="uid://dy622qyhrj8pu" path="res://exterior_layer.tscn" id="8_l40m1"]
+[ext_resource type="PackedScene" uid="uid://dy622qyhrj8pu" path="res://tilemap/exterior_layer.tscn" id="8_l40m1"]
 
 [node name="Layers" type="Node2D" groups=["layers"]]
 

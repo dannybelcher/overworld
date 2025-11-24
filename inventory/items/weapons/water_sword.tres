@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="WeaponItem" load_steps=6 format=3 uid="uid://re5txd3r6tji"]
 
-[ext_resource type="Script" uid="uid://3vddn0i13m4v" path="res://base_entities/instrument/element_modifier.gd" id="1_sgdti"]
+[ext_resource type="Script" uid="uid://3vddn0i13m4v" path="res://instrument/element_modifier.gd" id="1_sgdti"]
 [ext_resource type="Texture2D" uid="uid://bwxkysenp7i8s" path="res://icons/swords.png" id="2_h0vdg"]
 [ext_resource type="Script" uid="uid://dgjkfwcnkkdig" path="res://inventory/weapon_item.gd" id="3_urmta"]
 [ext_resource type="Texture2D" uid="uid://cwtdyd7t710ys" path="res://assets/Base Character/Attack/sword-water.png" id="4_jdb1l"]

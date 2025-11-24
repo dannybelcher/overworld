@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://ohru73ocit3c" path="res://tilemap/exterior/ground_layer.tscn" id="1_d334k"]
 [ext_resource type="PackedScene" uid="uid://bps8ngda1c88e" path="res://tilemap/exterior/wall_layer.tscn" id="2_h7a01"]
-[ext_resource type="PackedScene" uid="uid://dy622qyhrj8pu" path="res://exterior_layer.tscn" id="3_6chba"]
+[ext_resource type="PackedScene" uid="uid://dy622qyhrj8pu" path="res://tilemap/exterior_layer.tscn" id="3_6chba"]
 
 [node name="Layers" type="Node2D" groups=["layers"]]
 

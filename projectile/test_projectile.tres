@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Projectile" load_steps=3 format=3 uid="uid://bp17ohfitw02e"]
+
+[ext_resource type="Texture2D" uid="uid://dh5panqgu8nxd" path="res://icons/circle.png" id="1_1fmol"]
+[ext_resource type="Script" uid="uid://rfou4v6m0v5a" path="res://projectile/projectile_resource.gd" id="2_gsa77"]
+
+[resource]
+script = ExtResource("2_gsa77")
+icon = ExtResource("1_1fmol")
+use_region = false
+region_pos = Vector2i(16, 16)
+region_size = Vector2i(16, 16)
+damage = 10
+element = 0
+size = Vector2i(0, 0)
+speed = 10
+duration = 0.0
+metadata/_custom_type_script = "uid://rfou4v6m0v5a"

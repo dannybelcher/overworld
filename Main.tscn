@@ -1,4 +1,4 @@
-[gd_scene load_steps=47 format=4 uid="uid://6btlbjwqwq1e"]
+[gd_scene load_steps=49 format=4 uid="uid://6btlbjwqwq1e"]
 
 [ext_resource type="Script" uid="uid://r1ec0sa5g4oi" path="res://main.gd" id="1_0rl1p"]
 [ext_resource type="PackedScene" uid="uid://d2hh5cfhxje7q" path="res://base_entities/Player/Player.tscn" id="1_glv2v"]
@@ -25,10 +25,10 @@
 [ext_resource type="PackedScene" uid="uid://cumnpa4ayaiwt" path="res://tilemap/layers/ForestTilemap1Layers.tscn" id="23_c2s76"]
 [ext_resource type="Resource" uid="uid://d0bq7fq6l0mol" path="res://animals/livestock/cow_2.tres" id="24_38apo"]
 [ext_resource type="PackedScene" uid="uid://dmaurwngngdfx" path="res://tilemap/layers/ForestTilemap2Layers.tscn" id="24_f4ese"]
-[ext_resource type="PackedScene" uid="uid://l08whrsdr6be" path="res://observatory.tscn" id="24_jt61w"]
+[ext_resource type="PackedScene" uid="uid://l08whrsdr6be" path="res://tilemap/observatory.tscn" id="24_jt61w"]
 [ext_resource type="Resource" uid="uid://nytsxtlna0h0" path="res://animals/livestock/chicken_1.tres" id="24_sqvbp"]
 [ext_resource type="PackedScene" uid="uid://chr2e5jvk52iy" path="res://animals/livestock/livestock.tscn" id="25_mxvw5"]
-[ext_resource type="PackedScene" uid="uid://do72yjobljar4" path="res://deck_post.tscn" id="26_5mkgo"]
+[ext_resource type="PackedScene" uid="uid://do72yjobljar4" path="res://tilemap/deck_post.tscn" id="26_5mkgo"]
 [ext_resource type="PackedScene" uid="uid://bdvtgmtvfn7ty" path="res://tilemap/layers/ForestTilemap3Layers.tscn" id="26_rchyr"]
 [ext_resource type="Resource" uid="uid://cbppkemisk3pc" path="res://animals/livestock/goat_2.tres" id="26_via5u"]
 [ext_resource type="Resource" uid="uid://byg1uh7rd57hj" path="res://animals/livestock/sheep_2.tres" id="27_ac6pf"]
@@ -42,7 +42,9 @@
 [ext_resource type="Resource" uid="uid://ceqtony7n7w5c" path="res://inventory/shop/gemcutter_inventory.tres" id="32_gb15f"]
 [ext_resource type="Resource" uid="uid://d0gkupequie61" path="res://inventory/shop/gemcutter_service.tres" id="33_sph85"]
 [ext_resource type="PackedScene" uid="uid://dx2ibodqbxnj8" path="res://base_entities/NPC/character.tscn" id="35_o7g6l"]
-[ext_resource type="PackedScene" uid="uid://ksgfsrdk1ds4" path="res://upgrade_station.tscn" id="36_ok6jj"]
+[ext_resource type="PackedScene" uid="uid://ksgfsrdk1ds4" path="res://processor/upgrade_station.tscn" id="36_ok6jj"]
+[ext_resource type="PackedScene" uid="uid://c4c68r6ef6lo3" path="res://projectile/projectile.tscn" id="44_y1tbi"]
+[ext_resource type="Resource" uid="uid://bp17ohfitw02e" path="res://projectile/test_projectile.tres" id="45_c2s76"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5mkgo"]
 
@@ -458,3 +460,7 @@ tile_map_data = PackedByteArray("AAC//2b/BAABAAEAAAC//2f/BAABAAEAAAC//2j/BAABAAE
 [node name="Water" parent="." instance=ExtResource("12_sc1dx")]
 
 [node name="UpgradeStation" parent="." instance=ExtResource("36_ok6jj")]
+
+[node name="Projectile" parent="." instance=ExtResource("44_y1tbi")]
+position = Vector2(-208, -320)
+projectile = ExtResource("45_c2s76")

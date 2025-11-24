@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://chpa3x3el5t7l" path="res://assets/Base Character/Farming/axe.png" id="5_ao65e"]
 [ext_resource type="Script" uid="uid://cmmcmnjiu8y6l" path="res://base_entities/damage_boxes/hurtbox.gd" id="5_dagc5"]
 [ext_resource type="Texture2D" uid="uid://f80h8q5iol0u" path="res://assets/Base Character/Farming/pickaxe.png" id="6_swy72"]
-[ext_resource type="PackedScene" uid="uid://dqvher5kimyl1" path="res://base_entities/instrument/instrument.tscn" id="7_86gxa"]
+[ext_resource type="PackedScene" uid="uid://dqvher5kimyl1" path="res://instrument/instrument.tscn" id="7_86gxa"]
 [ext_resource type="Texture2D" uid="uid://ex2dvmt00rrf" path="res://assets/Base Character/Attack/sword-air.png" id="7_swy72"]
 [ext_resource type="Texture2D" uid="uid://cgahe5kxsfpaj" path="res://assets/animations/move_idle/idle-armor.png" id="7_u4ov6"]
 [ext_resource type="Texture2D" uid="uid://dvx6v38iiplgh" path="res://assets/Base Character/Farming/planting.png" id="7_yg7ny"]

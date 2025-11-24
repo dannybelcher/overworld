@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c5pne2qv7wd63"
-path="res://.godot/imported/lute.png-0d7f2a61eb173f110f65cf481168efba.ctex"
+uid="uid://c6rcosh4gixa1"
+path="res://.godot/imported/fa251.png-832727116b9cfd119d320921de6ff905.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://lute.png"
-dest_files=["res://.godot/imported/lute.png-0d7f2a61eb173f110f65cf481168efba.ctex"]
+source_file="res://icons/fa251.png"
+dest_files=["res://.godot/imported/fa251.png-832727116b9cfd119d320921de6ff905.ctex"]
 
 [params]
 

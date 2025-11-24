@@ -130,6 +130,10 @@ func handle_health_check() -> void:
 func take_hit(other_hitbox: Hitbox) -> void:
 	var attacker = other_hitbox.get_parent()
 
+	if attacker is ProjectileObject:
+		take_magic_damage(attacker.velocity.normalized(), attacker.projectile.knockback, attacker.projectile.damage, attacker.projectile.element)
+		return
+		
 	if stats.health > 0:
 		var damage_to_deal: float = attacker.stats.damage + attacker.stats.attack + attacker.stats.racial_bonus_damage
 
@@ -148,8 +152,7 @@ func take_hit(other_hitbox: Hitbox) -> void:
 			velocity = other_hitbox.knockback_direction * attacker.stats.knockback / 2
 			on_no_health()
 			
-func take_magic_damage(other_hitbox: Hitbox, damage: int, type: GameManager.Element):
-	var attacker = other_hitbox.get_parent()
+func take_magic_damage(knockback_direction: Vector2, knockback: int, damage: int, type: GameManager.Element):
 
 	if stats.health > 0:
 		var damage_to_deal: float = get_magic_damage(damage, type)
@@ -163,10 +166,10 @@ func take_magic_damage(other_hitbox: Hitbox, damage: int, type: GameManager.Elem
 			stats.add_resonance(stats.resonance_build * 2)
 		
 		if stats.health > 0:
-			velocity = other_hitbox.knockback_direction * attacker.stats.knockback
+			velocity = knockback_direction * knockback
 			playback.start("HitState")
 		else: 
-			velocity = other_hitbox.knockback_direction * attacker.stats.knockback / 2
+			velocity = knockback_direction * knockback / 2
 			on_no_health()
 
 func get_magic_damage(damage: float, attack_element: GameManager.Element) -> float:

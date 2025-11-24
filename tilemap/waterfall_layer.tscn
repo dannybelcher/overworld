@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://c6ixjs31qaqe7"]
 
 [ext_resource type="Texture2D" uid="uid://bxe5rstrssfrv" path="res://assets/Topdown Tileset/Tileset/Water/Waterfall/spring/waterfall1.png" id="1_82o0w"]
-[ext_resource type="Script" uid="uid://dsj0wh5kg7ygn" path="res://waterfall_layer.gd" id="2_gqdbm"]
+[ext_resource type="Script" uid="uid://dsj0wh5kg7ygn" path="res://tilemap/waterfall_layer.gd" id="2_gqdbm"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vi5kq"]
 texture = ExtResource("1_82o0w")
