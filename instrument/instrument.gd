@@ -148,7 +148,7 @@ func fire_projectile(song: Song) -> void:
 
 	var proj_instance = projectile_scene.instantiate() as ProjectileObject
 	var proj: Projectile = song.projectile.duplicate()
-	proj.damage = 5
+	proj.damage *= player.stats.levels[Stats.Skill.MAGIC]
 	proj_instance.projectile = proj
 	
 	proj_instance.node_2d = player
