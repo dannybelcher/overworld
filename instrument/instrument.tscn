@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://dampma8yygjmo" path="res://song.gd" id="2_qmw2g"]
 [ext_resource type="Resource" uid="uid://do71cwajnl4yl" path="res://instrument/songs/summon_farmer_song.tres" id="4_qkh5i"]
 [ext_resource type="Resource" uid="uid://djx8q48e4opjb" path="res://instrument/songs/move_song.tres" id="5_k873s"]
-[ext_resource type="Resource" uid="uid://dt46r20adbpst" path="res://instrument/songs/major_elemental_blast_song.tres" id="6_qkh5i"]
+[ext_resource type="Resource" uid="uid://dt46r20adbpst" path="res://instrument/songs/fireball_song.tres" id="6_qkh5i"]
 [ext_resource type="Resource" uid="uid://jxgwoh4w4puw" path="res://instrument/songs/minor_elemental_blast_song.tres" id="7_k873s"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1w6v4"]

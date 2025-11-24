@@ -1,9 +1,8 @@
 {
 	"element_modifier": "",
-	"equipped_index": 3,
+	"equipped_index": 0,
 	"songs": [
-		"res://instrument/songs/minor_elemental_blast_song.tres",
-		"res://instrument/songs/major_elemental_blast_song.tres",
+		"res://instrument/songs/fireball_song.tres",
 		"res://instrument/songs/summon_farmer_song.tres",
 		"res://instrument/songs/summon_wisp_song.tres",
 		"res://instrument/songs/move_song.tres"

@@ -22,4 +22,3 @@ var icon_texture: Texture2D:
 @export var speed: int
 @export var duration: float = 10.0
 @export var knockback: int = 100
-@export var cooldown: float = 3.0

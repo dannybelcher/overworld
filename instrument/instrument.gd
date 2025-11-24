@@ -14,6 +14,7 @@ enum StringType { NYLON, BRONZE, SILVER, GOLD, PLATINUM }
 @onready var label: Label = $Control/CanvasLayer/Label
 @onready var area_2d: Area2D = $Area2D
 @onready var collision_shape_2d: CollisionShape2D = $Area2D/CollisionShape2D
+const projectile_scene = preload("res://projectile/projectile.tscn")
 
 var max_summons: int = 3
 
@@ -22,22 +23,18 @@ var song_playing: bool = false
 var playing_song: Song = null
 var loop_timer: float = 0.0
 var cooldown_timers: Dictionary = {}
-var player: Player
+var player: Node = null
 
 var resonance_drain_timer: float = 0.0
-
 var SAVE_PATH = ""
-
 var initialized := false
 
-func _ready() -> void:	
+func _ready() -> void:
 	SAVE_PATH = "res://save_data" + str(GameManager.save_number) + "/instrument_data.json"
-	
 	load_instrument_data()
-	
 	GameManager.save_game.connect(_on_save_game)
-	
 	update_label()
+
 	player = get_tree().get_first_node_in_group("player")
 
 	for s in songs:
@@ -76,23 +73,23 @@ func _input(event: InputEvent) -> void:
 			equipped_index = idx
 			update_label()
 			
-	if event.is_action_pressed("play_song") and is_equipped:
-		if equipped_index >= 0 and equipped_index < songs.size():
-			var s: Song = songs[equipped_index]
+		if event.is_action_pressed("play_song") and is_equipped:
+			if equipped_index >= 0 and equipped_index < songs.size():
+				var s: Song = songs[equipped_index]
 
-			if s.looping:
-				playing_song = s
-				song_playing = true
-				loop_timer = 0.0
-			else:
-				var cooldown_timer: Timer = cooldown_timers.get(s)
-				if cooldown_timer and not cooldown_timer.is_stopped():
-					return
-				if can_remove_resonance(s):
-					player.stats.add_resonance(-s.resonance_cost)
-					play_song(s)
-				if cooldown_timer:
-					cooldown_timer.start()
+				if s.looping:
+					playing_song = s
+					song_playing = true
+					loop_timer = 0.0
+				else:
+					var cooldown_timer: Timer = cooldown_timers.get(s)
+					if cooldown_timer and not cooldown_timer.is_stopped():
+						return
+					if can_remove_resonance(s):
+						player.stats.add_resonance(-s.resonance_cost)
+						play_song(s)
+					if cooldown_timer:
+						cooldown_timer.start()
 
 	elif event.is_action_released("play_song"):
 		if playing_song and playing_song.looping:
@@ -109,6 +106,7 @@ func can_remove_resonance(song: Song) -> bool:
 	return true
 
 func play_song(song: Song) -> void:
+	print(0)
 	if not song or not can_remove_resonance(song):
 		return
 		
@@ -117,20 +115,18 @@ func play_song(song: Song) -> void:
 
 	match song.type:
 		Song.Type.COMBAT:
-			for area in area_2d.get_overlapping_areas():
-				var object = area.get_parent()
-				if object is DestructibleObject:
-					object.deal_damage(object.type, damage)
-					
-				if object is Enemy and area is Hurtbox:
-							object.take_magic_damage(
-								player.hitbox,
-								damage,
-								element_type
-							)
-							
-				if object is TorchTrigger:
-					if element_modifier and song.damage_factor > 0:
+			print(1)
+			if song.projectile:
+				fire_projectile(song)
+			else:
+			# For melee, AoE or instant damage around the player
+				for area in area_2d.get_overlapping_areas():
+					var object = area.get_parent()
+					if object is DestructibleObject:
+						object.deal_damage(object.type, damage)
+					if object is Enemy and area is Hurtbox:
+						object.take_magic_damage(player.hitbox, damage, element_type)
+					if object is TorchTrigger and element_modifier and song.damage_factor > 0:
 						object.on_magic_damage(element_modifier.element)
 						
 			if player.stats.health < player.stats.max_health:
@@ -144,7 +140,27 @@ func play_song(song: Song) -> void:
 						object.pull()
 						
 		Song.Type.SUMMON:
-				summon(song.summon_scene)
+			summon(song.summon_scene)
+
+func fire_projectile(song: Song) -> void:
+	if not song.projectile or not projectile_scene:
+		return
+
+	var proj_instance = projectile_scene.instantiate() as ProjectileObject
+	var proj: Projectile = song.projectile.duplicate()
+	proj.damage = 5
+	proj_instance.projectile = proj
+	
+	proj_instance.node_2d = player
+
+	var offset_distance := 16.0
+	var spawn_offset = player.last_input_vector.normalized() * offset_distance
+
+	proj_instance.global_position = player.global_position + spawn_offset
+	proj_instance.velocity = player.last_input_vector.normalized() * song.projectile.speed
+
+	get_tree().current_scene.add_child(proj_instance)
+	proj_instance.lifetime = song.projectile.duration
 
 func update_label() -> void:
 	if equipped_index >= 0 and equipped_index < songs.size():
@@ -222,89 +238,9 @@ func load_instrument_data() -> void:
 
 	update_label()
 
-func summon(summon: PackedScene):
-	if not summon:
+func summon(summon_scene: PackedScene) -> void:
+	if not summon_scene:
 		return
-
-	var spawn = summon.instantiate()
-	
-	spawn.tier = Summon.Tier.THREE
-	var root = get_tree().get_current_scene()
-	root.add_child(spawn)
-
-	var valid_pos = player.global_position
-	var nav_map: TileMapLayer = get_tree().get_first_node_in_group("navigation_area")
-	
-	if nav_map:
-		var current_area = null
-		var area_rect: Rect2
-		
-		if AreaManager.current_area:
-			current_area = AreaManager.current_area
-			area_rect = AreaManager.get_area_rect(current_area)
-		
-		var max_attempts = 30
-		var found_valid = false
-		
-		for attempt in range(max_attempts):
-			var offset = Vector2(randf_range(-128, 128), randf_range(-128, 128))
-			var desired_pos = player.global_position + offset
-			
-			if current_area and not area_rect.has_point(desired_pos):
-				continue
-			
-			var local_pos = nav_map.to_local(desired_pos)
-			var map_pos = nav_map.local_to_map(local_pos)
-			
-			if nav_map.get_cell_source_id(map_pos) != -1:
-				var tile_world_pos = nav_map.to_global(nav_map.map_to_local(map_pos))
-				if current_area and area_rect.has_point(tile_world_pos):
-					valid_pos = tile_world_pos
-					found_valid = true
-					break
-		
-		if not found_valid:
-			var player_local = nav_map.to_local(player.global_position)
-			var player_map_pos = nav_map.local_to_map(player_local)
-			var best_dist := INF
-			
-			for radius in range(1, 15):
-				for x_offset in range(-radius, radius + 1):
-					for y_offset in range(-radius, radius + 1):
-						if abs(x_offset) != radius and abs(y_offset) != radius:
-							continue
-						
-						var check_pos = player_map_pos + Vector2i(x_offset, y_offset)
-						
-						if nav_map.get_cell_source_id(check_pos) == -1:
-							continue
-						
-						var world_pos = nav_map.to_global(nav_map.map_to_local(check_pos))
-						
-						if current_area and not area_rect.has_point(world_pos):
-							continue
-						
-						var dist = player.global_position.distance_to(world_pos)
-						if dist < best_dist:
-							best_dist = dist
-							valid_pos = world_pos
-							found_valid = true
-				
-				if found_valid:
-					break
-	
+	var spawn = summon_scene.instantiate()
 	spawn.global_position = player.global_position
-
-	if "initialize" in spawn:
-		spawn.initialize()
-
-	if SummonManager.current_summons == null:
-		SummonManager.current_summons = []
-
-	if SummonManager.current_summons.size() >= (wood_type + 1) * 3:
-		var oldest = SummonManager.current_summons[0]
-		if oldest:
-			oldest.queue_free()
-		SummonManager.current_summons.remove_at(0)
-	
-	SummonManager.current_summons.append(spawn)
+	get_tree().current_scene.add_child(spawn)

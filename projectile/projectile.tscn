@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b3lax833f6j6y" path="res://projectile/projectile.gd" id="1_6aa83"]
 [ext_resource type="Texture2D" uid="uid://cmpc2rx2e4sm8" path="res://icons/circle1.png" id="2_dr2av"]
-[ext_resource type="Resource" uid="uid://bp17ohfitw02e" path="res://projectile/test_projectile.tres" id="2_hrg8b"]
+[ext_resource type="Resource" uid="uid://bp17ohfitw02e" path="res://projectile/fireball_projectile.tres" id="2_hrg8b"]
 [ext_resource type="Script" uid="uid://k3u7ksqaxnfd" path="res://base_entities/damage_boxes/hitbox.gd" id="2_makwg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_makwg"]
