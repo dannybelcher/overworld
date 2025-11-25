@@ -106,8 +106,7 @@ func can_remove_resonance(song: Song) -> bool:
 	return true
 
 func play_song(song: Song) -> void:
-	print(0)
-	if not song or not can_remove_resonance(song):
+	if not song:
 		return
 		
 	var damage = song.damage_factor + (string_type + 1)
@@ -115,7 +114,6 @@ func play_song(song: Song) -> void:
 
 	match song.type:
 		Song.Type.COMBAT:
-			print(1)
 			if song.projectile:
 				fire_projectile(song)
 			else:
@@ -153,7 +151,7 @@ func fire_projectile(song: Song) -> void:
 	
 	proj_instance.node_2d = player
 
-	var offset_distance := 16.0
+	var offset_distance := 8.0
 	var spawn_offset = player.last_input_vector.normalized() * offset_distance
 
 	proj_instance.global_position = player.global_position + spawn_offset

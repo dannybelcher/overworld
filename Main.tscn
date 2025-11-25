@@ -164,7 +164,7 @@ position = Vector2(0, 16)
 position = Vector2(0, 24)
 
 [node name="DungeonDoor" parent="WorldTilemap/FarmTilemap" node_paths=PackedStringArray("entry_point", "exit_point") instance=ExtResource("10_c6i3y")]
-position = Vector2(-367, -521)
+position = Vector2(-128, -464)
 entry_point = NodePath("../../dungeon/dungeon_entry")
 exit_point = NodePath("dungeon_exit")
 

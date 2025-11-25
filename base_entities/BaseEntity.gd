@@ -135,9 +135,15 @@ func take_hit(other_hitbox: Hitbox) -> void:
 		return
 		
 	if stats.health > 0:
-		var damage_to_deal: float = attacker.stats.damage + attacker.stats.attack + attacker.stats.racial_bonus_damage + attacker.stats.levels[Stats.Skill.COMBAT]
+		var damage_to_deal: float = attacker.stats.damage + \
+									attacker.stats.attack + \
+									attacker.stats.racial_bonus_damage + \
+									attacker.stats.levels[Stats.Skill.COMBAT]
 
-		stats.health -= clampf(damage_to_deal - (stats.defense_bonus + stats.defense), 1.0, damage_to_deal - (stats.defense_bonus + stats.racial_bonus_defense))
+		stats.health -= clampf(\
+						damage_to_deal - (stats.defense_bonus + stats.defense), \
+						1.0, \
+						damage_to_deal - (stats.defense_bonus + stats.racial_bonus_defense))
 		blink_red_flash(3, 0.1)
 
 		if GameManager.music_mode == GameManager.MusicMode.MAJOR:
@@ -153,7 +159,6 @@ func take_hit(other_hitbox: Hitbox) -> void:
 			on_no_health()
 			
 func take_magic_damage(knockback_direction: Vector2, knockback: int, damage: int, type: GameManager.Element):
-
 	if stats.health > 0:
 		var damage_to_deal: float = get_magic_damage(damage, type)
 		var total_defense = stats.defense_bonus + stats.defense + stats.racial_bonus_defense

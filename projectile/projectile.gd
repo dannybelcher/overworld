@@ -3,6 +3,7 @@ class_name ProjectileObject
 
 @export var projectile: Projectile
 @export var node_2d: Node2D
+@onready var sprite_2d: Sprite2D = $Sprite2D
 
 var velocity: Vector2 = Vector2.ZERO
 var lifetime: float = 0.0
@@ -13,8 +14,9 @@ func _ready() -> void:
 	if projectile:
 		hitbox_shape.shape.size = projectile.size
 		lifetime = projectile.duration
+		sprite_2d.self_modulate = projectile.color
 		connect("area_entered", Callable(self, "_on_hitbox_hit_something"))
-
+		
 func _physics_process(delta: float) -> void:
 	if velocity != Vector2.ZERO:
 		position += velocity * delta

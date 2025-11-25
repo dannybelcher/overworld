@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://c4c68r6ef6lo3"]
+[gd_scene load_steps=9 format=3 uid="uid://c4c68r6ef6lo3"]
 
 [ext_resource type="Script" uid="uid://b3lax833f6j6y" path="res://projectile/projectile.gd" id="1_6aa83"]
 [ext_resource type="Texture2D" uid="uid://cmpc2rx2e4sm8" path="res://icons/circle1.png" id="2_dr2av"]
@@ -8,11 +8,32 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_makwg"]
 size = Vector2(16, 16)
 
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_3dxjh"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 8.0
+gravity = Vector3(0, 0, 0)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_hrg8b"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 1.0
+gravity = Vector3(0, 0, 0)
+scale_max = 3.0
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_r8cug"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 8.0
+gravity = Vector3(0, 0, 0)
+scale_max = 3.0
+
 [node name="Projectile" type="Node2D"]
 script = ExtResource("1_6aa83")
 projectile = ExtResource("2_hrg8b")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_dr2av")
 
 [node name="Hitbox" type="Area2D" parent="."]
@@ -23,5 +44,21 @@ metadata/_custom_type_script = "uid://k3u7ksqaxnfd"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
 shape = SubResource("RectangleShape2D_makwg")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="."]
+visible = false
+self_modulate = Color(0.925632, 0.308987, 0, 1)
+amount = 50
+trail_lifetime = 2.11
+process_material = SubResource("ParticleProcessMaterial_3dxjh")
+
+[node name="GPUParticles2D2" type="GPUParticles2D" parent="."]
+self_modulate = Color(0.918583, 0.918583, 7.70092e-07, 1)
+process_material = SubResource("ParticleProcessMaterial_hrg8b")
+
+[node name="GPUParticles2D3" type="GPUParticles2D" parent="."]
+visible = false
+self_modulate = Color(3.85046e-06, 0.850608, 0.946899, 1)
+process_material = SubResource("ParticleProcessMaterial_r8cug")
 
 [connection signal="hit_something" from="Hitbox" to="." method="_on_hitbox_hit_something"]
