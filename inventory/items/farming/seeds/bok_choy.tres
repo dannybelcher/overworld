@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="SeedItem" load_steps=5 format=3 uid="uid://13n630mxpusd"]
 
-[ext_resource type="Texture2D" uid="uid://7m877gf0jcap" path="res://farming/Sprites/crops/asparagus.png" id="1_sk2uq"]
+[ext_resource type="Texture2D" uid="uid://xaqfgtsopjb" path="res://farming/Sprites/crops/caisim.png" id="1_sk2uq"]
 [ext_resource type="Script" uid="uid://rq4sfol453ub" path="res://resources/seed_item.gd" id="2_ixl27"]
 [ext_resource type="Texture2D" uid="uid://d0k32pwoktcj1" path="res://farming/Sprites/misc.png" id="3_rk2vn"]
 [ext_resource type="Resource" uid="uid://rkb67hdf8df7" path="res://inventory/items/farming/crops/bok choy.tres" id="4_sk2uq"]

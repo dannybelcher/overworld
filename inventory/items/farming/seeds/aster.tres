@@ -1,39 +1,39 @@
 [gd_resource type="Resource" script_class="SeedItem" load_steps=5 format=3 uid="uid://cub86vbxs6nn3"]
 
-[ext_resource type="Texture2D" uid="uid://7m877gf0jcap" path="res://farming/Sprites/crops/asparagus.png" id="1_gb062"]
+[ext_resource type="Texture2D" uid="uid://cw8se4us4lmgh" path="res://farming/Sprites/flowers/aster.png" id="1_gb062"]
 [ext_resource type="Script" uid="uid://rq4sfol453ub" path="res://resources/seed_item.gd" id="2_53njn"]
-[ext_resource type="Texture2D" uid="uid://d0k32pwoktcj1" path="res://farming/Sprites/misc.png" id="3_fcgfr"]
+[ext_resource type="Texture2D" uid="uid://d0k32pwoktcj1" path="res://farming/Sprites/misc.png" id="3_53njn"]
 [ext_resource type="Resource" uid="uid://bv7asesmeslnx" path="res://inventory/items/farming/crops/aster.tres" id="4_gb062"]
 
 [resource]
 script = ExtResource("2_53njn")
 animation = "aster"
 yield_item = ExtResource("4_gb062")
-yield_amount = 1
-requires_watering = true
-valid_seasons = Array[int]([0])
-seed_icon = ExtResource("3_fcgfr")
-use_region_seed = true
-region_size_seed = Vector2i(16, 16)
-harvest_times = 1
-seed_type = 0
+yield_amount = null
+requires_watering = null
+valid_seasons = null
+seed_icon = ExtResource("3_53njn")
+use_region_seed = null
+region_size_seed = null
+harvest_times = null
+seed_type = null
 name = "aster"
-description = ""
+description = null
 icon = ExtResource("1_gb062")
-actions = Array[String](["Use", "Drop", "Inspect"])
-stackable = true
-max_stack_size = 64
-tier = 0
-quality = -1
+actions = null
+stackable = null
+max_stack_size = null
+tier = null
+quality = null
 item_type = 7
-value = 1
+value = null
 use_region = true
 region_pos = Vector2i(0, 15)
 region_size = Vector2i(17, 17)
-placement_size = Vector2(1, 1)
-giftable = true
-collision_size = Vector2(16, 16)
-collision_offset = Vector2(0, 0)
-effect_type = 0
-effect_value = 0
+placement_size = null
+giftable = null
+collision_size = null
+collision_offset = null
+effect_type = null
+effect_value = null
 metadata/_custom_type_script = "uid://rq4sfol453ub"

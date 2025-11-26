@@ -34,6 +34,3 @@ var seed_texture: Texture2D:
 			return atlas
 		else:
 			return seed_icon
-
-func _init():
-	item_type = ItemType.SEED

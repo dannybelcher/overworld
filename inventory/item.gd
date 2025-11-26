@@ -53,16 +53,6 @@ func get_rarity_color() -> Color:
 		GameManager.Tier.LEGENDARY: return Color.ORANGE
 		_: return Color.WHITE
 
-func get_icon():
-	var tex: Texture2D = icon
-	if use_region and tex:
-		var atlas := AtlasTexture.new()
-		atlas.atlas = tex
-		atlas.region = Rect2(region_pos, region_size)
-		return atlas
-	else:
-		return tex
-		
 func can_use() -> bool:
 	return "Use" in actions
 
