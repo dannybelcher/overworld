@@ -94,10 +94,10 @@ func _get_sell_multiplier(quality: int) -> float:
 		_:
 			return 1.0
 
-func buy_item(item : Item) -> bool:
+func buy_item(item : Item, price: int) -> bool:
 	if item == null:
 		return false
-	if item.value > player.stats.gold:
+	if price > player.stats.gold:
 		return false
 	if not shop_items.has(item) or shop_items[item] <= 0:
 		return false
@@ -161,6 +161,7 @@ func load_shop_inventory():
 		var shop_slot = shop_slot_node.instantiate()
 		shop_container.add_child(shop_slot)
 		shop_slot.item = item
+		shop_slot.price = item.value * current_merchant.inventory.price_multiplier
 		shop_slot.amount = shop_items[item]
 
 func set_shop_inventory(list : Dictionary[Item, int]):

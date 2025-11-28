@@ -23,4 +23,5 @@ ExtResource("7_sful6"): 1,
 ExtResource("8_2n70a"): 1,
 ExtResource("9_3hosn"): 1
 })
+price_multiplier = 10
 metadata/_custom_type_script = "uid://d0d26ubldyk4y"
