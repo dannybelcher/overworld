@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CharacterInventory" load_steps=10 format=3 uid="uid://ey3nr83g632"]
+
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_orrhj"]
+[ext_resource type="Resource" uid="uid://ca1kbda5enl4m" path="res://inventory/items/mining/ores/copper_uncut.tres" id="2_xr0tl"]
+[ext_resource type="Resource" uid="uid://bm7v0vhnok1fl" path="res://inventory/items/mining/ores/iron_uncut.tres" id="3_0kng1"]
+[ext_resource type="Resource" uid="uid://dd0ryp45m6ga2" path="res://inventory/items/mining/ores/tin_uncut.tres" id="4_giltq"]
+[ext_resource type="Resource" uid="uid://bamke84grsgyr" path="res://inventory/items/mining/ores/lead_uncut.tres" id="5_btdin"]
+[ext_resource type="Resource" uid="uid://mod6t4r2qf1c" path="res://inventory/items/mining/ores/gold_uncut.tres" id="6_to2bo"]
+[ext_resource type="Resource" uid="uid://djb0fy1h3ygw0" path="res://inventory/items/mining/ores/tungsten_uncut.tres" id="7_uuemk"]
+[ext_resource type="Resource" uid="uid://6p3keegm3w6u" path="res://inventory/items/mining/ores/coal.tres" id="8_rw3qu"]
+[ext_resource type="Script" uid="uid://d0d26ubldyk4y" path="res://inventory/shop/character_inventory.gd" id="9_y85qr"]
+
+[resource]
+script = ExtResource("9_y85qr")
+inventory = Dictionary[ExtResource("1_orrhj"), int]({
+ExtResource("2_xr0tl"): 5,
+ExtResource("3_0kng1"): 3,
+ExtResource("4_giltq"): 5,
+ExtResource("5_btdin"): 3,
+ExtResource("6_to2bo"): 1,
+ExtResource("7_uuemk"): 1,
+ExtResource("8_rw3qu"): 20
+})
+price_multiplier = 10
+metadata/_custom_type_script = "uid://d0d26ubldyk4y"
