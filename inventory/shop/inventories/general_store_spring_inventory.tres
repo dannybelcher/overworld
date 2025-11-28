@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CharacterInventory" load_steps=3 format=3 uid="uid://omn86u7c5n54"]
+
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_51vq3"]
+[ext_resource type="Script" uid="uid://d0d26ubldyk4y" path="res://inventory/shop/character_inventory.gd" id="2_a6uag"]
+
+[resource]
+script = ExtResource("2_a6uag")
+inventory = Dictionary[ExtResource("1_51vq3"), int]({})
+price_multiplier = 2
+metadata/_custom_type_script = "uid://d0d26ubldyk4y"
