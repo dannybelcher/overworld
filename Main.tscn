@@ -39,7 +39,7 @@
 [ext_resource type="Resource" uid="uid://cmwwgm7w71ycw" path="res://animals/livestock/horse_1.tres" id="29_oaklg"]
 [ext_resource type="Resource" uid="uid://c0154mrc184bt" path="res://animals/livestock/pig_2.tres" id="30_4bst2"]
 [ext_resource type="PackedScene" uid="uid://djo081qyi3b68" path="res://ui/weather.tscn" id="30_5mvff"]
-[ext_resource type="Resource" uid="uid://ceqtony7n7w5c" path="res://inventory/shop/gemcutter_inventory.tres" id="32_gb15f"]
+[ext_resource type="Resource" uid="uid://ceqtony7n7w5c" path="res://inventory/shop/blacksmith_human_inventory.tres" id="32_gb15f"]
 [ext_resource type="Resource" uid="uid://d0gkupequie61" path="res://inventory/shop/gemcutter_service.tres" id="33_sph85"]
 [ext_resource type="PackedScene" uid="uid://dx2ibodqbxnj8" path="res://base_entities/NPC/character.tscn" id="35_o7g6l"]
 [ext_resource type="PackedScene" uid="uid://ksgfsrdk1ds4" path="res://processor/upgrade_station.tscn" id="36_ok6jj"]
