@@ -1,10 +1,11 @@
-[gd_scene load_steps=6 format=4 uid="uid://l08whrsdr6be"]
+[gd_scene load_steps=7 format=4 uid="uid://l08whrsdr6be"]
 
 [ext_resource type="PackedScene" uid="uid://b3atv84x0m2ym" path="res://tilemap/navigation_layer.tscn" id="1_epj8e"]
 [ext_resource type="PackedScene" uid="uid://wsxob8efhjl0" path="res://tilemap/interior/interior_floor_layer.tscn" id="2_oqsi5"]
 [ext_resource type="PackedScene" uid="uid://bhenehp8p02un" path="res://tilemap/interior/interior_wall_layer.tscn" id="3_flns7"]
 [ext_resource type="PackedScene" uid="uid://dxq0vqqibwqt8" path="res://tilemap/interior/interior_decoration_layer.tscn" id="4_3tudr"]
 [ext_resource type="PackedScene" uid="uid://bdyo0t8sqerhk" path="res://tilemap/interior/interior_structure_layer.tscn" id="5_tm38v"]
+[ext_resource type="PackedScene" uid="uid://ksgfsrdk1ds4" path="res://processor/upgrade_station.tscn" id="6_n1dtc"]
 
 [node name="Observatory" type="Node2D" groups=["tilemap_area"]]
 
@@ -29,3 +30,6 @@ tile_map_data = PackedByteArray("AAACAAQAAAANAAkAAAACAAUAAAANAAoAAAAJAAEAAAAzAA4
 [node name="Structure2" parent="." instance=ExtResource("5_tm38v")]
 z_index = 1
 tile_map_data = PackedByteArray("AAALAAIAAQAYAAEAAAALAAMAAQAYAAEAAAALAAQAAQAYAAEAAAALAAUAAQAYAAEAAAALAAYAAQAYAAEAAAABAAIAAQAaAAEAAAABAAMAAQAaAAEAAAABAAQAAQAaAAEAAAABAAUAAQAaAAEAAAABAAYAAQAaAAEAAAACAAcAAQAZAAAAAAADAAcAAQAZAAAAAAAEAAcAAQAZAAAAAAAIAAcAAQAZAAAAAAAJAAcAAQAZAAAAAAAKAAcAAQAZAAAAAAABAAEAAQAaAAEAAAALAAEAAQAYAAEAAAALAAcAAQAcAAEAAAABAAcAAQAbAAEAAAABAAAAAQAbAAAAAAALAAAAAQAcAAAAAAACAAAAAQAZAAIAAAADAAAAAQAZAAIAAAAEAAAAAQAZAAIAAAAFAAAAAQAZAAIAAAAGAAAAAQAZAAIAAAAHAAAAAQAZAAIAAAAIAAAAAQAZAAIAAAAJAAAAAQAZAAIAAAAKAAAAAQAZAAIAAAAFAAcAAQAZAAAAAAAHAAcAAQAZAAAAAAA=")
+
+[node name="UpgradeStation" parent="." instance=ExtResource("6_n1dtc")]
+position = Vector2(104, 48)
