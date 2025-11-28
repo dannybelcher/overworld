@@ -6,6 +6,7 @@ signal crafted(recipe: CraftingRecipe)
 
 func _ready() -> void:
 	recipes.append(preload("res://inventory/basic_container_recipe.tres"))
+	recipes.append(preload("res://inventory/furnace_recipe.tres"))
 	
 func can_craft(recipe: CraftingRecipe) -> bool:
 	for item in recipe.ingredients.keys():

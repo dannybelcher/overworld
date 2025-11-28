@@ -11,12 +11,28 @@
 				86.0,
 				-29.0
 			]
+		},
+		{
+			"item_path": "res://inventory/items/placeables/processors/furnace_processor.tres",
+			"item_type": 15,
+			"placement_size": [
+				1.0,
+				1.0
+			],
+			"tile_pos": [
+				171.0,
+				-26.0
+			]
 		}
 	],
 	"used_tiles": [
 		[
 			86,
 			-29
+		],
+		[
+			171,
+			-26
 		]
 	]
 }
