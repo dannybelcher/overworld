@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="CharacterInventory" load_steps=9 format=3 uid="uid://dvfjk7jsiv2jt"]
+
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_md8nt"]
+[ext_resource type="Resource" uid="uid://rqdrv6fp07p1" path="res://inventory/items/farming/seeds/potato.tres" id="2_a6pof"]
+[ext_resource type="Resource" uid="uid://nwugpa8u5qju" path="res://inventory/items/farming/seeds/onion.tres" id="3_6aes5"]
+[ext_resource type="Resource" uid="uid://bsnfsdi4lcb5" path="res://inventory/items/farming/seeds/wheat.tres" id="4_jp41q"]
+[ext_resource type="Resource" uid="uid://rsrukm46n7jm" path="res://inventory/items/farming/seeds/daisy.tres" id="5_ag4ge"]
+[ext_resource type="Resource" uid="uid://d14kacwpqv10r" path="res://inventory/items/farming/seeds/tulip.tres" id="6_43nyk"]
+[ext_resource type="Resource" uid="uid://dj2d035jjlp1u" path="res://inventory/items/farming/seeds/daffodil.tres" id="7_1846v"]
+[ext_resource type="Script" uid="uid://d0d26ubldyk4y" path="res://inventory/shop/character_inventory.gd" id="8_y3wdj"]
+
+[resource]
+script = ExtResource("8_y3wdj")
+inventory = Dictionary[ExtResource("1_md8nt"), int]({
+ExtResource("2_a6pof"): 99,
+ExtResource("3_6aes5"): 99,
+ExtResource("4_jp41q"): 99,
+ExtResource("5_ag4ge"): 99,
+ExtResource("6_43nyk"): 99,
+ExtResource("7_1846v"): 99
+})
+price_multiplier = 2
+metadata/_custom_type_script = "uid://d0d26ubldyk4y"
