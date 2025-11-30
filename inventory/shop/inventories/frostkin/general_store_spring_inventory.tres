@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="CharacterInventory" load_steps=9 format=3 uid="uid://c6xk35j7hy6jm"]
+[gd_resource type="Resource" script_class="CharacterInventory" load_steps=10 format=3 uid="uid://c6xk35j7hy6jm"]
 
 [ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_yo16i"]
 [ext_resource type="Resource" uid="uid://rqdrv6fp07p1" path="res://inventory/items/farming/seeds/potato.tres" id="2_5i3ws"]
@@ -8,6 +8,7 @@
 [ext_resource type="Resource" uid="uid://rsrukm46n7jm" path="res://inventory/items/farming/seeds/daisy.tres" id="5_u5fku"]
 [ext_resource type="Resource" uid="uid://d14kacwpqv10r" path="res://inventory/items/farming/seeds/tulip.tres" id="6_g6o1k"]
 [ext_resource type="Resource" uid="uid://dj2d035jjlp1u" path="res://inventory/items/farming/seeds/daffodil.tres" id="7_cmvwv"]
+[ext_resource type="Resource" uid="uid://bbp336wsuok1e" path="res://inventory/items/farming/seeds/cauliflower.tres" id="8_q5c2n"]
 
 [resource]
 script = ExtResource("2_6ojyc")
@@ -17,7 +18,8 @@ ExtResource("3_q5c2n"): 99,
 ExtResource("4_f5e0w"): 99,
 ExtResource("5_u5fku"): 99,
 ExtResource("6_g6o1k"): 99,
-ExtResource("7_cmvwv"): 99
+ExtResource("7_cmvwv"): 99,
+ExtResource("8_q5c2n"): 99
 })
 price_multiplier = 2
 metadata/_custom_type_script = "uid://d0d26ubldyk4y"

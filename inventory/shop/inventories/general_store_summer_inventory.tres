@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="CharacterInventory" load_steps=3 format=3 uid="uid://dbur6utq548q4"]
+[gd_resource type="Resource" script_class="CharacterInventory" load_steps=3 format=3 uid="uid://31sxsc1agd1t"]
 
 [ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_qp64p"]
 [ext_resource type="Script" uid="uid://d0d26ubldyk4y" path="res://inventory/shop/character_inventory.gd" id="2_sfbvr"]

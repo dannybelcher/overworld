@@ -443,7 +443,7 @@ position = Vector2(352, -16)
 y_sort_enabled = true
 
 [node name="Player" parent="Node2D" instance=ExtResource("1_glv2v")]
-position = Vector2(192, 32)
+position = Vector2(-976, -960)
 
 [node name="Nathan" parent="Node2D" instance=ExtResource("35_o7g6l")]
 position = Vector2(56, 24)

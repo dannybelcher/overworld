@@ -8,7 +8,7 @@
 [ext_resource type="Resource" uid="uid://rsrukm46n7jm" path="res://inventory/items/farming/seeds/daisy.tres" id="5_47dyy"]
 [ext_resource type="Resource" uid="uid://d14kacwpqv10r" path="res://inventory/items/farming/seeds/tulip.tres" id="6_51p27"]
 [ext_resource type="Resource" uid="uid://dj2d035jjlp1u" path="res://inventory/items/farming/seeds/daffodil.tres" id="7_8f4lr"]
-[ext_resource type="Resource" uid="uid://qojtxp8yyxpk" path="res://inventory/items/farming/seeds/shallot.tres" id="8_edx4l"]
+[ext_resource type="Resource" uid="uid://cyklaxj26fcua" path="res://inventory/items/farming/seeds/lavender.tres" id="8_kroou"]
 
 [resource]
 script = ExtResource("2_jf1uw")
@@ -19,7 +19,7 @@ ExtResource("4_4fexc"): 99,
 ExtResource("5_47dyy"): 99,
 ExtResource("6_51p27"): 99,
 ExtResource("7_8f4lr"): 99,
-ExtResource("8_edx4l"): 99
+ExtResource("8_kroou"): 99
 })
 price_multiplier = 2
 metadata/_custom_type_script = "uid://d0d26ubldyk4y"

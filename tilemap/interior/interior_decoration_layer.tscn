@@ -345,6 +345,20 @@ texture = ExtResource("17_loj0t")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6cahg"]
 texture = ExtResource("1_n4n3c")
+39:33/0 = 0
+40:33/0 = 0
+41:33/0 = 0
+42:34/0 = 0
+43:34/0 = 0
+43:35/0 = 0
+42:35/0 = 0
+41:35/0 = 0
+41:34/0 = 0
+40:34/0 = 0
+39:34/0 = 0
+39:35/0 = 0
+40:35/0 = 0
+42:33/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wdmca"]
 texture = ExtResource("19_hyac6")

@@ -41,23 +41,19 @@ func initialize() -> void:
 		return
 	initialized = true
 
-	# Find player
 	var players = get_tree().get_nodes_in_group("player")
 	if players.size() > 0:
 		player = players[0]
 
-	# Find camera
 	var cameras = get_tree().get_nodes_in_group("camera")
 	if cameras.size() > 0:
 		camera = cameras[0]
 		if camera:
 			camera.enabled = true
 
-	# Hide all areas initially
 	for area in get_tree().get_nodes_in_group("tilemap_area"):
 		area.visible = false
 
-	# Activate starting area
 	if player:
 		var start_area = get_area_under_player()
 		if start_area:
@@ -67,14 +63,14 @@ func _process(delta: float) -> void:
 	if not player or not camera:
 		return
 
-	# Smooth camera follow
 	if camera.get_parent() != player:
 		var target_pos = player.global_position
 		camera.global_position = camera.global_position.lerp(target_pos, 5.0 * delta)
 
-	# Check if player entered a new area
 	var new_area = get_area_under_player()
 	if new_area and new_area != current_area:
+		print(new_area)
+
 		set_active_area(new_area)
 	elif new_area and new_area != last_bounds_area:
 		update_camera_bounds(new_area)
