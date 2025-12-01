@@ -9,7 +9,6 @@ var last_bounds_area: Node2D = null
 const PADDING_X := 0
 const PADDING_Y := 0
 
-# Preload layer scenes
 const BEACH_TILEMAP_LAYERS = preload("res://tilemap/layers/BeachTilemapLayers.tscn")
 const CLIFF_TILEMAP_LAYERS = preload("res://tilemap/layers/CliffTilemapLayers.tscn")
 const FARM_TILEMAP_LAYERS = preload("res://tilemap/layers/FarmTilemapLayers.tscn")
@@ -69,8 +68,6 @@ func _process(delta: float) -> void:
 
 	var new_area = get_area_under_player()
 	if new_area and new_area != current_area:
-		print(new_area)
-
 		set_active_area(new_area)
 	elif new_area and new_area != last_bounds_area:
 		update_camera_bounds(new_area)
@@ -125,15 +122,9 @@ func set_active_area(area: Node2D) -> void:
 	current_area = area
 
 	var layers_node: Node = current_area.get_node_or_null("Layers")
-	print("**************")
-	print(current_area)
 	
 	if layers_node:
-		print(AREA_LAYERS.get(current_area.name))
-		print("**************")
-
 		var layers_scene: PackedScene = AREA_LAYERS.get(current_area.name, null)
-		
 		if layers_scene:
 			var instance = layers_scene.instantiate()
 			layers_node.add_child(instance)

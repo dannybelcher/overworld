@@ -129,7 +129,8 @@ func _check_placement_valid(hover_size: Vector2i) -> bool:
 	return true
 
 func _is_valid_tile(pos: Vector2i) -> bool:
-	return get_cell_source_id(pos) != null
+	var source_id = get_cell_source_id(pos)
+	return source_id != -1
 
 func place_object(item: Item) -> bool:
 	if not get_allowed_item_type(item):
