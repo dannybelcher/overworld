@@ -140,7 +140,8 @@ func place_object(item: Item) -> bool:
 		return false
 
 	var instance = load("res://inventory/item_pickup.tscn").instantiate()
-	# Position at center of the object's occupied area
+	#var instance = item.placeable_scene.instantiate()
+
 	var top_left = map_to_local(cell_pos) - (cell_size_pixels * 0.5)
 	var center_offset = (cell_size_pixels * Vector2(object_size)) * 0.5
 	instance.position = top_left + center_offset
