@@ -47,6 +47,22 @@ func _get_hover_size() -> Vector2i:
 		return item.placement_size
 	return Vector2i.ONE
 
+func _has_collider_at_tile(world_pos: Vector2) -> bool:
+	var space_state = get_world_2d().direct_space_state
+	
+	var shape = RectangleShape2D.new()
+	shape.size = cell_size_pixels * 0.9
+	
+	var params = PhysicsShapeQueryParameters2D.new()
+	params.shape = shape
+	params.transform = Transform2D(0, world_pos)
+	params.collide_with_bodies = true
+	params.collide_with_areas = false
+	params.collision_mask = 0xFFFFFFFF
+	
+	var result = space_state.intersect_shape(params)
+	return result.size() > 0
+
 func _check_placement_valid(hover_size: Vector2i) -> bool:
 	if not can_farm or not player.currently_equipped:
 		return false
@@ -63,6 +79,12 @@ func _check_placement_valid(hover_size: Vector2i) -> bool:
 				return false
 			if not _is_valid_tile(pos):
 				return false
+			
+			# Check for collisions on this tile
+			var world_pos = to_global(map_to_local(pos))
+			if _has_collider_at_tile(world_pos):
+				return false
+				
 	return true
 
 func _is_valid_seed_placement(seed_item: SeedItem) -> bool:
