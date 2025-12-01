@@ -9,11 +9,13 @@ func _ready():
 func _on_area_entered(other: Area2D):
 	if not can_teleport:
 		return
-		
 	if other.get_parent().name == "Player":
+		var player: Player = other.get_parent()
 		var target = target_marker
 		if target:
-			other.get_parent().global_position = target.global_position
+			player.global_position = target.global_position
+			#player.can_move = false
+			#player.update_blend_position(Vector2.UP)
 
 func _enable_teleport():
 	can_teleport = true
