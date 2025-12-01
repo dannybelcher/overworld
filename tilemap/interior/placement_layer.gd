@@ -5,7 +5,7 @@ class_name PlacementLayerBase
 @export var hover_color: Color = Color(1, 1, 0, 0.3)
 @export var invalid_color: Color = Color(1, 0, 0, 0.3)
 @export var border_radius: float = 4.0
-@export var max_hover_distance: float = 1.5
+@export var max_hover_distance: float = 16.0
 @export var current_rotation: float = 0.0
 
 var hover_panel: Panel
@@ -89,25 +89,21 @@ func _update_cell_position() -> void:
 	source_id = get_cell_source_id(cell_pos)
 
 func _update_hover_panel() -> void:
-	if source_id == -1 or not player.currently_equipped:
+	var item := player.currently_equipped
+	if source_id == -1 or not item or not get_allowed_item_type(item):
 		hover_panel.visible = false
 		return
 
-	var hover_size = _get_hover_size()
-	var can_place = _check_placement_valid(hover_size)
+	var hover_size := _get_hover_size()
+	var can_place := _check_placement_valid(hover_size)
 
 	style_box.bg_color = hover_color if can_place else invalid_color
-
 	hover_panel.size = cell_size_pixels * Vector2(hover_size)
-	hover_panel.pivot_offset = hover_panel.size * 0.5
-	hover_panel.position = map_to_local(cell_pos) - hover_panel.pivot_offset
-	hover_panel.rotation = current_rotation
+	hover_panel.pivot_offset = Vector2.ZERO
+	hover_panel.position = map_to_local(cell_pos) - (cell_size_pixels * 0.5)
+	hover_panel.rotation = 0
 	hover_panel.visible = true
 	current_hover_size = hover_size
-
-	# In the base class, the sprite is never shown
-	if hover_sprite:
-		hover_sprite.visible = false
 
 func _get_hover_size() -> Vector2i:
 	var hover_size = Vector2i(1, 1)
@@ -144,7 +140,10 @@ func place_object(item: Item) -> bool:
 		return false
 
 	var instance = load("res://inventory/item_pickup.tscn").instantiate()
-	instance.position = map_to_local(cell_pos)
+	# Position at center of the object's occupied area
+	var top_left = map_to_local(cell_pos) - (cell_size_pixels * 0.5)
+	var center_offset = (cell_size_pixels * Vector2(object_size)) * 0.5
+	instance.position = top_left + center_offset
 	instance.item = item
 	get_parent().add_child(instance)
 
@@ -167,7 +166,6 @@ func place_object(item: Item) -> bool:
 	)
 
 	return true
-
 
 func _remove_object_references(instance: Node) -> void:
 	var keys_to_remove = []
@@ -253,13 +251,17 @@ func load_data() -> bool:
 				continue
 						
 			var instance = load("res://inventory/item_pickup.tscn").instantiate()
-			instance.position = map_to_local(pos)
-			instance.item = item
-			get_parent().add_child(instance)
 			
 			var object_size := Vector2i(1, 1)
 			if item.placement_size:
 				object_size = item.placement_size
+			
+			# Position at center of the object's occupied area
+			var top_left = map_to_local(pos) - (cell_size_pixels * 0.5)
+			var center_offset = (cell_size_pixels * Vector2(object_size)) * 0.5
+			instance.position = top_left + center_offset
+			instance.item = item
+			get_parent().add_child(instance)
 			
 			for x in range(object_size.x):
 				for y in range(object_size.y):

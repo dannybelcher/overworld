@@ -35,8 +35,8 @@ func _update_hover_panel() -> void:
 
 	style_box.bg_color = hover_color if can_place else invalid_color
 	hover_panel.size = cell_size_pixels * Vector2(hover_size)
-	hover_panel.pivot_offset = hover_panel.size * 0.5
-	hover_panel.position = map_to_local(cell_pos) - hover_panel.pivot_offset
+	hover_panel.pivot_offset = Vector2.ZERO
+	hover_panel.position = map_to_local(cell_pos) - (cell_size_pixels * 0.5)
 	hover_panel.rotation = 0
 	hover_panel.visible = true
 	current_hover_size = hover_size
@@ -102,6 +102,7 @@ func place_farm_slot() -> bool:
 		return false
 
 	var instance = farming_slot.instantiate()
+	# Farm slots are 1x1, so position at tile center
 	instance.position = map_to_local(cell_pos)
 	get_parent().add_child(instance)
 	farm_slots[cell_pos] = instance
@@ -204,11 +205,12 @@ func load_data() -> bool:
 		for pos_str in data.farm_slots.keys():
 			var pos = str_to_var(pos_str)
 			var slot_data = data.farm_slots[pos_str]
-			var instance = farming_slot.instantiate()
-			instance.position = map_to_local(pos)
-			get_parent().add_child(instance)
-			instance.load_save_data(slot_data)
-			farm_slots[pos] = instance
+			if farming_slot:
+				var instance = farming_slot.instantiate()
+				instance.position = map_to_local(pos)
+				get_parent().add_child(instance)
+				instance.load_save_data(slot_data)
+				farm_slots[pos] = instance
 
 	if data.has("placed_objects"):
 		for pos_str in data.placed_objects.keys():
@@ -220,10 +222,21 @@ func load_data() -> bool:
 			if not item:
 				continue
 			var instance = load("res://inventory/item_pickup.tscn").instantiate()
-			instance.position = map_to_local(pos)
+			
+			var size: Vector2i = item.placement_size if item.placement_size else Vector2i.ONE
+			
+			var top_left = map_to_local(pos) - (cell_size_pixels * 0.5)
+			var center_offset = (cell_size_pixels * Vector2(size)) * 0.5
+			instance.position = top_left + center_offset
 			instance.item = item
 			get_parent().add_child(instance)
-			var size: Vector2i = item.placement_size if item.placement_size else Vector2i.ONE
+			
+			if instance.has_node("CollisionShape2D"):
+				var collider_shape = instance.get_node("CollisionShape2D") as CollisionShape2D
+				if collider_shape.shape is RectangleShape2D:
+					var rect_shape = collider_shape.shape as RectangleShape2D
+					rect_shape.extents = cell_size_pixels * Vector2(size) * 0.5
+			
 			for x in range(size.x):
 				for y in range(size.y):
 					placed_objects[pos + Vector2i(x,y)] = instance
