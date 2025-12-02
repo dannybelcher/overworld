@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://dmipe5aememju"]
+[gd_scene load_steps=5 format=3 uid="uid://dmipe5aememju"]
 
 [ext_resource type="Texture2D" uid="uid://cmenrg0m7dpo5" path="res://assets/Fantasy Interior/Props/Carpet/carpet 2.png" id="1_cm4x4"]
 [ext_resource type="Script" uid="uid://bhtub4lrk0n" path="res://tilemap/building_layer.gd" id="1_djve4"]
@@ -33,14 +33,6 @@ texture = ExtResource("1_cm4x4")
 [sub_resource type="TileSet" id="TileSet_djve4"]
 sources/0 = SubResource("TileSetAtlasSource_mjhl2")
 
-[sub_resource type="TileSet" id="TileSet_cm4x4"]
-
 [node name="BuildingLayer" type="TileMapLayer" groups=["house_layer"]]
 tile_set = SubResource("TileSet_djve4")
 script = ExtResource("1_djve4")
-
-[node name="Ground" type="TileMapLayer" parent="."]
-y_sort_enabled = true
-tile_set = SubResource("TileSet_cm4x4")
-
-[node name="Preview" type="Sprite2D" parent="."]

@@ -13,6 +13,7 @@ func _ready() -> void:
 		entity.initialize()
 	
 	get_tree().get_first_node_in_group("farming_layer").initialize()
+	get_tree().get_first_node_in_group("house_layer").initialize()
 	
 	Inventory.initialize()
 	NPCManager.initialize()

@@ -69,17 +69,17 @@ func use() -> bool:
 	return false
 	
 func interact():
-	if not get_tree().get_first_node_in_group("player").holding_pickup and stored_output.size() <= 0 and not processing:
-		if item:
-			Inventory.add_item(item, 1)
-			var house_layer = get_tree().get_first_node_in_group("house_layer")
-			if house_layer:
-				remove_from_layer(house_layer)
-#
-				house_layer.selected_item = null
-				house_layer.preview.texture = null
-			queue_free()
-			return true
+	#if not get_tree().get_first_node_in_group("player").holding_pickup and stored_output.size() <= 0 and not processing:
+		#if item:
+			#Inventory.add_item(item, 1)
+			#var house_layer = get_tree().get_first_node_in_group("house_layer")
+			#if house_layer:
+				#remove_from_layer(house_layer)
+##
+				#house_layer.selected_item = null
+				#house_layer.preview.texture = null
+			#queue_free()
+			#return true
 	return false
 	
 func remove_from_layer(layer):

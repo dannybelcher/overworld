@@ -242,17 +242,14 @@ func use_item():
 				if get_tree().get_first_node_in_group("farming_layer").place_object(currently_equipped):
 					Inventory.use_stackable_item()
 			Item.ItemType.HOUSE_PLACEABLE:
-				if get_tree().get_first_node_in_group("house_layer"):
-					get_tree().get_first_node_in_group("house_layer").start_selection(currently_equipped, true)
-					holding_pickup = true
+				if get_tree().get_first_node_in_group("house_layer").place_object(currently_equipped):
+					Inventory.use_stackable_item()
 			Item.ItemType.PROCESSOR:
-				if get_tree().get_first_node_in_group("house_layer"):
-					get_tree().get_first_node_in_group("house_layer").start_selection(currently_equipped, true)
-					holding_pickup = true
+				if get_tree().get_first_node_in_group("house_layer").place_object(currently_equipped):
+					Inventory.use_stackable_item()
 			Item.ItemType.CONTAINER:
-				if get_tree().get_first_node_in_group("house_layer"):
-					get_tree().get_first_node_in_group("house_layer").start_selection(currently_equipped, true)
-					holding_pickup = true
+				if get_tree().get_first_node_in_group("house_layer").place_object(currently_equipped):
+					Inventory.use_stackable_item()
 
 func do_action():
 	if can_interact:
