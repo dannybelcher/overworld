@@ -3,8 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dxq0vqqibwqt8" path="res://tilemap/interior/interior_decoration_layer.tscn" id="1_2wgkq"]
 
 [node name="Carpet" type="Node2D"]
-modulate = Color(0.56427, 0.280275, 0.127035, 1)
 
 [node name="Decor" parent="." instance=ExtResource("1_2wgkq")]
-position = Vector2(-8, -8)
+position = Vector2(-32, -32)
 tile_map_data = PackedByteArray("AAAAAAAAGQAnAB0AAAAAAAEAGQAnAB4AAAAAAAIAGQAnAB8AAAAAAAMAGQAnACAAAAABAAAAGQAoAB0AAAABAAEAGQAoAB4AAAABAAIAGQAoAB8AAAABAAMAGQAoACAAAAACAAAAGQApAB0AAAACAAEAGQApAB4AAAACAAIAGQApAB8AAAACAAMAGQApACAAAAADAAAAGQAqAB0AAAADAAEAGQAqAB4AAAADAAIAGQAqAB8AAAADAAMAGQAqACAAAAA=")

@@ -22,6 +22,7 @@ extends Control
 
 const SAVE_FILE_NAMES = [
 	"building_layer_data.json",
+	"carpet_layer.json",
 	"character_data.json",
 	"container_data.json",
 	"farming_data.json",

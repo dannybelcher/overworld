@@ -1,7 +1,8 @@
-[gd_resource type="Resource" script_class="PlaceableItem" load_steps=3 format=3 uid="uid://cyc63eroj1ubc"]
+[gd_resource type="Resource" script_class="PlaceableItem" load_steps=4 format=3 uid="uid://cyc63eroj1ubc"]
 
 [ext_resource type="Texture2D" uid="uid://ri7w7kd0c5je" path="res://tilemap/interior/sprites/Props/shelf.png" id="1_6kd7e"]
 [ext_resource type="Script" uid="uid://dims768q6qlt" path="res://inventory/placeable_item.gd" id="2_7isvh"]
+[ext_resource type="PackedScene" uid="uid://cyeur81oue8pe" path="res://assets/Fantasy Interior/Props/Carpet/carpet.tscn" id="2_jur0q"]
 
 [resource]
 script = ExtResource("2_7isvh")
@@ -12,16 +13,18 @@ icon = ExtResource("1_6kd7e")
 actions = Array[String](["Use", "Drop", "Inspect"])
 stackable = false
 max_stack_size = 64
-rarity = 0
-item_type = 13
+tier = 0
+quality = -1
+item_type = 23
 value = 1
 use_region = true
 region_pos = Vector2i(0, 0)
 region_size = Vector2i(24, 48)
-placement_size = Vector2(1, 2)
+placement_size = Vector2(3, 3)
 giftable = true
-collision_size = Vector2(16, 24)
+collision_size = Vector2(16, 16)
 collision_offset = Vector2(0, 0)
+placeable_scene = ExtResource("2_jur0q")
 effect_type = 0
 effect_value = 0
 metadata/_custom_type_script = "uid://uc5svyyewjf8"

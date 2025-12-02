@@ -189,7 +189,7 @@ func place_object(item: Item) -> bool:
 		if instance.has("item"):
 			instance.item = item
 	
-	get_parent().add_child(instance)
+	self.add_child(instance)
 
 	instance.set_meta("item_resource_path", item.resource_path)
 	instance.set_meta("placement_size", size)
@@ -303,7 +303,7 @@ func load_data() -> bool:
 			var top_left = map_to_local(pos) - (cell_size_pixels * 0.5)
 			var center_offset = (cell_size_pixels * Vector2(size)) * 0.5
 			instance.position = top_left + center_offset
-			get_parent().add_child(instance)
+			self.add_child(instance)
 			
 			instance.set_meta("item_resource_path", item.resource_path)
 			instance.set_meta("placement_size", size)

@@ -71,6 +71,7 @@ tree=""
 ore=""
 livestock=""
 layers=""
+carpet_layer=""
 
 [input]
 
