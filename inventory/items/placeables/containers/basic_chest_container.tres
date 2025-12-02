@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://55xnt1onu8qe"]
+[gd_resource type="Resource" script_class="Item" load_steps=4 format=3 uid="uid://55xnt1onu8qe"]
 
 [ext_resource type="Texture2D" uid="uid://cnld6dgv1mrer" path="res://tilemap/dungeon/sprites/props/animated props/Chest/chest - basic 1.png" id="1_ccksm"]
+[ext_resource type="PackedScene" uid="uid://bhnlmor5p2ux6" path="res://container/container.tscn" id="2_0whnv"]
 [ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="2_c0ga6"]
 
 [resource]
@@ -11,7 +12,8 @@ icon = ExtResource("1_ccksm")
 actions = Array[String](["Use", "Drop", "Inspect"])
 stackable = true
 max_stack_size = 64
-rarity = 0
+tier = 0
+quality = -1
 item_type = 16
 value = 1
 use_region = true
@@ -21,6 +23,7 @@ placement_size = Vector2(1, 1)
 giftable = true
 collision_size = Vector2(16, 16)
 collision_offset = Vector2(0, 0)
+placeable_scene = ExtResource("2_0whnv")
 effect_type = 0
 effect_value = 0
 metadata/_custom_type_script = "uid://uc5svyyewjf8"

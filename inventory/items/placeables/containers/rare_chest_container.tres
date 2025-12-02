@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://cwusftv8hpwco"]
+[gd_resource type="Resource" script_class="Item" load_steps=4 format=3 uid="uid://cwusftv8hpwco"]
 
 [ext_resource type="Texture2D" uid="uid://coxam0uafnafk" path="res://tilemap/dungeon/sprites/props/animated props/Chest/chest - rare.png" id="1_ig75u"]
+[ext_resource type="PackedScene" uid="uid://bhnlmor5p2ux6" path="res://container/container.tscn" id="2_egkin"]
 [ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="2_lrry4"]
 
 [resource]
@@ -11,7 +12,8 @@ icon = ExtResource("1_ig75u")
 actions = Array[String](["Use", "Drop", "Inspect"])
 stackable = true
 max_stack_size = 64
-rarity = 0
+tier = 0
+quality = -1
 item_type = 16
 value = 1
 use_region = true
@@ -21,6 +23,7 @@ placement_size = Vector2(1, 1)
 giftable = true
 collision_size = Vector2(16, 16)
 collision_offset = Vector2(0, 0)
+placeable_scene = ExtResource("2_egkin")
 effect_type = 0
 effect_value = 0
 metadata/_custom_type_script = "uid://uc5svyyewjf8"

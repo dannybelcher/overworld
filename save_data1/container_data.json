@@ -2,30 +2,26 @@
 	"Container": {
 		"inventory": {
 			"0": {
-				"amount": 1.0,
-				"item": "res://inventory/items/lute.tres"
+				"amount": 7,
+				"item": "res://inventory/items/placeables/containers/mythic_chest_container.tres",
+				"quality": -1
 			},
 			"1": {
-				"amount": 3.0,
-				"item": "res://inventory/items/farming/crops/bell pepper - green.tres"
-			},
-			"11": {
-				"amount": 10.0,
-				"item": "res://inventory/items/farming/seeds/bell_pepper_green.tres"
+				"amount": 1,
+				"item": "res://inventory/items/lute.tres",
+				"quality": -1
 			},
 			"2": {
-				"amount": 6.0,
-				"item": "res://inventory/items/farming/crops/bell pepper - green.tres"
+				"amount": 13,
+				"item": "res://inventory/items/farming/crops/bell pepper - green.tres",
+				"quality": 3
 			},
 			"3": {
-				"amount": 3.0,
-				"item": "res://inventory/items/farming/crops/bell pepper - green.tres"
-			},
-			"4": {
-				"amount": 15.0,
-				"item": "res://inventory/items/farming/crops/bell pepper - green.tres"
+				"amount": 14,
+				"item": "res://inventory/items/farming/crops/bell pepper - green.tres",
+				"quality": 4
 			}
 		},
-		"position": "(1384.0, -456.0)"
+		"position": "(-152.0, -392.0)"
 	}
 }

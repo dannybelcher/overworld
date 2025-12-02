@@ -7,7 +7,7 @@ class_name PlacementLayerHouse
 @export var border_radius: float = 4.0
 @export var max_hover_distance: float = 16.0
 @export var current_rotation: float = 0.0
-
+@export var allowed_items: Array[Item.ItemType]
 @onready var ground = $Ground
 
 var hover_panel: Control
@@ -31,14 +31,10 @@ func initialize() -> void:
 	add_to_group("house_layer")
 
 func get_save_file_path() -> String:
-	return "res://save_data" + str(GameManager.save_number) + "/house_data.json"
+	return "res://save_data" + str(GameManager.save_number) + "/building_layer_data.json"
 
 func get_allowed_item_type(item: Item) -> bool:
-	match item.item_type:
-		Item.ItemType.PROCESSOR, Item.ItemType.CONTAINER, Item.ItemType.HOUSE_PLACEABLE:
-			return true
-		_:
-			return false
+	return allowed_items.has(item.item_type)
 
 func _setup_hover_panel() -> void:
 	hover_panel = Control.new()
@@ -81,7 +77,6 @@ func _update_hover_panel() -> void:
 	var hover_size := _get_hover_size()
 	var can_place := _check_placement_valid(hover_size)
 
-	# Recreate grid panels if size changed
 	if current_hover_size != hover_size or hover_grid_panels.size() == 0:
 		for panel in hover_grid_panels:
 			if is_instance_valid(panel):
@@ -112,14 +107,12 @@ func _update_hover_panel() -> void:
 		
 		current_hover_size = hover_size
 	
-	# Update validity color
 	for panel in hover_grid_panels:
 		if is_instance_valid(panel):
 			var style_box = panel.get_theme_stylebox("panel") as StyleBoxFlat
 			if style_box:
 				style_box.bg_color = hover_color if can_place else invalid_color
 
-	# Position the grid
 	var start_pos = map_to_local(cell_pos) - (cell_size_pixels * 0.5)
 	var idx = 0
 	for x in range(hover_size.x):
@@ -166,13 +159,7 @@ func _check_placement_valid(hover_size: Vector2i) -> bool:
 			var world_pos = to_global(map_to_local(pos))
 			if _has_collider_at_tile(world_pos):
 				return false
-	
-	if BuildingManager:
-		for x in range(hover_size.x):
-			for y in range(hover_size.y):
-				if BuildingManager.used_tiles.has(cell_pos + Vector2i(x, y)):
-					return false
-		
+
 	return true
 
 func _is_valid_tile(pos: Vector2i) -> bool:
@@ -193,7 +180,6 @@ func place_object(item: Item) -> bool:
 	var center_offset = (cell_size_pixels * Vector2(size)) * 0.5
 	instance.position = top_left + center_offset
 	
-	# Assign item data
 	if item.item_type == Item.ItemType.PROCESSOR:
 		instance.processor = load("res://processor/processors/" + item.name.to_lower() + "_processor.tres")
 		instance.item = item
@@ -212,8 +198,6 @@ func place_object(item: Item) -> bool:
 	if current_rotation != 0.0:
 		instance.rotation = current_rotation
 
-	BuildingManager.register_tiles(item, Vector2(cell_pos))
-	
 	for x in range(size.x):
 		for y in range(size.y):
 			var p = cell_pos + Vector2i(x, y)
@@ -231,17 +215,15 @@ func remove_object_at_position() -> bool:
 		if is_instance_valid(obj):
 			if obj.has_meta("placement_size"):
 				var size = obj.get_meta("placement_size")
-				
 				var top_left_pos = cell_pos
+
 				for pos in placed_objects.keys():
 					if placed_objects[pos] == obj and pos.x <= top_left_pos.x and pos.y <= top_left_pos.y:
 						top_left_pos = pos
 				
-				BuildingManager.remove_object_record(top_left_pos)
-				
 				if ground:
-					for x in size.x:
-						for y in size.y:
+					for x in range(size.x):
+						for y in range(size.y):
 							ground.erase_cell(top_left_pos + Vector2i(x, y))
 			
 			obj.queue_free()
@@ -249,9 +231,12 @@ func remove_object_at_position() -> bool:
 	return false
 
 func _remove_object_references(instance: Node) -> void:
+	var to_remove: Array = []
 	for pos in placed_objects.keys():
 		if placed_objects[pos] == instance:
-			placed_objects.erase(pos)
+			to_remove.append(pos)
+	for pos in to_remove:
+		placed_objects.erase(pos)
 
 func _on_save_game():
 	save_data()
@@ -265,7 +250,7 @@ func save_data() -> bool:
 		if is_instance_valid(obj) and not saved_objs.has(obj):
 			if obj.has_meta("item_resource_path"):
 				save_dict.placed_objects[var_to_str(pos)] = {
-					"item_path": obj.get_meta("item_resource_path")
+					"item_path": obj.get_meta("item_resource_path"),
 				}
 			saved_objs.append(obj)
 
@@ -304,39 +289,42 @@ func load_data() -> bool:
 			if not obj_data.has("item_path"):
 				continue
 			
-			var item = load(obj_data.item_path)
+			var item: Item = load(obj_data.item_path)
 			if not item:
 				continue
 			
 			var instance = item.placeable_scene.instantiate()
-			
-			var size: Vector2i = item.placement_size if item.placement_size else Vector2i.ONE
-			
-			var top_left = map_to_local(pos) - (cell_size_pixels * 0.5)
-			var center_offset = (cell_size_pixels * Vector2(size)) * 0.5
-			instance.position = top_left + center_offset
-			
+
+			# --- Restores correct processor/container same as place_object ---
 			if item.item_type == Item.ItemType.PROCESSOR:
 				instance.processor = load("res://processor/processors/" + item.name.to_lower() + "_processor.tres")
 				instance.item = item
+			
 			elif item.item_type == Item.ItemType.CONTAINER:
 				instance.container = load("res://container/containers/" + item.name.to_lower().replace(" ", "_") + "_container.tres")
 				instance.item = item
+			
 			else:
 				if instance.has("item"):
 					instance.item = item
-			
+			# ---------------------------------------------------------------
+
+			var size: Vector2i = item.placement_size if item.placement_size else Vector2i.ONE
+
+			var top_left = map_to_local(pos) - (cell_size_pixels * 0.5)
+			var center_offset = (cell_size_pixels * Vector2(size)) * 0.5
+			instance.position = top_left + center_offset
 			get_parent().add_child(instance)
 			
 			instance.set_meta("item_resource_path", item.resource_path)
 			instance.set_meta("placement_size", size)
-			
-			BuildingManager.register_tiles(item, Vector2(pos))
-			
+
 			for x in range(size.x):
 				for y in range(size.y):
-					placed_objects[pos + Vector2i(x, y)] = instance
+					placed_objects[pos + Vector2i(x,y)] = instance
 			
-			instance.tree_exited.connect(func(): _remove_object_references(instance))
+			instance.tree_exited.connect(func():
+				_remove_object_references(instance)
+			)
 
 	return true
