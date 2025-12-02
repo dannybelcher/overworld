@@ -42,7 +42,7 @@ class_name Slot
 
 @export var accepted_items: Array[Item.ItemType] = []
 
-@export var tooltip_label: Panel
+@export var tooltip_label: PanelContainer
 @onready var quality_icon: TextureRect = $QualityIcon
 
 @export var quality: int = -1:
@@ -77,8 +77,8 @@ func _process(delta):
 func _on_mouse_entered():
 	if item != null:
 		tooltip_label.visible = true
-		tooltip_label.get_child(0).text = item.name 
-		#tooltip_label.get_child(1).text = item.description
+		tooltip_label.get_child(0).get_child(0).get_child(0).text = item.name 
+		#tooltip_label.get_child(0).get_child(1).text = item.description
 
 func _on_mouse_exited():
 	tooltip_label.visible = false

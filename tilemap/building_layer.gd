@@ -8,7 +8,6 @@ class_name PlacementLayerHouse
 @export var max_hover_distance: float = 16.0
 @export var current_rotation: float = 0.0
 @export var allowed_items: Array[Item.ItemType]
-@onready var ground = $Ground
 
 var hover_panel: Control
 var hover_grid_panels: Array[Panel] = []
@@ -202,8 +201,6 @@ func place_object(item: Item) -> bool:
 		for y in range(size.y):
 			var p = cell_pos + Vector2i(x, y)
 			placed_objects[p] = instance
-			if ground:
-				ground.set_cell(p, 0)
 
 	instance.tree_exited.connect(func(): _remove_object_references(instance))
 
@@ -220,12 +217,6 @@ func remove_object_at_position() -> bool:
 				for pos in placed_objects.keys():
 					if placed_objects[pos] == obj and pos.x <= top_left_pos.x and pos.y <= top_left_pos.y:
 						top_left_pos = pos
-				
-				if ground:
-					for x in range(size.x):
-						for y in range(size.y):
-							ground.erase_cell(top_left_pos + Vector2i(x, y))
-			
 			obj.queue_free()
 			return true
 	return false
@@ -295,7 +286,6 @@ func load_data() -> bool:
 			
 			var instance = item.placeable_scene.instantiate()
 
-			# --- Restores correct processor/container same as place_object ---
 			if item.item_type == Item.ItemType.PROCESSOR:
 				instance.processor = load("res://processor/processors/" + item.name.to_lower() + "_processor.tres")
 				instance.item = item
@@ -307,8 +297,7 @@ func load_data() -> bool:
 			else:
 				if instance.has("item"):
 					instance.item = item
-			# ---------------------------------------------------------------
-
+					
 			var size: Vector2i = item.placement_size if item.placement_size else Vector2i.ONE
 
 			var top_left = map_to_local(pos) - (cell_size_pixels * 0.5)

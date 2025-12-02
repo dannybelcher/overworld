@@ -26,7 +26,6 @@ const SAVE_FILE_NAMES = [
 	"container_data.json",
 	"farming_data.json",
 	"game_data.json",
-	"house_data.json",
 	"inventory_data.json",
 	"instrument_data.json"
 ]

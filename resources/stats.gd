@@ -205,7 +205,7 @@ func remove_resistance(new_type: GameManager.Element):
 		return
 	if race == Race.MER and new_type == GameManager.Element.WATER:
 		return
-	if race == Race.DURN and new_type == GameManager.Element.POISON:
+	if race == Race.DURN and new_type == GameManager.Element.LIGHTNING:
 		return 
 	if not resistances.has(new_type):
 		return

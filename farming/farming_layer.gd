@@ -5,7 +5,7 @@ class_name PlacementLayerFarming
 @export var hover_color: Color = Color(1, 1, 0, 0.3)
 @export var invalid_color: Color = Color(1, 0, 0, 0.3)
 @export var border_radius: float = 4.0
-@export var max_hover_distance: float = 16.0
+@export var max_hover_distance: float = 1.5
 @export var current_rotation: float = 0.0
 
 @export var farming_slot: PackedScene
