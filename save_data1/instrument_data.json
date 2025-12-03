@@ -1,6 +1,6 @@
 {
 	"element_modifier": "",
-	"equipped_index": 0,
+	"equipped_index": 1,
 	"songs": [
 		"res://instrument/songs/fireball_song.tres",
 		"res://instrument/songs/summon_farmer_song.tres",

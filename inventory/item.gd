@@ -30,7 +30,7 @@ var icon_texture: Texture2D:
 @export var collision_size: Vector2 = Vector2(16, 16)
 @export var collision_offset: Vector2 = Vector2.ZERO
 @export var placeable_scene: PackedScene = null
-
+@export var sub_item_type: int = 0
 enum ItemType { WEAPON, ARMOR, CONSUMABLE, WATERING_CAN, HOE, SICKLE, MATERIAL, SEED, FISHING_ROD, PICKAXE, AXE, MISC, FARM_PLACEABLE, HOUSE_PLACEABLE, ORE, PROCESSOR, CONTAINER, GLOVES, BOOTS, HAT, RING, INSTRUMENT, GEM, CARPET, WALL_DECOR }
 
 enum EffectType {

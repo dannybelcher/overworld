@@ -1,8 +1,7 @@
-[gd_scene load_steps=26 format=3 uid="uid://2mn53m6g7nwu"]
+[gd_scene load_steps=25 format=3 uid="uid://2mn53m6g7nwu"]
 
 [ext_resource type="Texture2D" uid="uid://bnmy7328vdhjb" path="res://assets/Fantasy Interior/Props/window.png" id="1_e6cje"]
 [ext_resource type="Script" uid="uid://bmyygi27cp4c7" path="res://assets/Fantasy Interior/Props/window.gd" id="1_uq8qk"]
-[ext_resource type="Resource" uid="uid://bghn4p02nepej" path="res://inventory/items/placeables/furniture/window.tres" id="2_6fvl8"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_e6cje"]
 atlas = ExtResource("1_e6cje")
@@ -151,7 +150,6 @@ collision_mask = 2
 script = ExtResource("1_uq8qk")
 is_on = false
 type = 4
-item = ExtResource("2_6fvl8")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(0, -2)

@@ -25,6 +25,7 @@ giftable = true
 collision_size = Vector2(16, 16)
 collision_offset = Vector2(0, 0)
 placeable_scene = ExtResource("2_3nx7y")
+sub_item_type = 5
 effect_type = 0
 effect_value = 0
 metadata/_custom_type_script = "uid://uc5svyyewjf8"
