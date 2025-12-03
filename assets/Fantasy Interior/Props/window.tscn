@@ -1,6 +1,7 @@
-[gd_scene load_steps=4 format=3 uid="uid://2mn53m6g7nwu"]
+[gd_scene load_steps=5 format=3 uid="uid://2mn53m6g7nwu"]
 
 [ext_resource type="Texture2D" uid="uid://bnmy7328vdhjb" path="res://assets/Fantasy Interior/Props/window.png" id="1_e6cje"]
+[ext_resource type="Texture2D" uid="uid://b1t8kldlv5tvc" path="res://assets/white_square.png" id="2_uq8qk"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_uq8qk"]
 atlas = ExtResource("1_e6cje")
@@ -22,3 +23,9 @@ animations = [{
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_6fvl8")
 frame_progress = 1.0
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+position = Vector2(-5.68434e-14, 13)
+scale = Vector2(1, 2.375)
+energy = 0.3
+texture = ExtResource("2_uq8qk")
