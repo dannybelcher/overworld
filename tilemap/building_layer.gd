@@ -138,8 +138,10 @@ func _has_collider_at_tile(world_pos: Vector2) -> bool:
 	params.transform = Transform2D(0, world_pos)
 	params.collide_with_bodies = true
 	params.collide_with_areas = false
-	params.collision_mask = 0xFFFFFFFF
-	
+
+	var layer_to_ignore = 1 << 15
+	params.collision_mask = 0xFFFFFFFF & ~layer_to_ignore
+		
 	return space_state.intersect_shape(params).size() > 0
 
 func _check_placement_valid(hover_size: Vector2i) -> bool:

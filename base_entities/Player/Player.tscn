@@ -2883,7 +2883,7 @@ position = Vector2(-1, -2)
 texture = ExtResource("2_m6j64")
 hframes = 36
 vframes = 3
-frame = 1
+frame = 2
 
 [node name="AxeSprite" type="Sprite2D" parent="."]
 visible = false
@@ -3025,7 +3025,7 @@ texture_scale = 1.25
 
 [node name="InteractRaycast" type="RayCast2D" parent="."]
 target_position = Vector2(48, 0)
-collision_mask = 17696
+collision_mask = 50464
 
 [node name="UseItemRaycast" type="RayCast2D" parent="."]
 target_position = Vector2(16, 0)

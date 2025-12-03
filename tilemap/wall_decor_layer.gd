@@ -166,7 +166,7 @@ func place_object(item: Item) -> bool:
 	var top_left = map_to_local(cell_pos) - (cell_size_pixels * 0.5)
 	var center_offset = (cell_size_pixels * Vector2(size)) * 0.5
 	instance.position = top_left + center_offset
-	
+	instance.item = item
 	self.add_child(instance)
 
 	instance.set_meta("item_resource_path", item.resource_path)
@@ -263,7 +263,7 @@ func load_data() -> bool:
 				continue
 			
 			var instance = item.placeable_scene.instantiate()
-					
+			instance.item = item
 			var size: Vector2i = item.placement_size if item.placement_size else Vector2i.ONE
 
 			var top_left = map_to_local(pos) - (cell_size_pixels * 0.5)
