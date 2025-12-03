@@ -63,6 +63,8 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mj0sg"]
 
 [node name="Banner" type="StaticBody2D"]
+collision_layer = 32768
+collision_mask = 2
 script = ExtResource("1_mj0sg")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]

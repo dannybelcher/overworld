@@ -1,5 +1,5 @@
 {
-	"day": 10,
+	"day": 13,
 	"music_mode": 0,
 	"player_name": "Player",
 	"player_race": 0,
@@ -28,8 +28,8 @@
 		},
 		"max_health": 50,
 		"race": 0,
-		"resonance": 0.0
+		"resonance": 80.0
 	},
 	"season": 0,
-	"weather": 0
+	"weather": 3
 }

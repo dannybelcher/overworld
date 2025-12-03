@@ -1,10 +1,41 @@
-[gd_scene load_steps=4 format=4 uid="uid://cyeur81oue8pe"]
+[gd_scene load_steps=10 format=3 uid="uid://cyeur81oue8pe"]
 
-[ext_resource type="PackedScene" uid="uid://dxq0vqqibwqt8" path="res://tilemap/interior/interior_decoration_layer.tscn" id="1_2wgkq"]
 [ext_resource type="Script" uid="uid://ba6uyj6xp35v2" path="res://assets/Fantasy Interior/Props/Carpet/carpet.gd" id="1_x5yxt"]
+[ext_resource type="Texture2D" uid="uid://bpwmjdhs0qxnx" path="res://assets/Fantasy Interior/Props/Carpet/carpet 1.png" id="2_x5yxt"]
+[ext_resource type="Texture2D" uid="uid://cmenrg0m7dpo5" path="res://assets/Fantasy Interior/Props/Carpet/carpet 2.png" id="3_6tjwu"]
+[ext_resource type="Texture2D" uid="uid://cmhhdtpfgn0f0" path="res://assets/Fantasy Interior/Props/Carpet/carpet 3.png" id="4_qda46"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x5yxt"]
 size = Vector2(32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_181qh"]
+atlas = ExtResource("2_x5yxt")
+region = Rect2(8, 40, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1wju4"]
+atlas = ExtResource("3_6tjwu")
+region = Rect2(8, 40, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mfddv"]
+atlas = ExtResource("4_qda46")
+region = Rect2(8, 40, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2wgkq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_181qh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1wju4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mfddv")
+}],
+"loop": true,
+"name": &"new_animation",
+"speed": 5.0
+}]
 
 [node name="Carpet" type="StaticBody2D"]
 light_mask = 32769
@@ -12,9 +43,9 @@ collision_layer = 32768
 collision_mask = 0
 script = ExtResource("1_x5yxt")
 
-[node name="Decor" parent="." instance=ExtResource("1_2wgkq")]
-position = Vector2(-32, -32)
-tile_map_data = PackedByteArray("AAAAAAAAGQAnAB0AAAAAAAEAGQAnAB4AAAAAAAIAGQAnAB8AAAAAAAMAGQAnACAAAAABAAAAGQAoAB0AAAABAAEAGQAoAB4AAAABAAIAGQAoAB8AAAABAAMAGQAoACAAAAACAAAAGQApAB0AAAACAAEAGQApAB4AAAACAAIAGQApAB8AAAACAAMAGQApACAAAAADAAAAGQAqAB0AAAADAAEAGQAqAB4AAAADAAIAGQAqAB8AAAADAAMAGQAqACAAAAA=")
-
 [node name="StaticBody2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_x5yxt")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_2wgkq")
+animation = &"new_animation"

@@ -1,0 +1,53 @@
+[gd_scene load_steps=9 format=3 uid="uid://df4m2f7nma8uk"]
+
+[ext_resource type="Texture2D" uid="uid://cjfb313pkhjvl" path="res://assets/Fantasy Interior/Props/Decor/animal wall decor.png" id="1_5bjsw"]
+[ext_resource type="Script" uid="uid://1qkyxed6s7v4" path="res://assets/Fantasy Interior/Props/Decor/animal_mount.gd" id="1_lfdsg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lfdsg"]
+atlas = ExtResource("1_5bjsw")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eycgp"]
+atlas = ExtResource("1_5bjsw")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_udffx"]
+atlas = ExtResource("1_5bjsw")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uium6"]
+atlas = ExtResource("1_5bjsw")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_aatag"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lfdsg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eycgp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_udffx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uium6")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aatag"]
+
+[node name="AnimalMount" type="StaticBody2D"]
+collision_layer = 32768
+collision_mask = 2
+script = ExtResource("1_lfdsg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_aatag")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_aatag")
