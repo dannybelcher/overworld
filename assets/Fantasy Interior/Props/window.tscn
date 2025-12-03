@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3 uid="uid://2mn53m6g7nwu"]
+
+[ext_resource type="Texture2D" uid="uid://bnmy7328vdhjb" path="res://assets/Fantasy Interior/Props/window.png" id="1_e6cje"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uq8qk"]
+atlas = ExtResource("1_e6cje")
+region = Rect2(160, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6fvl8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uq8qk")
+}],
+"loop": false,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Window" type="Node2D"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_6fvl8")
+frame_progress = 1.0
