@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://b6hiwfas4b7na"]
+
+[ext_resource type="PackedScene" uid="uid://dxq0vqqibwqt8" path="res://tilemap/interior/interior_decoration_layer.tscn" id="1_jkocf"]
+
+[node name="Banner" type="Node2D"]
+
+[node name="Decor" parent="." instance=ExtResource("1_jkocf")]
+position = Vector2(8, 0)
+tile_map_data = PackedByteArray(0, 0, 255, 255, 255, 255, 1, 0, 3, 0, 2, 0, 0, 0, 255, 255, 0, 0, 1, 0, 3, 0, 3, 0, 0, 0)

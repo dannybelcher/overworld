@@ -36,4 +36,4 @@ sources/0 = SubResource("TileSetAtlasSource_mjhl2")
 [node name="WallDecorLayer" type="TileMapLayer" groups=["wall_decor_layer"]]
 tile_set = SubResource("TileSet_djve4")
 script = ExtResource("2_bqgh0")
-allowed_items = Array[int]([23])
+allowed_items = Array[int]([24])
