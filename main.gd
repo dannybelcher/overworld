@@ -15,6 +15,7 @@ func _ready() -> void:
 	get_tree().get_first_node_in_group("farming_layer").initialize()
 	get_tree().get_first_node_in_group("house_layer").initialize()
 	get_tree().get_first_node_in_group("carpet_layer").initialize()
+	get_tree().get_first_node_in_group("wall_decor_layer").initialize()
 	
 	Inventory.initialize()
 	NPCManager.initialize()

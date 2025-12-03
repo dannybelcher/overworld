@@ -242,7 +242,7 @@ func use_item():
 				if get_tree().get_first_node_in_group("farming_layer").place_object(currently_equipped):
 					Inventory.use_stackable_item()
 			Item.ItemType.CARPET:
-				if get_tree().get_first_node_in_group("carpet_layer").place_object(currently_equipped):
+				if get_tree().get_first_node_in_group("wall_decor_layer").place_object(currently_equipped):
 					Inventory.use_stackable_item()
 			Item.ItemType.HOUSE_PLACEABLE:
 				if get_tree().get_first_node_in_group("house_layer").place_object(currently_equipped):
