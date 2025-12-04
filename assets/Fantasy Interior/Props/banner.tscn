@@ -52,9 +52,9 @@ animations = [{
 collision_layer = 32768
 collision_mask = 2
 script = ExtResource("1_mj0sg")
+banners = [NodePath("Banner1"), NodePath("Banner2"), NodePath("Banner3")]
 primary_color = Color(1, 1, 1, 1)
 secondary_color = Color(1, 1, 1, 1)
-banners = [NodePath("Banner1"), NodePath("Banner2"), NodePath("Banner3")]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_wfgp3")
@@ -96,7 +96,6 @@ self_modulate = Color(0.290196, 0.27451, 0.788235, 1)
 texture = ExtResource("8_fno6b")
 
 [node name="Emblem" type="Sprite2D" parent="."]
-visible = false
 self_modulate = Color(0.290196, 0.27451, 0.788235, 1)
 position = Vector2(0, -1)
 texture = ExtResource("9_jlp0k")

@@ -11,7 +11,10 @@ layout_mode = 3
 anchor_left = 0.003
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -0.96
+offset_left = -1.92
+offset_top = -16.0
+offset_right = -0.960022
+offset_bottom = -16.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -39,11 +42,18 @@ layout_mode = 2
 metadata/_tab_index = 0
 
 [node name="Banner" parent="UI/TabContainer/Banners" instance=ExtResource("2_qiedo")]
-position = Vector2(64, 113)
+position = Vector2(64, 105)
 scale = Vector2(5, 5)
 type = 2
-primary_color = Color(1, 0.362591, 0.295235, 1)
-secondary_color = Color(0.280084, 1, 0.254725, 1)
+
+[node name="Button" type="Button" parent="UI/TabContainer/Banners"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 177.0
+offset_right = 112.0
+offset_bottom = 197.0
+theme_override_font_sizes/font_size = 8
+text = "Confirm and buy"
 
 [node name="ScrollContainer" type="ScrollContainer" parent="UI/TabContainer/Banners"]
 layout_mode = 1
@@ -122,11 +132,5 @@ layout_mode = 2
 [node name="Button5" type="Button" parent="UI/TabContainer/Banners/ScrollContainer/ShopInventory/Emblem"]
 layout_mode = 2
 
-[node name="Button6" type="Button" parent="UI/TabContainer/Banners/ScrollContainer/ShopInventory/Emblem"]
-layout_mode = 2
-
-[node name="Button7" type="Button" parent="UI/TabContainer/Banners/ScrollContainer/ShopInventory/Emblem"]
-layout_mode = 2
-
-[node name="Button8" type="Button" parent="UI/TabContainer/Banners/ScrollContainer/ShopInventory/Emblem"]
+[node name="EmblemColor" type="HBoxContainer" parent="UI/TabContainer/Banners/ScrollContainer/ShopInventory"]
 layout_mode = 2
