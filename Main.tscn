@@ -39,9 +39,9 @@
 [ext_resource type="Resource" uid="uid://cmwwgm7w71ycw" path="res://animals/livestock/horse_1.tres" id="29_oaklg"]
 [ext_resource type="Resource" uid="uid://c0154mrc184bt" path="res://animals/livestock/pig_2.tres" id="30_4bst2"]
 [ext_resource type="PackedScene" uid="uid://djo081qyi3b68" path="res://ui/weather.tscn" id="30_5mvff"]
-[ext_resource type="Resource" uid="uid://ceqtony7n7w5c" path="res://inventory/shop/inventories/frostkin/blacksmith_inventory.tres" id="32_gb15f"]
 [ext_resource type="Resource" uid="uid://d0gkupequie61" path="res://inventory/shop/gemcutter_service.tres" id="33_sph85"]
 [ext_resource type="PackedScene" uid="uid://dx2ibodqbxnj8" path="res://base_entities/NPC/character.tscn" id="35_o7g6l"]
+[ext_resource type="Resource" uid="uid://ey3nr83g632" path="res://inventory/shop/inventories/human/blacksmith_inventory.tres" id="37_gngx1"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5mkgo"]
 
@@ -440,10 +440,10 @@ position = Vector2(-208, -392)
 [node name="Nathan" parent="Node2D" instance=ExtResource("35_o7g6l")]
 position = Vector2(56, 24)
 is_merchant = true
-inventory = ExtResource("32_gb15f")
+inventory = ExtResource("37_gngx1")
 services = ExtResource("33_sph85")
-open_time = "6:00 AM"
-close_time = "11:30 PM"
+open_time = "12:10 AM"
+close_time = "11:50 PM"
 stats = SubResource("Resource_o7g6l")
 skin_tone = Color(0.720858, 0.766427, 1, 1)
 

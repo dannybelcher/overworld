@@ -1,0 +1,132 @@
+[gd_scene load_steps=4 format=3 uid="uid://bl4altaub6iwf"]
+
+[ext_resource type="Script" uid="uid://0ygu0f7dcokj" path="res://inventory/shop/banner_shop_system.gd" id="1_foro5"]
+[ext_resource type="PackedScene" uid="uid://b6hiwfas4b7na" path="res://assets/Fantasy Interior/Props/banner.tscn" id="2_qiedo"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_qiedo"]
+font_size = 8
+
+[node name="BannerShopSystem" type="Control"]
+layout_mode = 3
+anchor_left = 0.003
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -0.96
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_foro5")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="TabContainer" type="TabContainer" parent="UI"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -144.0
+offset_top = -164.0
+offset_right = 144.0
+offset_bottom = 76.0
+grow_horizontal = 2
+grow_vertical = 2
+tab_alignment = 1
+current_tab = 0
+
+[node name="Banners" type="TabBar" parent="UI/TabContainer"]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="Banner" parent="UI/TabContainer/Banners" instance=ExtResource("2_qiedo")]
+position = Vector2(64, 113)
+scale = Vector2(5, 5)
+type = 2
+primary_color = Color(1, 0.362591, 0.295235, 1)
+secondary_color = Color(0.280084, 1, 0.254725, 1)
+
+[node name="ScrollContainer" type="ScrollContainer" parent="UI/TabContainer/Banners"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -87.5
+offset_right = 128.0
+offset_bottom = 88.5
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="ShopInventory" type="VBoxContainer" parent="UI/TabContainer/Banners/ScrollContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/TabContainer/Banners/ScrollContainer/ShopInventory"]
+layout_mode = 2
+text = "Type"
+label_settings = SubResource("LabelSettings_qiedo")
+
+[node name="Type" type="HBoxContainer" parent="UI/TabContainer/Banners/ScrollContainer/ShopInventory"]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="UI/TabContainer/Banners/ScrollContainer/ShopInventory/Type"]
+layout_mode = 2
+
+[node name="Button2" type="Button" parent="UI/TabContainer/Banners/ScrollContainer/ShopInventory/Type"]
+layout_mode = 2
+
+[node name="Button3" type="Button" parent="UI/TabContainer/Banners/ScrollContainer/ShopInventory/Type"]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="UI/TabContainer/Banners/ScrollContainer/ShopInventory"]
+layout_mode = 2
+text = "
+Primary Color"
+label_settings = SubResource("LabelSettings_qiedo")
+
+[node name="PrimaryColor" type="HBoxContainer" parent="UI/TabContainer/Banners/ScrollContainer/ShopInventory"]
+layout_mode = 2
+
+[node name="Label3" type="Label" parent="UI/TabContainer/Banners/ScrollContainer/ShopInventory"]
+layout_mode = 2
+text = "
+Trim Color"
+label_settings = SubResource("LabelSettings_qiedo")
+
+[node name="SecondaryColor" type="HBoxContainer" parent="UI/TabContainer/Banners/ScrollContainer/ShopInventory"]
+layout_mode = 2
+
+[node name="Label4" type="Label" parent="UI/TabContainer/Banners/ScrollContainer/ShopInventory"]
+layout_mode = 2
+text = "
+Emblem"
+label_settings = SubResource("LabelSettings_qiedo")
+
+[node name="Emblem" type="HBoxContainer" parent="UI/TabContainer/Banners/ScrollContainer/ShopInventory"]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="UI/TabContainer/Banners/ScrollContainer/ShopInventory/Emblem"]
+layout_mode = 2
+
+[node name="Button2" type="Button" parent="UI/TabContainer/Banners/ScrollContainer/ShopInventory/Emblem"]
+layout_mode = 2
+
+[node name="Button3" type="Button" parent="UI/TabContainer/Banners/ScrollContainer/ShopInventory/Emblem"]
+layout_mode = 2
+
+[node name="Button4" type="Button" parent="UI/TabContainer/Banners/ScrollContainer/ShopInventory/Emblem"]
+layout_mode = 2
+
+[node name="Button5" type="Button" parent="UI/TabContainer/Banners/ScrollContainer/ShopInventory/Emblem"]
+layout_mode = 2
+
+[node name="Button6" type="Button" parent="UI/TabContainer/Banners/ScrollContainer/ShopInventory/Emblem"]
+layout_mode = 2
+
+[node name="Button7" type="Button" parent="UI/TabContainer/Banners/ScrollContainer/ShopInventory/Emblem"]
+layout_mode = 2
+
+[node name="Button8" type="Button" parent="UI/TabContainer/Banners/ScrollContainer/ShopInventory/Emblem"]
+layout_mode = 2

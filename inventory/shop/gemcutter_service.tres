@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Services" load_steps=11 format=3 uid="uid://d0gkupequie61"]
+[gd_resource type="Resource" script_class="Services" load_steps=12 format=3 uid="uid://d0gkupequie61"]
 
 [ext_resource type="Script" uid="uid://ccrkk8bwqsb72" path="res://inventory/shop/character_services.gd" id="1_rufmg"]
 [ext_resource type="Script" uid="uid://b1mulsppjlsi6" path="res://inventory/shop/service.gd" id="2_xaype"]
@@ -10,8 +10,9 @@
 [ext_resource type="Resource" uid="uid://cany44iw1sbx2" path="res://inventory/shop/services/gems/ruby_service.tres" id="8_isop4"]
 [ext_resource type="Resource" uid="uid://ceaujbt0ybkvr" path="res://inventory/shop/services/gems/sapphire_service.tres" id="9_0iqe4"]
 [ext_resource type="Resource" uid="uid://cubf13wh2blvy" path="res://inventory/shop/services/gems/topaz_service.tres" id="10_1alix"]
+[ext_resource type="Resource" uid="uid://cw2g018pgsywr" path="res://inventory/shop/dye_Service_test.tres" id="11_nk2g7"]
 
 [resource]
 script = ExtResource("1_rufmg")
-services = Array[ExtResource("2_xaype")]([ExtResource("3_0los5"), ExtResource("4_nk2g7"), ExtResource("5_73qu0"), ExtResource("6_gah03"), ExtResource("7_gme43"), ExtResource("8_isop4"), ExtResource("9_0iqe4"), ExtResource("10_1alix")])
+services = Array[ExtResource("2_xaype")]([ExtResource("3_0los5"), ExtResource("4_nk2g7"), ExtResource("5_73qu0"), ExtResource("6_gah03"), ExtResource("7_gme43"), ExtResource("8_isop4"), ExtResource("9_0iqe4"), ExtResource("10_1alix"), ExtResource("11_nk2g7")])
 metadata/_custom_type_script = "uid://ccrkk8bwqsb72"
