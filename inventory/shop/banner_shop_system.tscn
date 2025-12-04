@@ -46,7 +46,7 @@ position = Vector2(64, 105)
 scale = Vector2(5, 5)
 type = 2
 
-[node name="Button" type="Button" parent="UI/TabContainer/Banners"]
+[node name="BuyButton" type="Button" parent="UI/TabContainer/Banners"]
 layout_mode = 0
 offset_left = 16.0
 offset_top = 177.0
@@ -117,20 +117,7 @@ label_settings = SubResource("LabelSettings_qiedo")
 [node name="Emblem" type="HBoxContainer" parent="UI/TabContainer/Banners/ScrollContainer/ShopInventory"]
 layout_mode = 2
 
-[node name="Button" type="Button" parent="UI/TabContainer/Banners/ScrollContainer/ShopInventory/Emblem"]
-layout_mode = 2
-
-[node name="Button2" type="Button" parent="UI/TabContainer/Banners/ScrollContainer/ShopInventory/Emblem"]
-layout_mode = 2
-
-[node name="Button3" type="Button" parent="UI/TabContainer/Banners/ScrollContainer/ShopInventory/Emblem"]
-layout_mode = 2
-
-[node name="Button4" type="Button" parent="UI/TabContainer/Banners/ScrollContainer/ShopInventory/Emblem"]
-layout_mode = 2
-
-[node name="Button5" type="Button" parent="UI/TabContainer/Banners/ScrollContainer/ShopInventory/Emblem"]
-layout_mode = 2
-
 [node name="EmblemColor" type="HBoxContainer" parent="UI/TabContainer/Banners/ScrollContainer/ShopInventory"]
 layout_mode = 2
+
+[connection signal="pressed" from="UI/TabContainer/Banners/BuyButton" to="." method="_on_buy_button_pressed"]

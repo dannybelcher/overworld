@@ -65,11 +65,13 @@ func _ready():
 		btn.modulate = secondary_colors[i]
 		secondary_color_container.add_child(btn)
 		btn.connect("pressed", Callable(self, "_on_secondary_color_button_pressed").bind(i))
-
-	emblem_buttons = get_buttons_from_hbox(emblem_container)
-	for i in emblem_buttons.size():
-		emblem_buttons[i].connect("pressed", Callable(self, "_on_emblem_button_pressed").bind(i))
-
+	
+	for i in banner.emblems.size():
+		var btn = Button.new()
+		btn.text = ""
+		emblem_container.add_child(btn)
+		btn.connect("pressed", Callable(self, "_on_emblem_button_pressed").bind(i))
+		
 	for i in emblem_colors.size():
 		var btn = Button.new()
 		btn.text = ""
@@ -99,3 +101,10 @@ func _on_emblem_button_pressed(index: int):
 
 func _on_emblem_color_button_pressed(index: int):
 	banner.set_emblem_color(emblem_colors[index])
+
+func _on_buy_button_pressed() -> void:
+	pass
+	#check inv for right items
+	#remove items
+	#add banner item
+	#close banner shop

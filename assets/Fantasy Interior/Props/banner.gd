@@ -9,12 +9,18 @@ class_name Banner
 @export var emblem_color: Color
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var emblem: Sprite2D = $Emblem
-var emblems: Array[Texture2D] = [
-	null,
-	preload("res://assets/Fantasy Interior/Props/banner_emblem_1.png"),
-	preload("res://assets/Fantasy Interior/Props/banner_emblem_2.png"),
-	preload("res://assets/Fantasy Interior/Props/banner_emblem_3.png"),
-	preload("res://assets/Fantasy Interior/Props/banner_emblem_4.png")
+var emblems: Array[String] = [
+	"",
+	"res://assets/Fantasy Interior/Props/banner_emblem_1.png",
+	"res://assets/Fantasy Interior/Props/banner_emblem_2.png",
+	"res://assets/Fantasy Interior/Props/banner_emblem_3.png",
+	"res://assets/Fantasy Interior/Props/banner_emblem_4.png",
+	"res://assets/Fantasy Interior/Props/banner_emblem_5.png",
+	"res://assets/Fantasy Interior/Props/banner_emblem_6.png",
+	"res://assets/Fantasy Interior/Props/banner_emblem_7.png",
+	"res://assets/Fantasy Interior/Props/banner_emblem_8.png",
+	"res://assets/Fantasy Interior/Props/banner_emblem_9.png",
+	"res://assets/Fantasy Interior/Props/banner_emblem_10.png"
 ]
 
 var active_banner: Node2D
@@ -42,7 +48,7 @@ func set_secondary_color(color: Color) -> void:
 	_apply_colors()
 
 func set_emblem(i: int):
-	emblem.texture = emblems[i]
+	emblem.texture = load(emblems[i])
 
 func set_emblem_color(i: Color):
 	emblem_color = i
