@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://iu1tawnc1cwh" path="res://assets/Fantasy Interior/Props/banner_2_trim.png" id="6_jlp0k"]
 [ext_resource type="Texture2D" uid="uid://05yq6qiees5g" path="res://assets/Fantasy Interior/Props/banner_3_bg.png" id="7_6gypo"]
 [ext_resource type="Texture2D" uid="uid://besik3b6pb36o" path="res://assets/Fantasy Interior/Props/banner_3_trim.png" id="8_fno6b"]
-[ext_resource type="Texture2D" uid="uid://yv84iqv0tnsc" path="res://assets/Fantasy Interior/Props/banner_emblem_3.png" id="9_jlp0k"]
+[ext_resource type="Texture2D" uid="uid://c5vmt1tj1ecgc" path="res://assets/Fantasy Interior/Props/banner_emblem_1.png" id="9_4waqv"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qvtk6"]
 atlas = ExtResource("2_mj0sg")
@@ -74,7 +74,6 @@ self_modulate = Color(0, 0.913725, 0, 1)
 texture = ExtResource("4_sctcb")
 
 [node name="Banner2" type="Node2D" parent="."]
-visible = false
 
 [node name="Bg" type="Sprite2D" parent="Banner2"]
 self_modulate = Color(0.937255, 0.894118, 0.501961, 1)
@@ -85,7 +84,6 @@ self_modulate = Color(1, 0.509804, 0.305882, 1)
 texture = ExtResource("6_jlp0k")
 
 [node name="Banner3" type="Node2D" parent="."]
-visible = false
 
 [node name="Bg" type="Sprite2D" parent="Banner3"]
 self_modulate = Color(0.598462, 0.0526572, 0.256147, 1)
@@ -97,5 +95,5 @@ texture = ExtResource("8_fno6b")
 
 [node name="Emblem" type="Sprite2D" parent="."]
 self_modulate = Color(0.290196, 0.27451, 0.788235, 1)
-position = Vector2(0, -1)
-texture = ExtResource("9_jlp0k")
+position = Vector2(0, -2)
+texture = ExtResource("9_4waqv")

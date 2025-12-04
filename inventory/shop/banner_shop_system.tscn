@@ -93,11 +93,12 @@ layout_mode = 2
 [node name="Label2" type="Label" parent="UI/TabContainer/Banners/ScrollContainer/ShopInventory"]
 layout_mode = 2
 text = "
-Primary Color"
+Banner Color"
 label_settings = SubResource("LabelSettings_qiedo")
 
-[node name="PrimaryColor" type="HBoxContainer" parent="UI/TabContainer/Banners/ScrollContainer/ShopInventory"]
+[node name="PrimaryColor" type="GridContainer" parent="UI/TabContainer/Banners/ScrollContainer/ShopInventory"]
 layout_mode = 2
+columns = 4
 
 [node name="Label3" type="Label" parent="UI/TabContainer/Banners/ScrollContainer/ShopInventory"]
 layout_mode = 2
@@ -105,8 +106,9 @@ text = "
 Trim Color"
 label_settings = SubResource("LabelSettings_qiedo")
 
-[node name="SecondaryColor" type="HBoxContainer" parent="UI/TabContainer/Banners/ScrollContainer/ShopInventory"]
+[node name="SecondaryColor" type="GridContainer" parent="UI/TabContainer/Banners/ScrollContainer/ShopInventory"]
 layout_mode = 2
+columns = 4
 
 [node name="Label4" type="Label" parent="UI/TabContainer/Banners/ScrollContainer/ShopInventory"]
 layout_mode = 2
@@ -114,10 +116,18 @@ text = "
 Emblem"
 label_settings = SubResource("LabelSettings_qiedo")
 
-[node name="Emblem" type="HBoxContainer" parent="UI/TabContainer/Banners/ScrollContainer/ShopInventory"]
+[node name="Emblem" type="GridContainer" parent="UI/TabContainer/Banners/ScrollContainer/ShopInventory"]
 layout_mode = 2
+columns = 4
 
-[node name="EmblemColor" type="HBoxContainer" parent="UI/TabContainer/Banners/ScrollContainer/ShopInventory"]
+[node name="Label5" type="Label" parent="UI/TabContainer/Banners/ScrollContainer/ShopInventory"]
 layout_mode = 2
+text = "
+Emblem Color"
+label_settings = SubResource("LabelSettings_qiedo")
+
+[node name="EmblemColor" type="GridContainer" parent="UI/TabContainer/Banners/ScrollContainer/ShopInventory"]
+layout_mode = 2
+columns = 4
 
 [connection signal="pressed" from="UI/TabContainer/Banners/BuyButton" to="." method="_on_buy_button_pressed"]

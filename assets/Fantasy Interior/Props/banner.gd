@@ -20,7 +20,8 @@ var emblems: Array[String] = [
 	"res://assets/Fantasy Interior/Props/banner_emblem_7.png",
 	"res://assets/Fantasy Interior/Props/banner_emblem_8.png",
 	"res://assets/Fantasy Interior/Props/banner_emblem_9.png",
-	"res://assets/Fantasy Interior/Props/banner_emblem_10.png"
+	"res://assets/Fantasy Interior/Props/banner_emblem_10.png",
+	"res://assets/Fantasy Interior/Props/banner_emblem_11.png",
 ]
 
 var active_banner: Node2D
