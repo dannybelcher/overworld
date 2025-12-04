@@ -1,7 +1,15 @@
-[gd_scene load_steps=12 format=3 uid="uid://b6hiwfas4b7na"]
+[gd_scene load_steps=17 format=3 uid="uid://b6hiwfas4b7na"]
 
 [ext_resource type="Script" uid="uid://d066ejq6t22g0" path="res://assets/Fantasy Interior/Props/banner.gd" id="1_mj0sg"]
 [ext_resource type="Texture2D" uid="uid://c17whjm3e4ele" path="res://assets/Fantasy Interior/Props/banner.png" id="2_mj0sg"]
+[ext_resource type="Texture2D" uid="uid://c2yucaxi6mbj1" path="res://assets/Fantasy Interior/Props/banner_1_bg.png" id="3_2kr2k"]
+[ext_resource type="Texture2D" uid="uid://cmfrnvto6ryto" path="res://assets/Fantasy Interior/Props/banner_1_trim.png" id="4_sctcb"]
+[ext_resource type="Texture2D" uid="uid://qomy6dy7baqj" path="res://assets/Fantasy Interior/Props/banner_2_bg.png" id="5_wfgp3"]
+[ext_resource type="Texture2D" uid="uid://iu1tawnc1cwh" path="res://assets/Fantasy Interior/Props/banner_2_trim.png" id="6_jlp0k"]
+[ext_resource type="Texture2D" uid="uid://05yq6qiees5g" path="res://assets/Fantasy Interior/Props/banner_3_bg.png" id="7_6gypo"]
+[ext_resource type="Texture2D" uid="uid://besik3b6pb36o" path="res://assets/Fantasy Interior/Props/banner_3_trim.png" id="8_fno6b"]
+[ext_resource type="Texture2D" uid="uid://ge6ywv38kqhd" path="res://assets/Fantasy Interior/Props/banner_4_bg.png" id="9_l7mjf"]
+[ext_resource type="Texture2D" uid="uid://dhml0gj6scufv" path="res://assets/Fantasy Interior/Props/banner_4_trim.png" id="10_mn5lw"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qvtk6"]
 atlas = ExtResource("2_mj0sg")
@@ -14,18 +22,6 @@ region = Rect2(16, 0, 16, 32)
 [sub_resource type="AtlasTexture" id="AtlasTexture_sctcb"]
 atlas = ExtResource("2_mj0sg")
 region = Rect2(32, 0, 16, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_k0a88"]
-atlas = ExtResource("2_mj0sg")
-region = Rect2(0, 32, 16, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_gev2n"]
-atlas = ExtResource("2_mj0sg")
-region = Rect2(16, 32, 16, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_7ph8u"]
-atlas = ExtResource("2_mj0sg")
-region = Rect2(32, 32, 16, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4waqv"]
 atlas = ExtResource("2_mj0sg")
@@ -44,15 +40,6 @@ animations = [{
 "texture": SubResource("AtlasTexture_sctcb")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_k0a88")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_gev2n")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_7ph8u")
-}, {
-"duration": 1.0,
 "texture": SubResource("AtlasTexture_4waqv")
 }],
 "loop": true,
@@ -69,6 +56,47 @@ script = ExtResource("1_mj0sg")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_wfgp3")
+frame_progress = 0.902608
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_mj0sg")
+
+[node name="Banner1" type="Node2D" parent="."]
+
+[node name="Bg" type="Sprite2D" parent="Banner1"]
+self_modulate = Color(1, 0.14902, 1, 1)
+texture = ExtResource("3_2kr2k")
+
+[node name="Trim" type="Sprite2D" parent="Banner1"]
+self_modulate = Color(0.0980392, 1, 1, 1)
+texture = ExtResource("4_sctcb")
+
+[node name="Banner2" type="Node2D" parent="."]
+
+[node name="Bg" type="Sprite2D" parent="Banner2"]
+self_modulate = Color(0.937255, 0.894118, 0.501961, 1)
+texture = ExtResource("5_wfgp3")
+
+[node name="Trim" type="Sprite2D" parent="Banner2"]
+self_modulate = Color(1, 0.509804, 0.305882, 1)
+texture = ExtResource("6_jlp0k")
+
+[node name="Banner3" type="Node2D" parent="."]
+
+[node name="Bg" type="Sprite2D" parent="Banner3"]
+self_modulate = Color(1, 0.352941, 1, 1)
+texture = ExtResource("7_6gypo")
+
+[node name="Trim" type="Sprite2D" parent="Banner3"]
+self_modulate = Color(0.0470588, 1, 1, 1)
+texture = ExtResource("8_fno6b")
+
+[node name="Banner4" type="Node2D" parent="."]
+
+[node name="Bg" type="Sprite2D" parent="Banner4"]
+self_modulate = Color(0.512791, 0.329641, 0.472719, 1)
+texture = ExtResource("9_l7mjf")
+
+[node name="Trim" type="Sprite2D" parent="Banner4"]
+self_modulate = Color(1, 1, 0.521569, 1)
+texture = ExtResource("10_mn5lw")
