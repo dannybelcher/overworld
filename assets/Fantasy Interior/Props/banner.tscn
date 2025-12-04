@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://b6hiwfas4b7na"]
+[gd_scene load_steps=16 format=3 uid="uid://b6hiwfas4b7na"]
 
 [ext_resource type="Script" uid="uid://d066ejq6t22g0" path="res://assets/Fantasy Interior/Props/banner.gd" id="1_mj0sg"]
 [ext_resource type="Texture2D" uid="uid://c17whjm3e4ele" path="res://assets/Fantasy Interior/Props/banner.png" id="2_mj0sg"]
@@ -8,8 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://iu1tawnc1cwh" path="res://assets/Fantasy Interior/Props/banner_2_trim.png" id="6_jlp0k"]
 [ext_resource type="Texture2D" uid="uid://05yq6qiees5g" path="res://assets/Fantasy Interior/Props/banner_3_bg.png" id="7_6gypo"]
 [ext_resource type="Texture2D" uid="uid://besik3b6pb36o" path="res://assets/Fantasy Interior/Props/banner_3_trim.png" id="8_fno6b"]
-[ext_resource type="Texture2D" uid="uid://ge6ywv38kqhd" path="res://assets/Fantasy Interior/Props/banner_4_bg.png" id="9_l7mjf"]
-[ext_resource type="Texture2D" uid="uid://dhml0gj6scufv" path="res://assets/Fantasy Interior/Props/banner_4_trim.png" id="10_mn5lw"]
+[ext_resource type="Texture2D" uid="uid://yv84iqv0tnsc" path="res://assets/Fantasy Interior/Props/banner_emblem_3.png" id="9_jlp0k"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qvtk6"]
 atlas = ExtResource("2_mj0sg")
@@ -49,10 +48,11 @@ animations = [{
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mj0sg"]
 
-[node name="Banner" type="StaticBody2D"]
+[node name="Banner" type="StaticBody2D" node_paths=PackedStringArray("banners")]
 collision_layer = 32768
 collision_mask = 2
 script = ExtResource("1_mj0sg")
+banners = [NodePath("Banner1"), NodePath("Banner2"), NodePath("Banner3")]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_wfgp3")
@@ -64,11 +64,11 @@ shape = SubResource("RectangleShape2D_mj0sg")
 [node name="Banner1" type="Node2D" parent="."]
 
 [node name="Bg" type="Sprite2D" parent="Banner1"]
-self_modulate = Color(1, 0.14902, 1, 1)
+self_modulate = Color(1, 0.592157, 0.141176, 1)
 texture = ExtResource("3_2kr2k")
 
 [node name="Trim" type="Sprite2D" parent="Banner1"]
-self_modulate = Color(0.0980392, 1, 1, 1)
+self_modulate = Color(0, 0.913725, 0, 1)
 texture = ExtResource("4_sctcb")
 
 [node name="Banner2" type="Node2D" parent="."]
@@ -84,19 +84,14 @@ texture = ExtResource("6_jlp0k")
 [node name="Banner3" type="Node2D" parent="."]
 
 [node name="Bg" type="Sprite2D" parent="Banner3"]
-self_modulate = Color(1, 0.352941, 1, 1)
+self_modulate = Color(0.598462, 0.0526572, 0.256147, 1)
 texture = ExtResource("7_6gypo")
 
 [node name="Trim" type="Sprite2D" parent="Banner3"]
-self_modulate = Color(0.0470588, 1, 1, 1)
+self_modulate = Color(0.290196, 0.27451, 0.788235, 1)
 texture = ExtResource("8_fno6b")
 
-[node name="Banner4" type="Node2D" parent="."]
-
-[node name="Bg" type="Sprite2D" parent="Banner4"]
-self_modulate = Color(0.512791, 0.329641, 0.472719, 1)
-texture = ExtResource("9_l7mjf")
-
-[node name="Trim" type="Sprite2D" parent="Banner4"]
-self_modulate = Color(1, 1, 0.521569, 1)
-texture = ExtResource("10_mn5lw")
+[node name="Emblem" type="Sprite2D" parent="."]
+self_modulate = Color(0.290196, 0.27451, 0.788235, 1)
+position = Vector2(0, -1)
+texture = ExtResource("9_jlp0k")

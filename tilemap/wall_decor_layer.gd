@@ -168,6 +168,10 @@ func place_object(item: Item) -> bool:
 	instance.position = top_left + center_offset
 	instance.item = item
 	instance.type = item.sub_item_type
+	
+	if instance is Banner:
+		instance.primary_color = item.primary_color
+		instance.secondary_color = item.secondary_color
 
 	self.add_child(instance)
 
@@ -268,6 +272,10 @@ func load_data() -> bool:
 			instance.item = item
 			instance.type = item.sub_item_type
 			
+			if instance is Banner:
+				instance.primary_color = item.primary_color
+				instance.secondary_color = item.secondary_color
+		
 			var size: Vector2i = item.placement_size if item.placement_size else Vector2i.ONE
 
 			var top_left = map_to_local(pos) - (cell_size_pixels * 0.5)
