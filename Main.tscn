@@ -1,4 +1,4 @@
-[gd_scene load_steps=47 format=4 uid="uid://6btlbjwqwq1e"]
+[gd_scene load_steps=48 format=4 uid="uid://6btlbjwqwq1e"]
 
 [ext_resource type="Script" uid="uid://r1ec0sa5g4oi" path="res://main.gd" id="1_0rl1p"]
 [ext_resource type="PackedScene" uid="uid://d2hh5cfhxje7q" path="res://base_entities/Player/Player.tscn" id="1_glv2v"]
@@ -43,6 +43,7 @@
 [ext_resource type="PackedScene" uid="uid://dx2ibodqbxnj8" path="res://base_entities/NPC/character.tscn" id="35_o7g6l"]
 [ext_resource type="Resource" uid="uid://ey3nr83g632" path="res://inventory/shop/inventories/human/blacksmith_inventory.tres" id="37_gngx1"]
 [ext_resource type="PackedScene" uid="uid://c1spdh7kj3c8p" path="res://farming/farming_slot.tscn" id="43_jt61w"]
+[ext_resource type="PackedScene" uid="uid://cbmc4tjrhi3pk" path="res://inventory/bed.tscn" id="44_v8qla"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5mkgo"]
 
@@ -460,3 +461,6 @@ tile_map_data = PackedByteArray("AAC//2b/BAABAAEAAAC//2f/BAABAAEAAAC//2j/BAABAAE
 
 [node name="FarmingSlot" parent="." instance=ExtResource("43_jt61w")]
 position = Vector2(-176, -288)
+
+[node name="Bed" parent="." instance=ExtResource("44_v8qla")]
+position = Vector2(-176, -384)
