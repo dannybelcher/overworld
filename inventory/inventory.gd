@@ -158,13 +158,10 @@ func serialize_inventory() -> Dictionary:
 				"quality": slot.quality
 			}
 			
-			# Save banner-specific data
-			if "primary_color" in slot.item:
-				slot_data["primary_color"] = var_to_str(slot.item.primary_color)
-			if "secondary_color" in slot.item:
-				slot_data["secondary_color"] = var_to_str(slot.item.secondary_color)
-			if "sub_item_type" in slot.item:
-				slot_data["sub_item_type"] = slot.item.sub_item_type
+			if slot.item.name.to_lower() == "banner":
+					slot_data["primary_color"] = var_to_str(slot.item.primary_color)
+					slot_data["secondary_color"] = var_to_str(slot.item.secondary_color)
+					slot_data["sub_item_type"] = slot.item.sub_item_type
 			
 			save_data["hotbar"].append(slot_data)
 
