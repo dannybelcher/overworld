@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://br54fhmlc18pt"]
 
-[ext_resource type="Texture2D" uid="uid://cmenrg0m7dpo5" path="res://assets/Fantasy Interior/Props/Carpet/carpet 2.png" id="1_bqgh0"]
+[ext_resource type="Texture2D" uid="uid://cmenrg0m7dpo5" path="res://assets/Fantasy Interior/Props/Carpet/carpet_2.png" id="1_bqgh0"]
 [ext_resource type="Script" uid="uid://c60ojenwgwlet" path="res://tilemap/wall_decor_layer.gd" id="2_bqgh0"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mjhl2"]

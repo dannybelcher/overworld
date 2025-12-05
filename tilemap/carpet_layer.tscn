@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://w8lh2e5mkhka"]
 
-[ext_resource type="Texture2D" uid="uid://cmenrg0m7dpo5" path="res://assets/Fantasy Interior/Props/Carpet/carpet 2.png" id="1_ade67"]
+[ext_resource type="Texture2D" uid="uid://cmenrg0m7dpo5" path="res://assets/Fantasy Interior/Props/Carpet/carpet_2.png" id="1_ade67"]
 [ext_resource type="Script" uid="uid://ddhbtc7ry7nhc" path="res://tilemap/carpet_layer.gd" id="2_ade67"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mjhl2"]
@@ -34,6 +34,7 @@ texture = ExtResource("1_ade67")
 sources/0 = SubResource("TileSetAtlasSource_mjhl2")
 
 [node name="CarpetLayer" type="TileMapLayer" groups=["carpet_layer"]]
+self_modulate = Color(0.460667, 0.558306, 0.742073, 1)
 tile_set = SubResource("TileSet_djve4")
 script = ExtResource("2_ade67")
 allowed_items = Array[int]([23])

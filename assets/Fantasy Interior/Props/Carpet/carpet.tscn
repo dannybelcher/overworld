@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ba6uyj6xp35v2" path="res://assets/Fantasy Interior/Props/Carpet/carpet.gd" id="1_x5yxt"]
 [ext_resource type="Texture2D" uid="uid://bpwmjdhs0qxnx" path="res://assets/Fantasy Interior/Props/Carpet/carpet 1.png" id="2_x5yxt"]
-[ext_resource type="Texture2D" uid="uid://cmenrg0m7dpo5" path="res://assets/Fantasy Interior/Props/Carpet/carpet 2.png" id="3_6tjwu"]
+[ext_resource type="Texture2D" uid="uid://cmenrg0m7dpo5" path="res://assets/Fantasy Interior/Props/Carpet/carpet_2.png" id="3_6tjwu"]
 [ext_resource type="Texture2D" uid="uid://cmhhdtpfgn0f0" path="res://assets/Fantasy Interior/Props/Carpet/carpet 3.png" id="4_qda46"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x5yxt"]
