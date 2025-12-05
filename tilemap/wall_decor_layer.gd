@@ -221,14 +221,18 @@ func _on_save_game():
 
 func save_data() -> bool:
 	var save_dict = {"placed_objects": {}}
-
 	var saved_objs: Array = []
 	for pos in placed_objects.keys():
 		var obj = placed_objects[pos]
 		if is_instance_valid(obj) and not saved_objs.has(obj):
 			if obj.has_meta("item_resource_path"):
+				var item_path = obj.get_meta("item_resource_path")
+				
+				if item_path == "" and obj.item and obj.item.template_path != "":
+					item_path = obj.item.template_path
+				
 				var obj_save_data = {
-					"item_path": obj.get_meta("item_resource_path"),
+					"item_path": item_path,
 					"rotation": obj.rotation
 				}
 				
@@ -239,7 +243,6 @@ func save_data() -> bool:
 				
 				save_dict.placed_objects[var_to_str(pos)] = obj_save_data
 			saved_objs.append(obj)
-
 	var file = FileAccess.open(get_save_file_path(), FileAccess.WRITE)
 	if file:
 		file.store_string(JSON.stringify(save_dict))

@@ -229,8 +229,13 @@ func save_data() -> bool:
 		var obj = placed_objects[pos]
 		if is_instance_valid(obj) and not saved_objs.has(obj):
 			if obj.has_meta("item_resource_path"):
+				var item_path = obj.get_meta("item_resource_path")
+				
+				if item_path == "" and obj.item and obj.item.template_path != "":
+					item_path = obj.item.template_path
+				
 				var obj_save_data = {
-					"item_path": obj.get_meta("item_resource_path"),
+					"item_path": item_path,
 				}
 				
 				if obj is Carpet:
