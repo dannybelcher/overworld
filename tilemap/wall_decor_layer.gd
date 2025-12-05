@@ -167,15 +167,20 @@ func place_object(item: Item) -> bool:
 	var center_offset = (cell_size_pixels * Vector2(size)) * 0.5
 	instance.position = top_left + center_offset
 	instance.item = item
-	instance.type = item.sub_item_type
 	
+	# Set banner-specific properties BEFORE setting type
 	if instance is Banner:
 		instance.primary_color = item.primary_color
 		instance.secondary_color = item.secondary_color
+		instance.type = item.sub_item_type
+	else:
+		instance.type = item.sub_item_type
 
 	self.add_child(instance)
 
-	instance.set_meta("item_resource_path", item.resource_path)
+	# Use template_path if resource_path is empty (for duplicated items)
+	var save_path = item.resource_path if item.resource_path != "" else item.template_path
+	instance.set_meta("item_resource_path", save_path)
 	instance.set_meta("placement_size", size)
 
 	if current_rotation != 0.0:
@@ -224,9 +229,17 @@ func save_data() -> bool:
 		var obj = placed_objects[pos]
 		if is_instance_valid(obj) and not saved_objs.has(obj):
 			if obj.has_meta("item_resource_path"):
-				save_dict.placed_objects[var_to_str(pos)] = {
+				var obj_save_data = {
 					"item_path": obj.get_meta("item_resource_path"),
+					"rotation": obj.rotation
 				}
+				
+				if obj is Banner:
+					obj_save_data["primary_color"] = var_to_str(obj.primary_color)
+					obj_save_data["secondary_color"] = var_to_str(obj.secondary_color)
+					obj_save_data["banner_type"] = obj.type
+				
+				save_dict.placed_objects[var_to_str(pos)] = obj_save_data
 			saved_objs.append(obj)
 
 	var file = FileAccess.open(get_save_file_path(), FileAccess.WRITE)
@@ -264,23 +277,45 @@ func load_data() -> bool:
 			if not obj_data.has("item_path"):
 				continue
 			
-			var item: Item = load(obj_data.item_path)
-			if not item:
+			var template_item: Item = load(obj_data.item_path)
+			if not template_item:
 				continue
+			
+			var item: Item
+			
+			if obj_data.has("primary_color") or obj_data.has("secondary_color") or obj_data.has("banner_type"):
+				item = template_item.duplicate(true)
+				item.resource_path = template_item.resource_path
+				item.template_path = template_item.resource_path
+				
+				if obj_data.has("banner_type"):
+					item.sub_item_type = obj_data.banner_type
+				
+				if obj_data.has("primary_color"):
+					item.primary_color = str_to_var(obj_data.primary_color)
+				
+				if obj_data.has("secondary_color"):
+					item.secondary_color = str_to_var(obj_data.secondary_color)
+			else:
+				item = template_item
 			
 			var instance = item.placeable_scene.instantiate()
 			instance.item = item
-			instance.type = item.sub_item_type
 			
 			if instance is Banner:
 				instance.primary_color = item.primary_color
 				instance.secondary_color = item.secondary_color
+				instance.type = item.sub_item_type
 		
 			var size: Vector2i = item.placement_size if item.placement_size else Vector2i.ONE
 
 			var top_left = map_to_local(pos) - (cell_size_pixels * 0.5)
 			var center_offset = (cell_size_pixels * Vector2(size)) * 0.5
 			instance.position = top_left + center_offset
+			
+			if obj_data.has("rotation"):
+				instance.rotation = obj_data.rotation
+			
 			self.add_child(instance)
 			
 			instance.set_meta("item_resource_path", item.resource_path)

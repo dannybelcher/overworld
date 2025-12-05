@@ -107,17 +107,7 @@ func add_gold(value: int):
 func add_item(item: Item, amount: int = 1, quality: int = -1) -> void:
 	if not item:
 		return
-
-	print("\n[Inventory] Attempting to add item:", item)
-	print("  Primary Color:   ", item.primary_color)
-	print("  Secondary Color: ", item.secondary_color)
-	print("  Stackable:       ", item.stackable)
-	print("  Amount:          ", amount)
-	print("  Quality:         ", quality)
-
-	# ------------------------------------
-	# STACKING LOGIC
-	# ------------------------------------
+		
 	if item.stackable:
 		for slot in hotbar.get_children() + grid.get_children():
 			if slot.item != null \
@@ -130,24 +120,13 @@ func add_item(item: Item, amount: int = 1, quality: int = -1) -> void:
 				emit_signal("inventory_changed")
 				return
 
-	# ------------------------------------
-	# PLACE IN EMPTY SLOT
-	# ------------------------------------
 	for slot in hotbar.get_children() + grid.get_children():
 		if slot.item == null:
 			slot.item = item
 			slot.amount = amount
 			slot.quality = quality
-
-			print("  → Placed in empty slot")
-			print("  Final Colors:")
-			print("     primary   =", slot.item.primary_color)
-			print("     secondary =", slot.item.secondary_color)
-
 			emit_signal("inventory_changed")
 			return
-
-
 
 func use_stackable_item():
 	hotbar.update()
@@ -172,31 +151,50 @@ func serialize_inventory() -> Dictionary:
 	for i in range(hotbar.get_child_count()):
 		var slot = hotbar.get_child(i)
 		if slot.item != null:
-			save_data["hotbar"].append({
+			var slot_data = {
 				"index": i,
-				"item_resource_path": slot.item.resource_path,
+				"item_resource_path": slot.item.resource_path if slot.item.resource_path != "" else slot.item.template_path,
 				"amount": slot.amount,
 				"quality": slot.quality
-			})
+			}
+			
+			# Save banner-specific data
+			if "primary_color" in slot.item:
+				slot_data["primary_color"] = var_to_str(slot.item.primary_color)
+			if "secondary_color" in slot.item:
+				slot_data["secondary_color"] = var_to_str(slot.item.secondary_color)
+			if "sub_item_type" in slot.item:
+				slot_data["sub_item_type"] = slot.item.sub_item_type
+			
+			save_data["hotbar"].append(slot_data)
 
 	for i in range(grid.get_child_count()):
 		var slot = grid.get_child(i)
 		if slot.item != null:
-			save_data["grid"].append({
+			var slot_data = {
 				"index": i,
-				"item_resource_path": slot.item.resource_path,
+				"item_resource_path": slot.item.resource_path if slot.item.resource_path != "" else slot.item.template_path,
 				"amount": slot.amount,
 				"quality": slot.quality
-			})
+			}
+			
+			if slot.item.name.to_lower() == "banner":
+					slot_data["primary_color"] = var_to_str(slot.item.primary_color)
+					slot_data["secondary_color"] = var_to_str(slot.item.secondary_color)
+					slot_data["sub_item_type"] = slot.item.sub_item_type
+			
+			save_data["grid"].append(slot_data)
 
 	for i in range(equipment.get_child_count()):
 		var slot = equipment.get_child(i)
 		if slot.item != null:
-			save_data["equipment"].append({
+			var slot_data = {
 				"index": i,
-				"item_resource_path": slot.item.resource_path,
+				"item_resource_path": slot.item.resource_path if slot.item.resource_path != "" else slot.item.template_path,
 				"quality": slot.quality
-			})
+			}
+			
+			save_data["equipment"].append(slot_data)
 
 	return save_data
 
@@ -237,26 +235,65 @@ func deserialize_inventory(save_data: Dictionary):
 			var item_path = item_data.get("item_resource_path", "")
 			var amount = item_data.amount
 			var quality = item_data.quality
+			
 			if index < hotbar.get_child_count() and item_path != "":
-				var item_resource = load(item_path)
-				if item_resource != null:
+				var template_item = load(item_path)
+				if template_item != null:
+					var item: Item
+					
+					if item_data.has("primary_color") or item_data.has("secondary_color") or item_data.has("sub_item_type"):
+						item = template_item.duplicate(true)
+						item.resource_path = template_item.resource_path
+						item.template_path = template_item.resource_path
+						
+						if item_data.has("primary_color"):
+							item.primary_color = str_to_var(item_data.primary_color)
+						if item_data.has("secondary_color"):
+							item.secondary_color = str_to_var(item_data.secondary_color)
+						if item_data.has("sub_item_type"):
+							item.sub_item_type = item_data.sub_item_type
+					else:
+						item = template_item
+					
 					var slot = hotbar.get_child(index)
-					slot.item = item_resource
+					slot.item = item
 					slot.amount = amount
 					slot.quality = quality
+					
 	if "grid" in save_data:
 		for item_data in save_data["grid"]:
 			var index = item_data.index
 			var item_path = item_data.get("item_resource_path", "")
 			var amount = item_data.amount
 			var quality = item_data.quality
+			
 			if index < grid.get_child_count() and item_path != "":
-				var item_resource = load(item_path)
-				if item_resource != null:
+				var template_item = load(item_path)
+				if template_item != null:
+					var item: Item
+					
+					# Duplicate if there's custom data (banners)
+					if item_data.has("primary_color") or item_data.has("secondary_color") or item_data.has("sub_item_type"):
+						item = template_item.duplicate(true)
+						item.resource_path = template_item.resource_path
+						item.template_path = template_item.resource_path
+						
+						# Load custom data
+						if item_data.has("primary_color"):
+							item.primary_color = str_to_var(item_data.primary_color)
+						if item_data.has("secondary_color"):
+							item.secondary_color = str_to_var(item_data.secondary_color)
+						if item_data.has("sub_item_type"):
+							item.sub_item_type = item_data.sub_item_type
+					else:
+						# Use template directly for non-customized items
+						item = template_item
+					
 					var slot = grid.get_child(index)
-					slot.item = item_resource
+					slot.item = item
 					slot.amount = amount
 					slot.quality = quality
+					
 	if "equipment" in save_data:
 		var player = get_tree().get_first_node_in_group("player")
 		for item_data in save_data["equipment"]:

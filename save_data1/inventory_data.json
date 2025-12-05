@@ -1,1 +1,1 @@
-{"equipment":[],"gold":0,"grid":[],"hotbar":[]}
+{"equipment":[],"gold":0,"grid":[],"hotbar":[{"amount":1,"index":0,"item_resource_path":"res://inventory/items/placeables/furniture/banner.tres","primary_color":"Color(1, 0.498039, 0.313726, 1)","quality":-1,"secondary_color":"Color(1, 0.972549, 0.862745, 1)","sub_item_type":0}]}
