@@ -17,18 +17,19 @@ var selected_type_index := -1
 var selected_primary_index := -1
 
 var primary_colors: Array = [
-	Color.INDIAN_RED,
-	Color.CORAL,
-	Color.GOLDENROD,
-	Color.SEA_GREEN,
-	Color.ROYAL_BLUE,
-	Color.MEDIUM_PURPLE,
-	Color.SILVER,
-	Color.DIM_GRAY,
-	Color.CORNSILK
+	Color.LIGHT_PINK,
+	Color.LIGHT_GOLDENROD,
+	Color.PALE_GREEN,
+	Color.LIGHT_CYAN,
+	Color.OLD_LACE
 ]
 
 func _ready():
+	carpet.set_type(0)
+	carpet.set_primary_color(Color.CORNSILK)
+	carpet.set_size_x(3)
+	carpet.set_size_y(3)
+	
 	type_buttons = get_buttons_from_hbox(type)
 	for i in type_buttons.size():
 		type_buttons[i].connect("pressed", Callable(self, "_on_type_button_pressed").bind(i))
@@ -114,9 +115,9 @@ func _on_buy_button_pressed() -> void:
 	var item: Item = BANNER_ITEM.duplicate(true)
 	
 	item.template_path = BANNER_ITEM.resource_path
-	item.primary_color = carpet.primary_color
+	item.primary_color = carpet.color
 	item.sub_item_type = carpet.type
-
+	item.placement_size = Vector2i(carpet.length, carpet.width)
 	Inventory.add_item(item, 1)
 
 	print("Created banner item:",

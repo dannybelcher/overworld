@@ -9,6 +9,9 @@ const TERRAIN_ID = 0
 @onready var tile_map_layer_carpet: TileMapLayer = $TileMapLayerTrim/TileMapLayerCarpet
 
 @export var type: int = 0
+@export var length: int = 0
+@export var width: int = 0
+@export var color: Color
 
 const CARPET_1_BG = preload("res://assets/Fantasy Interior/Props/Carpet/carpet_1_bg.png")
 const CARPET_1 = preload("res://assets/Fantasy Interior/Props/Carpet/carpet_1.png")
@@ -23,13 +26,15 @@ const CARPET_3 = preload("res://assets/Fantasy Interior/Props/Carpet/carpet_3.pn
 const CARPET_3_TRIM = preload("res://assets/Fantasy Interior/Props/Carpet/carpet_3_trim.png")
 
 func _ready():
-	set_type(type)
+	if item:
+		set_type(type)
+		set_size_x(item.placement_size.x)
+		set_size_y(item.placement_size.y)
+		set_primary_color(item.primary_color)
+		
 	make_tilesets_unique()
 	update_tileset_textures()
-	draw_terrain_rect(Vector2i(item.placement_size.x + 1, item.placement_size.y + 1))
-	tile_map_layer_bg.position = Vector2i(item.placement_size.x * -8, item.placement_size.y * -8)
-	tile_map_layer_trim.position = Vector2i(item.placement_size.x * -8, item.placement_size.y * -8)
-
+	
 func make_tilesets_unique():
 	if tile_map_layer_bg.tile_set:
 		tile_map_layer_bg.tile_set = tile_map_layer_bg.tile_set.duplicate(true)
@@ -60,8 +65,8 @@ func draw_terrain_rect(size: Vector2i, offset := Vector2i.ZERO):
 			tile_map_layer_trim.set_cell(pos, source_id, atlas_coords, alternative_tile)
 			tile_map_layer_carpet.set_cell(pos, source_id, atlas_coords, alternative_tile)
 	
-	tile_map_layer_trim.modulate = item.primary_color
-	tile_map_layer_carpet.modulate = item.primary_color
+	tile_map_layer_trim.modulate = color
+	tile_map_layer_carpet.modulate = color
 
 func update_tileset_textures():
 	var carpet_textures = get_carpet_textures(type)
@@ -123,16 +128,17 @@ func set_type(new_type: int) -> void:
 	if is_node_ready():
 		update_tileset_textures()
 		
-func set_primary_color(color: Color):
+func set_primary_color(new_color: Color):
+	color = new_color
 	tile_map_layer_trim.modulate = color
 	tile_map_layer_carpet.modulate = color
 
 func set_size_x(x: int):
-	item.placement_size.x = x
+	length = x
 	redraw_carpet()
 
 func set_size_y(y: int):
-	item.placement_size.y = y
+	width = y
 	redraw_carpet()
 
 func redraw_carpet():
@@ -140,7 +146,7 @@ func redraw_carpet():
 	tile_map_layer_trim.clear()
 	tile_map_layer_carpet.clear()
 	
-	draw_terrain_rect(Vector2i(item.placement_size.x + 1, item.placement_size.y + 1))
+	draw_terrain_rect(Vector2i(length + 1, width + 1))
 	
-	tile_map_layer_bg.position = Vector2i(item.placement_size.x * -8, item.placement_size.y * -8)
-	tile_map_layer_trim.position = Vector2i(item.placement_size.x * -8, item.placement_size.y * -8)
+	tile_map_layer_bg.position = Vector2i(length * -8, width * -8)
+	tile_map_layer_trim.position = Vector2i(length * -8, width * -8)

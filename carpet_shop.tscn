@@ -81,6 +81,9 @@ layout_mode = 2
 [node name="Button5" type="Button" parent="ScrollContainer/ShopInventory/Length"]
 layout_mode = 2
 
+[node name="Button6" type="Button" parent="ScrollContainer/ShopInventory/Length"]
+layout_mode = 2
+
 [node name="Label4" type="Label" parent="ScrollContainer/ShopInventory"]
 layout_mode = 2
 text = "
@@ -103,6 +106,9 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="Button5" type="Button" parent="ScrollContainer/ShopInventory/Width"]
+layout_mode = 2
+
+[node name="Button6" type="Button" parent="ScrollContainer/ShopInventory/Width"]
 layout_mode = 2
 
 [node name="Label2" type="Label" parent="ScrollContainer/ShopInventory"]
