@@ -168,7 +168,6 @@ func place_object(item: Item) -> bool:
 	instance.position = top_left + center_offset
 	instance.item = item
 	
-	# Set banner-specific properties BEFORE setting type
 	if instance is Banner:
 		instance.primary_color = item.primary_color
 		instance.secondary_color = item.secondary_color
@@ -178,7 +177,6 @@ func place_object(item: Item) -> bool:
 
 	self.add_child(instance)
 
-	# Use template_path if resource_path is empty (for duplicated items)
 	var save_path = item.resource_path if item.resource_path != "" else item.template_path
 	instance.set_meta("item_resource_path", save_path)
 	instance.set_meta("placement_size", size)

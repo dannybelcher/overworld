@@ -6,7 +6,7 @@ extends Control
 @onready var length: HBoxContainer = $ScrollContainer/ShopInventory/Length
 @onready var width: HBoxContainer = $ScrollContainer/ShopInventory/Width
 
-const BANNER_ITEM = preload("res://inventory/items/placeables/furniture/carpet1.tres")
+const CARPET_ITEM = preload("res://inventory/items/placeables/furniture/carpet1.tres")
 
 var type_buttons: Array = []
 var length_buttons: Array = []
@@ -17,26 +17,18 @@ var selected_type_index := -1
 var selected_primary_index := -1
 
 var primary_colors: Array = [
-	Color.CORNSILK,          # Soft cream
-	Color.LAVENDER,          # Light purple
-	Color.LIGHT_PINK,        # Soft pink
-	Color.MISTY_ROSE,        # Pale rose
-	Color.PEACH_PUFF,        # Soft peach
-	Color.LIGHT_CYAN,        # Pale cyan
-	Color.POWDER_BLUE,       # Soft blue
-	Color.THISTLE,           # Light mauve
-	Color.WHEAT,             # Warm beige
-	Color.LIGHT_YELLOW,      # Pale yellow
-	Color.PALE_GREEN,        # Mint green
-	Color.LIGHT_CORAL,       # Coral
-	Color.PLUM,              # Soft purple
-	Color.LIGHT_GRAY,        # Silver gray
-	Color.HONEYDEW,          # Very pale green
-	Color.ANTIQUE_WHITE,     # Warm off-white
-	Color.PAPAYA_WHIP,       # Creamy yellow
-	Color.LINEN,             # Natural linen
-	Color.SEASHELL,          # Soft shell pink
-	Color.ALICE_BLUE,        # Ice blue
+	Color(0.7, 0.4, 0.4),    # Dusty rose (Red)
+	Color.DARK_SALMON,       # Salmon pink (Orange-Red)
+	Color(0.65, 0.55, 0.35), # Warm tan/ochre (Yellow-Orange)
+	Color.ROSY_BROWN,        # Mauve brown (Yellow-Brown)
+	Color(0.4, 0.6, 0.5),    # Sage green (Green)
+	Color.CADET_BLUE,        # Dusty blue (Blue-Green)
+	Color.STEEL_BLUE,        # Steel blue (Blue)
+	Color(0.5, 0.6, 0.7),    # Periwinkle (Blue-Violet)
+	Color(0.6, 0.5, 0.7),    # Soft violet (Violet)
+	Color(0.5, 0.45, 0.4),   # Warm taupe (Neutral warm)
+	Color(0.45, 0.45, 0.45), # Medium gray (Neutral)
+	Color(0.35, 0.35, 0.35), # Charcoal (Neutral dark)
 ]
 
 func _ready():
@@ -127,19 +119,14 @@ func _highlight_buttons(buttons: Array, selected_index: int) -> void:
 		btn.scale = Vector2(1.2, 1.2)
 
 func _on_buy_button_pressed() -> void:
-	var item: Item = BANNER_ITEM.duplicate(true)
+	var item: Item = CARPET_ITEM.duplicate(true)
 	
-	item.template_path = BANNER_ITEM.resource_path
+	item.template_path = CARPET_ITEM.resource_path
 	item.primary_color = carpet.primary_color
 	item.secondary_color = carpet.secondary_color
 	item.sub_item_type = carpet.type
 	item.placement_size = Vector2i(carpet.length, carpet.width)
 	Inventory.add_item(item, 1)
-
-	print("Created banner item:",
-		"\n  primary =", item.primary_color,
-		"\n  secondary =", item.secondary_color,
-	)
 	#check inv for right items
 	#remove items
 	#add banner item

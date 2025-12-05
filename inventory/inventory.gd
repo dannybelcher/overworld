@@ -159,10 +159,17 @@ func serialize_inventory() -> Dictionary:
 			}
 			
 			if slot.item.name.to_lower() == "banner":
-					slot_data["primary_color"] = var_to_str(slot.item.primary_color)
-					slot_data["secondary_color"] = var_to_str(slot.item.secondary_color)
-					slot_data["sub_item_type"] = slot.item.sub_item_type
-			
+				slot_data["primary_color"] = var_to_str(slot.item.primary_color)
+				slot_data["secondary_color"] = var_to_str(slot.item.secondary_color)
+				slot_data["sub_item_type"] = slot.item.sub_item_type
+					
+			if slot.item.name.to_lower() == "carpet":
+				slot_data["primary_color"] = var_to_str(slot.item.primary_color)
+				slot_data["secondary_color"] = var_to_str(slot.item.secondary_color)
+				slot_data["sub_item_type"] = slot.item.sub_item_type
+				slot_data["length"] = slot.item.placement_size.x
+				slot_data["width"] = slot.item.placement_size.y
+					
 			save_data["hotbar"].append(slot_data)
 
 	for i in range(grid.get_child_count()):
@@ -176,10 +183,17 @@ func serialize_inventory() -> Dictionary:
 			}
 			
 			if slot.item.name.to_lower() == "banner":
-					slot_data["primary_color"] = var_to_str(slot.item.primary_color)
-					slot_data["secondary_color"] = var_to_str(slot.item.secondary_color)
-					slot_data["sub_item_type"] = slot.item.sub_item_type
-			
+				slot_data["primary_color"] = var_to_str(slot.item.primary_color)
+				slot_data["secondary_color"] = var_to_str(slot.item.secondary_color)
+				slot_data["sub_item_type"] = slot.item.sub_item_type
+					
+			if slot.item.name.to_lower() == "carpet":
+				slot_data["primary_color"] = var_to_str(slot.item.primary_color)
+				slot_data["secondary_color"] = var_to_str(slot.item.secondary_color)
+				slot_data["sub_item_type"] = slot.item.sub_item_type
+				slot_data["length"] = slot.item.placement_size.x
+				slot_data["width"] = slot.item.placement_size.y				
+					
 			save_data["grid"].append(slot_data)
 
 	for i in range(equipment.get_child_count()):
@@ -249,6 +263,8 @@ func deserialize_inventory(save_data: Dictionary):
 							item.secondary_color = str_to_var(item_data.secondary_color)
 						if item_data.has("sub_item_type"):
 							item.sub_item_type = item_data.sub_item_type
+						if item_data.has("length") and item_data.has("width"):
+							item.placement_size = Vector2i(item_data.length, item_data.width)
 					else:
 						item = template_item
 					
@@ -269,21 +285,21 @@ func deserialize_inventory(save_data: Dictionary):
 				if template_item != null:
 					var item: Item
 					
-					# Duplicate if there's custom data (banners)
 					if item_data.has("primary_color") or item_data.has("secondary_color") or item_data.has("sub_item_type"):
 						item = template_item.duplicate(true)
 						item.resource_path = template_item.resource_path
 						item.template_path = template_item.resource_path
 						
-						# Load custom data
 						if item_data.has("primary_color"):
 							item.primary_color = str_to_var(item_data.primary_color)
 						if item_data.has("secondary_color"):
 							item.secondary_color = str_to_var(item_data.secondary_color)
 						if item_data.has("sub_item_type"):
 							item.sub_item_type = item_data.sub_item_type
+						if item_data.has("placement_size"):
+							var sz = item_data.placement_size
+							item.placement_size = Vector2i(sz[0], sz[1])
 					else:
-						# Use template directly for non-customized items
 						item = template_item
 					
 					var slot = grid.get_child(index)

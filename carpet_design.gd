@@ -160,3 +160,6 @@ func redraw_carpet():
 	
 	if is_node_ready():
 		set_primary_color(primary_color)
+
+func interact() -> void:
+	pickup(get_tree().get_first_node_in_group("carpet_layer"))
