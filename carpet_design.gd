@@ -133,7 +133,7 @@ func set_primary_color(color: Color):
 	primary_color = color
 	if is_node_ready():
 		tile_map_layer_carpet.modulate = color
-		tile_map_layer_trim.modulate = color.lightened(0.2)
+		tile_map_layer_trim.modulate = color.lightened(0.3)
 
 func set_size_x(x: int):
 	length = x

@@ -17,26 +17,26 @@ var selected_type_index := -1
 var selected_primary_index := -1
 
 var primary_colors: Array = [
-	Color.CRIMSON,           # Deep red
-	Color.DARK_RED,          # Rich burgundy
-	Color.SADDLE_BROWN,      # Warm brown
-	Color.MIDNIGHT_BLUE,     # Deep navy
-	Color.DARK_SLATE_BLUE,   # Royal purple-blue
-	Color.DARK_OLIVE_GREEN,  # Muted olive
-	Color.DARK_GOLDENROD,    # Mustard gold
-	Color.INDIAN_RED,        # Terracotta
-	Color.PERU,              # Warm tan
-	Color.DARK_SLATE_GRAY,   # Charcoal gray
-	Color.MAROON,            # Deep wine
-	Color.TEAL,              # Deep teal
-	Color.FOREST_GREEN,      # Rich green
-	Color.CHOCOLATE,         # Chocolate brown
-	Color.SIENNA,            # Burnt orange
-	Color(0.6, 0.3, 0.5),    # Mauve/dusty rose
-	Color(0.4, 0.5, 0.6),    # Slate blue
-	Color(0.7, 0.5, 0.3),    # Camel/tan
-	Color(0.5, 0.4, 0.3),    # Warm taupe
-	Color(0.3, 0.4, 0.5),    # Stormy blue
+	Color.CORNSILK,          # Soft cream
+	Color.LAVENDER,          # Light purple
+	Color.LIGHT_PINK,        # Soft pink
+	Color.MISTY_ROSE,        # Pale rose
+	Color.PEACH_PUFF,        # Soft peach
+	Color.LIGHT_CYAN,        # Pale cyan
+	Color.POWDER_BLUE,       # Soft blue
+	Color.THISTLE,           # Light mauve
+	Color.WHEAT,             # Warm beige
+	Color.LIGHT_YELLOW,      # Pale yellow
+	Color.PALE_GREEN,        # Mint green
+	Color.LIGHT_CORAL,       # Coral
+	Color.PLUM,              # Soft purple
+	Color.LIGHT_GRAY,        # Silver gray
+	Color.HONEYDEW,          # Very pale green
+	Color.ANTIQUE_WHITE,     # Warm off-white
+	Color.PAPAYA_WHIP,       # Creamy yellow
+	Color.LINEN,             # Natural linen
+	Color.SEASHELL,          # Soft shell pink
+	Color.ALICE_BLUE,        # Ice blue
 ]
 
 func _ready():
