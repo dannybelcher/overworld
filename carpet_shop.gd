@@ -17,11 +17,26 @@ var selected_type_index := -1
 var selected_primary_index := -1
 
 var primary_colors: Array = [
-	Color.LIGHT_PINK,
-	Color.LIGHT_GOLDENROD,
-	Color.PALE_GREEN,
-	Color.LIGHT_CYAN,
-	Color.OLD_LACE
+	Color.CRIMSON,           # Deep red
+	Color.DARK_RED,          # Rich burgundy
+	Color.SADDLE_BROWN,      # Warm brown
+	Color.MIDNIGHT_BLUE,     # Deep navy
+	Color.DARK_SLATE_BLUE,   # Royal purple-blue
+	Color.DARK_OLIVE_GREEN,  # Muted olive
+	Color.DARK_GOLDENROD,    # Mustard gold
+	Color.INDIAN_RED,        # Terracotta
+	Color.PERU,              # Warm tan
+	Color.DARK_SLATE_GRAY,   # Charcoal gray
+	Color.MAROON,            # Deep wine
+	Color.TEAL,              # Deep teal
+	Color.FOREST_GREEN,      # Rich green
+	Color.CHOCOLATE,         # Chocolate brown
+	Color.SIENNA,            # Burnt orange
+	Color(0.6, 0.3, 0.5),    # Mauve/dusty rose
+	Color(0.4, 0.5, 0.6),    # Slate blue
+	Color(0.7, 0.5, 0.3),    # Camel/tan
+	Color(0.5, 0.4, 0.3),    # Warm taupe
+	Color(0.3, 0.4, 0.5),    # Stormy blue
 ]
 
 func _ready():
@@ -115,7 +130,8 @@ func _on_buy_button_pressed() -> void:
 	var item: Item = BANNER_ITEM.duplicate(true)
 	
 	item.template_path = BANNER_ITEM.resource_path
-	item.primary_color = carpet.color
+	item.primary_color = carpet.primary_color
+	item.secondary_color = carpet.secondary_color
 	item.sub_item_type = carpet.type
 	item.placement_size = Vector2i(carpet.length, carpet.width)
 	Inventory.add_item(item, 1)

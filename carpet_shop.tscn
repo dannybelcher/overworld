@@ -11,7 +11,7 @@ script = ExtResource("1_q5ntg")
 metadata/_tab_index = 2
 
 [node name="Carpet" parent="." instance=ExtResource("2_q5ntg")]
-position = Vector2(64, 80)
+position = Vector2(64, 112)
 
 [node name="BuyButton" type="Button" parent="."]
 layout_mode = 0
