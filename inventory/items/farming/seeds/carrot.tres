@@ -19,6 +19,7 @@ harvest_times = 3
 seed_type = 3
 name = "carrot"
 description = ""
+template_path = ""
 icon = ExtResource("1_cf7bs")
 actions = Array[String](["Use", "Drop", "Inspect"])
 stackable = true

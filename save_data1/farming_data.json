@@ -1,1 +1,1 @@
-{"farm_slots":{},"placed_objects":{}}
+{"farm_slots":{"Vector2i(-23, -23)":{"current_stage":1,"is_dead":false,"max_stage":3,"position":{"x":-360.0,"y":-360.0},"seed_item":{"animation":"carrot","harvest_times":1,"name":"carrot","requires_watering":true,"resource_path":"res://inventory/items/farming/seeds/carrot.tres","valid_seasons":[0]},"watered":false}},"placed_objects":{}}

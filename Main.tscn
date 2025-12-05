@@ -41,7 +41,7 @@
 [ext_resource type="PackedScene" uid="uid://djo081qyi3b68" path="res://ui/weather.tscn" id="30_5mvff"]
 [ext_resource type="Resource" uid="uid://d0gkupequie61" path="res://inventory/shop/gemcutter_service.tres" id="33_sph85"]
 [ext_resource type="PackedScene" uid="uid://dx2ibodqbxnj8" path="res://base_entities/NPC/character.tscn" id="35_o7g6l"]
-[ext_resource type="Resource" uid="uid://ey3nr83g632" path="res://inventory/shop/inventories/human/blacksmith_inventory.tres" id="37_gngx1"]
+[ext_resource type="Resource" uid="uid://dtbildc6b7inr" path="res://inventory/shop/inventories/human/general_store_spring_inventory.tres" id="37_v8qla"]
 [ext_resource type="PackedScene" uid="uid://c1spdh7kj3c8p" path="res://farming/farming_slot.tscn" id="43_jt61w"]
 [ext_resource type="PackedScene" uid="uid://cbmc4tjrhi3pk" path="res://inventory/bed.tscn" id="44_v8qla"]
 
@@ -443,7 +443,7 @@ position = Vector2(-208, -392)
 [node name="Nathan" parent="Node2D" instance=ExtResource("35_o7g6l")]
 position = Vector2(-272, -528)
 is_merchant = true
-inventory = ExtResource("37_gngx1")
+inventory = ExtResource("37_v8qla")
 services = ExtResource("33_sph85")
 open_time = "12:10 AM"
 close_time = "11:50 PM"

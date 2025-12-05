@@ -19,6 +19,7 @@ harvest_times = 1
 seed_type = 0
 name = "daisy"
 description = ""
+template_path = ""
 icon = ExtResource("1_aogm6")
 actions = Array[String](["Use", "Drop", "Inspect"])
 stackable = true

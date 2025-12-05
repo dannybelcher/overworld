@@ -19,6 +19,7 @@ harvest_times = 1
 seed_type = 0
 name = "daffodil"
 description = ""
+template_path = ""
 icon = ExtResource("1_ksy7g")
 actions = Array[String](["Use", "Drop", "Inspect"])
 stackable = true
