@@ -439,7 +439,7 @@ y_sort_enabled = true
 position = Vector2(-208, -392)
 
 [node name="Nathan" parent="Node2D" instance=ExtResource("35_o7g6l")]
-position = Vector2(-256, -448)
+position = Vector2(144, 32)
 is_merchant = true
 inventory = ExtResource("37_gngx1")
 services = ExtResource("33_sph85")
