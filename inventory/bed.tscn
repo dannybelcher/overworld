@@ -1,0 +1,95 @@
+[gd_scene load_steps=11 format=3 uid="uid://cbmc4tjrhi3pk"]
+
+[ext_resource type="Script" uid="uid://dkelo3aej5uxe" path="res://inventory/bed.gd" id="1_u30wy"]
+[ext_resource type="Texture2D" uid="uid://6n2wi0nruh2l" path="res://assets/Fantasy Interior/Props/bed.png" id="2_wc34g"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_icnl8"]
+atlas = ExtResource("2_wc34g")
+region = Rect2(272, 100, 32, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_04tde"]
+atlas = ExtResource("2_wc34g")
+region = Rect2(272, 4, 24, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yhnf8"]
+atlas = ExtResource("2_wc34g")
+region = Rect2(48, 100, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v5tqs"]
+atlas = ExtResource("2_wc34g")
+region = Rect2(52, 4, 24, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n8swo"]
+atlas = ExtResource("2_wc34g")
+region = Rect2(160, 100, 32, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7828q"]
+atlas = ExtResource("2_wc34g")
+region = Rect2(160, 4, 24, 36)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nohgh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_icnl8")
+}],
+"loop": true,
+"name": &"fancy double bed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_04tde")
+}],
+"loop": true,
+"name": &"fancy single bed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yhnf8")
+}],
+"loop": true,
+"name": &"standard double bed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v5tqs")
+}],
+"loop": true,
+"name": &"standard single bed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n8swo")
+}],
+"loop": true,
+"name": &"upgraded double bed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7828q")
+}],
+"loop": true,
+"name": &"upgraded single bed",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u30wy"]
+size = Vector2(20, 31)
+
+[node name="Bed" type="StaticBody2D"]
+collision_layer = 257
+collision_mask = 2
+script = ExtResource("1_u30wy")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_nohgh")
+animation = &"fancy double bed"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_u30wy")

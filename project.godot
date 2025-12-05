@@ -73,6 +73,8 @@ livestock=""
 layers=""
 carpet_layer=""
 wall_decor_layer=""
+time=""
+fade=""
 
 [input]
 

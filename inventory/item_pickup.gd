@@ -3,13 +3,16 @@ class_name ItemPickup
 
 @export var item: Item
 
+func interact():
+	pickup(get_tree().get_first_node_in_group("house_layer"))
+
 func pickup(layer: Node) -> bool:
 	var player = get_tree().get_first_node_in_group("player")
 	if not player.holding_pickup:
 		if item:
 			Inventory.add_item(item, 1)
 		else:
-			return false	
+			return false
 		if layer:
 			remove_from_layer(layer)
 		else:

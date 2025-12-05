@@ -225,7 +225,7 @@ func advance_day():
 		else:
 			set_weather(Weather.SUN)
 			
-	#save_to_json()
+	save_to_json()
 func set_is_paused(is_paused: bool):
 	GameManager.is_paused = is_paused
 

@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=4 uid="uid://cgyq51txl1llf"]
+[gd_scene load_steps=8 format=4 uid="uid://cgyq51txl1llf"]
 
 [ext_resource type="PackedScene" uid="uid://wsxob8efhjl0" path="res://tilemap/interior/interior_floor_layer.tscn" id="1_3gwsu"]
 [ext_resource type="PackedScene" uid="uid://w8lh2e5mkhka" path="res://tilemap/carpet_layer.tscn" id="2_ovgv7"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://br54fhmlc18pt" path="res://tilemap/wall_decor_layer.tscn" id="4_73yyk"]
 [ext_resource type="PackedScene" uid="uid://dxq0vqqibwqt8" path="res://tilemap/interior/interior_decoration_layer.tscn" id="4_ihoi1"]
 [ext_resource type="PackedScene" uid="uid://bdyo0t8sqerhk" path="res://tilemap/interior/interior_structure_layer.tscn" id="5_73yyk"]
+[ext_resource type="PackedScene" uid="uid://cbmc4tjrhi3pk" path="res://inventory/bed.tscn" id="7_73yyk"]
 
 [node name="House" type="Node2D" groups=["interior", "tilemap_area"]]
 
@@ -30,3 +31,6 @@ tile_map_data = PackedByteArray("AAAAAP7/AAADAAAAAAAAAP//AAADAAAAAAABAP7/AAADAAA
 [node name="Structure" parent="." instance=ExtResource("5_73yyk")]
 z_index = 99
 tile_map_data = PackedByteArray("AAALAAYAAQANAAAAAAABAAYAAQANAAAAAAAAAP7/AQAPAAAAAAAAAP//AQAOAAEAAAAAAAAAAQAOAAEAAAAAAAEAAQAOAAEAAAAAAAIAAQAOAAEAAAAAAAMAAQAOAAEAAAAAAAQAAQAOAAEAAAAAAAUAAQAOAAEAAAAAAAYAAQAPAAEAAAABAP7/AQANAAIAAAACAP7/AQANAAIAAAACAAYAAQANAAAAAAADAP7/AQANAAIAAAADAAYAAQANAAAAAAAEAP7/AQANAAIAAAAEAAYAAQANAAAAAAAFAP7/AQANAAIAAAAGAP7/AQANAAIAAAAHAP7/AQANAAIAAAAHAAYAAQANAAAAAAAIAP7/AQANAAIAAAAIAAYAAQANAAAAAAAJAP7/AQANAAIAAAAJAAYAAQANAAAAAAAKAP7/AQANAAIAAAAKAAYAAQANAAAAAAALAP7/AQANAAIAAAAMAP7/AQAQAAAAAAAMAP//AQAMAAEAAAAMAAAAAQAMAAEAAAAMAAEAAQAMAAEAAAAMAAIAAQAMAAEAAAAMAAMAAQAMAAEAAAAMAAQAAQAMAAEAAAAMAAUAAQAMAAEAAAAMAAYAAQAQAAEAAAA=")
+
+[node name="Bed" parent="." instance=ExtResource("7_73yyk")]
+position = Vector2(184, 16)
