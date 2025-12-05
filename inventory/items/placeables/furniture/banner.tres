@@ -9,6 +9,7 @@ script = ExtResource("3_jee5q")
 type = 0
 name = "Banner"
 description = ""
+template_path = ""
 icon = ExtResource("1_avijs")
 actions = Array[String](["Use", "Drop", "Inspect"])
 stackable = false

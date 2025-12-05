@@ -27,12 +27,10 @@ var emblems: Array[String] = [
 var active_banner: Node2D
 
 func _ready() -> void:
-	_update_active_banner()
-	_apply_colors()
-	set_primary_color(Color.CORNSILK)
-	set_secondary_color(Color.CORNSILK)
-	set_type(0)
+	set_type(type)
 	set_emblem(0)
+	set_primary_color(primary_color)
+	set_secondary_color(secondary_color)
 
 func set_type(new_type: int) -> void:
 	type = new_type

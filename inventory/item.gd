@@ -3,6 +3,7 @@ class_name Item
 
 @export var name: String = ""
 @export var description: String = ""
+@export var template_path: String = ""
 @export var icon: Texture2D
 var icon_texture: Texture2D:
 	get:
@@ -34,7 +35,7 @@ var icon_texture: Texture2D:
 @export var primary_color: Color
 @export var secondary_color: Color
 
-enum ItemType { WEAPON, ARMOR, CONSUMABLE, WATERING_CAN, HOE, SICKLE, MATERIAL, SEED, FISHING_ROD, PICKAXE, AXE, MISC, FARM_PLACEABLE, HOUSE_PLACEABLE, ORE, PROCESSOR, CONTAINER, GLOVES, BOOTS, HAT, RING, INSTRUMENT, GEM, CARPET, WALL_DECOR }
+enum ItemType { WEAPON, ARMOR, CONSUMABLE, WATERING_CAN, HOE, SICKLE, MATERIAL, SEED, FISHING_ROD, PICKAXE, AXE, MISC, FARM_PLACEABLE, HOUSE_PLACEABLE, ORE, PROCESSOR, CONTAINER, GLOVES, BOOTS, HAT, RING, INSTRUMENT, GEM, CARPET, WALL_DECOR, BANNER }
 
 enum EffectType {
 	NONE,

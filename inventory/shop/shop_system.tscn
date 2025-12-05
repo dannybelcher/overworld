@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://bvmmwqhrustqv"]
+[gd_scene load_steps=3 format=3 uid="uid://bvmmwqhrustqv"]
 
 [ext_resource type="Script" uid="uid://e6rnjrsqixpq" path="res://inventory/shop/shop_system.gd" id="1_dyea1"]
+[ext_resource type="PackedScene" uid="uid://tlyaqbsq60bt" path="res://banner_shop.tscn" id="2_u0vam"]
 
 [node name="ShopSystem" type="Control" node_paths=PackedStringArray("shop_container", "services_container")]
 layout_mode = 3
@@ -81,3 +82,6 @@ horizontal_scroll_mode = 0
 [node name="ServicesInventory" type="VBoxContainer" parent="UI/TabContainer/Services/ScrollContainer"]
 layout_mode = 2
 alignment = 1
+
+[node name="Banners" parent="UI/TabContainer" instance=ExtResource("2_u0vam")]
+layout_mode = 2

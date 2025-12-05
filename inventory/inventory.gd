@@ -108,19 +108,46 @@ func add_item(item: Item, amount: int = 1, quality: int = -1) -> void:
 	if not item:
 		return
 
-	for slot in hotbar.get_children() + grid.get_children():
-		if slot.item != null and slot.item.resource_path == item.resource_path and slot.quality == quality:
-			slot.amount += amount
-			emit_signal("inventory_changed")
-			return
+	print("\n[Inventory] Attempting to add item:", item)
+	print("  Primary Color:   ", item.primary_color)
+	print("  Secondary Color: ", item.secondary_color)
+	print("  Stackable:       ", item.stackable)
+	print("  Amount:          ", amount)
+	print("  Quality:         ", quality)
 
+	# ------------------------------------
+	# STACKING LOGIC
+	# ------------------------------------
+	if item.stackable:
+		for slot in hotbar.get_children() + grid.get_children():
+			if slot.item != null \
+			and slot.item.resource_path == item.resource_path \
+			and slot.quality == quality:
+
+				slot.amount += amount
+				print("  → Stacked onto existing slot. New Amount =", slot.amount)
+
+				emit_signal("inventory_changed")
+				return
+
+	# ------------------------------------
+	# PLACE IN EMPTY SLOT
+	# ------------------------------------
 	for slot in hotbar.get_children() + grid.get_children():
 		if slot.item == null:
 			slot.item = item
 			slot.amount = amount
 			slot.quality = quality
+
+			print("  → Placed in empty slot")
+			print("  Final Colors:")
+			print("     primary   =", slot.item.primary_color)
+			print("     secondary =", slot.item.secondary_color)
+
 			emit_signal("inventory_changed")
 			return
+
+
 
 func use_stackable_item():
 	hotbar.update()

@@ -1,0 +1,103 @@
+[gd_scene load_steps=4 format=3 uid="uid://tlyaqbsq60bt"]
+
+[ext_resource type="Script" uid="uid://bl8fingrug3en" path="res://inventory/shop/banner_shop.gd" id="1_qy3pi"]
+[ext_resource type="PackedScene" uid="uid://b6hiwfas4b7na" path="res://assets/Fantasy Interior/Props/banner.tscn" id="2_1efle"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_jv31v"]
+font_size = 8
+
+[node name="Banners" type="TabBar"]
+visible = false
+script = ExtResource("1_qy3pi")
+metadata/_tab_index = 2
+
+[node name="Banner" parent="." instance=ExtResource("2_1efle")]
+position = Vector2(64, 105)
+scale = Vector2(5, 5)
+type = 2
+
+[node name="BuyButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 177.0
+offset_right = 112.0
+offset_bottom = 197.0
+theme_override_font_sizes/font_size = 8
+text = "Confirm and buy"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -87.5
+offset_right = 128.0
+offset_bottom = 88.5
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="ShopInventory" type="VBoxContainer" parent="ScrollContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ScrollContainer/ShopInventory"]
+layout_mode = 2
+text = "Type"
+label_settings = SubResource("LabelSettings_jv31v")
+
+[node name="Type" type="HBoxContainer" parent="ScrollContainer/ShopInventory"]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="ScrollContainer/ShopInventory/Type"]
+layout_mode = 2
+
+[node name="Button2" type="Button" parent="ScrollContainer/ShopInventory/Type"]
+layout_mode = 2
+
+[node name="Button3" type="Button" parent="ScrollContainer/ShopInventory/Type"]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="ScrollContainer/ShopInventory"]
+layout_mode = 2
+text = "
+Banner Color"
+label_settings = SubResource("LabelSettings_jv31v")
+
+[node name="PrimaryColor" type="GridContainer" parent="ScrollContainer/ShopInventory"]
+layout_mode = 2
+columns = 4
+
+[node name="Label3" type="Label" parent="ScrollContainer/ShopInventory"]
+layout_mode = 2
+text = "
+Trim Color"
+label_settings = SubResource("LabelSettings_jv31v")
+
+[node name="SecondaryColor" type="GridContainer" parent="ScrollContainer/ShopInventory"]
+layout_mode = 2
+columns = 4
+
+[node name="Label4" type="Label" parent="ScrollContainer/ShopInventory"]
+layout_mode = 2
+text = "
+Emblem"
+label_settings = SubResource("LabelSettings_jv31v")
+
+[node name="Emblem" type="GridContainer" parent="ScrollContainer/ShopInventory"]
+layout_mode = 2
+columns = 4
+
+[node name="Label5" type="Label" parent="ScrollContainer/ShopInventory"]
+layout_mode = 2
+text = "
+Emblem Color"
+label_settings = SubResource("LabelSettings_jv31v")
+
+[node name="EmblemColor" type="GridContainer" parent="ScrollContainer/ShopInventory"]
+layout_mode = 2
+columns = 4
+
+[connection signal="pressed" from="BuyButton" to="." method="_on_buy_button_pressed"]

@@ -1,11 +1,13 @@
 extends Control
 
-@onready var banner: Banner = $UI/TabContainer/Banners/Banner
-@onready var type: HBoxContainer = $UI/TabContainer/Banners/ScrollContainer/ShopInventory/Type
-@onready var primary_color_container: GridContainer = $UI/TabContainer/Banners/ScrollContainer/ShopInventory/PrimaryColor
-@onready var secondary_color_container: GridContainer = $UI/TabContainer/Banners/ScrollContainer/ShopInventory/SecondaryColor
-@onready var emblem_container: GridContainer = $UI/TabContainer/Banners/ScrollContainer/ShopInventory/Emblem
-@onready var emblem_color_container: GridContainer = $UI/TabContainer/Banners/ScrollContainer/ShopInventory/EmblemColor
+@onready var banner: Banner = $Banner
+@onready var type: HBoxContainer = $ScrollContainer/ShopInventory/Type
+@onready var primary_color_container: GridContainer = $ScrollContainer/ShopInventory/PrimaryColor
+@onready var secondary_color_container: GridContainer = $ScrollContainer/ShopInventory/SecondaryColor
+@onready var emblem_container: GridContainer = $ScrollContainer/ShopInventory/Emblem
+@onready var emblem_color_container: GridContainer = $ScrollContainer/ShopInventory/EmblemColor
+
+const BANNER_ITEM = preload("res://inventory/items/placeables/furniture/banner.tres")
 
 var type_buttons: Array = []
 var emblem_buttons: Array = []
@@ -60,7 +62,6 @@ func _ready():
 	for i in type_buttons.size():
 		type_buttons[i].connect("pressed", Callable(self, "_on_type_button_pressed").bind(i))
 	
-	# Create primary color buttons
 	for i in primary_colors.size():
 		var btn = TextureButton.new()
 		_set_button_color(btn, primary_colors[i])
@@ -68,7 +69,6 @@ func _ready():
 		primary_color_buttons.append(btn)
 		btn.connect("pressed", Callable(self, "_on_primary_color_button_pressed").bind(i))
 	
-	# Create secondary color buttons
 	for i in secondary_colors.size():
 		var btn = TextureButton.new()
 		_set_button_color(btn, secondary_colors[i])
@@ -76,7 +76,6 @@ func _ready():
 		secondary_color_buttons.append(btn)
 		btn.connect("pressed", Callable(self, "_on_secondary_color_button_pressed").bind(i))
 	
-	# Create emblem buttons
 	for i in banner.emblems.size():
 		var btn = Button.new()
 		btn.text = ""
@@ -84,7 +83,6 @@ func _ready():
 		emblem_buttons.append(btn)
 		btn.connect("pressed", Callable(self, "_on_emblem_button_pressed").bind(i))
 	
-	# Create emblem color buttons
 	for i in emblem_colors.size():
 		var btn = TextureButton.new()
 		_set_button_color(btn, emblem_colors[i])
@@ -92,10 +90,11 @@ func _ready():
 		emblem_color_buttons.append(btn)
 		btn.connect("pressed", Callable(self, "_on_emblem_color_button_pressed").bind(i))
 	
-	# Select first options by default
-	_on_primary_color_button_pressed(0)
-	_on_secondary_color_button_pressed(0)
-	_on_emblem_color_button_pressed(0)
+	_on_type_button_pressed(0)
+	_on_primary_color_button_pressed(primary_colors.size() - 1)
+	_on_secondary_color_button_pressed(primary_colors.size() - 1)
+	_on_emblem_button_pressed(0)
+	_on_emblem_color_button_pressed(primary_colors.size() - 1)
 
 func get_buttons_from_hbox(hbox: HBoxContainer) -> Array:
 	var buttons: Array = []
@@ -166,8 +165,21 @@ func _highlight_buttons(buttons: Array, selected_index: int) -> void:
 		btn.scale = Vector2(1.2, 1.2)
 
 func _on_buy_button_pressed() -> void:
-	pass
+	var item: Item = BANNER_ITEM.duplicate(true)
+	
+	item.template_path = BANNER_ITEM.resource_path
+	item.primary_color = banner.primary_color
+	item.secondary_color = banner.secondary_color
+	#item.emblem_color = banner.emblem_color
+	#item.emblem = banner.emblem
+	item.sub_item_type = banner.type
+
+	Inventory.add_item(item, 1)
+
+	print("Created banner item:",
+		"\n  primary =", item.primary_color,
+		"\n  secondary =", item.secondary_color,
+	)
 	#check inv for right items
 	#remove items
 	#add banner item
-	#close banner shop

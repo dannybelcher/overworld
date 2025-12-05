@@ -84,6 +84,7 @@ metadata/_edit_vertical_guides_ = [440.0, 3968.0]
 [node name="WeatherUI" parent="." instance=ExtResource("30_5mvff")]
 
 [node name="DayNightManager" parent="." instance=ExtResource("18_kjvhd")]
+visible = false
 mouse_filter = 2
 
 [node name="UI" parent="." instance=ExtResource("3_hhcpw")]
@@ -438,7 +439,7 @@ y_sort_enabled = true
 position = Vector2(-208, -392)
 
 [node name="Nathan" parent="Node2D" instance=ExtResource("35_o7g6l")]
-position = Vector2(56, 24)
+position = Vector2(-256, -448)
 is_merchant = true
 inventory = ExtResource("37_gngx1")
 services = ExtResource("33_sph85")
