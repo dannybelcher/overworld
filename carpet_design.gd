@@ -145,8 +145,12 @@ func redraw_carpet():
 	tile_map_layer_bg.clear()
 	tile_map_layer_trim.clear()
 	tile_map_layer_carpet.clear()
-	
-	draw_terrain_rect(Vector2i(length + 1, width + 1))
-	
-	tile_map_layer_bg.position = Vector2i(length * -8, width * -8)
-	tile_map_layer_trim.position = Vector2i(length * -8, width * -8)
+
+	var size := Vector2i(length + 1, width + 1)
+	draw_terrain_rect(size)
+
+	var half_tile := 8
+	var offset := -size * half_tile
+
+	tile_map_layer_bg.position = offset
+	tile_map_layer_trim.position = offset
