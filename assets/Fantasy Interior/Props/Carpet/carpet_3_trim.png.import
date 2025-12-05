@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bpwmjdhs0qxnx"
-path="res://.godot/imported/carpet 1.png-da19661a6e337834fa96e5c53b770c89.ctex"
+uid="uid://dh3ap0siip2us"
+path="res://.godot/imported/carpet_3_trim.png-dd1590cee99a45f7c3d512ba4508e834.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Fantasy Interior/Props/Carpet/carpet 1.png"
-dest_files=["res://.godot/imported/carpet 1.png-da19661a6e337834fa96e5c53b770c89.ctex"]
+source_file="res://assets/Fantasy Interior/Props/Carpet/carpet_3_trim.png"
+dest_files=["res://.godot/imported/carpet_3_trim.png-dd1590cee99a45f7c3d512ba4508e834.ctex"]
 
 [params]
 

@@ -84,4 +84,5 @@ layout_mode = 2
 alignment = 1
 
 [node name="Banners" parent="UI/TabContainer" instance=ExtResource("2_u0vam")]
+visible = false
 layout_mode = 2

@@ -7,7 +7,6 @@
 font_size = 8
 
 [node name="Banners" type="TabBar"]
-visible = false
 script = ExtResource("1_qy3pi")
 metadata/_tab_index = 2
 
