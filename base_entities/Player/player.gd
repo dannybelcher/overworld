@@ -11,7 +11,6 @@ extends BaseEntity
 @onready var pickaxe_sprite: Sprite2D = $PickaxeSprite
 @onready var attack_sprite: Sprite2D = $AttackSprite
 
-@export var current_bed: Bed
 @export var spawn_pos: Marker2D
 
 @export var sleep_time: String = "3:00AM"
@@ -33,7 +32,6 @@ var jump_just_pressed: bool = false
 var can_interact := false
 
 func entity_ready() -> void:
-	current_bed = get_tree().get_first_node_in_group("default_bed")
 	GameManager.music_mode_changed.connect(on_music_mode_changed)
 	on_music_mode_changed(GameManager.music_mode)
 	
@@ -92,8 +90,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		velocity = Vector2.ZERO
 		
 func _physics_process(delta: float) -> void:
-	if GameManager.parse_time_string(GameManager.time) >= GameManager.parse_time_string(sleep_time) and GameManager.parse_time_string(GameManager.time) <= GameManager.parse_time_string("4:00AM"):
-		sleep()
 	if GameManager.is_paused:
 		input_vector = Vector2.ZERO
 		velocity = Vector2.ZERO
@@ -339,9 +335,22 @@ func cleanup_bobber():
 		active_bobber.cleanup()
 		active_bobber = null
 		
-func sleep():
-	print(8)
-	if current_bed:
-		print(9)
-		current_bed.sleep_until_morning()
-		global_position = current_bed.global_position
+func sleep_no_bed():
+	var time_controller = get_tree().get_first_node_in_group("time")
+	var fade_rect: FadeRect = get_tree().get_first_node_in_group("fade")
+
+	if not time_controller or not fade_rect:
+		return
+
+	GameManager.is_paused = true
+
+	await fade_rect.fade_in(2)
+	time_controller.time = time_controller.dawn_start
+	time_controller.clock_time = time_controller.time * time_controller.cycle_length
+	time_controller.update_clock_display(true)
+	time_controller._advance_day()
+
+	GameManager.is_paused = false
+	
+	global_position = spawn_pos.global_position
+	fade_rect.fade_out(2)

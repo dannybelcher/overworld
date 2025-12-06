@@ -26,6 +26,8 @@ var day_start   = 0.333
 var dusk_start  = 0.708
 var night_start = 0.833
 
+var triggered_sleep: bool = false
+
 func _ready() -> void:
 	match start_phase:
 		StartPhase.DAY:
@@ -41,10 +43,12 @@ func _ready() -> void:
 	update_clock_display(true)
 	day_tracked = 0
 
+
 func smooth_ease(t: float) -> float:
 	return t * t * (3.0 - 2.0 * t)
 
-func update_clock_display(force: bool=false) -> void:
+
+func update_clock_display(force: bool = false) -> void:
 	var total_hours = (clock_time / cycle_length) * 24.0
 	total_hours = fmod(total_hours, 24.0)
 	var hours = int(total_hours)
@@ -53,6 +57,18 @@ func update_clock_display(force: bool=false) -> void:
 	if minutes >= 60:
 		minutes = 0
 		hours = (hours + 1) % 24
+
+	if hours == 2 and minutes == 0 and not triggered_sleep:
+		triggered_sleep = true
+		stop_time = true
+
+		time = 2.0 / 24.0
+		clock_time = time * cycle_length
+		update_clock_display(true)
+
+		var player = get_tree().get_first_node_in_group("player")
+		if player and player.has_method("sleep_no_bed"):
+			player.sleep_no_bed()
 
 	var current_slot = int(minutes / 10)
 	var last_slot = int(last_displayed_minutes / 10)
@@ -74,18 +90,21 @@ func update_clock_display(force: bool=false) -> void:
 		elif hours > 12:
 			display_hour = hours - 12
 		str_time = str(display_hour) + ":" + str(minutes).pad_zeros(2) + " " + period
-		GameManager.time = str_time
-		GameManager.float_time = time
+
+	GameManager.time = str_time
+	GameManager.float_time = time
+
+
 func _process(delta: float) -> void:
 	if GameManager.is_paused:
 		return
 
 	if not stop_time:
 		time += delta / cycle_length
-		
+
 	if time >= 1.0:
 		time = fmod(time, 1.0)
-		_advance_day()
+		#_advance_day()
 
 	clock_time = time * cycle_length
 
@@ -111,9 +130,12 @@ func _process(delta: float) -> void:
 	update_clock_display()
 	set_ui()
 
+
 func _advance_day() -> void:
+	triggered_sleep = false
 	GameManager.advance_day()
-	
+	stop_time = false
+
 func set_ui():
 	time_label.text = GameManager.time
 	date_label.text = str(GameManager.Season.keys()[GameManager.season].capitalize()) + " " + str(GameManager.day) + " " + GameManager.DayOfWeek.keys()[GameManager.day_of_week].capitalize()

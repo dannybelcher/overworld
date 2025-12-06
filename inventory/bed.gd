@@ -14,14 +14,14 @@ func sleep_until_morning() -> void:
 	if not time_controller or not fade_rect:
 		return
 
-	await fade_rect.fade_in(2)
-	
-	GameManager.advance_day()
 	GameManager.is_paused = true
-
+	
+	await fade_rect.fade_in(2)
 	time_controller.time = time_controller.dawn_start
 	time_controller.clock_time = time_controller.time * time_controller.cycle_length
 	time_controller.update_clock_display(true)
+	time_controller._advance_day()
+	
 	GameManager.is_paused = false
 	
 	fade_rect.fade_out(2)
