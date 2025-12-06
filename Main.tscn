@@ -1,4 +1,4 @@
-[gd_scene load_steps=48 format=4 uid="uid://6btlbjwqwq1e"]
+[gd_scene load_steps=47 format=4 uid="uid://6btlbjwqwq1e"]
 
 [ext_resource type="Script" uid="uid://r1ec0sa5g4oi" path="res://main.gd" id="1_0rl1p"]
 [ext_resource type="PackedScene" uid="uid://d2hh5cfhxje7q" path="res://base_entities/Player/Player.tscn" id="1_glv2v"]
@@ -43,7 +43,6 @@
 [ext_resource type="PackedScene" uid="uid://dx2ibodqbxnj8" path="res://base_entities/NPC/character.tscn" id="35_o7g6l"]
 [ext_resource type="Resource" uid="uid://dtbildc6b7inr" path="res://inventory/shop/inventories/human/general_store_spring_inventory.tres" id="37_v8qla"]
 [ext_resource type="PackedScene" uid="uid://c1spdh7kj3c8p" path="res://farming/farming_slot.tscn" id="43_jt61w"]
-[ext_resource type="PackedScene" uid="uid://cbmc4tjrhi3pk" path="res://inventory/bed.tscn" id="44_v8qla"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5mkgo"]
 
@@ -88,6 +87,7 @@ metadata/_edit_vertical_guides_ = [440.0, 3968.0]
 [node name="DayNightManager" parent="." instance=ExtResource("18_kjvhd")]
 visible = false
 mouse_filter = 2
+start_phase = 1
 
 [node name="UI" parent="." instance=ExtResource("3_hhcpw")]
 
@@ -437,8 +437,9 @@ position = Vector2(352, -16)
 [node name="Node2D" type="Node2D" parent="."]
 y_sort_enabled = true
 
-[node name="Player" parent="Node2D" instance=ExtResource("1_glv2v")]
+[node name="Player" parent="Node2D" node_paths=PackedStringArray("spawn_pos") instance=ExtResource("1_glv2v")]
 position = Vector2(-208, -392)
+spawn_pos = NodePath("../../WorldTilemap/house/house_marker_exit")
 
 [node name="Nathan" parent="Node2D" instance=ExtResource("35_o7g6l")]
 position = Vector2(-272, -528)
@@ -461,6 +462,3 @@ tile_map_data = PackedByteArray("AAC//2b/BAABAAEAAAC//2f/BAABAAEAAAC//2j/BAABAAE
 
 [node name="FarmingSlot" parent="." instance=ExtResource("43_jt61w")]
 position = Vector2(-176, -288)
-
-[node name="Bed" parent="." instance=ExtResource("44_v8qla")]
-position = Vector2(-176, -384)

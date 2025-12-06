@@ -84,7 +84,7 @@ func initialize() -> void:
 		set_music_mode(MusicMode.MAJOR)
 		set_weather(Weather.SUN)
 		emit_signal("day_changed", day, day_of_week, week_number)
-		
+
 func save_to_json():
 	var player = get_tree().get_first_node_in_group("player")
 	var player_stats_data = {}
@@ -226,6 +226,7 @@ func advance_day():
 			set_weather(Weather.SUN)
 			
 	save_to_json()
+
 func set_is_paused(is_paused: bool):
 	GameManager.is_paused = is_paused
 

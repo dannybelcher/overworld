@@ -11,6 +11,10 @@ extends BaseEntity
 @onready var pickaxe_sprite: Sprite2D = $PickaxeSprite
 @onready var attack_sprite: Sprite2D = $AttackSprite
 
+@export var current_bed: Bed
+@export var spawn_pos: Marker2D
+
+@export var sleep_time: String = "3:00AM"
 const FISHING_MINIGAME = preload("res://animals/fishing/fishing_minigame.tscn")
 const FISHING_BOBBER = preload("res://animals/fishing/bobber.tscn")
 
@@ -29,6 +33,7 @@ var jump_just_pressed: bool = false
 var can_interact := false
 
 func entity_ready() -> void:
+	current_bed = get_tree().get_first_node_in_group("default_bed")
 	GameManager.music_mode_changed.connect(on_music_mode_changed)
 	on_music_mode_changed(GameManager.music_mode)
 	
@@ -87,6 +92,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		velocity = Vector2.ZERO
 		
 func _physics_process(delta: float) -> void:
+	if GameManager.parse_time_string(GameManager.time) >= GameManager.parse_time_string(sleep_time) and GameManager.parse_time_string(GameManager.time) <= GameManager.parse_time_string("4:00AM"):
+		sleep()
 	if GameManager.is_paused:
 		input_vector = Vector2.ZERO
 		velocity = Vector2.ZERO
@@ -331,3 +338,10 @@ func cleanup_bobber():
 	if active_bobber:
 		active_bobber.cleanup()
 		active_bobber = null
+		
+func sleep():
+	print(8)
+	if current_bed:
+		print(9)
+		current_bed.sleep_until_morning()
+		global_position = current_bed.global_position

@@ -79,7 +79,7 @@ func update_clock_display(force: bool=false) -> void:
 func _process(delta: float) -> void:
 	if GameManager.is_paused:
 		return
-	# --- Time ---
+
 	if not stop_time:
 		time += delta / cycle_length
 		
@@ -89,7 +89,6 @@ func _process(delta: float) -> void:
 
 	clock_time = time * cycle_length
 
-	# --- CanvasModulate Tint ---
 	if time < dawn_start:
 		canvas_modulate.color = night_color
 	elif time < day_start:
