@@ -48,9 +48,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _physics_process(delta: float) -> void:
 	if debug_add_resonance:
-		stats.add_resonance(5)
+		stats.add_stamina(5)
 	if debug_subtract_resonance:
-		stats.add_resonance(-5)
+		stats.add_stamina(-5)
 	
 	handle_health_check()
 	handle_state_machine(delta)

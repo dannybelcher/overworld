@@ -345,6 +345,7 @@ func sleep_no_bed():
 	GameManager.is_paused = true
 
 	await fade_rect.fade_in(2)
+	stats.set_stamina(stats.max_stamina * .25)
 	time_controller.time = time_controller.dawn_start
 	time_controller.clock_time = time_controller.time * time_controller.cycle_length
 	time_controller.update_clock_display(true)

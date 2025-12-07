@@ -1,8 +1,9 @@
 extends Control
 
-@onready var progress_bar: ProgressBar = $ManaBar
-@onready var h_box_container: HBoxContainer = $HBoxContainer
 @onready var health_bar: ProgressBar = $HealthBar 
+@onready var mana_bar: ProgressBar = $ManaBar
+@onready var stamina_bar: ProgressBar = $StaminaBar
+@onready var h_box_container: HBoxContainer = $HBoxContainer
 
 var skill_labels := {}
 var player_stats: Stats
@@ -12,21 +13,25 @@ func _ready() -> void:
 	
 	cache_skill_labels()
 	health_bar.add_theme_stylebox_override("fill", health_bar.get_theme_stylebox("fill").duplicate())
-	progress_bar.add_theme_stylebox_override("fill", progress_bar.get_theme_stylebox("fill").duplicate())
+	mana_bar.add_theme_stylebox_override("fill", mana_bar.get_theme_stylebox("fill").duplicate())
+	stamina_bar.add_theme_stylebox_override("fill", mana_bar.get_theme_stylebox("fill").duplicate())
+	
 	var player = get_tree().get_first_node_in_group("player")
 	if player and player.stats:
 		player_stats = player.stats
 
 		player_stats.health_changed.connect(update_display)
 		player_stats.resonance_changed.connect(update_display)
+		player_stats.stamina_changed.connect(update_display)
 		player_stats.skill_level_changed.connect(update_skill_display)
 
-		setup_progress_bars()
+		setup_mana_bars()
 		update_display()
 		update_all_skill_displays()
 
 		set_health_bar_color(Color.RED)
 		set_mana_bar_color(Color.BLUE)
+		set_stamina_bar_color(Color.GREEN)
 
 	else:
 		show_placeholder()
@@ -54,7 +59,7 @@ func update_skill_display(skill: Stats.Skill, new_level: int) -> void:
 	if skill_labels.has(skill_name_title):
 		skill_labels[skill_name_title].text = str(new_level)
 
-	setup_progress_bars()
+	setup_mana_bars()
 
 func get_skill_enum_from_name(skill_name: String) -> Stats.Skill:
 	match skill_name:
@@ -67,15 +72,14 @@ func get_skill_enum_from_name(skill_name: String) -> Stats.Skill:
 		"Farming": return Stats.Skill.FARMING
 	return Stats.Skill.COMBAT
 
-func setup_progress_bars() -> void:
+func setup_mana_bars() -> void:
 	if not player_stats:
 		return
 
-	progress_bar.min_value = 0
-	progress_bar.max_value = player_stats.max_resonance
-	progress_bar.value = player_stats.resonance
+	mana_bar.min_value = 0
+	mana_bar.max_value = player_stats.max_resonance
+	mana_bar.value = player_stats.resonance
 
-	# Health bar
 	health_bar.min_value = 0
 	health_bar.max_value = player_stats.max_health
 	health_bar.value = player_stats.health
@@ -85,10 +89,12 @@ func update_display(_value = null) -> void:
 		return
 
 	health_bar.value = player_stats.health
-	progress_bar.value = player_stats.resonance
+	mana_bar.value = player_stats.resonance
+	stamina_bar.value = player_stats.stamina
 
 	set_health_bar_color(Color.RED)
 	set_mana_bar_color(Color.BLUE)
+	set_stamina_bar_color(Color.GREEN)
 
 func set_health_bar_color(color: Color) -> void:
 	var fill_style = health_bar.get_theme_stylebox("fill")
@@ -96,10 +102,16 @@ func set_health_bar_color(color: Color) -> void:
 		fill_style.bg_color = color
 
 func set_mana_bar_color(color: Color) -> void:
-	var fill_style = progress_bar.get_theme_stylebox("fill")
+	var fill_style = mana_bar.get_theme_stylebox("fill")
+	if fill_style is StyleBoxFlat:
+		fill_style.bg_color = color
+
+func set_stamina_bar_color(color: Color) -> void:
+	var fill_style = stamina_bar.get_theme_stylebox("fill")
 	if fill_style is StyleBoxFlat:
 		fill_style.bg_color = color
 
 func show_placeholder() -> void:
-	progress_bar.value = 0
+	mana_bar.value = 0
 	health_bar.value = 0
+	stamina_bar.value = 0
