@@ -53,12 +53,26 @@ func play_stage(stage: int):
 func water():
 	watered = true
 	ground.frame = 2
+	
+	if fertilized > 0:
+		ground.frame = 4
+	else:
+		ground.frame = 2
 
-func fertilize(f: PlacementLayerFarming.Fertilizer) -> bool:
-	if current_stage >= max_stage - 1 or is_dead:
+func fertilize(f: PlacementLayerFarming.Fertilizer) -> bool:	
+	print(current_stage)
+	if (seed_item != null and current_stage >= max_stage - 1) or is_dead:
 		return false
-		
+
 	fertilized = f
+	
+	if watered:
+		print("jjjj")
+		ground.frame = 4
+	else:
+		print("gggggg")
+		ground.frame = 3
+		
 	return true
 
 func harvest():
@@ -244,8 +258,13 @@ func _on_day_changed(new_day: int, new_day_of_week: int, new_week: int):
 		play_stage(current_stage)
 		if current_stage == max_stage - 1:
 			pass
+			
 	watered = false
-	ground.frame = 1
+	
+	if fertilized > 0:
+		ground.frame = 3
+	else:
+		ground.frame = 1
 
 	if seed_item == null:
 		queue_free()
@@ -330,7 +349,6 @@ func _on_mouse_exited():
 func _input(event: InputEvent) -> void:
 	if event.is_action("jump"):
 		fertilize(2)
-
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
 	if area.get_parent() is Sprinkler:
