@@ -330,3 +330,9 @@ func _on_mouse_exited():
 func _input(event: InputEvent) -> void:
 	if event.is_action("jump"):
 		fertilize(2)
+
+
+func _on_area_2d_area_entered(area: Area2D) -> void:
+	if area.get_parent() is Sprinkler:
+		water()
+		

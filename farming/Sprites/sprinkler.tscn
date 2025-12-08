@@ -72,12 +72,14 @@ script = ExtResource("1_0aar4")
 position = Vector2(0, 4)
 sprite_frames = SubResource("SpriteFrames_3yfti")
 animation = &"1"
-frame_progress = 0.31564
+frame_progress = 0.057003
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_0aar4")
 
 [node name="WateringRange" type="Area2D" parent="."]
+collision_layer = 65536
+collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WateringRange"]
 shape = SubResource("RectangleShape2D_2mrty")
