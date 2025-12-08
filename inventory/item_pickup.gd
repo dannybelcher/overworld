@@ -7,8 +7,10 @@ func interact():
 	pickup(get_tree().get_first_node_in_group("house_layer"))
 
 func pickup(layer: Node) -> bool:
+	print(0)
 	var player = get_tree().get_first_node_in_group("player")
 	if not player.holding_pickup:
+		print(item)
 		if item:
 			Inventory.add_item(item, 1)
 		else:

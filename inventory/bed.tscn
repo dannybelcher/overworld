@@ -88,7 +88,7 @@ script = ExtResource("1_u30wy")
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_nohgh")
-animation = &"fancy double bed"
+animation = &"upgraded double bed"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -0.5)
