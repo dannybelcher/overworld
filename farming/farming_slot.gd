@@ -61,7 +61,7 @@ func water():
 
 func fertilize(f: PlacementLayerFarming.Fertilizer) -> bool:	
 	print(current_stage)
-	if (seed_item != null and current_stage >= max_stage - 1) or is_dead:
+	if (seed_item != null and current_stage >= max_stage - 1) or is_dead or f == 0:
 		return false
 
 	fertilized = f

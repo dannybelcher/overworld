@@ -1,14 +1,14 @@
 [gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://d1144u0awd0ra"]
 
-[ext_resource type="Texture2D" uid="uid://dnbpc700fyt2j" path="res://assets/Animals/Icons.png" id="1_s5er7"]
-[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="2_51m58"]
+[ext_resource type="Texture2D" uid="uid://dnbpc700fyt2j" path="res://assets/Animals/Icons.png" id="1_w0vdq"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="2_uo5pd"]
 
 [resource]
-script = ExtResource("2_51m58")
-name = "Fertilizer"
+script = ExtResource("2_uo5pd")
+name = "Manure"
 description = ""
 template_path = ""
-icon = ExtResource("1_s5er7")
+icon = ExtResource("1_w0vdq")
 actions = Array[String](["Use", "Drop", "Inspect"])
 stackable = true
 max_stack_size = 64

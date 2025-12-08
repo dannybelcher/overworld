@@ -201,10 +201,30 @@ func _is_valid_seed_placement(seed_item: SeedItem) -> bool:
 		return false
 	return true
 
+# ============================================================
+# PLACE OBJECT (with fertilizer support)
+# ============================================================
 func place_object(item: Item) -> bool:
 	if not get_allowed_item_type(item):
 		return false
 
+	# --- Fertilizer handling ---
+	if item.name.to_lower().contains("fertilizer"):
+		if farm_slots.has(cell_pos):
+			var slot = farm_slots[cell_pos]
+
+			var fert_type := Fertilizer.NONE
+			if item.name.to_lower().contains("premium"):
+				fert_type = Fertilizer.PREMIUM
+			elif item.name.to_lower().contains("basic"):
+				fert_type = Fertilizer.BASIC
+
+			if slot.has_method("fertilize"):
+				slot.fertilize(fert_type)
+				return true
+		return false
+		
+	# --- Place normal placeable object ---
 	var object_size := Vector2i(1, 1)
 	if item.placement_size:
 		object_size = item.placement_size
@@ -313,7 +333,11 @@ func save_data() -> bool:
 	for pos in farm_slots.keys():
 		var slot = farm_slots[pos]
 		if is_instance_valid(slot):
-			save_dict.farm_slots[var_to_str(pos)] = slot.get_save_data()
+			var data = slot.get_save_data()
+
+			data["fertilized"] = slot.fertilized
+
+			save_dict.farm_slots[var_to_str(pos)] = data
 
 	var saved_objs: Array = []
 	for pos in placed_objects.keys():
@@ -369,7 +393,11 @@ func load_data() -> bool:
 
 				instance.position = map_to_local(pos)
 				get_parent().add_child(instance)
+
 				instance.load_save_data(slot_data)
+
+				instance.fertilize(slot_data["fertilized"])
+
 				farm_slots[pos] = instance
 
 	if data.has("placed_objects"):

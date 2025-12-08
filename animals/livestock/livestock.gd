@@ -27,7 +27,7 @@ var _timer: float = 0.0
 
 
 # --- Items ---
-const FERTILIZER              = preload("res://inventory/items/animals/fertilizer.tres")
+const MANURE                  = preload("res://inventory/items/animals/manure.tres")
 const SMALL_DUCK_EGG          = preload("res://inventory/items/animals/small_duck_egg.tres")
 const LARGE_DUCK_EGG          = preload("res://inventory/items/animals/large_duck_egg.tres")
 const QUALITY_DUCK_EGG        = preload("res://inventory/items/animals/quality_duck_egg.tres")
