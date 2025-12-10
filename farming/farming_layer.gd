@@ -173,6 +173,9 @@ func _check_placement_valid(hover_size: Vector2i) -> bool:
 	if item.item_type == Item.ItemType.SEED:
 		return _is_valid_seed_placement(item)
 
+	if item.name.to_lower().contains("fertilizer"):
+		return farm_slots.has(cell_pos) and farm_slots[cell_pos].fertilized < 1
+		
 	for x in range(hover_size.x):
 		for y in range(hover_size.y):
 			var pos := cell_pos + Vector2i(x, y)
@@ -201,18 +204,17 @@ func _is_valid_seed_placement(seed_item: SeedItem) -> bool:
 		return false
 	return true
 
-# ============================================================
-# PLACE OBJECT (with fertilizer support)
-# ============================================================
 func place_object(item: Item) -> bool:
 	if not get_allowed_item_type(item):
 		return false
 
-	# --- Fertilizer handling ---
 	if item.name.to_lower().contains("fertilizer"):
 		if farm_slots.has(cell_pos):
 			var slot = farm_slots[cell_pos]
-
+			
+			if slot.fertilized > 0:
+				return false
+				
 			var fert_type := Fertilizer.NONE
 			if item.name.to_lower().contains("premium"):
 				fert_type = Fertilizer.PREMIUM
@@ -224,7 +226,6 @@ func place_object(item: Item) -> bool:
 				return true
 		return false
 		
-	# --- Place normal placeable object ---
 	var object_size := Vector2i(1, 1)
 	if item.placement_size:
 		object_size = item.placement_size

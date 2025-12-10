@@ -60,7 +60,6 @@ func water():
 		ground.frame = 2
 
 func fertilize(f: PlacementLayerFarming.Fertilizer) -> bool:	
-	print(current_stage)
 	if (seed_item != null and current_stage >= max_stage - 1) or is_dead or f == 0:
 		return false
 
@@ -345,11 +344,7 @@ func _on_mouse_entered():
 
 func _on_mouse_exited():
 	print(1)
-
-func _input(event: InputEvent) -> void:
-	if event.is_action("jump"):
-		fertilize(2)
-
+	
 func _on_area_2d_area_entered(area: Area2D) -> void:
 	if area.get_parent() is Sprinkler:
 		water()
