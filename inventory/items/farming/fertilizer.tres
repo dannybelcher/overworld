@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="PlaceableItem" load_steps=4 format=3 uid="uid://bgxfg26pkgrdu"]
 
-[ext_resource type="Texture2D" uid="uid://iysw676quu2f" path="res://farming/Sprites/sprinkler.png" id="1_nwbba"]
+[ext_resource type="Texture2D" uid="uid://d0k32pwoktcj1" path="res://farming/Sprites/misc.png" id="1_3hq2m"]
 [ext_resource type="PackedScene" uid="uid://c4p64dw5hn4rh" path="res://farming/Sprites/sprinkler.tscn" id="2_vumps"]
 [ext_resource type="Script" uid="uid://dims768q6qlt" path="res://inventory/placeable_item.gd" id="3_718gb"]
 
@@ -10,7 +10,7 @@ type = 0
 name = "Basic Fertilizer"
 description = ""
 template_path = ""
-icon = ExtResource("1_nwbba")
+icon = ExtResource("1_3hq2m")
 actions = Array[String](["Use", "Drop", "Inspect"])
 stackable = true
 max_stack_size = 64
@@ -18,8 +18,8 @@ tier = 0
 quality = -1
 item_type = 12
 value = 1
-use_region = false
-region_pos = Vector2i(24, 24)
+use_region = true
+region_pos = Vector2i(0, 32)
 region_size = Vector2i(16, 16)
 placement_size = Vector2(1, 1)
 giftable = true
