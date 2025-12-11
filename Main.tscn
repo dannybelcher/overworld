@@ -1,4 +1,4 @@
-[gd_scene load_steps=47 format=4 uid="uid://6btlbjwqwq1e"]
+[gd_scene load_steps=39 format=4 uid="uid://6btlbjwqwq1e"]
 
 [ext_resource type="Script" uid="uid://r1ec0sa5g4oi" path="res://main.gd" id="1_0rl1p"]
 [ext_resource type="PackedScene" uid="uid://d2hh5cfhxje7q" path="res://base_entities/Player/Player.tscn" id="1_glv2v"]
@@ -23,21 +23,13 @@
 [ext_resource type="PackedScene" uid="uid://deibmbv4ivmkf" path="res://tilemap/layers/TownTilemapLayers.tscn" id="21_v8qla"]
 [ext_resource type="PackedScene" uid="uid://csmix20xhb7nx" path="res://tilemap/layers/TownTilemap2Layers.tscn" id="22_y1tbi"]
 [ext_resource type="PackedScene" uid="uid://cumnpa4ayaiwt" path="res://tilemap/layers/ForestTilemap1Layers.tscn" id="23_c2s76"]
-[ext_resource type="Resource" uid="uid://d0bq7fq6l0mol" path="res://animals/livestock/cow_2.tres" id="24_38apo"]
 [ext_resource type="PackedScene" uid="uid://dmaurwngngdfx" path="res://tilemap/layers/ForestTilemap2Layers.tscn" id="24_f4ese"]
 [ext_resource type="PackedScene" uid="uid://l08whrsdr6be" path="res://tilemap/observatory.tscn" id="24_jt61w"]
-[ext_resource type="Resource" uid="uid://nytsxtlna0h0" path="res://animals/livestock/chicken_1.tres" id="24_sqvbp"]
-[ext_resource type="PackedScene" uid="uid://chr2e5jvk52iy" path="res://animals/livestock/livestock.tscn" id="25_mxvw5"]
 [ext_resource type="PackedScene" uid="uid://do72yjobljar4" path="res://tilemap/deck_post.tscn" id="26_5mkgo"]
 [ext_resource type="PackedScene" uid="uid://bdvtgmtvfn7ty" path="res://tilemap/layers/ForestTilemap3Layers.tscn" id="26_rchyr"]
-[ext_resource type="Resource" uid="uid://cbppkemisk3pc" path="res://animals/livestock/goat_2.tres" id="26_via5u"]
-[ext_resource type="Resource" uid="uid://byg1uh7rd57hj" path="res://animals/livestock/sheep_2.tres" id="27_ac6pf"]
 [ext_resource type="PackedScene" uid="uid://cqikyjqv3yt2c" path="res://tilemap/layers/ForestTilemap4Layers.tscn" id="27_pljue"]
-[ext_resource type="Resource" uid="uid://ciq5ufdh5j0fy" path="res://animals/livestock/duck_3.tres" id="28_ek63v"]
 [ext_resource type="PackedScene" uid="uid://c5hifngs0toih" path="res://tilemap/layers/ForestTilemap5Layers.tscn" id="28_nx4yo"]
 [ext_resource type="PackedScene" uid="uid://dbjk5uv5wf42o" path="res://tilemap/layers/CliffTilemapLayers.tscn" id="29_5tfui"]
-[ext_resource type="Resource" uid="uid://cmwwgm7w71ycw" path="res://animals/livestock/horse_1.tres" id="29_oaklg"]
-[ext_resource type="Resource" uid="uid://c0154mrc184bt" path="res://animals/livestock/pig_2.tres" id="30_4bst2"]
 [ext_resource type="PackedScene" uid="uid://djo081qyi3b68" path="res://ui/weather.tscn" id="30_5mvff"]
 [ext_resource type="Resource" uid="uid://d0gkupequie61" path="res://inventory/shop/gemcutter_service.tres" id="33_sph85"]
 [ext_resource type="PackedScene" uid="uid://dx2ibodqbxnj8" path="res://base_entities/NPC/character.tscn" id="35_o7g6l"]
@@ -118,34 +110,6 @@ tile_map_data = PackedByteArray("AAC8/+v/AAAKAAAAAAC8/+z/AAAKAAAAAAC8/+3/AAAKAAA
 [node name="Layers" parent="WorldTilemap/FarmTilemap/Layers" instance=ExtResource("10_jt61w")]
 
 [node name="YSort" type="Node2D" parent="WorldTilemap/FarmTilemap"]
-
-[node name="Cow" parent="WorldTilemap/FarmTilemap/YSort" instance=ExtResource("25_mxvw5")]
-position = Vector2(-104, 32)
-livestock = ExtResource("24_38apo")
-
-[node name="Chicken" parent="WorldTilemap/FarmTilemap/YSort" instance=ExtResource("25_mxvw5")]
-position = Vector2(-128, 48)
-livestock = ExtResource("24_sqvbp")
-
-[node name="Goat" parent="WorldTilemap/FarmTilemap/YSort" instance=ExtResource("25_mxvw5")]
-position = Vector2(-136, 26)
-livestock = ExtResource("26_via5u")
-
-[node name="Sheep" parent="WorldTilemap/FarmTilemap/YSort" instance=ExtResource("25_mxvw5")]
-position = Vector2(-176, 2)
-livestock = ExtResource("27_ac6pf")
-
-[node name="Duck" parent="WorldTilemap/FarmTilemap/YSort" instance=ExtResource("25_mxvw5")]
-position = Vector2(-96, 12)
-livestock = ExtResource("28_ek63v")
-
-[node name="Horse" parent="WorldTilemap/FarmTilemap/YSort" instance=ExtResource("25_mxvw5")]
-position = Vector2(-152, 46)
-livestock = ExtResource("29_oaklg")
-
-[node name="Pig" parent="WorldTilemap/FarmTilemap/YSort" instance=ExtResource("25_mxvw5")]
-position = Vector2(-168, 26)
-livestock = ExtResource("30_4bst2")
 
 [node name="HouseDoor" parent="WorldTilemap/FarmTilemap" node_paths=PackedStringArray("entry_point", "exit_point", "exit_area") instance=ExtResource("10_c6i3y")]
 position = Vector2(-208, -448)

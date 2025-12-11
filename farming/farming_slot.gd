@@ -66,10 +66,8 @@ func fertilize(f: PlacementLayerFarming.Fertilizer) -> bool:
 	fertilized = f
 	
 	if watered:
-		print("jjjj")
 		ground.frame = 4
 	else:
-		print("gggggg")
 		ground.frame = 3
 		
 	return true
@@ -88,7 +86,7 @@ func harvest():
 			seed_item.harvest_times -= 1
 			if seed_item.harvest_times <= 0:
 				clear_crop()
-				fertilized = PlacementLayerFarming.Fertilizer.NONE
+				fertilize(0)
 				return true
 			else:
 				current_stage -= 1

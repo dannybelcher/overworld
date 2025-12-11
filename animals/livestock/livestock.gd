@@ -2,13 +2,13 @@ extends Node2D
 
 @export var livestock: Livestock
 @export var move_speed: float = 30.0
-@export var wander_radius: float = 96.0 # max distance from start
+@export var wander_radius: float = 96.0
 
-# Behavior tuning
-@export var wander_interval_range: Vector2 = Vector2(2.0, 4.5) # seconds between actions
-@export var eat_duration_range: Vector2 = Vector2(2.0, 4.0)    # grazing duration
-@export var idle_duration_range: Vector2 = Vector2(1.0, 3.0)   # idle time
+@export var wander_interval_range: Vector2 = Vector2(2.0, 4.5)
+@export var eat_duration_range: Vector2 = Vector2(2.0, 4.0)
+@export var idle_duration_range: Vector2 = Vector2(1.0, 3.0)
 @export var behavior_weights := { "wander": 0.45, "eat": 0.35, "idle": 0.20 }
+@export var item: Item
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var navigation_agent_2d: NavigationAgent2D = $NavigationAgent2D
@@ -25,8 +25,6 @@ var _is_eating: bool = false
 var _is_idling: bool = false
 var _timer: float = 0.0
 
-
-# --- Items ---
 const MANURE                  = preload("res://inventory/items/animals/manure.tres")
 const SMALL_DUCK_EGG          = preload("res://inventory/items/animals/small_duck_egg.tres")
 const LARGE_DUCK_EGG          = preload("res://inventory/items/animals/large_duck_egg.tres")
@@ -77,6 +75,7 @@ var harvest_pools := {
 }
 
 func _ready() -> void:
+	livestock = load("res://animals/livestock/chicken_1.tres")
 	if not livestock:
 		push_warning("Livestock not assigned.")
 		return
