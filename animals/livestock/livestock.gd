@@ -75,7 +75,9 @@ var harvest_pools := {
 }
 
 func _ready() -> void:
+	animated_sprite.material = animated_sprite.material.duplicate()
 	livestock = load("res://animals/livestock/chicken_1.tres")
+	
 	if not livestock:
 		push_warning("Livestock not assigned.")
 		return
@@ -225,7 +227,7 @@ func _set_idle_animation() -> void:
 			animated_sprite.play(t + suffix)
 		else:
 			animated_sprite.play(t + "_mature_idle")
-
+	
 
 func _update_animation() -> void:
 	_set_idle_animation()
@@ -283,5 +285,10 @@ func on_day_changed(_day: int, _day_of_week: int, _week: int) -> void:
 				mature()
 		else:
 			livestock.days_to_harvest = max(livestock.days_to_harvest - 1, 0)
+			if livestock.days_to_harvest == 0:
+				animated_sprite.material.set_shader_parameter("width", 1.0)
+			else:
+				animated_sprite.material.set_shader_parameter("width", 0.0)
+
 			_update_animation()
 	is_fed = false

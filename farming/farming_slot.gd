@@ -266,6 +266,10 @@ func _on_day_changed(new_day: int, new_day_of_week: int, new_week: int):
 	if seed_item == null:
 		queue_free()
 
+	for area in area_2d.get_overlapping_areas():
+		if area.get_parent() is Sprinkler:
+			water()
+			
 func get_save_data() -> Dictionary:
 	var save_data = {
 		"position": {

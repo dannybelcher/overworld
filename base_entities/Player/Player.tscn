@@ -2885,7 +2885,7 @@ position = Vector2(-1, -2)
 texture = ExtResource("2_m6j64")
 hframes = 36
 vframes = 3
-frame = 2
+frame = 3
 
 [node name="AxeSprite" type="Sprite2D" parent="."]
 visible = false
@@ -2923,6 +2923,7 @@ hframes = 6
 vframes = 3
 
 [node name="EquipmentSprites" type="Node2D" parent="."]
+visible = false
 
 [node name="MoveIdle" type="Node2D" parent="EquipmentSprites"]
 visible = false
