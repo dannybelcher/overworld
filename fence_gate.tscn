@@ -41,17 +41,30 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_san6f"]
-size = Vector2(36, 16)
+size = Vector2(12, 16)
 
 [node name="FenceGate" type="StaticBody2D"]
 collision_layer = 257
 script = ExtResource("1_san6f")
+key_id = 1
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_3i7px")
 animation = &"0_0"
-frame_progress = 0.138178
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -0.25)
+position = Vector2(-12, -0.25)
 shape = SubResource("RectangleShape2D_san6f")
+
+[node name="MiddleCollision" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_san6f")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
+position = Vector2(12, 0)
+shape = SubResource("RectangleShape2D_san6f")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
