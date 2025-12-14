@@ -1,0 +1,57 @@
+[gd_scene load_steps=7 format=3 uid="uid://dxee4iej7bs2y"]
+
+[ext_resource type="Script" uid="uid://bc8pag62i068n" path="res://fence_gate.gd" id="1_san6f"]
+[ext_resource type="Texture2D" uid="uid://dvv66so45imqt" path="res://assets/Topdown Tileset/Props/Fence/Fence - wood.png" id="2_enqu3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gh2bq"]
+atlas = ExtResource("2_enqu3")
+region = Rect2(0, 64, 48, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_snfvn"]
+atlas = ExtResource("2_enqu3")
+region = Rect2(0, 80, 48, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3i7px"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gh2bq")
+}],
+"loop": true,
+"name": &"0_0",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_snfvn")
+}],
+"loop": true,
+"name": &"0_1",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"1_0",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"1_1",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_san6f"]
+size = Vector2(36, 16)
+
+[node name="FenceGate" type="StaticBody2D"]
+collision_layer = 257
+script = ExtResource("1_san6f")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_3i7px")
+animation = &"0_0"
+frame_progress = 0.138178
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -0.25)
+shape = SubResource("RectangleShape2D_san6f")
