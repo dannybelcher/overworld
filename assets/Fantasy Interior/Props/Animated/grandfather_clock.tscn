@@ -1,0 +1,75 @@
+[gd_scene load_steps=12 format=3 uid="uid://duptol51mr62a"]
+
+[ext_resource type="Script" uid="uid://c77y05gaxenxn" path="res://inventory/item_pickup.gd" id="1_owjta"]
+[ext_resource type="Texture2D" uid="uid://c84ks1a8mjikh" path="res://assets/Fantasy Interior/Props/Animated/grandfather clock.png" id="2_elgs3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1cds2"]
+atlas = ExtResource("2_elgs3")
+region = Rect2(0, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8qqq2"]
+atlas = ExtResource("2_elgs3")
+region = Rect2(16, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gth17"]
+atlas = ExtResource("2_elgs3")
+region = Rect2(32, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l8kad"]
+atlas = ExtResource("2_elgs3")
+region = Rect2(48, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mbg2u"]
+atlas = ExtResource("2_elgs3")
+region = Rect2(64, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5hisy"]
+atlas = ExtResource("2_elgs3")
+region = Rect2(80, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_np2ib"]
+atlas = ExtResource("2_elgs3")
+region = Rect2(96, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_himls"]
+atlas = ExtResource("2_elgs3")
+region = Rect2(112, 0, 16, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_owjta"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1cds2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8qqq2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gth17")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l8kad")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mbg2u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5hisy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_np2ib")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_himls")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="GrandfatherClock" type="Node2D"]
+script = ExtResource("1_owjta")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_owjta")
+frame_progress = 0.959781

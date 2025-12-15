@@ -53,12 +53,23 @@ func play_stage(stage: int):
 func water():
 	watered = true
 	ground.frame = 2
+	
+	if fertilized > 0:
+		ground.frame = 4
+	else:
+		ground.frame = 2
 
-func fertilize(f: PlacementLayerFarming.Fertilizer) -> bool:
-	if current_stage >= max_stage - 1 or is_dead:
+func fertilize(f: PlacementLayerFarming.Fertilizer) -> bool:	
+	if (seed_item != null and current_stage >= max_stage - 1) or is_dead or f == 0:
 		return false
-		
+
 	fertilized = f
+	
+	if watered:
+		ground.frame = 4
+	else:
+		ground.frame = 3
+		
 	return true
 
 func harvest():
@@ -75,7 +86,7 @@ func harvest():
 			seed_item.harvest_times -= 1
 			if seed_item.harvest_times <= 0:
 				clear_crop()
-				fertilized = PlacementLayerFarming.Fertilizer.NONE
+				fertilize(0)
 				return true
 			else:
 				current_stage -= 1
@@ -199,7 +210,6 @@ func get_weighted_quality(player) -> int:
 		GameManager.Quality.PLATINUM: platinum_chance
 	}
 
-	print(chance)
 	var total_weight = 0
 	for w in chance.values():
 		total_weight += w
@@ -245,12 +255,21 @@ func _on_day_changed(new_day: int, new_day_of_week: int, new_week: int):
 		play_stage(current_stage)
 		if current_stage == max_stage - 1:
 			pass
+			
 	watered = false
-	ground.frame = 1
+	
+	if fertilized > 0:
+		ground.frame = 3
+	else:
+		ground.frame = 1
 
 	if seed_item == null:
 		queue_free()
 
+	for area in area_2d.get_overlapping_areas():
+		if area.get_parent() is Sprinkler:
+			water()
+			
 func get_save_data() -> Dictionary:
 	var save_data = {
 		"position": {
@@ -327,7 +346,8 @@ func _on_mouse_entered():
 
 func _on_mouse_exited():
 	print(1)
-
-func _input(event: InputEvent) -> void:
-	if event.is_action("jump"):
-		print(fertilize(2))
+	
+func _on_area_2d_area_entered(area: Area2D) -> void:
+	if area.get_parent() is Sprinkler:
+		water()
+		

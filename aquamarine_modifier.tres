@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="ElementModifier" load_steps=2 format=3 uid="uid://dugqqtt8v3a2s"]
 
-[ext_resource type="Script" uid="uid://3vddn0i13m4v" path="res://base_entities/instrument/element_modifier.gd" id="1_0dc1l"]
+[ext_resource type="Script" uid="uid://3vddn0i13m4v" path="res://instrument/element_modifier.gd" id="1_0dc1l"]
 
 [resource]
 script = ExtResource("1_0dc1l")

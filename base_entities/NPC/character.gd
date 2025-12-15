@@ -22,13 +22,15 @@ var just_set_nav_target := false
 var base_inventory: CharacterInventory
 var current_area_name: String = "overworld"
 var pending_destination = null
+var start_pos
 
 func _ready() -> void:
 	call_deferred("_setup_navigation")
 	if inventory:
 		base_inventory = inventory.duplicate()
 	GameManager.day_changed.connect(_on_day_changed)
-
+	start_pos = position
+	
 func _setup_navigation() -> void:
 	if navigation_agent_2d.velocity_computed.is_connected(_on_navigation_agent_2d_velocity_computed):
 		return
@@ -271,7 +273,7 @@ func face_player(player: Player) -> void:
 func _on_day_changed(new_day: int, new_day_of_week: int, new_week: int):
 	if base_inventory:
 		inventory = base_inventory.duplicate()
-
+	position = start_pos
 func interact():
 	face_player(get_tree().get_first_node_in_group("player"))
 	if is_merchant and GameManager.parse_time_string(GameManager.time) >= GameManager.parse_time_string(open_time) and GameManager.parse_time_string(GameManager.time) <= GameManager.parse_time_string(close_time):

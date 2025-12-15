@@ -64,11 +64,12 @@ func add_empty_slots(container: ContainerResource):
 func get_item() -> Dictionary:
 	var items = {}
 	for i in range(inventory.get_child_count()):
-		var slot = inventory.get_child(i)
+		var slot = inventory.get_child(i) as Slot
 		if slot.item != null:
 			items[i] = {
 				"item": slot.item.resource_path,
-				"amount": slot.amount
+				"amount": slot.amount,
+				"quality": slot.quality
 			}
 	return items
 	
@@ -88,6 +89,7 @@ func set_slot_item():
 		var slot = inventory.get_child(slot_index)
 		slot.item = loaded_item
 		slot.amount = items[index]["amount"]
+		slot.quality = items[index]["quality"]
 		
 func remove_container(container_name: String):
 	if container_name in storage:

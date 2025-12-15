@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="PlaceableItem" load_steps=4 format=3 uid="uid://be0w11rj1map2"]
+
+[ext_resource type="Script" uid="uid://dims768q6qlt" path="res://inventory/placeable_item.gd" id="1_ov7i2"]
+[ext_resource type="Texture2D" uid="uid://dnbpc700fyt2j" path="res://assets/Animals/Icons.png" id="1_pxnhj"]
+[ext_resource type="PackedScene" uid="uid://chr2e5jvk52iy" path="res://animals/livestock/livestock.tscn" id="2_fnrlu"]
+
+[resource]
+script = ExtResource("1_ov7i2")
+type = 0
+name = "Chicken"
+description = ""
+template_path = ""
+icon = ExtResource("1_pxnhj")
+actions = Array[String](["Use", "Drop", "Inspect"])
+stackable = true
+max_stack_size = 64
+tier = 0
+quality = -1
+item_type = 12
+value = 1
+use_region = true
+region_pos = Vector2i(16, 48)
+region_size = Vector2i(16, 16)
+placement_size = Vector2(1, 1)
+giftable = true
+collision_size = Vector2(16, 16)
+collision_offset = Vector2(0, 0)
+placeable_scene = ExtResource("2_fnrlu")
+sub_item_type = 0
+primary_color = Color(0, 0, 0, 1)
+secondary_color = Color(0, 0, 0, 1)
+effect_type = 0
+effect_value = 0
+metadata/_custom_type_script = "uid://dims768q6qlt"

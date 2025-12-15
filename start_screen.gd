@@ -22,16 +22,17 @@ extends Control
 
 const SAVE_FILE_NAMES = [
 	"building_layer_data.json",
+	"carpet_layer.json",
 	"character_data.json",
 	"container_data.json",
 	"farming_data.json",
 	"game_data.json",
-	"house_data.json",
 	"inventory_data.json",
 	"instrument_data.json"
 ]
 
 const CHARACTER_MASTER_SHEET = preload("res://base_entities/CHARACTER_MASTER_SHEET.json")
+const default_inventory = preload("res://base_entities/default_inventory.json")
 
 var save_slot_selected = 0
 var player_name = ""
@@ -135,7 +136,13 @@ func _write_game_data(slot: int) -> bool:
 func _reset_save_slot(slot: int) -> void:
 	for file_name in SAVE_FILE_NAMES:
 		var file_path = _get_file_path(slot, file_name)
-		var content = CHARACTER_MASTER_SHEET.data if file_name == "character_data.json" else {}
+		var content = {} 
+		
+		if file_name == "character_data.json":
+			content = CHARACTER_MASTER_SHEET.data
+		if file_name == "inventory_data.json":
+			content = default_inventory.data
+			
 		_save_json(file_path, content)
 
 func _load_json(file_path: String) -> Variant:

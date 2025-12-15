@@ -4,6 +4,7 @@ extends Resource
 signal no_health
 signal health_changed(new_health: int)
 signal resonance_changed(new_resonance: int)
+signal stamina_changed(new_resonance: int)
 signal damage_changed(new_damage: int)
 signal skill_level_changed(skill: Skill, new_level: int)
 
@@ -11,6 +12,9 @@ signal skill_level_changed(skill: Skill, new_level: int)
 @export var name: String = ""
 @export var max_health: int = 3
 @export var health: int = 3: set = set_health
+
+@export var max_stamina: int = 100
+@export var stamina: int = 100
 
 @export var min_resonance: int = 0
 @export var max_resonance: int = 100
@@ -94,7 +98,6 @@ enum EnemyTier { WEAK, NORMAL, STRONG, ELITE, BOSS }
 @export var tier: EnemyTier
 @export_range(1, 10, 1.0) var level: float = 1
 
-# --- Methods ---
 func set_health(value: int) -> void:
 	var old_health = health
 	health = clamp(value, 0, max_health)
@@ -103,6 +106,12 @@ func set_health(value: int) -> void:
 		if health <= 0:
 			no_health.emit()
 
+func set_stamina(value: int) -> void:
+	var old_stamina = stamina
+	stamina = clamp(value, 0, max_stamina)
+	if old_stamina != stamina:
+		stamina_changed.emit(stamina)
+			
 func set_resonance(value: float) -> void:
 	var old_resonance = resonance
 	resonance = clamp(value, min_resonance, max_resonance)
@@ -178,7 +187,7 @@ func apply_racial_starting_levels():
 
 	match race:
 			Race.HUMAN:
-				racial_bonus_health = 10
+				racial_bonus_health = 20
 			Race.ELF:
 				racial_bonus_resonance = 20
 				add_resistance(GameManager.Element.FIRE)
@@ -187,10 +196,10 @@ func apply_racial_starting_levels():
 				add_resistance(GameManager.Element.ICE)
 			Race.MER:
 				racial_bonus_damage = 2
-				add_resistance(GameManager.Element.POISON)
+				add_resistance(GameManager.Element.WATER)
 			Race.DURN:
 				racial_bonus_defense = 2
-				add_resistance(GameManager.Element.EARTH)
+				add_resistance(GameManager.Element.LIGHTNING)
 
 func add_resistance(new_type: GameManager.Element):
 	if resistances.has(new_type):
@@ -205,7 +214,7 @@ func remove_resistance(new_type: GameManager.Element):
 		return
 	if race == Race.MER and new_type == GameManager.Element.WATER:
 		return
-	if race == Race.DURN and new_type == GameManager.Element.POISON:
+	if race == Race.DURN and new_type == GameManager.Element.LIGHTNING:
 		return 
 	if not resistances.has(new_type):
 		return
@@ -217,7 +226,7 @@ func calculate_combat_stats() -> void:
 	
 	max_health = 50 + (10 * levels[Skill.COMBAT])
 	max_resonance = 100 + (10 * levels[Skill.MAGIC])
-	speed = 50 + (2 * levels[Skill.FORAGING])
+	speed = 100 + (2 * levels[Skill.FORAGING])
 
 	max_health += racial_bonus_health
 	max_resonance += racial_bonus_resonance
@@ -233,3 +242,6 @@ func add_health(i: int) -> void:
 
 func add_resonance(i: float) -> void:
 	set_resonance(resonance + i)
+
+func add_stamina(i: float) -> void:
+	set_stamina(stamina + i)

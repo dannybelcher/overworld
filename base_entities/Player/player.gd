@@ -11,6 +11,9 @@ extends BaseEntity
 @onready var pickaxe_sprite: Sprite2D = $PickaxeSprite
 @onready var attack_sprite: Sprite2D = $AttackSprite
 
+@export var spawn_pos: Marker2D
+
+@export var sleep_time: String = "3:00AM"
 const FISHING_MINIGAME = preload("res://animals/fishing/fishing_minigame.tscn")
 const FISHING_BOBBER = preload("res://animals/fishing/bobber.tscn")
 
@@ -241,18 +244,21 @@ func use_item():
 			Item.ItemType.FARM_PLACEABLE:
 				if get_tree().get_first_node_in_group("farming_layer").place_object(currently_equipped):
 					Inventory.use_stackable_item()
+			Item.ItemType.CARPET:
+				if get_tree().get_first_node_in_group("carpet_layer").place_object(currently_equipped):
+					Inventory.use_stackable_item()
+			Item.ItemType.WALL_DECOR:
+				if get_tree().get_first_node_in_group("wall_decor_layer").place_object(currently_equipped):
+					Inventory.use_stackable_item()
 			Item.ItemType.HOUSE_PLACEABLE:
-				if get_tree().get_first_node_in_group("house_layer"):
-					get_tree().get_first_node_in_group("house_layer").start_selection(currently_equipped, true)
-					holding_pickup = true
+				if get_tree().get_first_node_in_group("house_layer").place_object(currently_equipped):
+					Inventory.use_stackable_item()
 			Item.ItemType.PROCESSOR:
-				if get_tree().get_first_node_in_group("house_layer"):
-					get_tree().get_first_node_in_group("house_layer").start_selection(currently_equipped, true)
-					holding_pickup = true
+				if get_tree().get_first_node_in_group("house_layer").place_object(currently_equipped):
+					Inventory.use_stackable_item()
 			Item.ItemType.CONTAINER:
-				if get_tree().get_first_node_in_group("house_layer"):
-					get_tree().get_first_node_in_group("house_layer").start_selection(currently_equipped, true)
-					holding_pickup = true
+				if get_tree().get_first_node_in_group("house_layer").place_object(currently_equipped):
+					Inventory.use_stackable_item()
 
 func do_action():
 	if can_interact:
@@ -328,3 +334,24 @@ func cleanup_bobber():
 	if active_bobber:
 		active_bobber.cleanup()
 		active_bobber = null
+		
+func sleep_no_bed():
+	var time_controller = get_tree().get_first_node_in_group("time")
+	var fade_rect: FadeRect = get_tree().get_first_node_in_group("fade")
+
+	if not time_controller or not fade_rect:
+		return
+
+	GameManager.is_paused = true
+
+	await fade_rect.fade_in(2)
+	stats.set_stamina(stats.max_stamina * .25)
+	time_controller.time = time_controller.dawn_start
+	time_controller.clock_time = time_controller.time * time_controller.cycle_length
+	time_controller.update_clock_display(true)
+	time_controller._advance_day()
+
+	GameManager.is_paused = false
+	
+	global_position = spawn_pos.global_position
+	fade_rect.fade_out(2)

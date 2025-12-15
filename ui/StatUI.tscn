@@ -1,37 +1,28 @@
-[gd_scene load_steps=12 format=3 uid="uid://bb8rlu24m723b"]
+[gd_scene load_steps=14 format=3 uid="uid://bb8rlu24m723b"]
 
 [ext_resource type="Script" uid="uid://dwye4dqljhcgh" path="res://ui/stat_ui.gd" id="1_cdbkb"]
-[ext_resource type="Texture2D" uid="uid://deqa67jifo8u7" path="res://fa5.png" id="2_34jf4"]
-[ext_resource type="Texture2D" uid="uid://dtka7hgmdol1i" path="res://fa100.png" id="3_wou78"]
-[ext_resource type="Texture2D" uid="uid://ddtiinev5iax4" path="res://fa25.png" id="4_oxadb"]
-[ext_resource type="Texture2D" uid="uid://bf0yp6ci6g88j" path="res://fa46.png" id="5_7o741"]
-[ext_resource type="Texture2D" uid="uid://i1tvg7auk761" path="res://fa337.png" id="6_grn5x"]
-[ext_resource type="Texture2D" uid="uid://be4wjo8abhpn3" path="res://fa903.png" id="7_385f4"]
-[ext_resource type="Texture2D" uid="uid://c6rcosh4gixa1" path="res://fa251.png" id="8_3esu1"]
+[ext_resource type="Texture2D" uid="uid://deqa67jifo8u7" path="res://icons/fa5.png" id="2_34jf4"]
+[ext_resource type="Texture2D" uid="uid://dtka7hgmdol1i" path="res://icons/fa100.png" id="3_wou78"]
+[ext_resource type="Texture2D" uid="uid://ddtiinev5iax4" path="res://icons/fa25.png" id="4_oxadb"]
+[ext_resource type="Texture2D" uid="uid://bf0yp6ci6g88j" path="res://icons/fa46.png" id="5_7o741"]
+[ext_resource type="Texture2D" uid="uid://i1tvg7auk761" path="res://icons/fa337.png" id="6_grn5x"]
+[ext_resource type="Texture2D" uid="uid://be4wjo8abhpn3" path="res://icons/fa903.png" id="7_385f4"]
+[ext_resource type="Texture2D" uid="uid://c6rcosh4gixa1" path="res://icons/fa251.png" id="8_3esu1"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_cdbkb"]
-font_size = 9
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_34jf4"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wou78"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_34jf4"]
+font_size = 4
 outline_size = 1
 outline_color = Color(0, 0, 0, 1)
-shadow_size = 0
-shadow_color = Color(0, 0, 0, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cdbkb"]
-bg_color = Color(0, 0, 0, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0, 0, 0, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oxadb"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mti2o"]
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0, 0, 0, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7o741"]
 
-[node name="StatUi" type="Control" node_paths=PackedStringArray("label")]
+[node name="StatUi" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -39,34 +30,73 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_cdbkb")
-label = NodePath("Label")
 
-[node name="Label" type="Label" parent="."]
+[node name="HealthBar" type="ProgressBar" parent="."]
 layout_mode = 0
-offset_left = 8.0
-offset_top = 8.0
-offset_right = 198.0
-offset_bottom = 31.0
-text = "Health: -- "
-label_settings = SubResource("LabelSettings_cdbkb")
-
-[node name="ProgressBar" type="ProgressBar" parent="."]
-layout_mode = 0
-offset_left = 8.0
-offset_top = 24.0
-offset_right = 72.0
-offset_bottom = 32.0
-theme_override_styles/background = SubResource("StyleBoxFlat_cdbkb")
-theme_override_styles/fill = SubResource("StyleBoxFlat_mti2o")
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 84.0
+offset_bottom = 12.0
+theme_override_styles/background = SubResource("StyleBoxFlat_34jf4")
+theme_override_styles/fill = SubResource("StyleBoxFlat_wou78")
 value = 50.0
 show_percentage = false
 
+[node name="Label" type="Label" parent="HealthBar"]
+layout_mode = 0
+offset_right = 80.0
+offset_bottom = 8.0
+text = "HEALTH"
+label_settings = SubResource("LabelSettings_34jf4")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ManaBar" type="ProgressBar" parent="."]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 13.0
+offset_right = 84.0
+offset_bottom = 21.0
+theme_override_styles/background = SubResource("StyleBoxFlat_oxadb")
+theme_override_styles/fill = SubResource("StyleBoxFlat_7o741")
+value = 50.0
+show_percentage = false
+
+[node name="Label" type="Label" parent="ManaBar"]
+layout_mode = 0
+offset_right = 80.0
+offset_bottom = 8.0
+text = "MANA"
+label_settings = SubResource("LabelSettings_34jf4")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StaminaBar" type="ProgressBar" parent="."]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 22.0
+offset_right = 84.0
+offset_bottom = 30.0
+theme_override_styles/background = SubResource("StyleBoxFlat_oxadb")
+theme_override_styles/fill = SubResource("StyleBoxFlat_7o741")
+value = 50.0
+show_percentage = false
+
+[node name="Label" type="Label" parent="StaminaBar"]
+layout_mode = 0
+offset_right = 80.0
+offset_bottom = 8.0
+text = "STAMINA"
+label_settings = SubResource("LabelSettings_34jf4")
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="HBoxContainer" type="HBoxContainer" parent="."]
 layout_mode = 0
-offset_left = 96.0
-offset_top = 16.0
-offset_right = 393.0
-offset_bottom = 56.0
+offset_left = 87.0
+offset_top = 4.0
+offset_right = 427.0
+offset_bottom = 44.0
 mouse_filter = 2
 
 [node name="Combat" type="HBoxContainer" parent="HBoxContainer"]

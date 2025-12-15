@@ -45,7 +45,7 @@ var season_wind_chance:= {
 enum MusicMode { MAJOR, MINOR }
 var music_mode: int = MusicMode.MAJOR
 
-enum Element { NORMAL, WATER, EARTH, AIR, FIRE, ICE, POISON }
+enum Element { NORMAL, WATER, FIRE, ICE, NATURE, LIGHTNING }
 enum Tier { COMMON, UNCOMMON, RARE, EPIC, LEGENDARY }
 enum Quality {BRONZE, SILVER, GOLD, PLATINUM }
 const QUALITY_COLORS = {
@@ -84,7 +84,7 @@ func initialize() -> void:
 		set_music_mode(MusicMode.MAJOR)
 		set_weather(Weather.SUN)
 		emit_signal("day_changed", day, day_of_week, week_number)
-		
+
 func save_to_json():
 	var player = get_tree().get_first_node_in_group("player")
 	var player_stats_data = {}
@@ -225,7 +225,8 @@ func advance_day():
 		else:
 			set_weather(Weather.SUN)
 			
-	#save_to_json()
+	save_to_json()
+
 func set_is_paused(is_paused: bool):
 	GameManager.is_paused = is_paused
 

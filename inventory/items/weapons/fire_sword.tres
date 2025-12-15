@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="WeaponItem" load_steps=6 format=3 uid="uid://cqrry6xuspkub"]
 
-[ext_resource type="Script" uid="uid://3vddn0i13m4v" path="res://base_entities/instrument/element_modifier.gd" id="1_e5wfs"]
+[ext_resource type="Script" uid="uid://3vddn0i13m4v" path="res://instrument/element_modifier.gd" id="1_e5wfs"]
 [ext_resource type="Texture2D" uid="uid://bk2igjvcpik7v" path="res://icons/coin.png" id="2_eq3ia"]
 [ext_resource type="Script" uid="uid://dgjkfwcnkkdig" path="res://inventory/weapon_item.gd" id="3_4efc7"]
 [ext_resource type="Texture2D" uid="uid://crtlqka0s3v22" path="res://assets/Base Character/Attack/sword-space.png" id="4_e5wfs"]

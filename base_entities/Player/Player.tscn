@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://chpa3x3el5t7l" path="res://assets/Base Character/Farming/axe.png" id="5_ao65e"]
 [ext_resource type="Script" uid="uid://cmmcmnjiu8y6l" path="res://base_entities/damage_boxes/hurtbox.gd" id="5_dagc5"]
 [ext_resource type="Texture2D" uid="uid://f80h8q5iol0u" path="res://assets/Base Character/Farming/pickaxe.png" id="6_swy72"]
-[ext_resource type="PackedScene" uid="uid://dqvher5kimyl1" path="res://base_entities/instrument/instrument.tscn" id="7_86gxa"]
+[ext_resource type="PackedScene" uid="uid://dqvher5kimyl1" path="res://instrument/instrument.tscn" id="7_86gxa"]
 [ext_resource type="Texture2D" uid="uid://ex2dvmt00rrf" path="res://assets/Base Character/Attack/sword-air.png" id="7_swy72"]
 [ext_resource type="Texture2D" uid="uid://cgahe5kxsfpaj" path="res://assets/animations/move_idle/idle-armor.png" id="7_u4ov6"]
 [ext_resource type="Texture2D" uid="uid://dvx6v38iiplgh" path="res://assets/Base Character/Farming/planting.png" id="7_yg7ny"]
@@ -24,6 +24,8 @@ script = ExtResource("2_iytxy")
 name = "player"
 max_health = 100
 health = 100
+max_stamina = 100
+stamina = 100
 min_resonance = 0
 max_resonance = 100
 resonance = 0.0
@@ -2883,7 +2885,7 @@ position = Vector2(-1, -2)
 texture = ExtResource("2_m6j64")
 hframes = 36
 vframes = 3
-frame = 1
+frame = 3
 
 [node name="AxeSprite" type="Sprite2D" parent="."]
 visible = false
@@ -2921,6 +2923,7 @@ hframes = 6
 vframes = 3
 
 [node name="EquipmentSprites" type="Node2D" parent="."]
+visible = false
 
 [node name="MoveIdle" type="Node2D" parent="EquipmentSprites"]
 visible = false
@@ -3025,7 +3028,7 @@ texture_scale = 1.25
 
 [node name="InteractRaycast" type="RayCast2D" parent="."]
 target_position = Vector2(48, 0)
-collision_mask = 17696
+collision_mask = 50464
 
 [node name="UseItemRaycast" type="RayCast2D" parent="."]
 target_position = Vector2(16, 0)

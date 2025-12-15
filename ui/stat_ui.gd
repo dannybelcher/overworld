@@ -1,7 +1,8 @@
 extends Control
 
-@export var label: Label
-@onready var progress_bar: ProgressBar = $ProgressBar
+@onready var health_bar: ProgressBar = $HealthBar 
+@onready var mana_bar: ProgressBar = $ManaBar
+@onready var stamina_bar: ProgressBar = $StaminaBar
 @onready var h_box_container: HBoxContainer = $HBoxContainer
 
 var skill_labels := {}
@@ -10,10 +11,10 @@ var player_stats: Stats
 func _ready() -> void:
 	await get_tree().process_frame
 	
-	GameManager.music_mode_changed.connect(update_progress_bar_color)
-	update_progress_bar_color(GameManager.music_mode)
-	
 	cache_skill_labels()
+	health_bar.add_theme_stylebox_override("fill", health_bar.get_theme_stylebox("fill").duplicate())
+	mana_bar.add_theme_stylebox_override("fill", mana_bar.get_theme_stylebox("fill").duplicate())
+	stamina_bar.add_theme_stylebox_override("fill", mana_bar.get_theme_stylebox("fill").duplicate())
 	
 	var player = get_tree().get_first_node_in_group("player")
 	if player and player.stats:
@@ -21,11 +22,17 @@ func _ready() -> void:
 
 		player_stats.health_changed.connect(update_display)
 		player_stats.resonance_changed.connect(update_display)
+		player_stats.stamina_changed.connect(update_display)
 		player_stats.skill_level_changed.connect(update_skill_display)
 
-		setup_progress_bar()
+		setup_mana_bars()
 		update_display()
 		update_all_skill_displays()
+
+		set_health_bar_color(Color.RED)
+		set_mana_bar_color(Color.BLUE)
+		set_stamina_bar_color(Color.GREEN)
+
 	else:
 		show_placeholder()
 
@@ -52,8 +59,8 @@ func update_skill_display(skill: Stats.Skill, new_level: int) -> void:
 	if skill_labels.has(skill_name_title):
 		skill_labels[skill_name_title].text = str(new_level)
 
-	setup_progress_bar()
-	
+	setup_mana_bars()
+
 func get_skill_enum_from_name(skill_name: String) -> Stats.Skill:
 	match skill_name:
 		"Combat": return Stats.Skill.COMBAT
@@ -65,47 +72,46 @@ func get_skill_enum_from_name(skill_name: String) -> Stats.Skill:
 		"Farming": return Stats.Skill.FARMING
 	return Stats.Skill.COMBAT
 
-func _physics_process(_delta: float) -> void:
+func setup_mana_bars() -> void:
 	if not player_stats:
 		return
-	
-	if progress_bar.value >= progress_bar.max_value:
-		set_progress_bar_color(GameManager.surge_color)
-	else:
-		match GameManager.music_mode:
-			GameManager.MusicMode.MAJOR:
-				set_progress_bar_color(GameManager.major_color)
-			GameManager.MusicMode.MINOR:
-				set_progress_bar_color(GameManager.minor_color)
 
-func setup_progress_bar() -> void:
-	if not player_stats: return
-	progress_bar.min_value = player_stats.min_resonance
-	progress_bar.max_value = player_stats.max_resonance
-	progress_bar.value = player_stats.resonance
+	mana_bar.min_value = 0
+	mana_bar.max_value = player_stats.max_resonance
+	mana_bar.value = player_stats.resonance
+
+	health_bar.min_value = 0
+	health_bar.max_value = player_stats.max_health
+	health_bar.value = player_stats.health
 
 func update_display(_value = null) -> void:
-	if not player_stats: return
-	label.text = "Health: %d" % player_stats.health
-	progress_bar.value = player_stats.resonance
+	if not player_stats:
+		return
 
-func update_progress_bar_color(music_mode: int) -> void:
-	var fill_color: Color
-	match music_mode:
-		GameManager.MusicMode.MAJOR:
-			fill_color = GameManager.major_color
-		GameManager.MusicMode.MINOR:
-			fill_color = GameManager.minor_color
-		_:
-			var sb := progress_bar.get_theme_stylebox("fill")
-			fill_color = (sb as StyleBoxFlat).bg_color if sb is StyleBoxFlat else Color.WHITE
-	set_progress_bar_color(fill_color)
+	health_bar.value = player_stats.health
+	mana_bar.value = player_stats.resonance
+	stamina_bar.value = player_stats.stamina
 
-func set_progress_bar_color(color: Color) -> void:
-	var fill_style = progress_bar.get_theme_stylebox("fill")
+	set_health_bar_color(Color.RED)
+	set_mana_bar_color(Color.BLUE)
+	set_stamina_bar_color(Color.GREEN)
+
+func set_health_bar_color(color: Color) -> void:
+	var fill_style = health_bar.get_theme_stylebox("fill")
+	if fill_style is StyleBoxFlat:
+		fill_style.bg_color = color
+
+func set_mana_bar_color(color: Color) -> void:
+	var fill_style = mana_bar.get_theme_stylebox("fill")
+	if fill_style is StyleBoxFlat:
+		fill_style.bg_color = color
+
+func set_stamina_bar_color(color: Color) -> void:
+	var fill_style = stamina_bar.get_theme_stylebox("fill")
 	if fill_style is StyleBoxFlat:
 		fill_style.bg_color = color
 
 func show_placeholder() -> void:
-	label.text = "Health: --"
-	progress_bar.value = 0
+	mana_bar.value = 0
+	health_bar.value = 0
+	stamina_bar.value = 0

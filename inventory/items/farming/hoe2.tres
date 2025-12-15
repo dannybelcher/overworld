@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="Item" load_steps=4 format=3 uid="uid://baspg4iihtj2h"]
+
+[ext_resource type="Texture2D" uid="uid://ch3nsn2esrn2f" path="res://icons/hoe.png" id="1_61vao"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="2_8vl61"]
+[ext_resource type="PackedScene" uid="uid://cgsi6ws708iyc" path="res://processor/processor.tscn" id="2_ad4kl"]
+
+[resource]
+script = ExtResource("2_8vl61")
+name = "Hoe2"
+description = ""
+icon = ExtResource("1_61vao")
+actions = Array[String](["Use", "Drop", "Inspect"])
+stackable = true
+max_stack_size = 1
+tier = 0
+quality = -1
+item_type = 15
+value = 1
+use_region = false
+region_pos = Vector2i(0, 0)
+region_size = Vector2i(16, 16)
+placement_size = Vector2(3, 3)
+giftable = false
+collision_size = Vector2(16, 16)
+collision_offset = Vector2(0, 0)
+placeable_scene = ExtResource("2_ad4kl")
+effect_type = 0
+effect_value = 0
+metadata/_custom_type_script = "uid://uc5svyyewjf8"

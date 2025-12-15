@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="SeedItem" load_steps=5 format=3 uid="uid://cyklaxj26fcua"]
 
-[ext_resource type="Texture2D" uid="uid://7m877gf0jcap" path="res://farming/Sprites/crops/asparagus.png" id="1_lrofl"]
+[ext_resource type="Texture2D" uid="uid://d1b5ddig4yaew" path="res://farming/Sprites/flowers/lavender.png" id="1_lrofl"]
 [ext_resource type="Script" uid="uid://rq4sfol453ub" path="res://resources/seed_item.gd" id="2_4uqhp"]
 [ext_resource type="Texture2D" uid="uid://d0k32pwoktcj1" path="res://farming/Sprites/misc.png" id="3_yexr3"]
 [ext_resource type="Resource" uid="uid://covw2ngugwcrr" path="res://inventory/items/farming/crops/lavender.tres" id="4_lrofl"]
@@ -19,6 +19,7 @@ harvest_times = 1
 seed_type = 0
 name = "lavender"
 description = ""
+template_path = ""
 icon = ExtResource("1_lrofl")
 actions = Array[String](["Use", "Drop", "Inspect"])
 stackable = true
@@ -34,6 +35,9 @@ placement_size = Vector2(1, 1)
 giftable = true
 collision_size = Vector2(16, 16)
 collision_offset = Vector2(0, 0)
+sub_item_type = 0
+primary_color = Color(0, 0, 0, 1)
+secondary_color = Color(0, 0, 0, 1)
 effect_type = 0
 effect_value = 0
 metadata/_custom_type_script = "uid://rq4sfol453ub"

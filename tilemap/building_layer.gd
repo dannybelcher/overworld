@@ -1,225 +1,321 @@
 extends TileMapLayer
+class_name PlacementLayerHouse
 
-@onready var ground = $Ground
-@onready var preview = $Preview
+@export var cell_size_pixels: Vector2 = Vector2(16, 16)
+@export var hover_color: Color = Color(1, 1, 0, 0.3)
+@export var invalid_color: Color = Color(1, 0, 0, 0.3)
+@export var border_radius: float = 4.0
+@export var max_hover_distance: float = 16.0
+@export var current_rotation: float = 0.0
+@export var allowed_items: Array[Item.ItemType]
 
-const ITEM_PICKUP = preload("res://inventory/item_pickup.tscn")
+var hover_panel: Control
+var hover_grid_panels: Array[Panel] = []
+var player: Player
+var placed_objects := {}
+var cell_pos: Vector2i
+var source_id: int
+var current_hover_size: Vector2i = Vector2i(1, 1)
+var initialized := false
 
-var source_id: int = 0
-var selected_item: Item
-var select_mode: bool = false
-var move_mode: bool = false
-var placeable: bool = true
-var tile_size: Vector2 = Vector2(16, 16)
-var preview_pos: Vector2 = Vector2.ZERO
-var held_pickup: Node = null
-var from_player: bool = false
-
-func _ready():
+func initialize() -> void:
+	if initialized:
+		return
+	initialized = true
+	
+	player = get_tree().get_first_node_in_group("player")
+	_setup_hover_panel()
+	GameManager.save_game.connect(_on_save_game)
+	call_deferred("load_data")
 	add_to_group("house_layer")
 
-func _physics_process(_delta):
-	if (select_mode or move_mode) and selected_item:
-		update_preview_position()
-		check_placeable()
+func get_save_file_path() -> String:
+	return "res://save_data" + str(GameManager.save_number) + "/building_layer_data.json"
+
+func get_allowed_item_type(item: Item) -> bool:
+	return allowed_items.has(item.item_type)
+
+func _setup_hover_panel() -> void:
+	hover_panel = Control.new()
+	hover_panel.mouse_filter = Control.MOUSE_FILTER_PASS
+	hover_panel.z_index = 99
+	add_child(hover_panel)
+	hover_panel.visible = false
+
+func _process(delta: float) -> void:
+	if not player:
+		return
+	
+	_update_cell_position()
+	_update_hover_panel()
+
+func _update_cell_position() -> void:
+	var player_pos: Vector2 = player.global_position
+	var facing_dir: Vector2 = player.last_input_vector
+	if facing_dir == Vector2.ZERO:
+		facing_dir = Vector2.DOWN
+	
+	var forward_offset: Vector2 = facing_dir.normalized() * cell_size_pixels
+	var forward_tile: Vector2i = local_to_map(to_local(player_pos + forward_offset))
+
+	var mouse_pos: Vector2 = get_global_mouse_position()
+	var mouse_tile: Vector2i = local_to_map(to_local(mouse_pos))
+
+	var dist_in_tiles = player_pos.distance_to(map_to_local(mouse_tile)) / cell_size_pixels.x
+	cell_pos = mouse_tile if dist_in_tiles <= max_hover_distance else forward_tile
+	
+	source_id = get_cell_source_id(cell_pos)
+
+func _update_hover_panel() -> void:
+	var item := player.currently_equipped
+
+	if source_id == -1 or not item or not get_allowed_item_type(item):
+		hover_panel.visible = false
+		return
+
+	var hover_size := _get_hover_size()
+	var can_place := _check_placement_valid(hover_size)
+
+	if current_hover_size != hover_size or hover_grid_panels.size() == 0:
+		for panel in hover_grid_panels:
+			if is_instance_valid(panel):
+				panel.queue_free()
+		hover_grid_panels.clear()
 		
-		if select_mode and from_player:
-			var player = get_tree().get_first_node_in_group("player")
-			if player:
-				var equipped = player.currently_equipped
-				if equipped == null or equipped != selected_item:
-					cancel_placement()
-
-func cancel_placement():
-	move_mode = false
-	select_mode = false
-	selected_item = null
-	preview.texture = null
-	placeable = true
-	var player = get_tree().get_first_node_in_group("player")
-	if player:
-		player.holding_pickup = false
-
-func update_preview_position():
-	var mouse_pos = get_global_mouse_position()
-	var local = ground.to_local(mouse_pos) / tile_size
-	local = Vector2(floor(local.x), floor(local.y))
-	preview_pos = local - Vector2(0, selected_item.placement_size.y - 1)
-	
-	var top_left = preview_pos * tile_size
-	var total_size = Vector2(selected_item.placement_size) * tile_size
-	preview.position = top_left + (total_size / 2)
-
-func check_placeable():
-	placeable = true
-
-	for j in range(selected_item.placement_size.y):
-		for i in range(selected_item.placement_size.x):
-			var tile := Vector2i(preview_pos.x + i, preview_pos.y + j)
-
-			var source_id = get_cell_source_id(tile)
-			var has_boundary = source_id != -1
-
-			var is_used := tile in BuildingManager.used_tiles
-
-			if not has_boundary or is_used:
-				placeable = false
-				break
-		if not placeable:
-			break
-
-	update_preview_modulate()
-
-func update_preview_modulate():
-	preview.modulate = Color(1, 1, 1, 0.4) if placeable else Color(1, 0, 0, 0.4)
-
-func _input(event):
-	if event is InputEventMouseButton and event.pressed:
-		if event.button_index == MOUSE_BUTTON_LEFT:
-			if move_mode and placeable:
-				place_tile(preview_pos)
-				move_mode = false
-				select_mode = false
-				if held_pickup:
-					held_pickup.queue_free()
-					held_pickup = null
-					get_tree().get_first_node_in_group("player").holding_pickup = false
-			elif select_mode and placeable:
-				place_tile(preview_pos)
-				select_mode = false
-				get_tree().get_first_node_in_group("player").holding_pickup = false
-			elif placeable:
-				pickup_existing_object()
-		elif event.button_index == MOUSE_BUTTON_RIGHT:
-			erase_tile(preview_pos)
-
-func start_selection(item: Item, player_interact: bool = false):
-	select_mode = true
-	source_id = 0
-	selected_item = item
-	from_player = player_interact
-	preview.texture = selected_item.icon_texture
-	
-func pickup_existing_object():
-	from_player = false
-	if not select_mode:
-		var mouse_pos = get_global_mouse_position()
-		var space_state = get_world_2d().direct_space_state
-
-		var query := PhysicsPointQueryParameters2D.new()
-		query.position = mouse_pos
-		query.collide_with_areas = true
-		query.collide_with_bodies = true
-
-		var results = space_state.intersect_point(query, 32)
-
-		for hit in results:
-			if hit.collider is ItemPickup:
-				var pickup = hit.collider
-				selected_item = pickup.item
-				preview.texture = selected_item.icon_texture
-				move_mode = true
-				select_mode = false
-				held_pickup = pickup
-				remove_item_from_building_manager(pickup.position)
-				pickup.queue_free()
-				held_pickup = null
-				break
+		for x in range(hover_size.x):
+			for y in range(hover_size.y):
+				var grid_panel = Panel.new()
+				grid_panel.mouse_filter = Control.MOUSE_FILTER_PASS
 				
-			if hit.collider is ProcessorObject:
-				var proc = hit.collider
+				var style_box = StyleBoxFlat.new()
+				style_box.bg_color = hover_color if can_place else invalid_color
+				style_box.border_width_left = 1
+				style_box.border_width_right = 1
+				style_box.border_width_top = 1
+				style_box.border_width_bottom = 1
+				style_box.border_color = Color(0, 0, 0, 0.5)
+				style_box.corner_radius_top_left = border_radius
+				style_box.corner_radius_top_right = border_radius
+				style_box.corner_radius_bottom_left = border_radius
+				style_box.corner_radius_bottom_right = border_radius
 				
-				if not proc.processing and proc.stored_output.size() <= 0:
-					selected_item = proc.processor.placed_item
-					preview.texture = selected_item.icon_texture
-					move_mode = true
-					select_mode = false
-					held_pickup = proc
-
-					remove_item_from_building_manager(proc.position)
-					proc.queue_free()
-					held_pickup = null
-					break
-			if hit.collider is ContainerObject:
-				var proc = hit.collider
-				
-				if not proc.has_container_items():
-					selected_item = proc.container.placed_item
-					preview.texture = selected_item.icon_texture
-					move_mode = true
-					select_mode = false
-					held_pickup = proc
-
-					remove_item_from_building_manager(proc.position)
-					ContainerManager.remove_container(proc.name)
-					proc.queue_free()
-					held_pickup = null
-					break
-
-func remove_item_from_building_manager(world_pos: Vector2):
-	var half_size = Vector2(selected_item.placement_size) * tile_size / 2
-	var top_left_world = world_pos - half_size
-	
-	var local = ground.to_local(top_left_world) / tile_size
-	var tile_pos = Vector2i(floor(local.x), floor(local.y))
-	
-	BuildingManager.remove_object_record(tile_pos)
-	
-	for j in range(selected_item.placement_size.y):
-		for i in range(selected_item.placement_size.x):
-			var pos = Vector2i(tile_pos.x + i, tile_pos.y + j)
-			if pos in BuildingManager.used_tiles:
-				BuildingManager.used_tiles.erase(pos)
-			ground.erase_cell(pos)
-
-func place_tile(tile_pos: Vector2):
-	if selected_item:
-		BuildingManager.register_tiles(selected_item, tile_pos)
+				grid_panel.add_theme_stylebox_override("panel", style_box)
+				grid_panel.size = cell_size_pixels
+				hover_panel.add_child(grid_panel)
+				hover_grid_panels.append(grid_panel)
 		
-		for j in range(selected_item.placement_size.y):
-			for i in range(selected_item.placement_size.x):
-				var pos = Vector2i(tile_pos.x + i, tile_pos.y + j)
-				ground.set_cell(pos, source_id)
-				
-				if i == 0 and j == 0:
-					if selected_item.item_type == Item.ItemType.PROCESSOR:
-						var proc_instance = preload("res://processor/processor.tscn").instantiate()
-						proc_instance.position = ground.to_global(tile_pos * tile_size + (Vector2(selected_item.placement_size) * tile_size / 2))
-						proc_instance.item = selected_item
-						var path  = "res://processor/processors/" + selected_item.name.to_lower() + "_processor.tres"
-						proc_instance.processor = load(path)
-						get_tree().current_scene.add_child(proc_instance)
-					elif selected_item.item_type == Item.ItemType.CONTAINER:
-						var proc_instance = preload("res://container/container.tscn").instantiate()
-						proc_instance.position = ground.to_global(tile_pos * tile_size + (Vector2(selected_item.placement_size) * tile_size / 2))
-						proc_instance.item = selected_item
-						var path  = "res://container/containers/" + selected_item.name.to_lower().replace(" ", "_") + "_container.tres"
-						proc_instance.container = load(path)
-						get_tree().current_scene.add_child(proc_instance)
-					else:
-						var pickup_instance = ITEM_PICKUP.instantiate()
-						pickup_instance.item = selected_item
-						var top_left = ground.to_global(tile_pos * tile_size)
-						var total_size = Vector2(selected_item.placement_size) * tile_size
-						pickup_instance.position = top_left + (total_size / 2)
-						get_tree().current_scene.add_child(pickup_instance)
-						
-					var player = get_tree().get_first_node_in_group("player")
-					if player:
-						player.interact_raycast.enabled = false
-						var timer = get_tree().create_timer(0.1)
-						timer.timeout.connect(Callable(player.interact_raycast, "set_enabled").bind(true))
+		current_hover_size = hover_size
+	
+	for panel in hover_grid_panels:
+		if is_instance_valid(panel):
+			var style_box = panel.get_theme_stylebox("panel") as StyleBoxFlat
+			if style_box:
+				style_box.bg_color = hover_color if can_place else invalid_color
+
+	var start_pos = map_to_local(cell_pos) - (cell_size_pixels * 0.5)
+	var idx = 0
+	for x in range(hover_size.x):
+		for y in range(hover_size.y):
+			if idx < hover_grid_panels.size():
+				var panel = hover_grid_panels[idx]
+				panel.position = start_pos + Vector2(x * cell_size_pixels.x, y * cell_size_pixels.y)
+				idx += 1
+
+	hover_panel.visible = true
+
+func _get_hover_size() -> Vector2i:
+	var item := player.currently_equipped
+	return item.placement_size if item and item.placement_size else Vector2i.ONE
+
+func _has_collider_at_tile(world_pos: Vector2) -> bool:
+	var space_state = get_world_2d().direct_space_state
+	
+	var shape = RectangleShape2D.new()
+	shape.size = cell_size_pixels * 0.9
+	
+	var params = PhysicsShapeQueryParameters2D.new()
+	params.shape = shape
+	params.transform = Transform2D(0, world_pos)
+	params.collide_with_bodies = true
+	params.collide_with_areas = false
+
+	var layer_to_ignore = 1 << 15
+	params.collision_mask = 0xFFFFFFFF & ~layer_to_ignore
+		
+	return space_state.intersect_shape(params).size() > 0
+
+func _check_placement_valid(hover_size: Vector2i) -> bool:
+	if not player or not player.currently_equipped:
+		return false
+	
+	for x in range(hover_size.x):
+		for y in range(hover_size.y):
+			var pos := cell_pos + Vector2i(x, y)
+
+			if placed_objects.has(pos):
+				return false
+			if not _is_valid_tile(pos):
+				return false
+			
+			var world_pos = to_global(map_to_local(pos))
+			if _has_collider_at_tile(world_pos):
+				return false
+
+	return true
+
+func _is_valid_tile(pos: Vector2i) -> bool:
+	return get_cell_source_id(pos) != -1
+
+func place_object(item: Item) -> bool:
+	if not get_allowed_item_type(item):
+		return false
+
+	var size = item.placement_size if item.placement_size else Vector2i.ONE
+
+	if not _check_placement_valid(size):
+		return false
+
+	var instance = item.placeable_scene.instantiate()
+
+	var top_left = map_to_local(cell_pos) - (cell_size_pixels * 0.5)
+	var center_offset = (cell_size_pixels * Vector2(size)) * 0.5
+	instance.position = top_left + center_offset
+	
+	if item.item_type == Item.ItemType.PROCESSOR:
+		instance.processor = load("res://processor/processors/" + item.name.to_lower() + "_processor.tres")
+		instance.item = item
+	elif item.item_type == Item.ItemType.CONTAINER:
+		instance.container = load("res://container/containers/" + item.name.to_lower().replace(" ", "_") + "_container.tres")
+		instance.item = item
+	else:
+		if instance.has("item"):
+			instance.item = item
+	
+	self.add_child(instance)
+
+	instance.set_meta("item_resource_path", item.resource_path)
+	instance.set_meta("placement_size", size)
+
+	if current_rotation != 0.0:
+		instance.rotation = current_rotation
+
+	for x in range(size.x):
+		for y in range(size.y):
+			var p = cell_pos + Vector2i(x, y)
+			placed_objects[p] = instance
+
+	instance.tree_exited.connect(func(): _remove_object_references(instance))
+
+	return true
+
+func remove_object_at_position() -> bool:
+	if placed_objects.has(cell_pos):
+		var obj = placed_objects[cell_pos]
+		if is_instance_valid(obj):
+			if obj.has_meta("placement_size"):
+				var size = obj.get_meta("placement_size")
+				var top_left_pos = cell_pos
+
+				for pos in placed_objects.keys():
+					if placed_objects[pos] == obj and pos.x <= top_left_pos.x and pos.y <= top_left_pos.y:
+						top_left_pos = pos
+			obj.queue_free()
+			return true
+	return false
+
+func _remove_object_references(instance: Node) -> void:
+	var to_remove: Array = []
+	for pos in placed_objects.keys():
+		if placed_objects[pos] == instance:
+			to_remove.append(pos)
+	for pos in to_remove:
+		placed_objects.erase(pos)
+
+func _on_save_game():
+	save_data()
+
+func save_data() -> bool:
+	var save_dict = {"placed_objects": {}}
+
+	var saved_objs: Array = []
+	for pos in placed_objects.keys():
+		var obj = placed_objects[pos]
+		if is_instance_valid(obj) and not saved_objs.has(obj):
+			if obj.has_meta("item_resource_path"):
+				save_dict.placed_objects[var_to_str(pos)] = {
+					"item_path": obj.get_meta("item_resource_path"),
+				}
+			saved_objs.append(obj)
+
+	var file = FileAccess.open(get_save_file_path(), FileAccess.WRITE)
+	if file:
+		file.store_string(JSON.stringify(save_dict))
+		file.close()
+		return true
+	return false
+
+func load_data() -> bool:
+	if not FileAccess.file_exists(get_save_file_path()):
+		return false
+
+	var file = FileAccess.open(get_save_file_path(), FileAccess.READ)
+	if not file:
+		return false
+
+	var json = JSON.new()
+	if json.parse(file.get_as_text()) != OK:
+		push_error("Failed parsing house save file")
+		return false
+
+	var data = json.data
+	file.close()
+
+	for obj in placed_objects.values():
+		if is_instance_valid(obj):
+			obj.queue_free()
+	placed_objects.clear()
+
+	if data.has("placed_objects"):
+		for pos_str in data.placed_objects.keys():
+			var pos: Vector2i = str_to_var(pos_str)
+			var obj_data = data.placed_objects[pos_str]
+			if not obj_data.has("item_path"):
+				continue
+			
+			var item: Item = load(obj_data.item_path)
+			if not item:
+				continue
+			
+			var instance = item.placeable_scene.instantiate()
+
+			if item.item_type == Item.ItemType.PROCESSOR:
+				instance.processor = load("res://processor/processors/" + item.name.to_lower() + "_processor.tres")
+				instance.item = item
+			
+			elif item.item_type == Item.ItemType.CONTAINER:
+				instance.container = load("res://container/containers/" + item.name.to_lower().replace(" ", "_") + "_container.tres")
+				instance.item = item
+			
+			else:
+				if instance.has("item"):
+					instance.item = item
 					
-					if from_player:
-						Inventory.use_stackable_item()
-						
-func erase_tile(tile_pos: Vector2):
-	if selected_item:
-		BuildingManager.remove_object_record(Vector2i(tile_pos.x, tile_pos.y))
-		
-		for j in range(selected_item.placement_size.y):
-			for i in range(selected_item.placement_size.x):
-				var pos = Vector2i(tile_pos.x + i, tile_pos.y + j)
-				ground.erase_cell(pos)
-				if pos in BuildingManager.used_tiles:
-					BuildingManager.used_tiles.erase(pos)
+			var size: Vector2i = item.placement_size if item.placement_size else Vector2i.ONE
+
+			var top_left = map_to_local(pos) - (cell_size_pixels * 0.5)
+			var center_offset = (cell_size_pixels * Vector2(size)) * 0.5
+			instance.position = top_left + center_offset
+			self.add_child(instance)
+			
+			instance.set_meta("item_resource_path", item.resource_path)
+			instance.set_meta("placement_size", size)
+
+			for x in range(size.x):
+				for y in range(size.y):
+					placed_objects[pos + Vector2i(x,y)] = instance
+			
+			instance.tree_exited.connect(func():
+				_remove_object_references(instance)
+			)
+
+	return true

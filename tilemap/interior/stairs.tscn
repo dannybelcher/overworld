@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=4 uid="uid://ifpjimlb754w"]
+
+[ext_resource type="Script" uid="uid://b6g62jdciw12u" path="res://tilemap/interior/stairs.gd" id="1_fgw6v"]
+[ext_resource type="PackedScene" uid="uid://dxq0vqqibwqt8" path="res://tilemap/interior/interior_decoration_layer.tscn" id="1_pyxm6"]
+
+[node name="Stairs" type="Node2D"]
+script = ExtResource("1_fgw6v")
+
+[node name="Up" parent="." instance=ExtResource("1_pyxm6")]
+tile_map_data = PackedByteArray("AAD/////GQAnACEAAAD//wAAGQAnACIAAAD//wEAGQAnACMAAAAAAP//GQAoACEAAAAAAAAAGQAoACIAAAAAAAEAGQAoACMAAAA=")
+
+[node name="Down" parent="." instance=ExtResource("1_pyxm6")]
+tile_map_data = PackedByteArray("AAD/////GQApACEAAAD//wAAGQApACIAAAD//wEAGQApACMAAAAAAP//GQAqACEAAAAAAAAAGQAqACIAAAAAAAEAGQAqACMAAAA=")

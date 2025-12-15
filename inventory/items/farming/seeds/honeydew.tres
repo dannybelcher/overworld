@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="SeedItem" load_steps=5 format=3 uid="uid://cdff3ed4a8hqs"]
 
-[ext_resource type="Texture2D" uid="uid://7m877gf0jcap" path="res://farming/Sprites/crops/asparagus.png" id="1_wowo8"]
+[ext_resource type="Texture2D" uid="uid://bygdw8qe0y0ue" path="res://farming/Sprites/crops/honeydew.png" id="1_wowo8"]
 [ext_resource type="Script" uid="uid://rq4sfol453ub" path="res://resources/seed_item.gd" id="2_53gc3"]
 [ext_resource type="Texture2D" uid="uid://d0k32pwoktcj1" path="res://farming/Sprites/misc.png" id="3_uj8i4"]
 [ext_resource type="Resource" uid="uid://01avqb3kek4i" path="res://inventory/items/farming/crops/honeydew.tres" id="4_wowo8"]

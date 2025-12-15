@@ -1,5 +1,6 @@
-[gd_scene load_steps=703 format=3 uid="uid://chr2e5jvk52iy"]
+[gd_scene load_steps=705 format=3 uid="uid://chr2e5jvk52iy"]
 
+[ext_resource type="Shader" uid="uid://bi6q6iyb06oin" path="res://resources/shader/outline_shader.gdshader" id="1_lyrpw"]
 [ext_resource type="Texture2D" uid="uid://ovveui8lyl77" path="res://animals/sprites/Cow/Cow.png" id="1_nuh3y"]
 [ext_resource type="Script" uid="uid://ddda20obppxux" path="res://animals/livestock/livestock.gd" id="1_yj05v"]
 [ext_resource type="Texture2D" uid="uid://ei0mdqnvhe1a" path="res://assets/Animals/Chicken/Chick.png" id="2_mjlxk"]
@@ -101,6 +102,14 @@
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_nuh3y"]
 radius = 8.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lyrpw"]
+shader = ExtResource("1_lyrpw")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/width = 0.0
+shader_parameter/pattern = 2
+shader_parameter/inside = false
+shader_parameter/add_margins = true
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7fcdd"]
 atlas = ExtResource("2_mjlxk")
@@ -4947,6 +4956,7 @@ script = ExtResource("1_yj05v")
 shape = SubResource("CircleShape2D_nuh3y")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+material = SubResource("ShaderMaterial_lyrpw")
 sprite_frames = SubResource("SpriteFrames_uvh85")
 animation = &"chick_walk"
 

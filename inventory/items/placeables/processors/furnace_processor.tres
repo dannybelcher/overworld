@@ -1,7 +1,8 @@
-[gd_resource type="Resource" script_class="PlaceableItem" load_steps=3 format=3 uid="uid://lx6hg3xhfg2m"]
+[gd_resource type="Resource" script_class="PlaceableItem" load_steps=4 format=3 uid="uid://lx6hg3xhfg2m"]
 
 [ext_resource type="Texture2D" uid="uid://d4emsfgv3uask" path="res://assets/Fantasy Interior/Props/Animated/furnace_animated.png" id="1_re2a8"]
 [ext_resource type="Script" uid="uid://dims768q6qlt" path="res://inventory/placeable_item.gd" id="2_54hg6"]
+[ext_resource type="PackedScene" uid="uid://cgsi6ws708iyc" path="res://processor/processor.tscn" id="2_fv1u7"]
 
 [resource]
 script = ExtResource("2_54hg6")
@@ -12,16 +13,18 @@ icon = ExtResource("1_re2a8")
 actions = Array[String](["Use", "Drop", "Inspect"])
 stackable = false
 max_stack_size = 64
-rarity = 0
+tier = 0
+quality = -1
 item_type = 15
 value = 1
 use_region = true
 region_pos = Vector2i(0, 0)
 region_size = Vector2i(32, 48)
-placement_size = Vector2(1, 1)
+placement_size = Vector2(1, 2)
 giftable = true
 collision_size = Vector2(16, 16)
 collision_offset = Vector2(0, 0)
+placeable_scene = ExtResource("2_fv1u7")
 effect_type = 3
 effect_value = 20
 metadata/_custom_type_script = "uid://uc5svyyewjf8"

@@ -471,7 +471,6 @@ position = Vector2(688, -152)
 
 [node name="EnvironmentalArea" parent="." instance=ExtResource("18_te0ss")]
 position = Vector2(-32, 24)
-type = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="EnvironmentalArea"]
 shape = SubResource("CircleShape2D_at55a")

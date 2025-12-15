@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="SeedItem" load_steps=5 format=3 uid="uid://rqdrv6fp07p1"]
 
-[ext_resource type="Texture2D" uid="uid://7m877gf0jcap" path="res://farming/Sprites/crops/asparagus.png" id="1_l31jn"]
+[ext_resource type="Texture2D" uid="uid://1pgdwclx24k4" path="res://farming/Sprites/crops/potato.png" id="1_l31jn"]
 [ext_resource type="Script" uid="uid://rq4sfol453ub" path="res://resources/seed_item.gd" id="2_nxpsu"]
 [ext_resource type="Texture2D" uid="uid://d0k32pwoktcj1" path="res://farming/Sprites/misc.png" id="3_r1w85"]
 [ext_resource type="Resource" uid="uid://dao11d3ms3fp0" path="res://inventory/items/farming/crops/potato.tres" id="4_l31jn"]

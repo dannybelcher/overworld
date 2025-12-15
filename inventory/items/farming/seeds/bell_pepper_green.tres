@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="SeedItem" load_steps=5 format=3 uid="uid://cjoq1larwytjp"]
 
-[ext_resource type="Texture2D" uid="uid://7m877gf0jcap" path="res://farming/Sprites/crops/asparagus.png" id="1_aik60"]
+[ext_resource type="Texture2D" uid="uid://mvj3ix850qlr" path="res://farming/Sprites/crops/bell pepper - green.png" id="1_8ddxf"]
 [ext_resource type="Script" uid="uid://rq4sfol453ub" path="res://resources/seed_item.gd" id="2_vtvcq"]
 [ext_resource type="Texture2D" uid="uid://d0k32pwoktcj1" path="res://farming/Sprites/misc.png" id="3_c30sf"]
 [ext_resource type="Resource" uid="uid://d0ofwmg2nidd1" path="res://inventory/items/farming/crops/bell pepper - green.tres" id="4_8ddxf"]
@@ -19,7 +19,7 @@ harvest_times = 1
 seed_type = 0
 name = "bell pepper - green"
 description = ""
-icon = ExtResource("1_aik60")
+icon = ExtResource("1_8ddxf")
 actions = Array[String](["Use", "Drop", "Inspect"])
 stackable = true
 max_stack_size = 64

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CharacterInventory" load_steps=5 format=3 uid="uid://1dfq01ow0jxt"]
+
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_qm52y"]
+[ext_resource type="Resource" uid="uid://c10y4uhs3i0ys" path="res://inventory/items/mining/ores/stone.tres" id="2_tgx62"]
+[ext_resource type="Resource" uid="uid://4j5pcjiogb45" path="res://inventory/items/wood/pine_log.tres" id="3_1dkbc"]
+[ext_resource type="Script" uid="uid://d0d26ubldyk4y" path="res://inventory/shop/character_inventory.gd" id="4_asaju"]
+
+[resource]
+script = ExtResource("4_asaju")
+inventory = Dictionary[ExtResource("1_qm52y"), int]({
+ExtResource("2_tgx62"): 20,
+ExtResource("3_1dkbc"): 20
+})
+price_multiplier = 3
+metadata/_custom_type_script = "uid://d0d26ubldyk4y"

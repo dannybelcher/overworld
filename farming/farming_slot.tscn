@@ -1,4 +1,4 @@
-[gd_scene load_steps=224 format=3 uid="uid://c1spdh7kj3c8p"]
+[gd_scene load_steps=226 format=3 uid="uid://c1spdh7kj3c8p"]
 
 [ext_resource type="Texture2D" uid="uid://d0k32pwoktcj1" path="res://farming/Sprites/misc.png" id="1_ac6lm"]
 [ext_resource type="Texture2D" uid="uid://7m877gf0jcap" path="res://farming/Sprites/crops/asparagus.png" id="3_4uw7e"]
@@ -58,6 +58,14 @@ region = Rect2(176, 0, 16, 16)
 atlas = ExtResource("1_ac6lm")
 region = Rect2(192, 0, 16, 16)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_4uw7e"]
+atlas = ExtResource("1_ac6lm")
+region = Rect2(208, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3kcxf"]
+atlas = ExtResource("1_ac6lm")
+region = Rect2(224, 16, 16, 16)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_a1nhw"]
 animations = [{
 "frames": [{
@@ -69,6 +77,12 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_tdg5c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4uw7e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3kcxf")
 }],
 "loop": true,
 "name": &"ground",
@@ -1526,6 +1540,8 @@ animation = &"asparagus"
 shape = SubResource("RectangleShape2D_4uw7e")
 
 [node name="Area2D" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 65536
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 shape = SubResource("RectangleShape2D_4uw7e")

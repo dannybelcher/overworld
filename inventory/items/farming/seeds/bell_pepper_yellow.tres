@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="SeedItem" load_steps=5 format=3 uid="uid://cgva2ivqbh4rw"]
 
-[ext_resource type="Texture2D" uid="uid://7m877gf0jcap" path="res://farming/Sprites/crops/asparagus.png" id="1_id86b"]
+[ext_resource type="Texture2D" uid="uid://dqf28u2dwlaas" path="res://farming/Sprites/crops/bell pepper - yellow.png" id="1_id86b"]
 [ext_resource type="Script" uid="uid://rq4sfol453ub" path="res://resources/seed_item.gd" id="2_p07g3"]
 [ext_resource type="Texture2D" uid="uid://d0k32pwoktcj1" path="res://farming/Sprites/misc.png" id="3_ra6vu"]
 [ext_resource type="Resource" uid="uid://df0sd48jty0dn" path="res://inventory/items/farming/crops/bell pepper - yellow.tres" id="4_id86b"]

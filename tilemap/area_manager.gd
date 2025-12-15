@@ -1,13 +1,38 @@
 extends Node
+
 var player: Node2D = null
 var camera: Camera2D = null
 var current_area: Node2D = null
-var override_area: Node2D = null
 var previous_area: Node2D = null
 var previous_area_resource: PackedScene = null
 var last_bounds_area: Node2D = null
+
 const PADDING_X := 0
 const PADDING_Y := 0
+
+const BEACH_TILEMAP_LAYERS = preload("res://tilemap/layers/BeachTilemapLayers.tscn")
+const CLIFF_TILEMAP_LAYERS = preload("res://tilemap/layers/CliffTilemapLayers.tscn")
+const FARM_TILEMAP_LAYERS = preload("res://tilemap/layers/FarmTilemapLayers.tscn")
+const FOREST_TILEMAP_1_LAYERS = preload("res://tilemap/layers/ForestTilemap1Layers.tscn")
+const FOREST_TILEMAP_2_LAYERS = preload("res://tilemap/layers/ForestTilemap2Layers.tscn")
+const FOREST_TILEMAP_3_LAYERS = preload("res://tilemap/layers/ForestTilemap3Layers.tscn")
+const FOREST_TILEMAP_4_LAYERS = preload("res://tilemap/layers/ForestTilemap4Layers.tscn")
+const FOREST_TILEMAP_5_LAYERS = preload("res://tilemap/layers/ForestTilemap5Layers.tscn")
+const TOWN_TILEMAP_LAYERS = preload("res://tilemap/layers/TownTilemapLayers.tscn")
+const TOWN_TILEMAP_2_LAYERS = preload("res://tilemap/layers/TownTilemap2Layers.tscn")
+
+var AREA_LAYERS: Dictionary = {
+	"BeachTilemap": BEACH_TILEMAP_LAYERS,
+	"CliffTilemap": CLIFF_TILEMAP_LAYERS,
+	"FarmTilemap": FARM_TILEMAP_LAYERS,
+	"ForestTilemap1": FOREST_TILEMAP_1_LAYERS,
+	"ForestTilemap2": FOREST_TILEMAP_2_LAYERS,
+	"ForestTilemap3": FOREST_TILEMAP_3_LAYERS,
+	"ForestTilemap4": FOREST_TILEMAP_4_LAYERS,
+	"ForestTilemap5": FOREST_TILEMAP_5_LAYERS,
+	"TownTilemap": TOWN_TILEMAP_LAYERS,
+	"TownTilemap2": TOWN_TILEMAP_2_LAYERS,
+}
 
 var initialized := false
 
@@ -34,13 +59,15 @@ func initialize() -> void:
 		var start_area = get_area_under_player()
 		if start_area:
 			set_active_area(start_area)
-			
+
 func _process(delta: float) -> void:
 	if not player or not camera:
 		return
+
 	if camera.get_parent() != player:
 		var target_pos = player.global_position
 		camera.global_position = camera.global_position.lerp(target_pos, 5.0 * delta)
+
 	var new_area = get_area_under_player()
 	if new_area and new_area != current_area:
 		set_active_area(new_area)
@@ -68,9 +95,9 @@ func get_area_under_position(pos: Vector2) -> Node2D:
 		if world_rect.has_point(pos):
 			return area
 	return null
-	
+
 func get_area_rect(area: Node2D) -> Rect2:
-	var rect: Rect2 = Rect2() 
+	var rect: Rect2 = Rect2()
 	var first := true
 	for child in area.get_children():
 		if child is TileMapLayer:
@@ -90,25 +117,22 @@ func set_active_area(area: Node2D) -> void:
 	for node in get_tree().get_nodes_in_group("tilemap_area"):
 		pass
 		node.visible = (node == area)
-		
-	
+
+	for layer in get_tree().get_nodes_in_group("layers"):
+		layer.queue_free()
+
 	previous_area = current_area if current_area != null else area
 	current_area = area
 
-	print(current_area, previous_area)
-	update_camera_bounds(area)
+	var layers_node: Node = current_area.get_node_or_null("Layers")
+	
+	if layers_node:
+		var layers_scene: PackedScene = AREA_LAYERS.get(current_area.name, null)
+		if layers_scene:
+			var instance = layers_scene.instantiate()
+			layers_node.add_child(instance)
 
-	#if current_area.has_node("YSort") and player:
-		#var ysort = current_area.get_node("YSort")
-#
-		#if player.get_parent() != ysort:
-			#var old_parent = player.get_parent()
-			#if old_parent:
-				#old_parent.remove_child(player)
-#
-			#ysort.call_deferred("add_child", player)
-#
-			#print("Moved player under:", ysort.get_parent().name)
+	update_camera_bounds(area)
 
 func update_camera_bounds(area: Node2D) -> void:
 	if not camera:
@@ -119,18 +143,22 @@ func update_camera_bounds(area: Node2D) -> void:
 	rect.position.y -= PADDING_Y
 	rect.size.x += PADDING_X * 2
 	rect.size.y += PADDING_Y * 2
+
 	var left = rect.position.x
 	var top = rect.position.y
 	var right = rect.position.x + rect.size.x
 	var bottom = rect.position.y + rect.size.y
+
 	if rect.size.x < viewport_size.x:
 		left -= (viewport_size.x - rect.size.x) / 2
 		right = left + viewport_size.x
 	if rect.size.y < viewport_size.y:
 		top -= (viewport_size.y - rect.size.y) / 2
 		bottom = top + viewport_size.y
+
 	camera.limit_left = int(left)
 	camera.limit_top = int(top)
 	camera.limit_right = int(right)
 	camera.limit_bottom = int(bottom)
+
 	last_bounds_area = area

@@ -3,6 +3,7 @@ class_name Item
 
 @export var name: String = ""
 @export var description: String = ""
+@export var template_path: String = ""
 @export var icon: Texture2D
 var icon_texture: Texture2D:
 	get:
@@ -29,8 +30,12 @@ var icon_texture: Texture2D:
 @export var giftable: bool = true
 @export var collision_size: Vector2 = Vector2(16, 16)
 @export var collision_offset: Vector2 = Vector2.ZERO
+@export var placeable_scene: PackedScene = null
+@export var sub_item_type: int = 0
+@export var primary_color: Color
+@export var secondary_color: Color
 
-enum ItemType { WEAPON, ARMOR, CONSUMABLE, WATERING_CAN, HOE, SICKLE, MATERIAL, SEED, FISHING_ROD, PICKAXE, AXE, MISC, FARM_PLACEABLE, HOUSE_PLACEABLE, ORE, PROCESSOR, CONTAINER, GLOVES, BOOTS, HAT, RING, INSTRUMENT, GEM }
+enum ItemType { WEAPON, ARMOR, CONSUMABLE, WATERING_CAN, HOE, SICKLE, MATERIAL, SEED, FISHING_ROD, PICKAXE, AXE, MISC, FARM_PLACEABLE, HOUSE_PLACEABLE, ORE, PROCESSOR, CONTAINER, GLOVES, BOOTS, HAT, RING, INSTRUMENT, GEM, CARPET, WALL_DECOR, BANNER }
 
 enum EffectType {
 	NONE,
@@ -53,16 +58,6 @@ func get_rarity_color() -> Color:
 		GameManager.Tier.LEGENDARY: return Color.ORANGE
 		_: return Color.WHITE
 
-func get_icon():
-	var tex: Texture2D = icon
-	if use_region and tex:
-		var atlas := AtlasTexture.new()
-		atlas.atlas = tex
-		atlas.region = Rect2(region_pos, region_size)
-		return atlas
-	else:
-		return tex
-		
 func can_use() -> bool:
 	return "Use" in actions
 

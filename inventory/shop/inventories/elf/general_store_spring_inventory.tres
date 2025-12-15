@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CharacterInventory" load_steps=10 format=3 uid="uid://cy4px2dhpgnnd"]
+
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_xh1qh"]
+[ext_resource type="Script" uid="uid://d0d26ubldyk4y" path="res://inventory/shop/character_inventory.gd" id="2_jf1uw"]
+[ext_resource type="Resource" uid="uid://rqdrv6fp07p1" path="res://inventory/items/farming/seeds/potato.tres" id="2_kroou"]
+[ext_resource type="Resource" uid="uid://nwugpa8u5qju" path="res://inventory/items/farming/seeds/onion.tres" id="3_a2lrb"]
+[ext_resource type="Resource" uid="uid://bsnfsdi4lcb5" path="res://inventory/items/farming/seeds/wheat.tres" id="4_4fexc"]
+[ext_resource type="Resource" uid="uid://rsrukm46n7jm" path="res://inventory/items/farming/seeds/daisy.tres" id="5_47dyy"]
+[ext_resource type="Resource" uid="uid://d14kacwpqv10r" path="res://inventory/items/farming/seeds/tulip.tres" id="6_51p27"]
+[ext_resource type="Resource" uid="uid://dj2d035jjlp1u" path="res://inventory/items/farming/seeds/daffodil.tres" id="7_8f4lr"]
+[ext_resource type="Resource" uid="uid://cyklaxj26fcua" path="res://inventory/items/farming/seeds/lavender.tres" id="8_kroou"]
+
+[resource]
+script = ExtResource("2_jf1uw")
+inventory = Dictionary[ExtResource("1_xh1qh"), int]({
+ExtResource("2_kroou"): 99,
+ExtResource("3_a2lrb"): 99,
+ExtResource("4_4fexc"): 99,
+ExtResource("5_47dyy"): 99,
+ExtResource("6_51p27"): 99,
+ExtResource("7_8f4lr"): 99,
+ExtResource("8_kroou"): 99
+})
+price_multiplier = 2
+metadata/_custom_type_script = "uid://d0d26ubldyk4y"

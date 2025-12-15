@@ -1,0 +1,85 @@
+[gd_scene load_steps=12 format=3 uid="uid://c4p64dw5hn4rh"]
+
+[ext_resource type="Script" uid="uid://dyjm8hy4gnp8k" path="res://farming/Sprites/sprinkler.gd" id="1_0aar4"]
+[ext_resource type="Texture2D" uid="uid://iysw676quu2f" path="res://farming/Sprites/sprinkler.png" id="2_2mrty"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tfg8b"]
+atlas = ExtResource("2_2mrty")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n0atp"]
+atlas = ExtResource("2_2mrty")
+region = Rect2(0, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l1fbp"]
+atlas = ExtResource("2_2mrty")
+region = Rect2(48, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pto00"]
+atlas = ExtResource("2_2mrty")
+region = Rect2(96, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b4bea"]
+atlas = ExtResource("2_2mrty")
+region = Rect2(144, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8hdv5"]
+atlas = ExtResource("2_2mrty")
+region = Rect2(192, 48, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3yfti"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tfg8b")
+}],
+"loop": true,
+"name": &"0",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n0atp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l1fbp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pto00")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b4bea")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8hdv5")
+}],
+"loop": true,
+"name": &"1",
+"speed": 12.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0aar4"]
+size = Vector2(8, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2mrty"]
+size = Vector2(30, 30)
+
+[node name="Sprinkler" type="StaticBody2D"]
+collision_layer = 257
+script = ExtResource("1_0aar4")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, 4)
+sprite_frames = SubResource("SpriteFrames_3yfti")
+animation = &"1"
+frame_progress = 0.057003
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_0aar4")
+
+[node name="WateringRange" type="Area2D" parent="."]
+collision_layer = 65536
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WateringRange"]
+shape = SubResource("RectangleShape2D_2mrty")

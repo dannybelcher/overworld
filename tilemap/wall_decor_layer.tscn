@@ -1,0 +1,39 @@
+[gd_scene load_steps=5 format=3 uid="uid://br54fhmlc18pt"]
+
+[ext_resource type="Texture2D" uid="uid://bdsmj8uxpef6o" path="res://assets/Fantasy Interior/Props/Carpet/carpet_2.png" id="1_bqgh0"]
+[ext_resource type="Script" uid="uid://c60ojenwgwlet" path="res://tilemap/wall_decor_layer.gd" id="2_bqgh0"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mjhl2"]
+texture = ExtResource("1_bqgh0")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+2:5/0 = 0
+3:5/0 = 0
+3:0/0 = 0
+3:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_djve4"]
+sources/0 = SubResource("TileSetAtlasSource_mjhl2")
+
+[node name="WallDecorLayer" type="TileMapLayer" groups=["wall_decor_layer"]]
+tile_set = SubResource("TileSet_djve4")
+script = ExtResource("2_bqgh0")
+allowed_items = Array[int]([24])
