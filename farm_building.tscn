@@ -1,6 +1,7 @@
-[gd_scene load_steps=7 format=3 uid="uid://0wssu4hr8cyl"]
+[gd_scene load_steps=8 format=3 uid="uid://0wssu4hr8cyl"]
 
 [ext_resource type="Texture2D" uid="uid://bu2i3xrkofwr0" path="res://assets/Animals/misc.png" id="1_dw0om"]
+[ext_resource type="PackedScene" uid="uid://2mn53m6g7nwu" path="res://assets/Fantasy Interior/Props/window.tscn" id="2_myho8"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_myho8"]
 atlas = ExtResource("1_dw0om")
@@ -57,4 +58,10 @@ animations = [{
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_ns5ti")
-animation = &"barn_large"
+animation = &"barn_small"
+
+[node name="Window" parent="." instance=ExtResource("2_myho8")]
+position = Vector2(0, 8)
+type = 0
+color = Color(0.9960285, 0.8673406, 0.7954621, 1)
+intensity = 1.0
