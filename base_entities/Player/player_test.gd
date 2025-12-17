@@ -3,6 +3,8 @@ extends CharacterBody2D
 const WALK_SPEED := 40.0
 const RUN_SPEED := 50.0
 
+@export var skin_tone: Color
+
 @onready var layers: Array[Sprite2D] = [
 	$Sprites/HandSecondary,
 	$Sprites/Skin,
@@ -17,9 +19,15 @@ const RUN_SPEED := 50.0
 var last_dir := Vector2.DOWN
 var last_anim := ""
 
+func _ready() -> void:
+	for layer in layers:
+		if layer:
+			layer.self_modulate = skin_tone
+		
 func _physics_process(_delta: float) -> void:
 	handle_movement()
 	move_and_slide()
+	
 
 func handle_movement() -> void:
 	var dir := Vector2.ZERO
