@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b8cqdx56l6fhd"
-path="res://.godot/imported/hand_secondary_master_sheet.png-3d3ae8d130eedef1667cebb217944911.ctex"
+uid="uid://q47hnvujjxmd"
+path="res://.godot/imported/outline_master_sheet.png-4a515f15d6aa3a8fa5738bcefe343fd7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://hand_secondary_master_sheet.png"
-dest_files=["res://.godot/imported/hand_secondary_master_sheet.png-3d3ae8d130eedef1667cebb217944911.ctex"]
+source_file="res://assets/Base Character/outline_master_sheet.png"
+dest_files=["res://.godot/imported/outline_master_sheet.png-4a515f15d6aa3a8fa5738bcefe343fd7.ctex"]
 
 [params]
 

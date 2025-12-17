@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://baorh34xxkuu0"
-path="res://.godot/imported/skin_master_sheet.png-258fa86f130a0763cefef588cc602d72.ctex"
+uid="uid://peflha0qf4xa"
+path="res://.godot/imported/hand_primary_master_sheet.png-cce782159d98b88c76236c30842ad2bc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://skin_master_sheet.png"
-dest_files=["res://.godot/imported/skin_master_sheet.png-258fa86f130a0763cefef588cc602d72.ctex"]
+source_file="res://assets/Base Character/hand_primary_master_sheet.png"
+dest_files=["res://.godot/imported/hand_primary_master_sheet.png-cce782159d98b88c76236c30842ad2bc.ctex"]
 
 [params]
 

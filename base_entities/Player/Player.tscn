@@ -2,12 +2,12 @@
 
 [ext_resource type="Script" uid="uid://rd2mhb3rqqqv" path="res://base_entities/Player/player.gd" id="1_m6j64"]
 [ext_resource type="Script" uid="uid://bikrwtrm3yqxf" path="res://resources/stats.gd" id="2_iytxy"]
-[ext_resource type="Texture2D" uid="uid://q47hnvujjxmd" path="res://outline_master_sheet.png" id="3_ao65e"]
+[ext_resource type="Texture2D" uid="uid://q47hnvujjxmd" path="res://assets/Base Character/outline_master_sheet.png" id="3_ao65e"]
 [ext_resource type="Script" uid="uid://k3u7ksqaxnfd" path="res://base_entities/damage_boxes/hitbox.gd" id="3_ep33s"]
-[ext_resource type="Texture2D" uid="uid://baorh34xxkuu0" path="res://skin_master_sheet.png" id="4_swy72"]
-[ext_resource type="Texture2D" uid="uid://b8cqdx56l6fhd" path="res://hand_secondary_master_sheet.png" id="5_61iqv"]
+[ext_resource type="Texture2D" uid="uid://baorh34xxkuu0" path="res://assets/Base Character/skin_master_sheet.png" id="4_swy72"]
+[ext_resource type="Texture2D" uid="uid://b8cqdx56l6fhd" path="res://assets/Base Character/hand_secondary_master_sheet.png" id="5_61iqv"]
 [ext_resource type="Script" uid="uid://cmmcmnjiu8y6l" path="res://base_entities/damage_boxes/hurtbox.gd" id="5_dagc5"]
-[ext_resource type="Texture2D" uid="uid://peflha0qf4xa" path="res://hand_primary_master_sheet.png" id="6_yrx1h"]
+[ext_resource type="Texture2D" uid="uid://peflha0qf4xa" path="res://assets/Base Character/hand_primary_master_sheet.png" id="6_yrx1h"]
 [ext_resource type="PackedScene" uid="uid://dqvher5kimyl1" path="res://instrument/instrument.tscn" id="7_86gxa"]
 [ext_resource type="Texture2D" uid="uid://dh5panqgu8nxd" path="res://icons/circle.png" id="9_ry8fs"]
 
@@ -30,56 +30,64 @@ collision_layer = 2
 collision_mask = 1153
 motion_mode = 1
 script = ExtResource("1_m6j64")
+JUMP_SPEED = null
+sleep_time = null
 stats = SubResource("Resource_wo0do")
+RUN_MULTIPLIER = null
+FRICTION = null
+OUTLINE_COLOR = null
 skin_tone = Color(0.968059, 0.869414, 0.883171, 1)
 
 [node name="Sprites" type="Node2D" parent="."]
 
+[node name="HandSecondary" type="Sprite2D" parent="Sprites"]
+self_modulate = Color(0.91764706, 0.7607843, 0.7176471, 1)
+texture = ExtResource("5_61iqv")
+hframes = 24
+vframes = 22
+
+[node name="Skin" type="Sprite2D" parent="Sprites"]
+self_modulate = Color(0.91573524, 0.7611888, 0.7183236, 1)
+texture = ExtResource("4_swy72")
+hframes = 24
+vframes = 22
+
+[node name="HandPrimary" type="Sprite2D" parent="Sprites"]
+self_modulate = Color(0.91764706, 0.7607843, 0.7176471, 1)
+texture = ExtResource("6_yrx1h")
+hframes = 24
+vframes = 22
+
+[node name="Head" type="Sprite2D" parent="Sprites"]
+hframes = 24
+vframes = 22
+
+[node name="Outfit" type="Sprite2D" parent="Sprites"]
+hframes = 24
+vframes = 22
+
+[node name="Boots" type="Sprite2D" parent="Sprites"]
+hframes = 24
+vframes = 22
+
+[node name="EquippedItem" type="Sprite2D" parent="Sprites"]
+hframes = 24
+vframes = 22
+
 [node name="Outline" type="Sprite2D" parent="Sprites"]
 texture = ExtResource("3_ao65e")
 hframes = 24
-vframes = 24
+vframes = 22
 
-[node name="Skin" type="Sprite2D" parent="Sprites"]
-texture = ExtResource("4_swy72")
-hframes = 24
-vframes = 24
-
-[node name="Head" type="Sprite2D" parent="Sprites"]
-visible = false
-hframes = 24
-vframes = 24
-
-[node name="HandSecondary" type="Sprite2D" parent="Sprites"]
-texture = ExtResource("5_61iqv")
-hframes = 24
-vframes = 24
-
-[node name="Outfit" type="Sprite2D" parent="Sprites"]
-visible = false
-hframes = 24
-vframes = 24
-
-[node name="HandPrimary" type="Sprite2D" parent="Sprites"]
-texture = ExtResource("6_yrx1h")
-hframes = 24
-vframes = 24
-
-[node name="Boots" type="Sprite2D" parent="Sprites"]
-visible = false
-hframes = 24
-vframes = 24
-
-[node name="Equipped" type="Sprite2D" parent="Sprites"]
-visible = false
-hframes = 24
-vframes = 24
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
 position = Vector2(-1, 0)
 shape = SubResource("CircleShape2D_ry8fs")
 
 [node name="Hitbox" type="Area2D" parent="."]
+visible = false
 position = Vector2(-1, 0)
 collision_layer = 16
 collision_mask = 16
@@ -89,6 +97,7 @@ metadata/_custom_type_script = "uid://k3u7ksqaxnfd"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
 
 [node name="Hurtbox" type="Area2D" parent="."]
+visible = false
 position = Vector2(-2, -1)
 collision_layer = 8
 collision_mask = 1160
@@ -108,6 +117,7 @@ limit_right = 200
 limit_bottom = 200
 
 [node name="Instrument" parent="." instance=ExtResource("7_86gxa")]
+visible = false
 position = Vector2(2, -2)
 wood_type = 4
 
