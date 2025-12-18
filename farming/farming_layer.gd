@@ -11,6 +11,8 @@ class_name PlacementLayerFarming
 @export var farming_slot: PackedScene
 @export var can_farm: bool = true
 
+@onready var timer: Timer = $HoeTimer
+
 enum Fertilizer {
 	NONE,
 	BASIC,
@@ -431,3 +433,7 @@ func load_data() -> bool:
 				_remove_object_references(instance)
 			)
 	return true
+
+
+func _on_hoe_timer_timeout() -> void:
+	place_farm_slot()

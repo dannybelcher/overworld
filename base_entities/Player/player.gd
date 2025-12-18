@@ -193,8 +193,7 @@ func use_item():
 				return
 			Item.ItemType.HOE:
 				playback.travel("HoeState")
-				if get_tree().get_first_node_in_group("farming_layer").place_farm_slot():
-					return
+				get_tree().get_first_node_in_group("farming_layer").timer.start()
 			Item.ItemType.SEED:
 				if get_tree().get_first_node_in_group("farming_layer").plant_specific_seed(currently_equipped as SeedItem):
 					Inventory.use_stackable_item()

@@ -195,3 +195,9 @@ sources/0 = SubResource("TileSetAtlasSource_o2muk")
 tile_set = SubResource("TileSet_e8gap")
 script = ExtResource("2_sx6wa")
 farming_slot = ExtResource("3_d2flj")
+
+[node name="HoeTimer" type="Timer" parent="."]
+wait_time = 0.4
+one_shot = true
+
+[connection signal="timeout" from="HoeTimer" to="." method="_on_hoe_timer_timeout"]
