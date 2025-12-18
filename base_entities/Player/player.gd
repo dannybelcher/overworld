@@ -173,6 +173,7 @@ func update_blend_position(direction_vector: Vector2) -> void:
 	animation_tree.set("parameters/StateMachine/HitState/blend_position", direction_vector)
 	animation_tree.set("parameters/StateMachine/WaterState/blend_position", direction_vector)
 	animation_tree.set("parameters/StateMachine/PlantState/blend_position", direction_vector)
+	animation_tree.set("parameters/StateMachine/HoeState/blend_position", direction_vector)
 
 func use_item():
 	if is_fishing and active_bobber:
@@ -191,6 +192,7 @@ func use_item():
 				get_tree().get_first_node_in_group("farming_layer").water_seed()
 				return
 			Item.ItemType.HOE:
+				playback.travel("HoeState")
 				if get_tree().get_first_node_in_group("farming_layer").place_farm_slot():
 					return
 			Item.ItemType.SEED:
