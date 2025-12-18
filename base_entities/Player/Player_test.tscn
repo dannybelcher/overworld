@@ -238,7 +238,7 @@ states/Start/position = Vector2(306, 122)
 states/Walk/node = SubResource("AnimationNodeBlendSpace2D_86gxa")
 states/Walk/position = Vector2(472.75, 238.5)
 transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_5k01n"), "Idle", "Walk", SubResource("AnimationNodeStateMachineTransition_ry8fs"), "Walk", "Idle", SubResource("AnimationNodeStateMachineTransition_jcxr1"), "Idle", "Run", SubResource("AnimationNodeStateMachineTransition_ve82l"), "Run", "Idle", SubResource("AnimationNodeStateMachineTransition_86gxa"), "Run", "Walk", SubResource("AnimationNodeStateMachineTransition_p1oc2"), "Walk", "Run", SubResource("AnimationNodeStateMachineTransition_mfwwi")]
-graph_offset = Vector2(134.4, -36.3301)
+graph_offset = Vector2(-85.365, 91.132385)
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_k6sdt"]
 animation = &"pickaxe_side"
@@ -381,10 +381,10 @@ states/Start/position = Vector2(204, 138.932)
 states/WaterState/node = SubResource("AnimationNodeBlendSpace2D_mw68x")
 states/WaterState/position = Vector2(345.858, -151.743)
 transitions = ["Start", "MoveState", SubResource("AnimationNodeStateMachineTransition_cs2k0"), "MoveState", "AxeState", SubResource("AnimationNodeStateMachineTransition_m6j64"), "AxeState", "MoveState", SubResource("AnimationNodeStateMachineTransition_ep33s"), "MoveState", "JumpState", SubResource("AnimationNodeStateMachineTransition_2kip3"), "JumpState", "MoveState", SubResource("AnimationNodeStateMachineTransition_0jhgp"), "MoveState", "DeathState", SubResource("AnimationNodeStateMachineTransition_dagc5"), "HitState", "MoveState", SubResource("AnimationNodeStateMachineTransition_wnsg8"), "HitState", "DeathState", SubResource("AnimationNodeStateMachineTransition_l4pw4"), "JumpState", "DeathState", SubResource("AnimationNodeStateMachineTransition_ubev3"), "AxeState", "DeathState", SubResource("AnimationNodeStateMachineTransition_1d166"), "MoveState", "PickaxeState", SubResource("AnimationNodeStateMachineTransition_wo0do"), "PickaxeState", "MoveState", SubResource("AnimationNodeStateMachineTransition_yg7ny"), "MoveState", "AttackState", SubResource("AnimationNodeStateMachineTransition_ma3ry"), "AttackState", "MoveState", SubResource("AnimationNodeStateMachineTransition_er5j2"), "MoveState", "PlantState", SubResource("AnimationNodeStateMachineTransition_v1nc6"), "PlantState", "MoveState", SubResource("AnimationNodeStateMachineTransition_wyab0"), "MoveState", "WaterState", SubResource("AnimationNodeStateMachineTransition_8px8f"), "WaterState", "MoveState", SubResource("AnimationNodeStateMachineTransition_elfpb")]
-graph_offset = Vector2(99.1352, -44.19934)
+graph_offset = Vector2(-53.009937, -51.924297)
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_cqhsc"]
-graph_offset = Vector2(-36.47999, 74.880005)
+graph_offset = Vector2(-4.7999926, 80.63998)
 nodes/output/position = Vector2(350, 180)
 nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_p1oc2")
 nodes/StateMachine/position = Vector2(70, 100)
@@ -9326,45 +9326,45 @@ self_modulate = Color(0.91764706, 0.7607843, 0.7176471, 1)
 texture = ExtResource("3_atni7")
 hframes = 24
 vframes = 22
-frame = 28
+frame = 3
 
 [node name="Skin" type="Sprite2D" parent="Sprites"]
 self_modulate = Color(0.91573524, 0.7611888, 0.7183236, 1)
 texture = ExtResource("4_8nvrb")
 hframes = 24
 vframes = 22
-frame = 28
+frame = 3
 
 [node name="Hand1" type="Sprite2D" parent="Sprites"]
 self_modulate = Color(0.91764706, 0.7607843, 0.7176471, 1)
 texture = ExtResource("5_exnt6")
 hframes = 24
 vframes = 22
-frame = 28
+frame = 3
 
 [node name="Head" type="Sprite2D" parent="Sprites"]
 texture = ExtResource("4_8nvrb")
 hframes = 24
 vframes = 22
-frame = 28
+frame = 3
 
 [node name="Outfit" type="Sprite2D" parent="Sprites"]
 texture = ExtResource("4_8nvrb")
 hframes = 24
 vframes = 22
-frame = 28
+frame = 3
 
 [node name="Boots" type="Sprite2D" parent="Sprites"]
 texture = ExtResource("4_8nvrb")
 hframes = 24
 vframes = 22
-frame = 28
+frame = 3
 
 [node name="EquippedItem" type="Sprite2D" parent="Sprites"]
 texture = ExtResource("4_8nvrb")
 hframes = 24
 vframes = 22
-frame = 28
+frame = 3
 
 [node name="Outline" type="Sprite2D" parent="Sprites"]
 self_modulate = Color(0.95724493, 0.9519878, 0.99999994, 1)
@@ -9374,7 +9374,7 @@ vframes = 22
 
 [node name="AnimationTree" type="AnimationTree" parent="."]
 tree_root = SubResource("AnimationNodeBlendTree_cqhsc")
-advance_expression_base_node = NodePath("../Sprites/EquippedItem")
+advance_expression_base_node = NodePath("..")
 anim_player = NodePath("../AnimationPlayer")
 parameters/StateMachine/AttackState/blend_position = Vector2(-0.889919, -0.00813007)
 parameters/StateMachine/AxeState/blend_position = Vector2(0.190476, 0.013624)

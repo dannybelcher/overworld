@@ -292,3 +292,12 @@ func unequip(item: Equipment):
 		#Item.ItemType.RING:
 			#pass	
 	stats.defense_bonus -= item.defense_effect
+
+func flip_sprites(flip: bool, sprites) -> void:
+	for sprite in sprites.get_children():
+		if sprite is Sprite2D:
+			sprite.scale.x = -1 if flip else 1
+		elif sprite is Node2D:
+			for child in sprite.get_children():
+				if child is Sprite2D:
+					child.scale.x = -1 if flip else 1

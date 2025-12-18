@@ -7,6 +7,7 @@ extends BaseEntity
 @onready var point_light_2d: PointLight2D = $PointLight2D
 @onready var interact_raycast: RayCast2D = $InteractRaycast
 @onready var use_item_raycast: RayCast2D = $UseItemRaycast
+@onready var sprites: Node2D = $Sprites
 
 @export var spawn_pos: Marker2D
 
@@ -101,6 +102,11 @@ func _physics_process(delta: float) -> void:
 		var dir = input_vector.normalized()
 		interact_raycast.target_position = dir * raycast_length
 		use_item_raycast.target_position = dir * raycast_length
+	
+	if input_vector.x < 0:
+		flip_sprites(true, sprites)
+	elif input_vector.x > 0:
+		flip_sprites(false, sprites)
 		
 func handle_idle_move_state(delta: float) -> void:
 	if input_vector != Vector2.ZERO:
