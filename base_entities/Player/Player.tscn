@@ -1,4 +1,4 @@
-[gd_scene load_steps=221 format=3 uid="uid://b8fidd43ye5if"]
+[gd_scene load_steps=222 format=3 uid="uid://b8fidd43ye5if"]
 
 [ext_resource type="Script" uid="uid://rd2mhb3rqqqv" path="res://base_entities/Player/player.gd" id="1_v0rbw"]
 [ext_resource type="Script" uid="uid://bikrwtrm3yqxf" path="res://resources/stats.gd" id="2_a8nfq"]
@@ -9118,6 +9118,10 @@ advance_expression = "is_reeling == false && is_fishing == false && can_move == 
 switch_mode = 2
 advance_mode = 2
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ao65e"]
+advance_mode = 2
+advance_expression = "active_bobber == null"
+
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_v1nc6"]
 states/CastState/node = SubResource("AnimationNodeBlendSpace2D_j01x1")
 states/CastState/position = Vector2(348, 94.5)
@@ -9125,11 +9129,11 @@ states/CatchState/node = SubResource("AnimationNodeBlendSpace2D_ma3ry")
 states/CatchState/position = Vector2(718.5, 187.5)
 states/End/position = Vector2(893, 188)
 states/IdleState/node = SubResource("AnimationNodeBlendSpace2D_er5j2")
-states/IdleState/position = Vector2(608.75, 80.9375)
+states/IdleState/position = Vector2(587.75, 83.4375)
 states/ReelState/node = SubResource("AnimationNodeBlendSpace2D_3cvyd")
 states/ReelState/position = Vector2(527, 199)
-transitions = ["Start", "CastState", SubResource("AnimationNodeStateMachineTransition_kucic"), "CastState", "IdleState", SubResource("AnimationNodeStateMachineTransition_e6v62"), "IdleState", "ReelState", SubResource("AnimationNodeStateMachineTransition_inv2m"), "ReelState", "CatchState", SubResource("AnimationNodeStateMachineTransition_g5xcf"), "CatchState", "End", SubResource("AnimationNodeStateMachineTransition_u4ov6")]
-graph_offset = Vector2(16.904846, 42.487488)
+transitions = ["Start", "CastState", SubResource("AnimationNodeStateMachineTransition_kucic"), "CastState", "IdleState", SubResource("AnimationNodeStateMachineTransition_e6v62"), "IdleState", "ReelState", SubResource("AnimationNodeStateMachineTransition_inv2m"), "ReelState", "CatchState", SubResource("AnimationNodeStateMachineTransition_g5xcf"), "CatchState", "End", SubResource("AnimationNodeStateMachineTransition_u4ov6"), "IdleState", "CatchState", SubResource("AnimationNodeStateMachineTransition_ao65e")]
+graph_offset = Vector2(270.47983, 11.587468)
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jvq6a"]
 animation = &"hurt_right"
@@ -9497,38 +9501,45 @@ self_modulate = Color(0.91764706, 0.7607843, 0.7176471, 1)
 texture = ExtResource("5_61iqv")
 hframes = 24
 vframes = 22
+frame = 1
 
 [node name="Skin" type="Sprite2D" parent="Sprites"]
 self_modulate = Color(0.91573524, 0.7611888, 0.7183236, 1)
 texture = ExtResource("4_swy72")
 hframes = 24
 vframes = 22
+frame = 1
 
 [node name="Hand1" type="Sprite2D" parent="Sprites"]
 self_modulate = Color(0.91764706, 0.7607843, 0.7176471, 1)
 texture = ExtResource("6_yrx1h")
 hframes = 24
 vframes = 22
+frame = 1
 
 [node name="Head" type="Sprite2D" parent="Sprites"]
 texture = ExtResource("4_swy72")
 hframes = 24
 vframes = 22
+frame = 1
 
 [node name="Outfit" type="Sprite2D" parent="Sprites"]
 texture = ExtResource("4_swy72")
 hframes = 24
 vframes = 22
+frame = 1
 
 [node name="Boots" type="Sprite2D" parent="Sprites"]
 texture = ExtResource("4_swy72")
 hframes = 24
 vframes = 22
+frame = 1
 
 [node name="EquippedItem" type="Sprite2D" parent="Sprites"]
 texture = ExtResource("4_swy72")
 hframes = 24
 vframes = 22
+frame = 1
 
 [node name="Outline" type="Sprite2D" parent="Sprites"]
 self_modulate = Color(0.95724493, 0.9519878, 0.99999994, 1)
