@@ -7,9 +7,6 @@ extends BaseEntity
 @onready var point_light_2d: PointLight2D = $PointLight2D
 @onready var interact_raycast: RayCast2D = $InteractRaycast
 @onready var use_item_raycast: RayCast2D = $UseItemRaycast
-@onready var axe_sprite: Sprite2D = $AxeSprite
-@onready var pickaxe_sprite: Sprite2D = $PickaxeSprite
-@onready var attack_sprite: Sprite2D = $AttackSprite
 
 @export var spawn_pos: Marker2D
 
@@ -109,8 +106,6 @@ func handle_idle_move_state(delta: float) -> void:
 	if input_vector != Vector2.ZERO:
 		hitbox.knockback_direction = input_vector.normalized()
 		last_input_vector = input_vector
-		axe_sprite.flip_h = velocity.x < 0
-		pickaxe_sprite.flip_h = velocity.x < 0
 		var direction_vector: Vector2 = Vector2(input_vector.x, -input_vector.y)
 		update_blend_position(direction_vector)
 		
@@ -217,7 +212,6 @@ func use_item():
 				stats.set_damage(currently_equipped.damage)
 				stats.set_resonance_build(currently_equipped.resonance_build)
 				stats.knockback = currently_equipped.knockback
-				attack_sprite.texture = currently_equipped.sprite_sheet
 				
 				if currently_equipped.element_modifier:
 					stats.set_type(currently_equipped.element_modifier.element)

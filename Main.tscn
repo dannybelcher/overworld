@@ -55,6 +55,7 @@ metadata/_edit_vertical_guides_ = [440.0, 3968.0]
 [node name="WeatherUI" parent="." instance=ExtResource("30_5mvff")]
 
 [node name="DayNightManager" parent="." instance=ExtResource("18_kjvhd")]
+visible = false
 mouse_filter = 2
 start_phase = 1
 stop_time = true
