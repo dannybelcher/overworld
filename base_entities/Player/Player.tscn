@@ -1,4 +1,4 @@
-[gd_scene load_steps=56 format=3 uid="uid://d2hh5cfhxje7q"]
+[gd_scene load_steps=59 format=3 uid="uid://d2hh5cfhxje7q"]
 
 [ext_resource type="Script" uid="uid://d1dwso0e8g8we" path="res://base_entities/Player/player_test.gd" id="1_yp6y1"]
 [ext_resource type="Texture2D" uid="uid://q47hnvujjxmd" path="res://assets/Base Character/outline_master_sheet.png" id="3_ao65e"]
@@ -3375,6 +3375,612 @@ tracks/7/keys = {
 "values": [108, 109, 110, 111, 112, 113]
 }
 
+[sub_resource type="Animation" id="Animation_tytah"]
+resource_name = "sword1_down"
+length = 0.6
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprites/Outline:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [222, 223, 224, 225, 226, 227]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprites/Skin:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [222, 223, 224, 225, 226, 227]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprites/Hand2:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [222, 223, 224, 225, 226, 227]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprites/Hand1:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [222, 223, 224, 225, 226, 227]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sprites/Head:frame")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [222, 223, 224, 225, 226, 227]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Sprites/Outfit:frame")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [222, 223, 224, 225, 226, 227]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Sprites/Boots:frame")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [222, 223, 224, 225, 226, 227]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Sprites/EquippedItem:frame")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [222, 223, 224, 225, 226, 227]
+}
+
+[sub_resource type="Animation" id="Animation_oa5k3"]
+resource_name = "sword1_side"
+length = 0.6
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprites/Outline:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [216, 217, 218, 219, 220, 221]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprites/Skin:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [216, 217, 218, 219, 220, 221]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprites/Hand2:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [216, 217, 218, 219, 220, 221]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprites/Hand1:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [216, 217, 218, 219, 220, 221]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sprites/Head:frame")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [216, 217, 218, 219, 220, 221]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Sprites/Outfit:frame")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [216, 217, 218, 219, 220, 221]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Sprites/Boots:frame")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [216, 217, 218, 219, 220, 221]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Sprites/EquippedItem:frame")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [216, 217, 218, 219, 220, 221]
+}
+
+[sub_resource type="Animation" id="Animation_cpqlp"]
+resource_name = "sword1_up"
+length = 0.6
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprites/Outline:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [228, 229, 230, 231, 232, 233]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprites/Skin:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [228, 229, 230, 231, 232, 233]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprites/Hand2:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [228, 229, 230, 231, 232, 233]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprites/Hand1:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [228, 229, 230, 231, 232, 233]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sprites/Head:frame")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [228, 229, 230, 231, 232, 233]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Sprites/Outfit:frame")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [228, 229, 230, 231, 232, 233]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Sprites/Boots:frame")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [228, 229, 230, 231, 232, 233]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Sprites/EquippedItem:frame")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [228, 229, 230, 231, 232, 233]
+}
+
+[sub_resource type="Animation" id="Animation_j4kch"]
+resource_name = "sword2_down"
+length = 0.6
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprites/Outline:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [240, 241, 242, 243, 244, 245]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprites/Skin:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [240, 241, 242, 243, 244, 245]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprites/Hand2:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [240, 241, 242, 243, 244, 245]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprites/Hand1:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [240, 241, 242, 243, 244, 245]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sprites/Head:frame")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [240, 241, 242, 243, 244, 245]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Sprites/Outfit:frame")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [240, 241, 242, 243, 244, 245]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Sprites/Boots:frame")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [240, 241, 242, 243, 244, 245]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Sprites/EquippedItem:frame")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [240, 241, 242, 243, 244, 245]
+}
+
+[sub_resource type="Animation" id="Animation_31drk"]
+resource_name = "sword2_side"
+length = 0.6
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprites/Outline:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [234, 235, 236, 237, 238, 239]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprites/Skin:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [234, 235, 236, 237, 238, 239]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprites/Hand2:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [234, 235, 236, 237, 238, 239]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprites/Hand1:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [234, 235, 236, 237, 238, 239]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sprites/Head:frame")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [234, 235, 236, 237, 238, 239]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Sprites/Outfit:frame")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [234, 235, 236, 237, 238, 239]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Sprites/Boots:frame")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [234, 235, 236, 237, 238, 239]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Sprites/EquippedItem:frame")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [234, 235, 236, 237, 238, 239]
+}
+
+[sub_resource type="Animation" id="Animation_l4skd"]
+resource_name = "sword2_up"
+length = 0.6
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprites/Outline:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [246, 247, 248, 249, 250, 251]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprites/Skin:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [246, 247, 248, 249, 250, 251]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprites/Hand2:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [246, 247, 248, 249, 250, 251]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprites/Hand1:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [246, 247, 248, 249, 250, 251]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sprites/Head:frame")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [246, 247, 248, 249, 250, 251]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Sprites/Outfit:frame")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [246, 247, 248, 249, 250, 251]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Sprites/Boots:frame")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [246, 247, 248, 249, 250, 251]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Sprites/EquippedItem:frame")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [246, 247, 248, 249, 250, 251]
+}
+
 [sub_resource type="Animation" id="Animation_u4ov6"]
 resource_name = "walk_down"
 length = 0.8
@@ -3681,9 +4287,9 @@ tracks/7/keys = {
 "values": [28, 29, 30, 31, 32, 33, 34, 35]
 }
 
-[sub_resource type="Animation" id="Animation_oa5k3"]
-resource_name = "sword1_side"
-length = 0.6
+[sub_resource type="Animation" id="Animation_c11bt"]
+resource_name = "wand_side"
+length = 1.0
 step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -3692,10 +4298,10 @@ tracks/0/path = NodePath("Sprites/Outline:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5),
-"transitions": PackedFloat32Array(1,1,1,1,1,1),
+"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9),
+"transitions": PackedFloat32Array(1,1,1,1,1,1,1,1,1,1),
 "update": 1,
-"values": [216,217,218,219,220,221]
+"values": [252,253,254,255,256,257,258,259,260,261]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -3704,10 +4310,10 @@ tracks/1/path = NodePath("Sprites/Skin:frame")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5),
-"transitions": PackedFloat32Array(1,1,1,1,1,1),
+"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9),
+"transitions": PackedFloat32Array(1,1,1,1,1,1,1,1,1,1),
 "update": 1,
-"values": [216,217,218,219,220,221]
+"values": [252,253,254,255,256,257,258,259,260,261]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -3716,10 +4322,10 @@ tracks/2/path = NodePath("Sprites/Hand2:frame")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5),
-"transitions": PackedFloat32Array(1,1,1,1,1,1),
+"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9),
+"transitions": PackedFloat32Array(1,1,1,1,1,1,1,1,1,1),
 "update": 1,
-"values": [216,217,218,219,220,221]
+"values": [252,253,254,255,256,257,258,259,260,261]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -3728,10 +4334,10 @@ tracks/3/path = NodePath("Sprites/Hand1:frame")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5),
-"transitions": PackedFloat32Array(1,1,1,1,1,1),
+"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9),
+"transitions": PackedFloat32Array(1,1,1,1,1,1,1,1,1,1),
 "update": 1,
-"values": [216,217,218,219,220,221]
+"values": [252,253,254,255,256,257,258,259,260,261]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
@@ -3740,10 +4346,10 @@ tracks/4/path = NodePath("Sprites/Head:frame")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5),
-"transitions": PackedFloat32Array(1,1,1,1,1,1),
+"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9),
+"transitions": PackedFloat32Array(1,1,1,1,1,1,1,1,1,1),
 "update": 1,
-"values": [216,217,218,219,220,221]
+"values": [252,253,254,255,256,257,258,259,260,261]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
@@ -3752,10 +4358,10 @@ tracks/5/path = NodePath("Sprites/Outfit:frame")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5),
-"transitions": PackedFloat32Array(1,1,1,1,1,1),
+"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9),
+"transitions": PackedFloat32Array(1,1,1,1,1,1,1,1,1,1),
 "update": 1,
-"values": [216,217,218,219,220,221]
+"values": [252,253,254,255,256,257,258,259,260,261]
 }
 tracks/6/type = "value"
 tracks/6/imported = false
@@ -3764,10 +4370,10 @@ tracks/6/path = NodePath("Sprites/Boots:frame")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
-"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5),
-"transitions": PackedFloat32Array(1,1,1,1,1,1),
+"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9),
+"transitions": PackedFloat32Array(1,1,1,1,1,1,1,1,1,1),
 "update": 1,
-"values": [216,217,218,219,220,221]
+"values": [252,253,254,255,256,257,258,259,260,261]
 }
 tracks/7/type = "value"
 tracks/7/imported = false
@@ -3776,16 +4382,16 @@ tracks/7/path = NodePath("Sprites/EquippedItem:frame")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
-"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5),
-"transitions": PackedFloat32Array(1,1,1,1,1,1),
+"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9),
+"transitions": PackedFloat32Array(1,1,1,1,1,1,1,1,1,1),
 "update": 1,
-"values": [216,217,218,219,220,221]
+"values": [252,253,254,255,256,257,258,259,260,261]
 }
 
 
-[sub_resource type="Animation" id="Animation_tytah"]
-resource_name = "sword1_down"
-length = 0.6
+[sub_resource type="Animation" id="Animation_nl6bq"]
+resource_name = "wand_down"
+length = 1.0
 step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -3794,10 +4400,10 @@ tracks/0/path = NodePath("Sprites/Outline:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5),
-"transitions": PackedFloat32Array(1,1,1,1,1,1),
+"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9),
+"transitions": PackedFloat32Array(1,1,1,1,1,1,1,1,1,1),
 "update": 1,
-"values": [222,223,224,225,226,227]
+"values": [262,263,264,265,266,267,268,269,270,271]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -3806,10 +4412,10 @@ tracks/1/path = NodePath("Sprites/Skin:frame")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5),
-"transitions": PackedFloat32Array(1,1,1,1,1,1),
+"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9),
+"transitions": PackedFloat32Array(1,1,1,1,1,1,1,1,1,1),
 "update": 1,
-"values": [222,223,224,225,226,227]
+"values": [262,263,264,265,266,267,268,269,270,271]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -3818,10 +4424,10 @@ tracks/2/path = NodePath("Sprites/Hand2:frame")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5),
-"transitions": PackedFloat32Array(1,1,1,1,1,1),
+"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9),
+"transitions": PackedFloat32Array(1,1,1,1,1,1,1,1,1,1),
 "update": 1,
-"values": [222,223,224,225,226,227]
+"values": [262,263,264,265,266,267,268,269,270,271]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -3830,10 +4436,10 @@ tracks/3/path = NodePath("Sprites/Hand1:frame")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5),
-"transitions": PackedFloat32Array(1,1,1,1,1,1),
+"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9),
+"transitions": PackedFloat32Array(1,1,1,1,1,1,1,1,1,1),
 "update": 1,
-"values": [222,223,224,225,226,227]
+"values": [262,263,264,265,266,267,268,269,270,271]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
@@ -3842,10 +4448,10 @@ tracks/4/path = NodePath("Sprites/Head:frame")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5),
-"transitions": PackedFloat32Array(1,1,1,1,1,1),
+"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9),
+"transitions": PackedFloat32Array(1,1,1,1,1,1,1,1,1,1),
 "update": 1,
-"values": [222,223,224,225,226,227]
+"values": [262,263,264,265,266,267,268,269,270,271]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
@@ -3854,10 +4460,10 @@ tracks/5/path = NodePath("Sprites/Outfit:frame")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5),
-"transitions": PackedFloat32Array(1,1,1,1,1,1),
+"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9),
+"transitions": PackedFloat32Array(1,1,1,1,1,1,1,1,1,1),
 "update": 1,
-"values": [222,223,224,225,226,227]
+"values": [262,263,264,265,266,267,268,269,270,271]
 }
 tracks/6/type = "value"
 tracks/6/imported = false
@@ -3866,10 +4472,10 @@ tracks/6/path = NodePath("Sprites/Boots:frame")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
-"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5),
-"transitions": PackedFloat32Array(1,1,1,1,1,1),
+"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9),
+"transitions": PackedFloat32Array(1,1,1,1,1,1,1,1,1,1),
 "update": 1,
-"values": [222,223,224,225,226,227]
+"values": [262,263,264,265,266,267,268,269,270,271]
 }
 tracks/7/type = "value"
 tracks/7/imported = false
@@ -3878,16 +4484,16 @@ tracks/7/path = NodePath("Sprites/EquippedItem:frame")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
-"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5),
-"transitions": PackedFloat32Array(1,1,1,1,1,1),
+"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9),
+"transitions": PackedFloat32Array(1,1,1,1,1,1,1,1,1,1),
 "update": 1,
-"values": [222,223,224,225,226,227]
+"values": [262,263,264,265,266,267,268,269,270,271]
 }
 
 
-[sub_resource type="Animation" id="Animation_cpqlp"]
-resource_name = "sword1_up"
-length = 0.6
+[sub_resource type="Animation" id="Animation_hjiu0"]
+resource_name = "wand_up"
+length = 1.0
 step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -3896,10 +4502,10 @@ tracks/0/path = NodePath("Sprites/Outline:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5),
-"transitions": PackedFloat32Array(1,1,1,1,1,1),
+"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9),
+"transitions": PackedFloat32Array(1,1,1,1,1,1,1,1,1,1),
 "update": 1,
-"values": [228,229,230,231,232,233]
+"values": [272,273,274,275,276,277,278,279,280,281]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -3908,10 +4514,10 @@ tracks/1/path = NodePath("Sprites/Skin:frame")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5),
-"transitions": PackedFloat32Array(1,1,1,1,1,1),
+"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9),
+"transitions": PackedFloat32Array(1,1,1,1,1,1,1,1,1,1),
 "update": 1,
-"values": [228,229,230,231,232,233]
+"values": [272,273,274,275,276,277,278,279,280,281]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -3920,10 +4526,10 @@ tracks/2/path = NodePath("Sprites/Hand2:frame")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5),
-"transitions": PackedFloat32Array(1,1,1,1,1,1),
+"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9),
+"transitions": PackedFloat32Array(1,1,1,1,1,1,1,1,1,1),
 "update": 1,
-"values": [228,229,230,231,232,233]
+"values": [272,273,274,275,276,277,278,279,280,281]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -3932,10 +4538,10 @@ tracks/3/path = NodePath("Sprites/Hand1:frame")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5),
-"transitions": PackedFloat32Array(1,1,1,1,1,1),
+"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9),
+"transitions": PackedFloat32Array(1,1,1,1,1,1,1,1,1,1),
 "update": 1,
-"values": [228,229,230,231,232,233]
+"values": [272,273,274,275,276,277,278,279,280,281]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
@@ -3944,10 +4550,10 @@ tracks/4/path = NodePath("Sprites/Head:frame")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5),
-"transitions": PackedFloat32Array(1,1,1,1,1,1),
+"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9),
+"transitions": PackedFloat32Array(1,1,1,1,1,1,1,1,1,1),
 "update": 1,
-"values": [228,229,230,231,232,233]
+"values": [272,273,274,275,276,277,278,279,280,281]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
@@ -3956,10 +4562,10 @@ tracks/5/path = NodePath("Sprites/Outfit:frame")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5),
-"transitions": PackedFloat32Array(1,1,1,1,1,1),
+"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9),
+"transitions": PackedFloat32Array(1,1,1,1,1,1,1,1,1,1),
 "update": 1,
-"values": [228,229,230,231,232,233]
+"values": [272,273,274,275,276,277,278,279,280,281]
 }
 tracks/6/type = "value"
 tracks/6/imported = false
@@ -3968,10 +4574,10 @@ tracks/6/path = NodePath("Sprites/Boots:frame")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
-"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5),
-"transitions": PackedFloat32Array(1,1,1,1,1,1),
+"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9),
+"transitions": PackedFloat32Array(1,1,1,1,1,1,1,1,1,1),
 "update": 1,
-"values": [228,229,230,231,232,233]
+"values": [272,273,274,275,276,277,278,279,280,281]
 }
 tracks/7/type = "value"
 tracks/7/imported = false
@@ -3980,316 +4586,10 @@ tracks/7/path = NodePath("Sprites/EquippedItem:frame")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
-"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5),
-"transitions": PackedFloat32Array(1,1,1,1,1,1),
+"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9),
+"transitions": PackedFloat32Array(1,1,1,1,1,1,1,1,1,1),
 "update": 1,
-"values": [228,229,230,231,232,233]
-}
-
-
-[sub_resource type="Animation" id="Animation_31drk"]
-resource_name = "sword2_side"
-length = 0.6
-step = 0.1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprites/Outline:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5),
-"transitions": PackedFloat32Array(1,1,1,1,1,1),
-"update": 1,
-"values": [234,235,236,237,238,239]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Sprites/Skin:frame")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5),
-"transitions": PackedFloat32Array(1,1,1,1,1,1),
-"update": 1,
-"values": [234,235,236,237,238,239]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Sprites/Hand2:frame")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5),
-"transitions": PackedFloat32Array(1,1,1,1,1,1),
-"update": 1,
-"values": [234,235,236,237,238,239]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("Sprites/Hand1:frame")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5),
-"transitions": PackedFloat32Array(1,1,1,1,1,1),
-"update": 1,
-"values": [234,235,236,237,238,239]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("Sprites/Head:frame")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5),
-"transitions": PackedFloat32Array(1,1,1,1,1,1),
-"update": 1,
-"values": [234,235,236,237,238,239]
-}
-tracks/5/type = "value"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("Sprites/Outfit:frame")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
-"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5),
-"transitions": PackedFloat32Array(1,1,1,1,1,1),
-"update": 1,
-"values": [234,235,236,237,238,239]
-}
-tracks/6/type = "value"
-tracks/6/imported = false
-tracks/6/enabled = true
-tracks/6/path = NodePath("Sprites/Boots:frame")
-tracks/6/interp = 1
-tracks/6/loop_wrap = true
-tracks/6/keys = {
-"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5),
-"transitions": PackedFloat32Array(1,1,1,1,1,1),
-"update": 1,
-"values": [234,235,236,237,238,239]
-}
-tracks/7/type = "value"
-tracks/7/imported = false
-tracks/7/enabled = true
-tracks/7/path = NodePath("Sprites/EquippedItem:frame")
-tracks/7/interp = 1
-tracks/7/loop_wrap = true
-tracks/7/keys = {
-"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5),
-"transitions": PackedFloat32Array(1,1,1,1,1,1),
-"update": 1,
-"values": [234,235,236,237,238,239]
-}
-
-
-[sub_resource type="Animation" id="Animation_j4kch"]
-resource_name = "sword2_down"
-length = 0.6
-step = 0.1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprites/Outline:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5),
-"transitions": PackedFloat32Array(1,1,1,1,1,1),
-"update": 1,
-"values": [240,241,242,243,244,245]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Sprites/Skin:frame")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5),
-"transitions": PackedFloat32Array(1,1,1,1,1,1),
-"update": 1,
-"values": [240,241,242,243,244,245]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Sprites/Hand2:frame")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5),
-"transitions": PackedFloat32Array(1,1,1,1,1,1),
-"update": 1,
-"values": [240,241,242,243,244,245]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("Sprites/Hand1:frame")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5),
-"transitions": PackedFloat32Array(1,1,1,1,1,1),
-"update": 1,
-"values": [240,241,242,243,244,245]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("Sprites/Head:frame")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5),
-"transitions": PackedFloat32Array(1,1,1,1,1,1),
-"update": 1,
-"values": [240,241,242,243,244,245]
-}
-tracks/5/type = "value"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("Sprites/Outfit:frame")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
-"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5),
-"transitions": PackedFloat32Array(1,1,1,1,1,1),
-"update": 1,
-"values": [240,241,242,243,244,245]
-}
-tracks/6/type = "value"
-tracks/6/imported = false
-tracks/6/enabled = true
-tracks/6/path = NodePath("Sprites/Boots:frame")
-tracks/6/interp = 1
-tracks/6/loop_wrap = true
-tracks/6/keys = {
-"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5),
-"transitions": PackedFloat32Array(1,1,1,1,1,1),
-"update": 1,
-"values": [240,241,242,243,244,245]
-}
-tracks/7/type = "value"
-tracks/7/imported = false
-tracks/7/enabled = true
-tracks/7/path = NodePath("Sprites/EquippedItem:frame")
-tracks/7/interp = 1
-tracks/7/loop_wrap = true
-tracks/7/keys = {
-"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5),
-"transitions": PackedFloat32Array(1,1,1,1,1,1),
-"update": 1,
-"values": [240,241,242,243,244,245]
-}
-
-
-[sub_resource type="Animation" id="Animation_l4skd"]
-resource_name = "sword2_up"
-length = 0.6
-step = 0.1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprites/Outline:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5),
-"transitions": PackedFloat32Array(1,1,1,1,1,1),
-"update": 1,
-"values": [246,247,248,249,250,251]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Sprites/Skin:frame")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5),
-"transitions": PackedFloat32Array(1,1,1,1,1,1),
-"update": 1,
-"values": [246,247,248,249,250,251]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Sprites/Hand2:frame")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5),
-"transitions": PackedFloat32Array(1,1,1,1,1,1),
-"update": 1,
-"values": [246,247,248,249,250,251]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("Sprites/Hand1:frame")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5),
-"transitions": PackedFloat32Array(1,1,1,1,1,1),
-"update": 1,
-"values": [246,247,248,249,250,251]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("Sprites/Head:frame")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5),
-"transitions": PackedFloat32Array(1,1,1,1,1,1),
-"update": 1,
-"values": [246,247,248,249,250,251]
-}
-tracks/5/type = "value"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("Sprites/Outfit:frame")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
-"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5),
-"transitions": PackedFloat32Array(1,1,1,1,1,1),
-"update": 1,
-"values": [246,247,248,249,250,251]
-}
-tracks/6/type = "value"
-tracks/6/imported = false
-tracks/6/enabled = true
-tracks/6/path = NodePath("Sprites/Boots:frame")
-tracks/6/interp = 1
-tracks/6/loop_wrap = true
-tracks/6/keys = {
-"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5),
-"transitions": PackedFloat32Array(1,1,1,1,1,1),
-"update": 1,
-"values": [246,247,248,249,250,251]
-}
-tracks/7/type = "value"
-tracks/7/imported = false
-tracks/7/enabled = true
-tracks/7/path = NodePath("Sprites/EquippedItem:frame")
-tracks/7/interp = 1
-tracks/7/loop_wrap = true
-tracks/7/keys = {
-"times": PackedFloat32Array(0,0.1,0.2,0.3,0.4,0.5),
-"transitions": PackedFloat32Array(1,1,1,1,1,1),
-"update": 1,
-"values": [246,247,248,249,250,251]
+"values": [272,273,274,275,276,277,278,279,280,281]
 }
 
 
@@ -4337,7 +4637,10 @@ _data = {
 &"sword2_up": SubResource("Animation_l4skd"),
 &"walk_down": SubResource("Animation_u4ov6"),
 &"walk_side": SubResource("Animation_yrx1h"),
-&"walk_up": SubResource("Animation_5ydoo")
+&"walk_up": SubResource("Animation_5ydoo"),
+&"wand_down": SubResource("Animation_nl6bq"),
+&"wand_side": SubResource("Animation_c11bt"),
+&"wand_up": SubResource("Animation_hjiu0")
 }
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ry8fs"]
@@ -4361,45 +4664,45 @@ self_modulate = Color(0.91764706, 0.7607843, 0.7176471, 1)
 texture = ExtResource("5_61iqv")
 hframes = 24
 vframes = 22
-frame = 204
+frame = 216
 
 [node name="Skin" type="Sprite2D" parent="Sprites"]
 self_modulate = Color(0.91573524, 0.7611888, 0.7183236, 1)
 texture = ExtResource("4_swy72")
 hframes = 24
 vframes = 22
-frame = 204
+frame = 216
 
 [node name="Hand1" type="Sprite2D" parent="Sprites"]
 self_modulate = Color(0.91764706, 0.7607843, 0.7176471, 1)
 texture = ExtResource("6_yrx1h")
 hframes = 24
 vframes = 22
-frame = 204
+frame = 216
 
 [node name="Head" type="Sprite2D" parent="Sprites"]
 texture = ExtResource("4_swy72")
 hframes = 24
 vframes = 22
-frame = 204
+frame = 216
 
 [node name="Outfit" type="Sprite2D" parent="Sprites"]
 texture = ExtResource("4_swy72")
 hframes = 24
 vframes = 22
-frame = 204
+frame = 216
 
 [node name="Boots" type="Sprite2D" parent="Sprites"]
 texture = ExtResource("4_swy72")
 hframes = 24
 vframes = 22
-frame = 204
+frame = 216
 
 [node name="EquippedItem" type="Sprite2D" parent="Sprites"]
 texture = ExtResource("4_swy72")
 hframes = 24
 vframes = 22
-frame = 204
+frame = 216
 
 [node name="Outline" type="Sprite2D" parent="Sprites"]
 self_modulate = Color(0.95724493, 0.9519878, 0.99999994, 1)
