@@ -16,7 +16,7 @@ bg_color = Color(0, 0.529412, 0.909804, 1)
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ndkkn"]
 blend_mode = 2
 
-[node name="FishingMinigame" type="Control"]
+[node name="FishingMinigame" type="Control" groups=["fishing_minigame"]]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

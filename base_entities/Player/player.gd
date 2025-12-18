@@ -24,6 +24,8 @@ var holding_pickup: bool = false
 
 var active_bobber: Node2D = null
 var is_fishing: bool = false
+var is_reeling: bool = false
+var is_fishing_game_active: bool = false
 
 var primary_attack_just_pressed: bool = false
 var jump_just_pressed: bool = false
@@ -158,6 +160,12 @@ func update_blend_position(direction_vector: Vector2) -> void:
 	animation_tree.set("parameters/StateMachine/MoveState/Walk/blend_position", direction_vector)
 	animation_tree.set("parameters/StateMachine/MoveState/Run/blend_position", direction_vector)
 	
+	# FISH
+	animation_tree.set("parameters/StateMachine/FishState/IdleState/blend_position", direction_vector)
+	animation_tree.set("parameters/StateMachine/FishState/CatchState/blend_position", direction_vector)
+	animation_tree.set("parameters/StateMachine/FishState/CastState/blend_position", direction_vector)
+	animation_tree.set("parameters/StateMachine/FishState/ReelState/blend_position", direction_vector)
+	
 	# ATTACK
 	animation_tree.set("parameters/StateMachine/AttackState/blend_position", direction_vector)
 	animation_tree.set("parameters/StateMachine/AxeState/blend_position", direction_vector)
@@ -281,7 +289,7 @@ func do_action():
 func cast_fishing_line():
 	if is_fishing:
 		return
-	
+		
 	is_fishing = true
 	can_move = false
 
@@ -303,13 +311,15 @@ func cast_fishing_line():
 	active_bobber.bobber_timeout.connect(_on_bobber_timeout)
 
 func _on_fish_bite(fish_data: Dictionary):
-	print("Fish is biting! Press use_item to catch!")
-	print("It's a ", fish_data.get("name", "Unknown"), "!")
+	is_reeling = true
 
 func _on_bobber_timeout():
 	cleanup_bobber()
+	playback.travel("MoveState")
 
 func start_fishing_minigame(fish_data: Dictionary):
+	is_reeling = true
+	is_fishing_game_active = true
 	var fishing_node = FISHING_MINIGAME.instantiate()
 	
 	var behavior_map = {
@@ -331,6 +341,7 @@ func start_fishing_minigame(fish_data: Dictionary):
 
 func cleanup_bobber():
 	is_fishing = false
+	is_reeling = false
 	can_move = true
 	if active_bobber:
 		active_bobber.cleanup()

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="CharacterInventory" load_steps=15 format=3 uid="uid://dtbildc6b7inr"]
+[gd_resource type="Resource" script_class="CharacterInventory" load_steps=16 format=3 uid="uid://dtbildc6b7inr"]
 
 [ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_kmbip"]
 [ext_resource type="Script" uid="uid://d0d26ubldyk4y" path="res://inventory/shop/character_inventory.gd" id="2_dgnsl"]
@@ -14,6 +14,7 @@
 [ext_resource type="Resource" uid="uid://dog0upwqdp45k" path="res://inventory/items/farming/watering_can.tres" id="11_ltnij"]
 [ext_resource type="Resource" uid="uid://be0w11rj1map2" path="res://inventory/items/animals/chicken.tres" id="12_ltnij"]
 [ext_resource type="Resource" uid="uid://cdk2wg12ocy76" path="res://inventory/items/equipment/boots/cosmic_boots.tres" id="13_gapkq"]
+[ext_resource type="Resource" uid="uid://iacq8dr8fd6w" path="res://inventory/items/farming/fishing_rod.tres" id="14_7fqxv"]
 
 [resource]
 script = ExtResource("2_dgnsl")
@@ -29,6 +30,7 @@ ExtResource("9_qg3wf"): 99,
 ExtResource("10_1efuq"): 1,
 ExtResource("11_ltnij"): 1,
 ExtResource("12_ltnij"): 4,
-ExtResource("13_gapkq"): 12
+ExtResource("13_gapkq"): 12,
+ExtResource("14_7fqxv"): 1
 })
 metadata/_custom_type_script = "uid://d0d26ubldyk4y"
