@@ -31,6 +31,8 @@ var primary_attack_just_pressed: bool = false
 var jump_just_pressed: bool = false
 var can_interact := false
 
+var is_swimming: bool = false
+
 func entity_ready() -> void:
 	GameManager.music_mode_changed.connect(on_music_mode_changed)
 	on_music_mode_changed(GameManager.music_mode)
@@ -159,6 +161,9 @@ func update_blend_position(direction_vector: Vector2) -> void:
 	animation_tree.set("parameters/StateMachine/MoveState/Idle/blend_position", direction_vector)
 	animation_tree.set("parameters/StateMachine/MoveState/Walk/blend_position", direction_vector)
 	animation_tree.set("parameters/StateMachine/MoveState/Run/blend_position", direction_vector)
+	
+	animation_tree.set("parameters/StateMachine/SwimState/Idle/blend_position", direction_vector)
+	animation_tree.set("parameters/StateMachine/SwimState/Walk/blend_position", direction_vector)
 	
 	# FISH
 	animation_tree.set("parameters/StateMachine/FishState/IdleState/blend_position", direction_vector)

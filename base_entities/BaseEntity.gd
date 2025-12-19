@@ -86,7 +86,7 @@ func entity_ready() -> void:
 func handle_state_machine(delta: float) -> void:
 	var state = playback.get_current_node()
 	match state:
-		"IdleState", "MoveState":
+		"IdleState", "MoveState", "SwimState":
 			handle_idle_move_state(delta)
 		"ChaseState":
 			handle_chase_state(delta)
@@ -98,6 +98,7 @@ func handle_state_machine(delta: float) -> void:
 			handle_jump_state(delta)
 		"HitState":
 			handle_hit_state(delta)
+			
 
 func handle_idle_move_state(delta: float) -> void:
 	apply_friction(delta)
