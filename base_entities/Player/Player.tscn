@@ -1,11 +1,10 @@
-[gd_scene load_steps=314 format=3 uid="uid://b8fidd43ye5if"]
+[gd_scene load_steps=313 format=3 uid="uid://b8fidd43ye5if"]
 
 [ext_resource type="Script" uid="uid://rd2mhb3rqqqv" path="res://base_entities/Player/player.gd" id="1_v0rbw"]
 [ext_resource type="Script" uid="uid://bikrwtrm3yqxf" path="res://resources/stats.gd" id="2_a8nfq"]
 [ext_resource type="Texture2D" uid="uid://q47hnvujjxmd" path="res://assets/Base Character/outline_master_sheet.png" id="3_ao65e"]
 [ext_resource type="Script" uid="uid://k3u7ksqaxnfd" path="res://base_entities/damage_boxes/hitbox.gd" id="3_ep33s"]
 [ext_resource type="Texture2D" uid="uid://baorh34xxkuu0" path="res://assets/Base Character/skin_master_sheet.png" id="4_swy72"]
-[ext_resource type="Texture2D" uid="uid://b8cqdx56l6fhd" path="res://assets/Base Character/hand_secondary_master_sheet.png" id="5_61iqv"]
 [ext_resource type="Script" uid="uid://cmmcmnjiu8y6l" path="res://base_entities/damage_boxes/hurtbox.gd" id="5_dagc5"]
 [ext_resource type="Texture2D" uid="uid://peflha0qf4xa" path="res://assets/Base Character/hand_primary_master_sheet.png" id="6_yrx1h"]
 [ext_resource type="PackedScene" uid="uid://dqvher5kimyl1" path="res://instrument/instrument.tscn" id="7_86gxa"]
@@ -17,9 +16,6 @@ name = "player"
 max_health = 100
 health = 100
 metadata/_custom_type_script = "uid://bikrwtrm3yqxf"
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ao65e"]
-size = Vector2(0, 0)
 
 [sub_resource type="Animation" id="Animation_yp6y1"]
 length = 0.001
@@ -34,30 +30,6 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [0]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Hitbox/CollisionShape2D:shape")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [SubResource("RectangleShape2D_ao65e")]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Hitbox/CollisionShape2D:shape:size")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(0, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_4sqj5"]
@@ -3504,7 +3476,6 @@ tracks/7/keys = {
 [sub_resource type="Animation" id="Animation_3cvyd"]
 resource_name = "jump_down"
 length = 0.6
-loop_mode = 1
 step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -3606,7 +3577,6 @@ tracks/7/keys = {
 [sub_resource type="Animation" id="Animation_er5j2"]
 resource_name = "jump_side"
 length = 0.6
-loop_mode = 1
 step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -3708,7 +3678,6 @@ tracks/7/keys = {
 [sub_resource type="Animation" id="Animation_ma3ry"]
 resource_name = "jump_up"
 length = 0.6
-loop_mode = 1
 step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -7558,30 +7527,6 @@ tracks/7/keys = {
 "update": 1,
 "values": [216, 217, 218, 219, 220, 221]
 }
-tracks/8/type = "value"
-tracks/8/imported = false
-tracks/8/enabled = true
-tracks/8/path = NodePath("Hitbox/CollisionShape2D:shape")
-tracks/8/interp = 1
-tracks/8/loop_wrap = true
-tracks/8/keys = {
-"times": PackedFloat32Array(0, 0.6),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [SubResource("RectangleShape2D_ao65e"), null]
-}
-tracks/9/type = "value"
-tracks/9/imported = false
-tracks/9/enabled = true
-tracks/9/path = NodePath("Hitbox/CollisionShape2D:shape:size")
-tracks/9/interp = 1
-tracks/9/loop_wrap = true
-tracks/9/keys = {
-"times": PackedFloat32Array(0, 0.19),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [Vector2(0, 0), Vector2(12, 8)]
-}
 
 [sub_resource type="Animation" id="Animation_cpqlp"]
 resource_name = "sword1_up"
@@ -9944,6 +9889,9 @@ node_connections = [&"output", 0, &"StateMachine"]
 [sub_resource type="CircleShape2D" id="CircleShape2D_wuw43"]
 radius = 5.0
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ao65e"]
+size = Vector2(16, 4)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0pcia"]
 size = Vector2(11, 11)
 
@@ -9958,53 +9906,53 @@ skin_tone = Color(0.968059, 0.869414, 0.883171, 1)
 
 [node name="Sprites" type="Node2D" parent="."]
 
-[node name="Hand2" type="Sprite2D" parent="Sprites"]
-self_modulate = Color(0.91764706, 0.7607843, 0.7176471, 1)
-texture = ExtResource("5_61iqv")
-hframes = 24
-vframes = 22
-frame = 3
-
 [node name="Skin" type="Sprite2D" parent="Sprites"]
-self_modulate = Color(0.91573524, 0.7611888, 0.7183236, 1)
+self_modulate = Color(0.14901961, 1, 1, 1)
 texture = ExtResource("4_swy72")
 hframes = 24
 vframes = 22
-frame = 3
+frame = 72
+
+[node name="Hand2" type="Sprite2D" parent="Sprites"]
+self_modulate = Color(1, 0, 1, 1)
+hframes = 24
+vframes = 22
+frame = 72
 
 [node name="Hand1" type="Sprite2D" parent="Sprites"]
-self_modulate = Color(0.91764706, 0.7607843, 0.7176471, 1)
+self_modulate = Color(1, 0, 1, 1)
 texture = ExtResource("6_yrx1h")
 hframes = 24
 vframes = 22
-frame = 3
+frame = 72
 
 [node name="Head" type="Sprite2D" parent="Sprites"]
+visible = false
 texture = ExtResource("4_swy72")
 hframes = 24
 vframes = 22
-frame = 3
+frame = 72
 
 [node name="Outfit" type="Sprite2D" parent="Sprites"]
+visible = false
 texture = ExtResource("4_swy72")
 hframes = 24
 vframes = 22
-frame = 3
+frame = 72
 
 [node name="Boots" type="Sprite2D" parent="Sprites"]
+visible = false
 texture = ExtResource("4_swy72")
 hframes = 24
 vframes = 22
-frame = 3
+frame = 72
 
 [node name="EquippedItem" type="Sprite2D" parent="Sprites"]
-texture = ExtResource("4_swy72")
 hframes = 24
 vframes = 22
-frame = 3
+frame = 72
 
 [node name="Outline" type="Sprite2D" parent="Sprites"]
-self_modulate = Color(0.95724493, 0.9519878, 0.99999994, 1)
 texture = ExtResource("3_ao65e")
 hframes = 24
 vframes = 22
@@ -10053,15 +10001,14 @@ position = Vector2(-1, 0)
 shape = SubResource("CircleShape2D_wuw43")
 
 [node name="Hitbox" type="Area2D" parent="."]
-position = Vector2(-1, 0)
 collision_layer = 16
 collision_mask = 16
 script = ExtResource("3_ep33s")
 metadata/_custom_type_script = "uid://k3u7ksqaxnfd"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
-position = Vector2(14, 2)
 shape = SubResource("RectangleShape2D_ao65e")
+disabled = true
 
 [node name="Hurtbox" type="Area2D" parent="."]
 position = Vector2(-2, -1)

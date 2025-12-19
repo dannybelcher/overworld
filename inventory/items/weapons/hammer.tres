@@ -6,6 +6,7 @@
 [resource]
 script = ExtResource("1_1oxr7")
 weapon_class = 5
+hitbox_size = Vector2i(8, 8)
 name = "Hammer"
 icon = ExtResource("1_qimom")
 item_type = 0

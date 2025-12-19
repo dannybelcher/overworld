@@ -25,3 +25,4 @@ enum WeaponClass { DAGGER, SWORD, SPEAR, BOW, CROSSBOW, HAMMER, WAND }
 @export var sprite_sheet: Texture2D
 @export var equipment_set: Equipment.EquipmentSet
 @export var weapon_class: WeaponClass
+@export var hitbox_size: Vector2i

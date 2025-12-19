@@ -66,13 +66,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		
 	super._unhandled_input(event)
 	
-	if can_move:
-		if event.is_action_pressed("toggle_light"):
-			point_light_2d.visible = !point_light_2d.visible
-		if event.is_action_pressed("use_item"):
-			use_item()
-		if event.is_action_pressed("do_action"):
-			do_action()
+	if event.is_action_pressed("toggle_light"):
+		point_light_2d.visible = !point_light_2d.visible
+	if event.is_action_pressed("use_item"):
+		use_item()
+	if event.is_action_pressed("do_action"):
+		do_action()
 	
 	if can_move:
 		if event.is_action_pressed("jump"):
@@ -212,82 +211,85 @@ func use_item():
 		else:
 			cleanup_bobber()
 		return
-			
-	if currently_equipped:
-		match currently_equipped.item_type:
-			Item.ItemType.WATERING_CAN:
-				playback.travel("WaterState")
-				get_tree().get_first_node_in_group("farming_layer").water_seed()
-				return
-			Item.ItemType.HOE:
-				playback.travel("HoeState")
-				get_tree().get_first_node_in_group("farming_layer").timer.start()
-			Item.ItemType.SEED:
-				if get_tree().get_first_node_in_group("farming_layer").plant_specific_seed(currently_equipped as SeedItem):
-					Inventory.use_stackable_item()
-					playback.travel("PlantState")
+	
+	if can_move:
+		if currently_equipped:
+			match currently_equipped.item_type:
+				Item.ItemType.WATERING_CAN:
+					playback.travel("WaterState")
+					get_tree().get_first_node_in_group("farming_layer").water_seed()
 					return
-			Item.ItemType.PICKAXE:
-				playback.travel("PickaxeState")
-				if use_item_raycast.is_colliding():
-					var target = use_item_raycast.get_collider()
+				Item.ItemType.HOE:
+					playback.travel("HoeState")
+					get_tree().get_first_node_in_group("farming_layer").timer.start()
+				Item.ItemType.SEED:
+					if get_tree().get_first_node_in_group("farming_layer").plant_specific_seed(currently_equipped as SeedItem):
+						Inventory.use_stackable_item()
+						playback.travel("PlantState")
+						return
+				Item.ItemType.PICKAXE:
+					playback.travel("PickaxeState")
+					if use_item_raycast.is_colliding():
+						var target = use_item_raycast.get_collider()
 
-					if target.type == Item.ItemType.PICKAXE:
-						target.deal_damage(Item.ItemType.PICKAXE, 1, 0.35)
-						stats.add_experience(Stats.Skill.MINING, 1)
-				return
-			Item.ItemType.AXE:
-				playback.travel("AxeState")
-				if use_item_raycast.is_colliding():
-					var target = use_item_raycast.get_collider()
-					if target.type == Item.ItemType.AXE:
-						target.deal_damage(Item.ItemType.AXE, 1, 0.35)
-				return
-			Item.ItemType.WEAPON:
-				stats.set_damage(currently_equipped.damage)
-				stats.set_resonance_build(currently_equipped.resonance_build)
-				stats.knockback = currently_equipped.knockback
+						if target.type == Item.ItemType.PICKAXE:
+							target.deal_damage(Item.ItemType.PICKAXE, 1, 0.35)
+							stats.add_experience(Stats.Skill.MINING, 1)
+					return
+				Item.ItemType.AXE:
+					playback.travel("AxeState")
+					if use_item_raycast.is_colliding():
+						var target = use_item_raycast.get_collider()
+						if target.type == Item.ItemType.AXE:
+							target.deal_damage(Item.ItemType.AXE, 1, 0.35)
+					return
+				Item.ItemType.WEAPON:
+					stats.set_damage(currently_equipped.damage)
+					stats.set_resonance_build(currently_equipped.resonance_build)
+					stats.knockback = currently_equipped.knockback
+					
+					if currently_equipped.element_modifier:
+						stats.set_type(currently_equipped.element_modifier.element)
+						stats.set_elemental_buff((1 + currently_equipped.element_modifier.tier))
+					
+					activate_weapon_hitbox(last_input_vector)
+					playback.travel(currently_equipped.name + "State")
+				Item.ItemType.FISHING_ROD:
+					if use_item_raycast.is_colliding():
+						var target = use_item_raycast.get_collider()
+						if target.is_in_group("fishable_water"):
+							cast_fishing_line()
+					return
 				
-				if currently_equipped.element_modifier:
-					stats.set_type(currently_equipped.element_modifier.element)
-					stats.set_elemental_buff((1 + currently_equipped.element_modifier.tier))
-				playback.travel(currently_equipped.name + "State")
-			Item.ItemType.FISHING_ROD:
-				if use_item_raycast.is_colliding():
-					var target = use_item_raycast.get_collider()
-					if target.is_in_group("fishable_water"):
-						cast_fishing_line()
-				return
-			
-	if interact_raycast.is_colliding() and not holding_pickup:
-		var target = interact_raycast.get_collider()
-		if can_interact:
-			input_vector = Vector2.ZERO
-			velocity = Vector2.ZERO
-			if target.has_method("use"):
-				if target.use():
-					return 
-				
-	if currently_equipped:
-		match currently_equipped.item_type:
-			Item.ItemType.FARM_PLACEABLE:
-				if get_tree().get_first_node_in_group("farming_layer").place_object(currently_equipped):
-					Inventory.use_stackable_item()
-			Item.ItemType.CARPET:
-				if get_tree().get_first_node_in_group("carpet_layer").place_object(currently_equipped):
-					Inventory.use_stackable_item()
-			Item.ItemType.WALL_DECOR:
-				if get_tree().get_first_node_in_group("wall_decor_layer").place_object(currently_equipped):
-					Inventory.use_stackable_item()
-			Item.ItemType.HOUSE_PLACEABLE:
-				if get_tree().get_first_node_in_group("house_layer").place_object(currently_equipped):
-					Inventory.use_stackable_item()
-			Item.ItemType.PROCESSOR:
-				if get_tree().get_first_node_in_group("house_layer").place_object(currently_equipped):
-					Inventory.use_stackable_item()
-			Item.ItemType.CONTAINER:
-				if get_tree().get_first_node_in_group("house_layer").place_object(currently_equipped):
-					Inventory.use_stackable_item()
+		if interact_raycast.is_colliding() and not holding_pickup:
+			var target = interact_raycast.get_collider()
+			if can_interact:
+				input_vector = Vector2.ZERO
+				velocity = Vector2.ZERO
+				if target.has_method("use"):
+					if target.use():
+						return 
+					
+		if currently_equipped:
+			match currently_equipped.item_type:
+				Item.ItemType.FARM_PLACEABLE:
+					if get_tree().get_first_node_in_group("farming_layer").place_object(currently_equipped):
+						Inventory.use_stackable_item()
+				Item.ItemType.CARPET:
+					if get_tree().get_first_node_in_group("carpet_layer").place_object(currently_equipped):
+						Inventory.use_stackable_item()
+				Item.ItemType.WALL_DECOR:
+					if get_tree().get_first_node_in_group("wall_decor_layer").place_object(currently_equipped):
+						Inventory.use_stackable_item()
+				Item.ItemType.HOUSE_PLACEABLE:
+					if get_tree().get_first_node_in_group("house_layer").place_object(currently_equipped):
+						Inventory.use_stackable_item()
+				Item.ItemType.PROCESSOR:
+					if get_tree().get_first_node_in_group("house_layer").place_object(currently_equipped):
+						Inventory.use_stackable_item()
+				Item.ItemType.CONTAINER:
+					if get_tree().get_first_node_in_group("house_layer").place_object(currently_equipped):
+						Inventory.use_stackable_item()
 
 func do_action():
 	if can_interact:
@@ -387,3 +389,24 @@ func sleep_no_bed():
 	
 	global_position = spawn_pos.global_position
 	fade_rect.fade_out(2)
+
+func activate_weapon_hitbox(direction: Vector2, duration: float = 0.3) -> void:
+	await get_tree().create_timer(.3).timeout
+
+	if not collision_shape_2d:
+		return
+	
+	collision_shape_2d.shape.size = currently_equipped.hitbox_size as Vector2i
+	
+	var angle = direction.angle()
+	var hitbox_parent = collision_shape_2d.get_parent()
+	if hitbox_parent:
+		hitbox_parent.position = direction.normalized() * 8
+		hitbox_parent.rotation = angle
+	collision_shape_2d.disabled = false
+	
+	await get_tree().create_timer(.2).timeout
+	collision_shape_2d.disabled = true
+	if hitbox_parent:
+		hitbox_parent.position = Vector2.ZERO
+		hitbox_parent.rotation = 0.0
