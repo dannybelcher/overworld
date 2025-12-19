@@ -1,36 +1,18 @@
-[gd_resource type="Resource" script_class="CharacterInventory" load_steps=16 format=3 uid="uid://dtbildc6b7inr"]
+[gd_resource type="Resource" script_class="CharacterInventory" load_steps=7 format=3 uid="uid://dtbildc6b7inr"]
 
 [ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_kmbip"]
+[ext_resource type="Resource" uid="uid://c7a4s852lpiyv" path="res://inventory/items/weapons/sword2.tres" id="2_5yvgq"]
 [ext_resource type="Script" uid="uid://d0d26ubldyk4y" path="res://inventory/shop/character_inventory.gd" id="2_dgnsl"]
-[ext_resource type="Resource" uid="uid://rqdrv6fp07p1" path="res://inventory/items/farming/seeds/potato.tres" id="2_hu0lt"]
-[ext_resource type="Resource" uid="uid://nwugpa8u5qju" path="res://inventory/items/farming/seeds/onion.tres" id="3_tvck3"]
-[ext_resource type="Resource" uid="uid://bsnfsdi4lcb5" path="res://inventory/items/farming/seeds/wheat.tres" id="4_xq315"]
-[ext_resource type="Resource" uid="uid://rsrukm46n7jm" path="res://inventory/items/farming/seeds/daisy.tres" id="5_qg3wf"]
-[ext_resource type="Resource" uid="uid://d14kacwpqv10r" path="res://inventory/items/farming/seeds/tulip.tres" id="6_1efuq"]
-[ext_resource type="Resource" uid="uid://dj2d035jjlp1u" path="res://inventory/items/farming/seeds/daffodil.tres" id="7_ltnij"]
-[ext_resource type="Resource" uid="uid://5hkbmm0spv6q" path="res://inventory/items/farming/seeds/carrot.tres" id="8_xq315"]
-[ext_resource type="Resource" uid="uid://botoggj04xvcy" path="res://inventory/items/farming/crops/asparagus.tres" id="9_qg3wf"]
-[ext_resource type="Resource" uid="uid://br1nn7n5yi47a" path="res://inventory/items/farming/hoe.tres" id="10_1efuq"]
-[ext_resource type="Resource" uid="uid://dog0upwqdp45k" path="res://inventory/items/farming/watering_can.tres" id="11_ltnij"]
-[ext_resource type="Resource" uid="uid://be0w11rj1map2" path="res://inventory/items/animals/chicken.tres" id="12_ltnij"]
-[ext_resource type="Resource" uid="uid://cdk2wg12ocy76" path="res://inventory/items/equipment/boots/cosmic_boots.tres" id="13_gapkq"]
-[ext_resource type="Resource" uid="uid://iacq8dr8fd6w" path="res://inventory/items/farming/fishing_rod.tres" id="14_7fqxv"]
+[ext_resource type="Resource" uid="uid://byh8xw3vn7r1u" path="res://inventory/items/weapons/spear1.tres" id="3_yr81a"]
+[ext_resource type="Resource" uid="uid://cw2748ew3pjeb" path="res://inventory/items/weapons/hammer.tres" id="4_hu0lt"]
+[ext_resource type="Resource" uid="uid://dy07tdlcqcviw" path="res://inventory/items/weapons/bow.tres" id="5_tvck3"]
 
 [resource]
 script = ExtResource("2_dgnsl")
 inventory = Dictionary[ExtResource("1_kmbip"), int]({
-ExtResource("2_hu0lt"): 99,
-ExtResource("3_tvck3"): 99,
-ExtResource("4_xq315"): 99,
-ExtResource("5_qg3wf"): 99,
-ExtResource("6_1efuq"): 99,
-ExtResource("7_ltnij"): 99,
-ExtResource("8_xq315"): 99,
-ExtResource("9_qg3wf"): 99,
-ExtResource("10_1efuq"): 1,
-ExtResource("11_ltnij"): 1,
-ExtResource("12_ltnij"): 4,
-ExtResource("13_gapkq"): 12,
-ExtResource("14_7fqxv"): 1
+ExtResource("2_5yvgq"): 1,
+ExtResource("3_yr81a"): 1,
+ExtResource("4_hu0lt"): 1,
+ExtResource("5_tvck3"): 1
 })
 metadata/_custom_type_script = "uid://d0d26ubldyk4y"

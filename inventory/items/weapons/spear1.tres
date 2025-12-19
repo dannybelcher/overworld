@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="WeaponItem" load_steps=3 format=3 uid="uid://byh8xw3vn7r1u"]
+
+[ext_resource type="Texture2D" uid="uid://dtka7hgmdol1i" path="res://icons/fa100.png" id="1_5qwrj"]
+[ext_resource type="Script" uid="uid://dgjkfwcnkkdig" path="res://inventory/weapon_item.gd" id="2_7i15v"]
+
+[resource]
+script = ExtResource("2_7i15v")
+weapon_class = 2
+name = "Spear2"
+icon = ExtResource("1_5qwrj")
+item_type = 0
+metadata/_custom_type_script = "uid://dgjkfwcnkkdig"

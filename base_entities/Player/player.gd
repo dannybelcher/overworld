@@ -66,13 +66,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		
 	super._unhandled_input(event)
 	
-	if event.is_action_pressed("toggle_light"):
-		point_light_2d.visible = !point_light_2d.visible
-	if event.is_action_pressed("use_item"):
-		use_item()
-	if event.is_action_pressed("do_action"):
-		do_action()
-		 
+	if can_move:
+		if event.is_action_pressed("toggle_light"):
+			point_light_2d.visible = !point_light_2d.visible
+		if event.is_action_pressed("use_item"):
+			use_item()
+		if event.is_action_pressed("do_action"):
+			do_action()
+	
 	if can_move:
 		if event.is_action_pressed("jump"):
 			stats.add_experience(Stats.Skill.FARMING, 10000)
@@ -141,6 +142,8 @@ func handle_jump_state(delta: float) -> void:
 	move_and_slide()
 
 func handle_death() -> void:
+	can_move = false
+	can_interact = false
 	remove_from_group("player")
 
 func on_hit_something() -> void:
@@ -162,6 +165,7 @@ func update_blend_position(direction_vector: Vector2) -> void:
 	animation_tree.set("parameters/StateMachine/MoveState/Walk/blend_position", direction_vector)
 	animation_tree.set("parameters/StateMachine/MoveState/Run/blend_position", direction_vector)
 	
+	# SWIM
 	animation_tree.set("parameters/StateMachine/SwimState/Idle/blend_position", direction_vector)
 	animation_tree.set("parameters/StateMachine/SwimState/Walk/blend_position", direction_vector)
 	
@@ -171,23 +175,34 @@ func update_blend_position(direction_vector: Vector2) -> void:
 	animation_tree.set("parameters/StateMachine/FishState/CastState/blend_position", direction_vector)
 	animation_tree.set("parameters/StateMachine/FishState/ReelState/blend_position", direction_vector)
 	
-	# ATTACK
+	# TOOLS & WEAPONS
 	animation_tree.set("parameters/StateMachine/AttackState/blend_position", direction_vector)
 	animation_tree.set("parameters/StateMachine/AxeState/blend_position", direction_vector)
 	animation_tree.set("parameters/StateMachine/PickaxeState/blend_position", direction_vector)
+	animation_tree.set("parameters/StateMachine/ShovelState/blend_position", direction_vector)
+	animation_tree.set("parameters/StateMachine/SickleState/blend_position", direction_vector)
+	animation_tree.set("parameters/StateMachine/HoeState/blend_position", direction_vector)
+	animation_tree.set("parameters/StateMachine/WaterState/blend_position", direction_vector)
+	animation_tree.set("parameters/StateMachine/PlantState/blend_position", direction_vector)
+	animation_tree.set("parameters/StateMachine/PickupState/blend_position", direction_vector)
+	
+	# WEAPONS
+	animation_tree.set("parameters/StateMachine/Sword1State/blend_position", direction_vector)
+	animation_tree.set("parameters/StateMachine/Sword2State/blend_position", direction_vector)
+	animation_tree.set("parameters/StateMachine/Spear1State/blend_position", direction_vector)
+	animation_tree.set("parameters/StateMachine/Spear2State/blend_position", direction_vector)
+	animation_tree.set("parameters/StateMachine/BowState/blend_position", direction_vector)
+	animation_tree.set("parameters/StateMachine/CrossbowState/blend_position", direction_vector)
+	animation_tree.set("parameters/StateMachine/WandState/blend_position", direction_vector)
+	animation_tree.set("parameters/StateMachine/HammerState/blend_position", direction_vector)
 	
 	# JUMP
 	animation_tree.set("parameters/StateMachine/JumpState/blend_position", direction_vector)
 	
-	# DEATH
+	# DEATH & HIT
 	animation_tree.set("parameters/StateMachine/DeathState/blend_position", direction_vector)
-	
-	# HIT
 	animation_tree.set("parameters/StateMachine/HitState/blend_position", direction_vector)
-	animation_tree.set("parameters/StateMachine/WaterState/blend_position", direction_vector)
-	animation_tree.set("parameters/StateMachine/PlantState/blend_position", direction_vector)
-	animation_tree.set("parameters/StateMachine/HoeState/blend_position", direction_vector)
-
+	
 func use_item():
 	if is_fishing and active_bobber:
 		var caught_fish = active_bobber.attempt_catch()
@@ -236,7 +251,7 @@ func use_item():
 				if currently_equipped.element_modifier:
 					stats.set_type(currently_equipped.element_modifier.element)
 					stats.set_elemental_buff((1 + currently_equipped.element_modifier.tier))
-				playback.travel("AttackState")
+				playback.travel(currently_equipped.name + "State")
 			Item.ItemType.FISHING_ROD:
 				if use_item_raycast.is_colliding():
 					var target = use_item_raycast.get_collider()

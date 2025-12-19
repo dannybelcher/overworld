@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="WeaponItem" load_steps=3 format=3 uid="uid://dy07tdlcqcviw"]
+
+[ext_resource type="Script" uid="uid://dgjkfwcnkkdig" path="res://inventory/weapon_item.gd" id="1_i0dt0"]
+[ext_resource type="Texture2D" uid="uid://bwxkysenp7i8s" path="res://icons/swords.png" id="1_qapti"]
+
+[resource]
+script = ExtResource("1_i0dt0")
+weapon_class = 3
+name = "Bow"
+icon = ExtResource("1_qapti")
+item_type = 0
+metadata/_custom_type_script = "uid://dgjkfwcnkkdig"
