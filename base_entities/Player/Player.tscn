@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://4jkenui4sr68" path="res://assets/Base Character/skin_master_sheet.png" id="4_yrx1h"]
 [ext_resource type="Script" uid="uid://cmmcmnjiu8y6l" path="res://base_entities/damage_boxes/hurtbox.gd" id="5_dagc5"]
 [ext_resource type="Texture2D" uid="uid://peflha0qf4xa" path="res://assets/Base Character/hand_primary_master_sheet.png" id="6_yrx1h"]
-[ext_resource type="Texture2D" uid="uid://jw6rgs7pgc4d" path="res://assets/Base Character/Equipment/Swords/test_sword_master_sheet.png" id="7_61iqv"]
+[ext_resource type="Texture2D" uid="uid://jw6rgs7pgc4d" path="res://assets/Base Character/Equipment/Swords/jeweled_sword_master_sheet.png" id="7_61iqv"]
 [ext_resource type="PackedScene" uid="uid://dqvher5kimyl1" path="res://instrument/instrument.tscn" id="7_86gxa"]
 [ext_resource type="Texture2D" uid="uid://dh5panqgu8nxd" path="res://icons/circle.png" id="9_ry8fs"]
 

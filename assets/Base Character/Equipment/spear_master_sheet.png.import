@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ciygasv2ko815"
-path="res://.godot/imported/test_sword_master_sheet_2.png-2b7f5e03ff367012005f5e814d01cd23.ctex"
+uid="uid://bex15wvjc0msk"
+path="res://.godot/imported/spear_master_sheet.png-b9f62fd00f0100bcae9a1dbfb249c28a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Base Character/Equipment/Swords/test_sword_master_sheet_2.png"
-dest_files=["res://.godot/imported/test_sword_master_sheet_2.png-2b7f5e03ff367012005f5e814d01cd23.ctex"]
+source_file="res://assets/Base Character/Equipment/spear_master_sheet.png"
+dest_files=["res://.godot/imported/spear_master_sheet.png-b9f62fd00f0100bcae9a1dbfb249c28a.ctex"]
 
 [params]
 
