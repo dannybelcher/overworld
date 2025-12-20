@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dnqbt8kht1acq"
-path="res://.godot/imported/master_sheet-Sheet.png-de50385cea29980009376f9d0d8baab0.ctex"
+uid="uid://cdgt4pmhj77xm"
+path="res://.godot/imported/master_sheet.png-038b331eb76fa9032703c11b0ee1a842.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Base Character/Basic/master_sheet-Sheet.png"
-dest_files=["res://.godot/imported/master_sheet-Sheet.png-de50385cea29980009376f9d0d8baab0.ctex"]
+source_file="res://assets/Base Character/master_sheet.png"
+dest_files=["res://.godot/imported/master_sheet.png-038b331eb76fa9032703c11b0ee1a842.ctex"]
 
 [params]
 

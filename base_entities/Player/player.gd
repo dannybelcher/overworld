@@ -8,6 +8,7 @@ extends BaseEntity
 @onready var interact_raycast: RayCast2D = $InteractRaycast
 @onready var use_item_raycast: RayCast2D = $UseItemRaycast
 @onready var sprites: Node2D = $Sprites
+@onready var equipped_item: Sprite2D = $Sprites/EquippedItem
 
 @export var spawn_pos: Marker2D
 
@@ -253,6 +254,8 @@ func use_item():
 						stats.set_elemental_buff((1 + currently_equipped.element_modifier.tier))
 					
 					activate_weapon_hitbox(last_input_vector)
+					equipped_item.texture = currently_equipped.sprite_sheet
+					
 					playback.travel(currently_equipped.name + "State")
 				Item.ItemType.FISHING_ROD:
 					if use_item_raycast.is_colliding():
