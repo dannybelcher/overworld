@@ -1,12 +1,15 @@
-[gd_scene load_steps=313 format=3 uid="uid://b8fidd43ye5if"]
+[gd_scene load_steps=316 format=3 uid="uid://b8fidd43ye5if"]
 
 [ext_resource type="Script" uid="uid://rd2mhb3rqqqv" path="res://base_entities/Player/player.gd" id="1_v0rbw"]
 [ext_resource type="Script" uid="uid://bikrwtrm3yqxf" path="res://resources/stats.gd" id="2_a8nfq"]
 [ext_resource type="Texture2D" uid="uid://q47hnvujjxmd" path="res://assets/Base Character/outline_master_sheet.png" id="3_ao65e"]
 [ext_resource type="Script" uid="uid://k3u7ksqaxnfd" path="res://base_entities/damage_boxes/hitbox.gd" id="3_ep33s"]
+[ext_resource type="Texture2D" uid="uid://b8cqdx56l6fhd" path="res://assets/Base Character/hand_secondary_master_sheet.png" id="4_61iqv"]
 [ext_resource type="Texture2D" uid="uid://baorh34xxkuu0" path="res://assets/Base Character/skin_master_sheet.png" id="4_swy72"]
+[ext_resource type="Texture2D" uid="uid://4jkenui4sr68" path="res://assets/Base Character/Basic/skin_master_sheet.png" id="4_yrx1h"]
 [ext_resource type="Script" uid="uid://cmmcmnjiu8y6l" path="res://base_entities/damage_boxes/hurtbox.gd" id="5_dagc5"]
 [ext_resource type="Texture2D" uid="uid://peflha0qf4xa" path="res://assets/Base Character/hand_primary_master_sheet.png" id="6_yrx1h"]
+[ext_resource type="Texture2D" uid="uid://c3hnbj1i7halh" path="res://assets/Base Character/Basic/equipment_master_sheet.png" id="7_61iqv"]
 [ext_resource type="PackedScene" uid="uid://dqvher5kimyl1" path="res://instrument/instrument.tscn" id="7_86gxa"]
 [ext_resource type="Texture2D" uid="uid://dh5panqgu8nxd" path="res://icons/circle.png" id="9_ry8fs"]
 
@@ -9906,51 +9909,53 @@ skin_tone = Color(0.968059, 0.869414, 0.883171, 1)
 
 [node name="Sprites" type="Node2D" parent="."]
 
-[node name="Skin" type="Sprite2D" parent="Sprites"]
-self_modulate = Color(0.14901961, 1, 1, 1)
-texture = ExtResource("4_swy72")
-hframes = 24
-vframes = 22
-frame = 72
-
 [node name="Hand2" type="Sprite2D" parent="Sprites"]
 self_modulate = Color(1, 0, 1, 1)
+texture = ExtResource("4_61iqv")
 hframes = 24
 vframes = 22
-frame = 72
+frame = 1
+
+[node name="Skin" type="Sprite2D" parent="Sprites"]
+self_modulate = Color(0.14901961, 1, 1, 1)
+texture = ExtResource("4_yrx1h")
+hframes = 24
+vframes = 22
+frame = 1
 
 [node name="Hand1" type="Sprite2D" parent="Sprites"]
 self_modulate = Color(1, 0, 1, 1)
 texture = ExtResource("6_yrx1h")
 hframes = 24
 vframes = 22
-frame = 72
+frame = 1
 
 [node name="Head" type="Sprite2D" parent="Sprites"]
 visible = false
 texture = ExtResource("4_swy72")
 hframes = 24
 vframes = 22
-frame = 72
+frame = 1
 
 [node name="Outfit" type="Sprite2D" parent="Sprites"]
 visible = false
 texture = ExtResource("4_swy72")
 hframes = 24
 vframes = 22
-frame = 72
+frame = 1
 
 [node name="Boots" type="Sprite2D" parent="Sprites"]
 visible = false
 texture = ExtResource("4_swy72")
 hframes = 24
 vframes = 22
-frame = 72
+frame = 1
 
 [node name="EquippedItem" type="Sprite2D" parent="Sprites"]
+texture = ExtResource("7_61iqv")
 hframes = 24
 vframes = 22
-frame = 72
+frame = 1
 
 [node name="Outline" type="Sprite2D" parent="Sprites"]
 texture = ExtResource("3_ao65e")
@@ -9997,20 +10002,24 @@ parameters/StateMachine/WandState/blend_position = Vector2(0, 0)
 parameters/StateMachine/WaterState/blend_position = Vector2(0, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
 position = Vector2(-1, 0)
 shape = SubResource("CircleShape2D_wuw43")
 
 [node name="Hitbox" type="Area2D" parent="."]
+visible = false
 collision_layer = 16
 collision_mask = 16
 script = ExtResource("3_ep33s")
 metadata/_custom_type_script = "uid://k3u7ksqaxnfd"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+visible = false
 shape = SubResource("RectangleShape2D_ao65e")
 disabled = true
 
 [node name="Hurtbox" type="Area2D" parent="."]
+visible = false
 position = Vector2(-2, -1)
 collision_layer = 8
 collision_mask = 1160
@@ -10018,10 +10027,12 @@ script = ExtResource("5_dagc5")
 metadata/_custom_type_script = "uid://cmmcmnjiu8y6l"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+visible = false
 position = Vector2(0.5, 1.5)
 shape = SubResource("RectangleShape2D_0pcia")
 
 [node name="Camera2D" type="Camera2D" parent="." groups=["camera"]]
+visible = false
 position = Vector2(0, -3)
 process_callback = 0
 limit_left = -200
@@ -10030,6 +10041,7 @@ limit_right = 200
 limit_bottom = 200
 
 [node name="Instrument" parent="." instance=ExtResource("7_86gxa")]
+visible = false
 position = Vector2(2, -2)
 wood_type = 4
 
@@ -10042,9 +10054,11 @@ texture = ExtResource("9_ry8fs")
 texture_scale = 1.25
 
 [node name="InteractRaycast" type="RayCast2D" parent="."]
+visible = false
 target_position = Vector2(48, 0)
 collision_mask = 50464
 
 [node name="UseItemRaycast" type="RayCast2D" parent="."]
+visible = false
 target_position = Vector2(16, 0)
 collision_mask = 10240
