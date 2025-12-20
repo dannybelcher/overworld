@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://4jkenui4sr68" path="res://assets/Base Character/Basic/skin_master_sheet.png" id="4_yrx1h"]
 [ext_resource type="Script" uid="uid://cmmcmnjiu8y6l" path="res://base_entities/damage_boxes/hurtbox.gd" id="5_dagc5"]
 [ext_resource type="Texture2D" uid="uid://peflha0qf4xa" path="res://assets/Base Character/hand_primary_master_sheet.png" id="6_yrx1h"]
-[ext_resource type="Texture2D" uid="uid://c3hnbj1i7halh" path="res://assets/Base Character/Basic/equipment_master_sheet.png" id="7_61iqv"]
+[ext_resource type="Texture2D" uid="uid://cxlnin6apjfxp" path="res://assets/Base Character/Basic/test_sword_master_sheet.png" id="7_61iqv"]
 [ext_resource type="PackedScene" uid="uid://dqvher5kimyl1" path="res://instrument/instrument.tscn" id="7_86gxa"]
 [ext_resource type="Texture2D" uid="uid://dh5panqgu8nxd" path="res://icons/circle.png" id="9_ry8fs"]
 
@@ -9883,7 +9883,6 @@ transitions = ["Start", "MoveState", SubResource("AnimationNodeStateMachineTrans
 graph_offset = Vector2(-306.58484, -137.05704)
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_cqhsc"]
-graph_offset = Vector2(-56.639965, 45.119972)
 nodes/output/position = Vector2(350, 180)
 nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_p1oc2")
 nodes/StateMachine/position = Vector2(70, 100)
@@ -9914,48 +9913,48 @@ self_modulate = Color(1, 0, 1, 1)
 texture = ExtResource("4_61iqv")
 hframes = 24
 vframes = 22
-frame = 1
+frame = 239
 
 [node name="Skin" type="Sprite2D" parent="Sprites"]
 self_modulate = Color(0.14901961, 1, 1, 1)
 texture = ExtResource("4_yrx1h")
 hframes = 24
 vframes = 22
-frame = 1
+frame = 239
 
 [node name="Hand1" type="Sprite2D" parent="Sprites"]
 self_modulate = Color(1, 0, 1, 1)
 texture = ExtResource("6_yrx1h")
 hframes = 24
 vframes = 22
-frame = 1
+frame = 239
 
 [node name="Head" type="Sprite2D" parent="Sprites"]
 visible = false
 texture = ExtResource("4_swy72")
 hframes = 24
 vframes = 22
-frame = 1
+frame = 239
 
 [node name="Outfit" type="Sprite2D" parent="Sprites"]
 visible = false
 texture = ExtResource("4_swy72")
 hframes = 24
 vframes = 22
-frame = 1
+frame = 239
 
 [node name="Boots" type="Sprite2D" parent="Sprites"]
 visible = false
 texture = ExtResource("4_swy72")
 hframes = 24
 vframes = 22
-frame = 1
+frame = 239
 
 [node name="EquippedItem" type="Sprite2D" parent="Sprites"]
 texture = ExtResource("7_61iqv")
 hframes = 24
 vframes = 22
-frame = 1
+frame = 239
 
 [node name="Outline" type="Sprite2D" parent="Sprites"]
 texture = ExtResource("3_ao65e")
