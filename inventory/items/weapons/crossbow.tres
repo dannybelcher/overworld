@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dgjkfwcnkkdig" path="res://inventory/weapon_item.gd" id="1_i0dt0"]
 [ext_resource type="Texture2D" uid="uid://bwxkysenp7i8s" path="res://icons/swords.png" id="1_qapti"]
-[ext_resource type="Texture2D" uid="uid://vrixhbx5f6wr" path="res://assets/Base Character/Equipment/crossbow_master_sheet.png" id="3_nvck6"]
+[ext_resource type="Texture2D" uid="uid://vrixhbx5f6wr" path="res://assets/Base Character/Equipment/weapons/crossbows/crossbow_master_sheet.png" id="3_nvck6"]
 
 [resource]
 script = ExtResource("1_i0dt0")
