@@ -34,6 +34,7 @@ var jump_just_pressed: bool = false
 var can_interact := false
 
 var is_swimming: bool = false
+var projectile: Projectile = preload("uid://bp17ohfitw02e")
 
 func entity_ready() -> void:
 	GameManager.music_mode_changed.connect(on_music_mode_changed)
@@ -256,7 +257,6 @@ func use_item():
 						stats.set_elemental_buff((1 + currently_equipped.element_modifier.tier))
 					
 					activate_weapon_hitbox(last_input_vector)
-					fire_projectile(load("uid://bp17ohfitw02e"))
 					playback.travel(currently_equipped.name + "State")
 				Item.ItemType.FISHING_ROD:
 					if use_item_raycast.is_colliding():
@@ -415,7 +415,7 @@ func activate_weapon_hitbox(direction: Vector2, duration: float = 0.3) -> void:
 		hitbox_parent.position = Vector2.ZERO
 		hitbox_parent.rotation = 0.0
 
-func fire_projectile(projectile: Projectile) -> void:
+func fire_projectile() -> void:
 	if not projectile or not projectile_scene:
 		return
 
@@ -426,11 +426,16 @@ func fire_projectile(projectile: Projectile) -> void:
 	
 	proj_instance.node_2d = self
 
+	var direction := last_input_vector.normalized()
+	if direction == Vector2.ZERO:
+		direction = Vector2.RIGHT
+		
 	var offset_distance := 8.0
 	var spawn_offset = last_input_vector.normalized() * offset_distance
 
 	proj_instance.global_position = global_position + spawn_offset
 	proj_instance.velocity = last_input_vector.normalized() * projectile.speed
-
+	proj_instance.rotation = direction.angle()
+	
 	get_tree().current_scene.add_child(proj_instance)
 	proj_instance.lifetime = projectile.duration
