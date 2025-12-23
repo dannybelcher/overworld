@@ -7,8 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://b8cqdx56l6fhd" path="res://assets/Base Character/hand_secondary_master_sheet.png" id="4_61iqv"]
 [ext_resource type="Texture2D" uid="uid://4jkenui4sr68" path="res://assets/Base Character/skin_master_sheet.png" id="4_yrx1h"]
 [ext_resource type="Script" uid="uid://cmmcmnjiu8y6l" path="res://base_entities/damage_boxes/hurtbox.gd" id="5_dagc5"]
+[ext_resource type="Texture2D" uid="uid://2wpc05gojd76" path="res://assets/Base Character/Equipment/weapons/bows/bow_master_sheet.png" id="6_61iqv"]
 [ext_resource type="Texture2D" uid="uid://peflha0qf4xa" path="res://assets/Base Character/hand_primary_master_sheet.png" id="6_yrx1h"]
-[ext_resource type="Texture2D" uid="uid://jw6rgs7pgc4d" path="res://assets/Base Character/Equipment/weapons/swords/jeweled_sword_master_sheet.png" id="7_61iqv"]
 [ext_resource type="PackedScene" uid="uid://dqvher5kimyl1" path="res://instrument/instrument.tscn" id="7_86gxa"]
 [ext_resource type="Texture2D" uid="uid://bove78x7cg5pr" path="res://assets/Base Character/Equipment/weapons/bows/arrow_master_sheet.png" id="7_yrx1h"]
 [ext_resource type="Texture2D" uid="uid://dh5panqgu8nxd" path="res://icons/circle.png" id="9_ry8fs"]
@@ -457,10 +457,10 @@ tracks/8/path = NodePath("Sprites/Ammo:frame")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
-"times": PackedFloat32Array(),
-"transitions": PackedFloat32Array(),
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": []
+"values": [150, 151, 152, 153, 154, 155]
 }
 
 [sub_resource type="Animation" id="Animation_7oxr3"]
@@ -570,10 +570,10 @@ tracks/8/path = NodePath("Sprites/Ammo:frame")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
-"times": PackedFloat32Array(),
-"transitions": PackedFloat32Array(),
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": []
+"values": [144, 145, 146, 147, 148, 149]
 }
 
 [sub_resource type="Animation" id="Animation_m6fku"]
@@ -683,10 +683,10 @@ tracks/8/path = NodePath("Sprites/Ammo:frame")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
-"times": PackedFloat32Array(),
-"transitions": PackedFloat32Array(),
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": []
+"values": [156, 157, 158, 159, 160, 161]
 }
 
 [sub_resource type="Animation" id="Animation_vf3u8"]
@@ -1497,6 +1497,18 @@ tracks/7/keys = {
 "update": 1,
 "values": [168, 169, 170, 171, 172, 173]
 }
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Sprites/Ammo:frame")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [168, 169, 170, 171, 172, 173]
+}
 
 [sub_resource type="Animation" id="Animation_ntlni"]
 resource_name = "crossbow_side"
@@ -1598,6 +1610,18 @@ tracks/7/keys = {
 "update": 1,
 "values": [162, 163, 164, 165, 166, 167]
 }
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Sprites/Ammo:frame")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [162, 163, 164, 165, 166, 167]
+}
 
 [sub_resource type="Animation" id="Animation_tka1x"]
 resource_name = "crossbow_up"
@@ -1694,6 +1718,18 @@ tracks/7/path = NodePath("Sprites/EquippedItem:frame")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [174, 175, 176, 177, 178, 179]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Sprites/Ammo:frame")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
 "times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
@@ -9961,41 +9997,48 @@ self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("4_61iqv")
 hframes = 24
 vframes = 22
+frame = 174
 
 [node name="Skin" type="Sprite2D" parent="Sprites"]
 self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("4_yrx1h")
 hframes = 24
 vframes = 22
+frame = 174
 
 [node name="Hand1" type="Sprite2D" parent="Sprites"]
 self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("6_yrx1h")
 hframes = 24
 vframes = 22
+frame = 174
 
 [node name="Head" type="Sprite2D" parent="Sprites"]
 visible = false
 texture = ExtResource("4_yrx1h")
 hframes = 24
 vframes = 22
+frame = 174
 
 [node name="Outfit" type="Sprite2D" parent="Sprites"]
 visible = false
 texture = ExtResource("4_yrx1h")
 hframes = 24
 vframes = 22
+frame = 174
 
 [node name="Boots" type="Sprite2D" parent="Sprites"]
 visible = false
 texture = ExtResource("4_yrx1h")
 hframes = 24
 vframes = 22
+frame = 174
 
 [node name="EquippedItem" type="Sprite2D" parent="Sprites"]
-texture = ExtResource("7_61iqv")
+texture = ExtResource("6_61iqv")
 hframes = 24
 vframes = 22
+frame = 174
 
 [node name="Ammo" type="Sprite2D" parent="Sprites"]
 texture = ExtResource("7_yrx1h")
