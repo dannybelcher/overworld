@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://djr83aa6sudd0"
-path="res://.godot/imported/mythril_arrow_master_sheet.png-8294e8efb86465c9d1a2d0a44bb95db0.ctex"
+uid="uid://befqlyr6qoaqp"
+path="res://.godot/imported/birch_bow_master_sheet.png-c873990f53140d1f9789ab257e780e03.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Base Character/Equipment/weapons/bows/mythril_arrow_master_sheet.png"
-dest_files=["res://.godot/imported/mythril_arrow_master_sheet.png-8294e8efb86465c9d1a2d0a44bb95db0.ctex"]
+source_file="res://assets/Base Character/Equipment/weapons/bows/birch_bow_master_sheet.png"
+dest_files=["res://.godot/imported/birch_bow_master_sheet.png-c873990f53140d1f9789ab257e780e03.ctex"]
 
 [params]
 

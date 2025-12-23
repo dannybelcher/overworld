@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://btx62wpelhyju" path="res://icons/swords-export.png" id="1_nvck6"]
 [ext_resource type="Script" uid="uid://dgjkfwcnkkdig" path="res://inventory/weapon_item.gd" id="2_e5bmf"]
-[ext_resource type="Texture2D" uid="uid://2wpc05gojd76" path="res://assets/Base Character/Equipment/weapons/bows/bow_master_sheet.png" id="3_nvck6"]
+[ext_resource type="Texture2D" uid="uid://befqlyr6qoaqp" path="res://assets/Base Character/Equipment/weapons/bows/birch_bow_master_sheet.png" id="3_nvck6"]
 
 [resource]
 script = ExtResource("2_e5bmf")

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bcy65ovebat0j"
-path="res://.godot/imported/steel_arrow_master_sheet.png-8fda2f3448abc9fa2def950316c350b4.ctex"
+uid="uid://dcypcuqef7ggt"
+path="res://.godot/imported/maple_bow_master_sheet.png-0127f3cf94a40e0d03ccbdaaa61a6a77.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Base Character/Equipment/weapons/bows/steel_arrow_master_sheet.png"
-dest_files=["res://.godot/imported/steel_arrow_master_sheet.png-8fda2f3448abc9fa2def950316c350b4.ctex"]
+source_file="res://assets/Base Character/Equipment/weapons/bows/maple_bow_master_sheet.png"
+dest_files=["res://.godot/imported/maple_bow_master_sheet.png-0127f3cf94a40e0d03ccbdaaa61a6a77.ctex"]
 
 [params]
 

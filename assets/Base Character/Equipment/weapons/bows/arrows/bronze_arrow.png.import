@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://gyhi1tf0v4jr"
-path="res://.godot/imported/arrow.png-b17144bd6bd8245eda3746f944707474.ctex"
+uid="uid://b4aao53dc2dqj"
+path="res://.godot/imported/bronze_arrow.png-d167debb77f42f542d2c0306972bca77.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Base Character/Equipment/weapons/bows/arrow.png"
-dest_files=["res://.godot/imported/arrow.png-b17144bd6bd8245eda3746f944707474.ctex"]
+source_file="res://assets/Base Character/Equipment/weapons/bows/arrows/bronze_arrow.png"
+dest_files=["res://.godot/imported/bronze_arrow.png-d167debb77f42f542d2c0306972bca77.ctex"]
 
 [params]
 

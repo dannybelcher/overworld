@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="Projectile" load_steps=3 format=3 uid="uid://bp17ohfitw02e"]
 
-[ext_resource type="Texture2D" uid="uid://gyhi1tf0v4jr" path="res://assets/Base Character/Equipment/weapons/bows/arrow.png" id="1_jh4jp"]
+[ext_resource type="Texture2D" uid="uid://cl1w3fjfhyovo" path="res://assets/Base Character/Equipment/weapons/bows/arrows/cosmic_arrow.png" id="1_jh4jp"]
 [ext_resource type="Script" uid="uid://rfou4v6m0v5a" path="res://projectile/projectile_resource.gd" id="2_eyxfy"]
 
 [resource]
@@ -8,6 +8,6 @@ script = ExtResource("2_eyxfy")
 icon = ExtResource("1_jh4jp")
 damage = 1
 element = 4
-speed = 100
+speed = 200
 color = Color(1, 1, 0.168627, 1)
 metadata/_custom_type_script = "uid://rfou4v6m0v5a"

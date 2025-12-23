@@ -1,7 +1,6 @@
-[gd_scene load_steps=9 format=3 uid="uid://c4c68r6ef6lo3"]
+[gd_scene load_steps=8 format=3 uid="uid://c4c68r6ef6lo3"]
 
 [ext_resource type="Script" uid="uid://b3lax833f6j6y" path="res://projectile/projectile.gd" id="1_6aa83"]
-[ext_resource type="Texture2D" uid="uid://cmpc2rx2e4sm8" path="res://icons/circle1.png" id="2_dr2av"]
 [ext_resource type="Resource" uid="uid://bp17ohfitw02e" path="res://projectile/arrow_projectile.tres" id="2_hrg8b"]
 [ext_resource type="Script" uid="uid://k3u7ksqaxnfd" path="res://base_entities/damage_boxes/hitbox.gd" id="2_makwg"]
 
@@ -33,7 +32,6 @@ script = ExtResource("1_6aa83")
 projectile = ExtResource("2_hrg8b")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-texture = ExtResource("2_dr2av")
 
 [node name="Hitbox" type="Area2D" parent="."]
 collision_layer = 88

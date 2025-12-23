@@ -26,6 +26,7 @@ func _physics_process(delta: float) -> void:
 			queue_free()
 
 func _on_hitbox_hit_something(area: Area2D) -> void:
+	print(9)
 	if area.get_parent().has_method("take_magic_damage"):
 		area.get_parent().take_magic_damage(node_2d, projectile.damage, projectile.element)
 	queue_free()

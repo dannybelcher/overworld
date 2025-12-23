@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d1qu62kffkwyg"
-path="res://.godot/imported/gold_arrow_master_sheet.png-eb9590c50cc97cf92b37918a1cb0b443.ctex"
+uid="uid://b2itc73xpsl2i"
+path="res://.godot/imported/mythril_arrow.png-c3ca7c6b410b55d2e6e265b046543383.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Base Character/Equipment/weapons/bows/gold_arrow_master_sheet.png"
-dest_files=["res://.godot/imported/gold_arrow_master_sheet.png-eb9590c50cc97cf92b37918a1cb0b443.ctex"]
+source_file="res://assets/Base Character/Equipment/weapons/bows/arrows/mythril_arrow.png"
+dest_files=["res://.godot/imported/mythril_arrow.png-c3ca7c6b410b55d2e6e265b046543383.ctex"]
 
 [params]
 

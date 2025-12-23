@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bm6a82a4xkrdd"
-path="res://.godot/imported/bronze_arrow_master_sheet.png-e818fc7e81eaa26ce56ef2bc2ae47160.ctex"
+uid="uid://cau5cf1dpli4t"
+path="res://.godot/imported/pine_bow_master_sheet.png-f6b7eaff4c23c9e6a76d2e02a3ab6a75.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Base Character/Equipment/weapons/bows/bronze_arrow_master_sheet.png"
-dest_files=["res://.godot/imported/bronze_arrow_master_sheet.png-e818fc7e81eaa26ce56ef2bc2ae47160.ctex"]
+source_file="res://assets/Base Character/Equipment/weapons/bows/pine_bow_master_sheet.png"
+dest_files=["res://.godot/imported/pine_bow_master_sheet.png-f6b7eaff4c23c9e6a76d2e02a3ab6a75.ctex"]
 
 [params]
 

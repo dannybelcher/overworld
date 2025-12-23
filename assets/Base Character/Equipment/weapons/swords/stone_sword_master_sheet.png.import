@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b2rr2u8ybgqxj"
-path="res://.godot/imported/adamantite_arrow_master_sheet.png-62b489e1effd80ab71d1e8afeacce349.ctex"
+uid="uid://dxi068m2ybc74"
+path="res://.godot/imported/stone_sword_master_sheet.png-42dccf5258670da384ee18cf50c3226c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Base Character/Equipment/weapons/bows/adamantite_arrow_master_sheet.png"
-dest_files=["res://.godot/imported/adamantite_arrow_master_sheet.png-62b489e1effd80ab71d1e8afeacce349.ctex"]
+source_file="res://assets/Base Character/Equipment/weapons/swords/stone_sword_master_sheet.png"
+dest_files=["res://.godot/imported/stone_sword_master_sheet.png-42dccf5258670da384ee18cf50c3226c.ctex"]
 
 [params]
 

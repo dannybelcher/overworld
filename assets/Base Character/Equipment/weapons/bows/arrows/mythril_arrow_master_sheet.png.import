@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dedjbkfm2n1mt"
-path="res://.godot/imported/cosmic_arrow_master_sheet.png-eb7335808eb158ca855d76d936101fc2.ctex"
+uid="uid://djr83aa6sudd0"
+path="res://.godot/imported/mythril_arrow_master_sheet.png-918d6a0d744dcd0f26aae4906624658b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Base Character/Equipment/weapons/bows/cosmic_arrow_master_sheet.png"
-dest_files=["res://.godot/imported/cosmic_arrow_master_sheet.png-eb7335808eb158ca855d76d936101fc2.ctex"]
+source_file="res://assets/Base Character/Equipment/weapons/bows/arrows/mythril_arrow_master_sheet.png"
+dest_files=["res://.godot/imported/mythril_arrow_master_sheet.png-918d6a0d744dcd0f26aae4906624658b.ctex"]
 
 [params]
 

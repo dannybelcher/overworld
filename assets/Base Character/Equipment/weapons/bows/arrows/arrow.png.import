@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cur235tvoi211"
-path="res://.godot/imported/platinum_arrow_master_sheet.png-e42a24e7a3e41281a5f1475ff301c8a8.ctex"
+uid="uid://gyhi1tf0v4jr"
+path="res://.godot/imported/arrow.png-6724bbdab0bdd32bc4903ff1cea00e3c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Base Character/Equipment/weapons/bows/platinum_arrow_master_sheet.png"
-dest_files=["res://.godot/imported/platinum_arrow_master_sheet.png-e42a24e7a3e41281a5f1475ff301c8a8.ctex"]
+source_file="res://assets/Base Character/Equipment/weapons/bows/arrows/arrow.png"
+dest_files=["res://.godot/imported/arrow.png-6724bbdab0bdd32bc4903ff1cea00e3c.ctex"]
 
 [params]
 
