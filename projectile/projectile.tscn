@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b3lax833f6j6y" path="res://projectile/projectile.gd" id="1_6aa83"]
 [ext_resource type="Texture2D" uid="uid://cmpc2rx2e4sm8" path="res://icons/circle1.png" id="2_dr2av"]
-[ext_resource type="Resource" uid="uid://bp17ohfitw02e" path="res://projectile/fireball_projectile.tres" id="2_hrg8b"]
+[ext_resource type="Resource" uid="uid://bp17ohfitw02e" path="res://projectile/arrow_projectile.tres" id="2_hrg8b"]
 [ext_resource type="Script" uid="uid://k3u7ksqaxnfd" path="res://base_entities/damage_boxes/hitbox.gd" id="2_makwg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_makwg"]
@@ -33,7 +33,6 @@ script = ExtResource("1_6aa83")
 projectile = ExtResource("2_hrg8b")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_dr2av")
 
 [node name="Hitbox" type="Area2D" parent="."]
@@ -53,6 +52,7 @@ trail_lifetime = 2.11
 process_material = SubResource("ParticleProcessMaterial_3dxjh")
 
 [node name="GPUParticles2D2" type="GPUParticles2D" parent="."]
+visible = false
 self_modulate = Color(0.918583, 0.918583, 7.70092e-07, 1)
 process_material = SubResource("ParticleProcessMaterial_hrg8b")
 

@@ -9,8 +9,8 @@
 [ext_resource type="Script" uid="uid://cmmcmnjiu8y6l" path="res://base_entities/damage_boxes/hurtbox.gd" id="5_dagc5"]
 [ext_resource type="Texture2D" uid="uid://2wpc05gojd76" path="res://assets/Base Character/Equipment/weapons/bows/bow_master_sheet.png" id="6_61iqv"]
 [ext_resource type="Texture2D" uid="uid://peflha0qf4xa" path="res://assets/Base Character/hand_primary_master_sheet.png" id="6_yrx1h"]
+[ext_resource type="Texture2D" uid="uid://cur235tvoi211" path="res://assets/Base Character/Equipment/weapons/bows/platinum_arrow_master_sheet.png" id="7_61iqv"]
 [ext_resource type="PackedScene" uid="uid://dqvher5kimyl1" path="res://instrument/instrument.tscn" id="7_86gxa"]
-[ext_resource type="Texture2D" uid="uid://bove78x7cg5pr" path="res://assets/Base Character/Equipment/weapons/bows/arrow_master_sheet.png" id="7_yrx1h"]
 [ext_resource type="Texture2D" uid="uid://dh5panqgu8nxd" path="res://icons/circle.png" id="9_ry8fs"]
 
 [sub_resource type="Resource" id="Resource_wo0do"]
@@ -9997,51 +9997,44 @@ self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("4_61iqv")
 hframes = 24
 vframes = 22
-frame = 3
 
 [node name="Skin" type="Sprite2D" parent="Sprites"]
 self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("4_yrx1h")
 hframes = 24
 vframes = 22
-frame = 3
 
 [node name="Hand1" type="Sprite2D" parent="Sprites"]
 self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("6_yrx1h")
 hframes = 24
 vframes = 22
-frame = 3
 
 [node name="Head" type="Sprite2D" parent="Sprites"]
 visible = false
 texture = ExtResource("4_yrx1h")
 hframes = 24
 vframes = 22
-frame = 3
 
 [node name="Outfit" type="Sprite2D" parent="Sprites"]
 visible = false
 texture = ExtResource("4_yrx1h")
 hframes = 24
 vframes = 22
-frame = 3
 
 [node name="Boots" type="Sprite2D" parent="Sprites"]
 visible = false
 texture = ExtResource("4_yrx1h")
 hframes = 24
 vframes = 22
-frame = 3
 
 [node name="EquippedItem" type="Sprite2D" parent="Sprites"]
 texture = ExtResource("6_61iqv")
 hframes = 24
 vframes = 22
-frame = 3
 
 [node name="Ammo" type="Sprite2D" parent="Sprites"]
-texture = ExtResource("7_yrx1h")
+texture = ExtResource("7_61iqv")
 hframes = 24
 vframes = 22
 frame = 1

@@ -15,6 +15,7 @@ extends BaseEntity
 @export var sleep_time: String = "3:00AM"
 const FISHING_MINIGAME = preload("res://animals/fishing/fishing_minigame.tscn")
 const FISHING_BOBBER = preload("res://animals/fishing/bobber.tscn")
+const projectile_scene = preload("res://projectile/projectile.tscn")
 
 var input_vector: Vector2 = Vector2.ZERO
 var last_input_vector: Vector2 = Vector2.ZERO
@@ -254,7 +255,8 @@ func use_item():
 						stats.set_type(currently_equipped.element_modifier.element)
 						stats.set_elemental_buff((1 + currently_equipped.element_modifier.tier))
 					
-					activate_weapon_hitbox(last_input_vector)					
+					activate_weapon_hitbox(last_input_vector)
+					fire_projectile(load("uid://bp17ohfitw02e"))
 					playback.travel(currently_equipped.name + "State")
 				Item.ItemType.FISHING_ROD:
 					if use_item_raycast.is_colliding():
@@ -412,3 +414,23 @@ func activate_weapon_hitbox(direction: Vector2, duration: float = 0.3) -> void:
 	if hitbox_parent:
 		hitbox_parent.position = Vector2.ZERO
 		hitbox_parent.rotation = 0.0
+
+func fire_projectile(projectile: Projectile) -> void:
+	if not projectile or not projectile_scene:
+		return
+
+	var proj_instance = projectile_scene.instantiate() as ProjectileObject
+	var proj: Projectile = projectile.duplicate()
+	proj.damage *= stats.levels[Stats.Skill.MAGIC]
+	proj_instance.projectile = proj
+	
+	proj_instance.node_2d = self
+
+	var offset_distance := 8.0
+	var spawn_offset = last_input_vector.normalized() * offset_distance
+
+	proj_instance.global_position = global_position + spawn_offset
+	proj_instance.velocity = last_input_vector.normalized() * projectile.speed
+
+	get_tree().current_scene.add_child(proj_instance)
+	proj_instance.lifetime = projectile.duration

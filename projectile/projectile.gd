@@ -14,7 +14,8 @@ func _ready() -> void:
 	if projectile:
 		hitbox_shape.shape.size = projectile.size
 		lifetime = projectile.duration
-		sprite_2d.self_modulate = projectile.color
+		#sprite_2d.self_modulate = projectile.color
+		sprite_2d.texture = projectile.icon
 		connect("area_entered", Callable(self, "_on_hitbox_hit_something"))
 		
 func _physics_process(delta: float) -> void:
