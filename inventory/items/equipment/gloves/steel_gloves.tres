@@ -1,30 +1,13 @@
 [gd_resource type="Resource" script_class="Equipment" load_steps=3 format=3 uid="uid://cbodl8lq1he78"]
 
-[ext_resource type="Texture2D" uid="uid://caoxtk67e2ppd" path="res://icons/gloves.png" id="1_ictl3"]
-[ext_resource type="Script" uid="uid://c0dcnwmwacbp8" path="res://inventory/equipment.gd" id="2_hi66c"]
+[ext_resource type="Texture2D" uid="uid://caoxtk67e2ppd" path="res://icons/gloves.png" id="1_50r5b"]
+[ext_resource type="Script" uid="uid://c0dcnwmwacbp8" path="res://inventory/equipment.gd" id="2_1rc0v"]
 
 [resource]
-script = ExtResource("2_hi66c")
-status_effects = Array[int]([])
-health_effect = 0
-resonance_effect = 0
+script = ExtResource("2_1rc0v")
 equipment_set = 1
-name = "Iron gloves"
-description = ""
-icon = ExtResource("1_ictl3")
-actions = Array[String](["Use", "Drop", "Inspect"])
+name = "Steel gloves"
+icon = ExtResource("1_50r5b")
 stackable = false
-max_stack_size = 64
-tier = 0
 item_type = 17
-value = 1
-use_region = false
-region_pos = Vector2i(16, 16)
-region_size = Vector2i(16, 16)
-placement_size = Vector2(1, 1)
-giftable = true
-collision_size = Vector2(16, 16)
-collision_offset = Vector2(0, 0)
-effect_type = 0
-effect_value = 0
 metadata/_custom_type_script = "uid://uc5svyyewjf8"

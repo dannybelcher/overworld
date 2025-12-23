@@ -215,6 +215,7 @@ func use_item():
 	
 	if can_move:
 		if currently_equipped:
+			equipped_item.texture = currently_equipped.sprite_sheet
 			match currently_equipped.item_type:
 				Item.ItemType.WATERING_CAN:
 					playback.travel("WaterState")
@@ -234,7 +235,7 @@ func use_item():
 						var target = use_item_raycast.get_collider()
 
 						if target.type == Item.ItemType.PICKAXE:
-							target.deal_damage(Item.ItemType.PICKAXE, 1, 0.35)
+							target.deal_damage(Item.ItemType.PICKAXE, 1 + currently_equipped.tier, 0.35)
 							stats.add_experience(Stats.Skill.MINING, 1)
 					return
 				Item.ItemType.AXE:
@@ -242,7 +243,7 @@ func use_item():
 					if use_item_raycast.is_colliding():
 						var target = use_item_raycast.get_collider()
 						if target.type == Item.ItemType.AXE:
-							target.deal_damage(Item.ItemType.AXE, 1, 0.35)
+							target.deal_damage(Item.ItemType.AXE, 1 + currently_equipped.tier, 0.35)
 					return
 				Item.ItemType.WEAPON:
 					stats.set_damage(currently_equipped.damage)
@@ -253,9 +254,7 @@ func use_item():
 						stats.set_type(currently_equipped.element_modifier.element)
 						stats.set_elemental_buff((1 + currently_equipped.element_modifier.tier))
 					
-					activate_weapon_hitbox(last_input_vector)
-					equipped_item.texture = currently_equipped.sprite_sheet
-					
+					activate_weapon_hitbox(last_input_vector)					
 					playback.travel(currently_equipped.name + "State")
 				Item.ItemType.FISHING_ROD:
 					if use_item_raycast.is_colliding():

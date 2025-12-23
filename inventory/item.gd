@@ -48,6 +48,7 @@ enum EffectType {
 @export var effect_type: EffectType = EffectType.NONE
 @export var effect_value: int = 0
 #@export var effect_duration: float = 0.0
+@export var sprite_sheet: Texture2D
 
 func get_rarity_color() -> Color:
 	match tier:

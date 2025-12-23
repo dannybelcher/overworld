@@ -18,7 +18,7 @@ const TYPES := {
 		"none": 0,
 		"res://destructibles/resources/ores/stone_destructible.tres": 60,
 		"res://destructibles/resources/ores/coal_destructible.tres": 15,
-		"res://destructibles/resources/ores/lead_destructible.tres": 15,
+		"res://destructibles/resources/ores/tungsten_destructible.tres": 15,
 		"res://destructibles/resources/ores/iron_destructible.tres": 15,
 		"res://destructibles/resources/gems/topaz_destructible.tres": 20
 
@@ -27,7 +27,7 @@ const TYPES := {
 		"none": 0,
 		"res://destructibles/resources/ores/stone_destructible.tres": 60,
 		"res://destructibles/resources/ores/coal_destructible.tres": 15,
-		"res://destructibles/resources/ores/tungsten_destructible.tres": 15,
+		"res://destructibles/resources/ores/silver_destructible.tres": 15,
 		"res://destructibles/resources/ores/gold_destructible.tres": 15,
 		"res://destructibles/resources/gems/amethyst_destructible.tres": 20
 
@@ -36,7 +36,7 @@ const TYPES := {
 		"none": 0,
 		"res://destructibles/resources/ores/stone_destructible.tres": 60,
 		"res://destructibles/resources/ores/coal_destructible.tres": 15,
-		"res://destructibles/resources/ores/silver_destructible.tres": 15,
+		"res://destructibles/resources/ores/palladium_destructible.tres": 15,
 		"res://destructibles/resources/ores/platinum_destructible.tres": 15,
 		"res://destructibles/resources/gems/emerald_destructible.tres": 20
 
@@ -45,7 +45,7 @@ const TYPES := {
 		"none": 0,
 		"res://destructibles/resources/ores/stone_destructible.tres": 60,
 		"res://destructibles/resources/ores/coal_destructible.tres": 15,
-		"res://destructibles/resources/ores/palladium_destructible.tres": 15,
+		"res://destructibles/resources/ores/lead_destructible.tres": 15,
 		"res://destructibles/resources/ores/orichalcum_destructible.tres": 15,
 		"res://destructibles/resources/gems/sapphire_destructible.tres": 20
 

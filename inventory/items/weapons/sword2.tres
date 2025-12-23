@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://btx62wpelhyju" path="res://icons/swords-export.png" id="1_iveu5"]
 [ext_resource type="Script" uid="uid://dgjkfwcnkkdig" path="res://inventory/weapon_item.gd" id="2_8tlu2"]
-[ext_resource type="Texture2D" uid="uid://ciygasv2ko815" path="res://assets/Base Character/Equipment/weapons/swords/hilted_sword_master_sheet.png" id="3_8tlu2"]
+[ext_resource type="Texture2D" uid="uid://b8364rg2yklcq" path="res://assets/Base Character/Equipment/weapons/swords/cosmic_sword_master_sheet.png" id="3_8tlu2"]
 
 [resource]
 script = ExtResource("2_8tlu2")
