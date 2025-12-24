@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ch2iwfdxcjm5v"
-path="res://.godot/imported/adamantite_bolt.png-ecedcad1d04021fabe7348c087d7b326.ctex"
+uid="uid://cqg6ri4kmyhkc"
+path="res://.godot/imported/bronze_bolt.png-c56f338fd559552e7dcb2543a63b79ef.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Base Character/Equipment/weapons/crossbows/adamantite_bolt.png"
-dest_files=["res://.godot/imported/adamantite_bolt.png-ecedcad1d04021fabe7348c087d7b326.ctex"]
+source_file="res://assets/Base Character/Equipment/weapons/crossbows/bolts/bronze_bolt.png"
+dest_files=["res://.godot/imported/bronze_bolt.png-c56f338fd559552e7dcb2543a63b79ef.ctex"]
 
 [params]
 

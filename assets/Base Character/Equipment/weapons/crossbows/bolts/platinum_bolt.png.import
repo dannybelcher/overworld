@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bstniwewiomi8"
-path="res://.godot/imported/mythril_bolt.png-24b1f6774f7b598c18c73fe8ce43e01f.ctex"
+uid="uid://btuybw5ehrh2x"
+path="res://.godot/imported/platinum_bolt.png-2543a144f0619bad20aff84c1ffda4cd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Base Character/Equipment/weapons/crossbows/mythril_bolt.png"
-dest_files=["res://.godot/imported/mythril_bolt.png-24b1f6774f7b598c18c73fe8ce43e01f.ctex"]
+source_file="res://assets/Base Character/Equipment/weapons/crossbows/bolts/platinum_bolt.png"
+dest_files=["res://.godot/imported/platinum_bolt.png-2543a144f0619bad20aff84c1ffda4cd.ctex"]
 
 [params]
 

@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="Projectile" load_steps=3 format=3 uid="uid://bp17ohfitw02e"]
 
-[ext_resource type="Texture2D" uid="uid://dbfwwpeuoupid" path="res://assets/Base Character/Equipment/weapons/crossbows/gold_bolt.png" id="1_jh4jp"]
+[ext_resource type="Texture2D" uid="uid://btuybw5ehrh2x" path="res://assets/Base Character/Equipment/weapons/crossbows/bolts/platinum_bolt.png" id="1_jh4jp"]
 [ext_resource type="Script" uid="uid://rfou4v6m0v5a" path="res://projectile/projectile_resource.gd" id="2_eyxfy"]
 
 [resource]
