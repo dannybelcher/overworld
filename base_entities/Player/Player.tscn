@@ -1551,6 +1551,20 @@ tracks/8/keys = {
 "update": 1,
 "values": [168, 169, 170, 171, 172, 173]
 }
+tracks/9/type = "method"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath(".")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0.5),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"fire_projectile"
+}]
+}
 
 [sub_resource type="Animation" id="Animation_ntlni"]
 resource_name = "crossbow_side"
@@ -1664,6 +1678,20 @@ tracks/8/keys = {
 "update": 1,
 "values": [162, 163, 164, 165, 166, 167]
 }
+tracks/9/type = "method"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath(".")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0.5),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"fire_projectile"
+}]
+}
 
 [sub_resource type="Animation" id="Animation_tka1x"]
 resource_name = "crossbow_up"
@@ -1776,6 +1804,20 @@ tracks/8/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [174, 175, 176, 177, 178, 179]
+}
+tracks/9/type = "method"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath(".")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0.5),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"fire_projectile"
+}]
 }
 
 [sub_resource type="Animation" id="Animation_elfpb"]
@@ -10039,48 +10081,48 @@ self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("4_61iqv")
 hframes = 24
 vframes = 22
-frame = 144
+frame = 174
 
 [node name="Skin" type="Sprite2D" parent="Sprites"]
 self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("4_yrx1h")
 hframes = 24
 vframes = 22
-frame = 144
+frame = 174
 
 [node name="Hand1" type="Sprite2D" parent="Sprites"]
 self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("6_yrx1h")
 hframes = 24
 vframes = 22
-frame = 144
+frame = 174
 
 [node name="Head" type="Sprite2D" parent="Sprites"]
 visible = false
 texture = ExtResource("4_yrx1h")
 hframes = 24
 vframes = 22
-frame = 144
+frame = 174
 
 [node name="Outfit" type="Sprite2D" parent="Sprites"]
 visible = false
 texture = ExtResource("4_yrx1h")
 hframes = 24
 vframes = 22
-frame = 144
+frame = 174
 
 [node name="Boots" type="Sprite2D" parent="Sprites"]
 visible = false
 texture = ExtResource("4_yrx1h")
 hframes = 24
 vframes = 22
-frame = 144
+frame = 174
 
 [node name="EquippedItem" type="Sprite2D" parent="Sprites"]
 texture = ExtResource("6_61iqv")
 hframes = 24
 vframes = 22
-frame = 144
+frame = 174
 
 [node name="Ammo" type="Sprite2D" parent="Sprites"]
 texture = ExtResource("7_61iqv")

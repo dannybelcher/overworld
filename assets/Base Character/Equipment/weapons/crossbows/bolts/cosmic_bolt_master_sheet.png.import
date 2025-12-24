@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c8noh72w5vxdy"
-path="res://.godot/imported/adamantite_bolt_master_sheet.png-795894cdf8297892750f3665bed454d2.ctex"
+uid="uid://cjeyrbcn330ql"
+path="res://.godot/imported/cosmic_bolt_master_sheet.png-855496fe3910a79f272a1ce6e5323c98.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Base Character/Equipment/weapons/crossbows/adamantite_bolt_master_sheet.png"
-dest_files=["res://.godot/imported/adamantite_bolt_master_sheet.png-795894cdf8297892750f3665bed454d2.ctex"]
+source_file="res://assets/Base Character/Equipment/weapons/crossbows/bolts/cosmic_bolt_master_sheet.png"
+dest_files=["res://.godot/imported/cosmic_bolt_master_sheet.png-855496fe3910a79f272a1ce6e5323c98.ctex"]
 
 [params]
 

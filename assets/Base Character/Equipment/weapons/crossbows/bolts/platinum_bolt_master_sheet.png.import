@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bmxtmudngx5a1"
-path="res://.godot/imported/steel_bolt_master_sheet.png-75b521ba8e59667ed19581e5f7e1915b.ctex"
+uid="uid://cljf8yu5wyi03"
+path="res://.godot/imported/platinum_bolt_master_sheet.png-56cfe0912ec7f07ed82fd331cbfed5dd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Base Character/Equipment/weapons/crossbows/steel_bolt_master_sheet.png"
-dest_files=["res://.godot/imported/steel_bolt_master_sheet.png-75b521ba8e59667ed19581e5f7e1915b.ctex"]
+source_file="res://assets/Base Character/Equipment/weapons/crossbows/bolts/platinum_bolt_master_sheet.png"
+dest_files=["res://.godot/imported/platinum_bolt_master_sheet.png-56cfe0912ec7f07ed82fd331cbfed5dd.ctex"]
 
 [params]
 

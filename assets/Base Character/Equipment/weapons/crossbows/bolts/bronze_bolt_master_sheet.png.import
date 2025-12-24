@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://vrixhbx5f6wr"
-path="res://.godot/imported/crossbow_master_sheet.png-b91dc8a3aa3023c87f54463b59fcd10b.ctex"
+uid="uid://cvlnx5l0fwgyu"
+path="res://.godot/imported/bronze_bolt_master_sheet.png-70133163336ef7204aa7a8e4a61e113c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Base Character/Equipment/weapons/crossbows/crossbow_master_sheet.png"
-dest_files=["res://.godot/imported/crossbow_master_sheet.png-b91dc8a3aa3023c87f54463b59fcd10b.ctex"]
+source_file="res://assets/Base Character/Equipment/weapons/crossbows/bolts/bronze_bolt_master_sheet.png"
+dest_files=["res://.godot/imported/bronze_bolt_master_sheet.png-70133163336ef7204aa7a8e4a61e113c.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://du8by1ddm4644"
-path="res://.godot/imported/orichalcum_bolt_master_sheet.png-32cc1d5d15866e6b4b6d0dfa0d4b5fff.ctex"
+uid="uid://cr0lcbv1ouhkp"
+path="res://.godot/imported/steel_bolt.png-1f3122a97e69538e4c84e81ce04894f9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Base Character/Equipment/weapons/crossbows/orichalcum_bolt_master_sheet.png"
-dest_files=["res://.godot/imported/orichalcum_bolt_master_sheet.png-32cc1d5d15866e6b4b6d0dfa0d4b5fff.ctex"]
+source_file="res://assets/Base Character/Equipment/weapons/crossbows/steel_bolt.png"
+dest_files=["res://.godot/imported/steel_bolt.png-1f3122a97e69538e4c84e81ce04894f9.ctex"]
 
 [params]
 
