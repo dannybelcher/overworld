@@ -218,6 +218,10 @@ func use_item():
 	if can_move:
 		if currently_equipped:
 			equipped_item.texture = currently_equipped.sprite_sheet
+			
+			##USE SIGNAL FOR EQUIP AND UNEQUIP
+			if Inventory.hotbar.get_current().loaded_ammo:
+				$Sprites/Ammo.texture = Inventory.hotbar.get_current().loaded_ammo.sprite_sheet
 			match currently_equipped.item_type:
 				Item.ItemType.WATERING_CAN:
 					playback.travel("WaterState")

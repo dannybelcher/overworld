@@ -38,3 +38,6 @@ func update():
  
 func use_current():
 	get_child(index).amount -= 1
+
+func get_current():
+	return get_child(index)
