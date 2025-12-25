@@ -11,7 +11,7 @@ class_name Equipment
 			return equipment_set + 1
 		return 0
 		
-enum EquipmentSet { BRONZE, STEEL, GOLD, PLATINUM, MER, FROSTKIN, ELVEN, DURN, COSMIC }
+enum EquipmentSet { BRONZE, STEEL, GOLD, PLATINUM, ORICHALCUM, MYTHRIL, ADAMANTITE, COSMIC }
 @export var equipment_set: EquipmentSet = EquipmentSet.BRONZE
 
 var is_primary_color: bool:
@@ -23,9 +23,9 @@ const EQUIPMENT_COLORS := {
 	EquipmentSet.STEEL: Color(0.7, 0.7, 0.7),
 	EquipmentSet.GOLD: Color(1.0, 0.84, 0.0),
 	EquipmentSet.PLATINUM: Color(0.9, 0.9, 1.0),
-	EquipmentSet.MER: Color(0.2, 0.9, 0.75),
-	EquipmentSet.FROSTKIN: Color(0.6, 0.8, 1.0),
-	EquipmentSet.ELVEN: Color(0.9, 0.3, 0.3),
+	EquipmentSet.ORICHALCUM: Color(0.2, 0.9, 0.75),
+	EquipmentSet.MYTHRIL: Color(0.6, 0.8, 1.0),
+	EquipmentSet.ADAMANTITE: Color(0.9, 0.3, 0.3),
 	EquipmentSet.COSMIC: Color(0.5, 0.35, 0.9)
 }
 

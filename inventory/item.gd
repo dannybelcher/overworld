@@ -35,7 +35,7 @@ var icon_texture: Texture2D:
 @export var primary_color: Color
 @export var secondary_color: Color
 
-enum ItemType { WEAPON, ARMOR, CONSUMABLE, WATERING_CAN, HOE, SICKLE, MATERIAL, SEED, FISHING_ROD, PICKAXE, AXE, MISC, FARM_PLACEABLE, HOUSE_PLACEABLE, ORE, PROCESSOR, CONTAINER, GLOVES, BOOTS, HAT, RING, INSTRUMENT, GEM, CARPET, WALL_DECOR, BANNER }
+enum ItemType { WEAPON, ARMOR, CONSUMABLE, WATERING_CAN, HOE, SICKLE, MATERIAL, SEED, FISHING_ROD, PICKAXE, AXE, MISC, FARM_PLACEABLE, HOUSE_PLACEABLE, ORE, PROCESSOR, CONTAINER, GLOVES, BOOTS, HAT, RING, INSTRUMENT, GEM, CARPET, WALL_DECOR, BANNER, AMMO }
 
 enum EffectType {
 	NONE,
@@ -48,7 +48,6 @@ enum EffectType {
 @export var effect_type: EffectType = EffectType.NONE
 @export var effect_value: int = 0
 #@export var effect_duration: float = 0.0
-@export var sprite_sheet: Texture2D
 
 func get_rarity_color() -> Color:
 	match tier:

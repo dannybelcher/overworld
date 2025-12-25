@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Ammo" load_steps=2 format=3 uid="uid://dqfycc66m8v2c"]
+
+[ext_resource type="Script" uid="uid://dej4omapo7vej" path="res://inventory/ammo_item.gd" id="1_y32rt"]
+
+[resource]
+script = ExtResource("1_y32rt")
+name = "Bronze arrow"
+item_type = 0
+metadata/_custom_type_script = "uid://dej4omapo7vej"
