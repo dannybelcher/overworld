@@ -35,6 +35,7 @@ var can_interact := false
 
 var is_swimming: bool = false
 var projectile: Projectile = preload("uid://bp17ohfitw02e")
+var current_ammo: Ammo = null
 
 func entity_ready() -> void:
 	GameManager.music_mode_changed.connect(on_music_mode_changed)
@@ -218,10 +219,7 @@ func use_item():
 	if can_move:
 		if currently_equipped:
 			equipped_item.texture = currently_equipped.sprite_sheet
-			
-			##USE SIGNAL FOR EQUIP AND UNEQUIP
-			if Inventory.hotbar.get_current().loaded_ammo:
-				$Sprites/Ammo.texture = Inventory.hotbar.get_current().loaded_ammo.sprite_sheet
+
 			match currently_equipped.item_type:
 				Item.ItemType.WATERING_CAN:
 					playback.travel("WaterState")
@@ -420,12 +418,14 @@ func activate_weapon_hitbox(direction: Vector2, duration: float = 0.3) -> void:
 		hitbox_parent.rotation = 0.0
 
 func fire_projectile() -> void:
-	if not projectile or not projectile_scene:
+	if not projectile or not projectile_scene or not current_ammo:
 		return
 
 	var proj_instance = projectile_scene.instantiate() as ProjectileObject
 	var proj: Projectile = projectile.duplicate()
 	proj.damage *= stats.levels[Stats.Skill.MAGIC]
+	proj.icon = current_ammo.texture
+
 	proj_instance.projectile = proj
 	
 	proj_instance.node_2d = self
@@ -440,6 +440,14 @@ func fire_projectile() -> void:
 	proj_instance.global_position = global_position + spawn_offset
 	proj_instance.velocity = last_input_vector.normalized() * projectile.speed
 	proj_instance.rotation = direction.angle()
-	
 	get_tree().current_scene.add_child(proj_instance)
 	proj_instance.lifetime = projectile.duration
+
+func equip_ammo(item: Ammo):
+	current_ammo = item
+	$Sprites/Ammo.texture = current_ammo.sprite_sheet
+	
+func unequip_ammo():
+	current_ammo = null
+	$Sprites/Ammo.texture = null
+	

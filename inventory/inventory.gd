@@ -134,80 +134,6 @@ func use_stackable_item():
 
 func _on_save_game():
 	save_inventory()
-	
-func serialize_inventory() -> Dictionary:
-	var player = get_tree().get_first_node_in_group("player")
-	var gold_amount = 0
-	if player is Player:
-		gold_amount = player.stats.gold
-
-	var save_data = {
-		"hotbar": [],
-		"grid": [],
-		"equipment": [],
-		"gold": gold_amount
-	}
-
-	for i in range(hotbar.get_child_count()):
-		var slot = hotbar.get_child(i)
-		if slot.item != null:
-			var slot_data = {
-				"index": i,
-				"item_resource_path": slot.item.resource_path if slot.item.resource_path != "" else slot.item.template_path,
-				"amount": slot.amount,
-				"quality": slot.quality
-			}
-			
-			if slot.item.name.to_lower() == "banner":
-				slot_data["primary_color"] = var_to_str(slot.item.primary_color)
-				slot_data["secondary_color"] = var_to_str(slot.item.secondary_color)
-				slot_data["sub_item_type"] = slot.item.sub_item_type
-					
-			if slot.item.name.to_lower() == "carpet":
-				slot_data["primary_color"] = var_to_str(slot.item.primary_color)
-				slot_data["secondary_color"] = var_to_str(slot.item.secondary_color)
-				slot_data["sub_item_type"] = slot.item.sub_item_type
-				slot_data["length"] = slot.item.placement_size.x
-				slot_data["width"] = slot.item.placement_size.y
-					
-			save_data["hotbar"].append(slot_data)
-
-	for i in range(grid.get_child_count()):
-		var slot = grid.get_child(i)
-		if slot.item != null:
-			var slot_data = {
-				"index": i,
-				"item_resource_path": slot.item.resource_path if slot.item.resource_path != "" else slot.item.template_path,
-				"amount": slot.amount,
-				"quality": slot.quality
-			}
-			
-			if slot.item.name.to_lower() == "banner":
-				slot_data["primary_color"] = var_to_str(slot.item.primary_color)
-				slot_data["secondary_color"] = var_to_str(slot.item.secondary_color)
-				slot_data["sub_item_type"] = slot.item.sub_item_type
-					
-			if slot.item.name.to_lower() == "carpet":
-				slot_data["primary_color"] = var_to_str(slot.item.primary_color)
-				slot_data["secondary_color"] = var_to_str(slot.item.secondary_color)
-				slot_data["sub_item_type"] = slot.item.sub_item_type
-				slot_data["length"] = slot.item.placement_size.x
-				slot_data["width"] = slot.item.placement_size.y				
-					
-			save_data["grid"].append(slot_data)
-
-	for i in range(equipment.get_child_count()):
-		var slot = equipment.get_child(i)
-		if slot.item != null:
-			var slot_data = {
-				"index": i,
-				"item_resource_path": slot.item.resource_path if slot.item.resource_path != "" else slot.item.template_path,
-				"quality": slot.quality
-			}
-			
-			save_data["equipment"].append(slot_data)
-
-	return save_data
 
 func save_inventory():
 	var save_data = serialize_inventory()
@@ -236,6 +162,110 @@ func load_inventory():
 		return
 
 	deserialize_inventory(json.data)
+
+func clear_inventory():
+	for slot in hotbar.get_children():
+		slot.item = null
+		slot.amount = 0
+		slot.quality = -1
+	for slot in grid.get_children():
+		slot.item = null
+		slot.amount = 0
+		slot.quality = -1
+	for slot in equipment.get_children():
+		slot.item = null
+		slot.amount = 0
+		slot.quality = -1
+	emit_signal("inventory_changed")
+
+func serialize_inventory() -> Dictionary:
+	var player = get_tree().get_first_node_in_group("player")
+	var gold_amount = 0
+	if player is Player:
+		gold_amount = player.stats.gold
+
+	var save_data = {
+		"hotbar": [],
+		"grid": [],
+		"equipment": [],
+		"gold": gold_amount
+	}
+
+	for i in range(hotbar.get_child_count()):
+		var slot = hotbar.get_child(i)
+		if slot.item != null:
+			var slot_data = {
+				"index": i,
+				"item_resource_path": slot.item.resource_path if slot.item.resource_path != "" else slot.item.template_path,
+				"amount": slot.amount,
+				"quality": slot.quality
+			}
+			
+			# Save loaded ammo for bows
+			if slot.loaded_ammo != null:
+				slot_data["loaded_ammo_path"] = slot.loaded_ammo.resource_path if slot.loaded_ammo.resource_path != "" else slot.loaded_ammo.template_path
+				slot_data["loaded_ammo_amount"] = slot.loaded_ammo_amount
+			
+			if slot.item.name.to_lower() == "banner":
+				slot_data["primary_color"] = var_to_str(slot.item.primary_color)
+				slot_data["secondary_color"] = var_to_str(slot.item.secondary_color)
+				slot_data["sub_item_type"] = slot.item.sub_item_type
+					
+			if slot.item.name.to_lower() == "carpet":
+				slot_data["primary_color"] = var_to_str(slot.item.primary_color)
+				slot_data["secondary_color"] = var_to_str(slot.item.secondary_color)
+				slot_data["sub_item_type"] = slot.item.sub_item_type
+				slot_data["length"] = slot.item.placement_size.x
+				slot_data["width"] = slot.item.placement_size.y
+					
+			save_data["hotbar"].append(slot_data)
+
+	for i in range(grid.get_child_count()):
+		var slot = grid.get_child(i)
+		if slot.item != null:
+			var slot_data = {
+				"index": i,
+				"item_resource_path": slot.item.resource_path if slot.item.resource_path != "" else slot.item.template_path,
+				"amount": slot.amount,
+				"quality": slot.quality
+			}
+			
+			# Save loaded ammo for bows
+			if slot.loaded_ammo != null:
+				slot_data["loaded_ammo_path"] = slot.loaded_ammo.resource_path if slot.loaded_ammo.resource_path != "" else slot.loaded_ammo.template_path
+				slot_data["loaded_ammo_amount"] = slot.loaded_ammo_amount
+			
+			if slot.item.name.to_lower() == "banner":
+				slot_data["primary_color"] = var_to_str(slot.item.primary_color)
+				slot_data["secondary_color"] = var_to_str(slot.item.secondary_color)
+				slot_data["sub_item_type"] = slot.item.sub_item_type
+					
+			if slot.item.name.to_lower() == "carpet":
+				slot_data["primary_color"] = var_to_str(slot.item.primary_color)
+				slot_data["secondary_color"] = var_to_str(slot.item.secondary_color)
+				slot_data["sub_item_type"] = slot.item.sub_item_type
+				slot_data["length"] = slot.item.placement_size.x
+				slot_data["width"] = slot.item.placement_size.y				
+					
+			save_data["grid"].append(slot_data)
+
+	for i in range(equipment.get_child_count()):
+		var slot = equipment.get_child(i)
+		if slot.item != null:
+			var slot_data = {
+				"index": i,
+				"item_resource_path": slot.item.resource_path if slot.item.resource_path != "" else slot.item.template_path,
+				"quality": slot.quality
+			}
+			
+			# Save loaded ammo for bows in equipment
+			if slot.loaded_ammo != null:
+				slot_data["loaded_ammo_path"] = slot.loaded_ammo.resource_path if slot.loaded_ammo.resource_path != "" else slot.loaded_ammo.template_path
+				slot_data["loaded_ammo_amount"] = slot.loaded_ammo_amount
+			
+			save_data["equipment"].append(slot_data)
+
+	return save_data
 
 func deserialize_inventory(save_data: Dictionary):
 	clear_inventory()
@@ -273,6 +303,19 @@ func deserialize_inventory(save_data: Dictionary):
 					slot.amount = amount
 					slot.quality = quality
 					
+					if item_data.has("loaded_ammo_path") and item_data.has("loaded_ammo_amount"):
+						var ammo_path = item_data["loaded_ammo_path"]
+						var ammo_amount = item_data["loaded_ammo_amount"]
+						var ammo_item = load(ammo_path)
+						if ammo_item != null:
+							slot.loaded_ammo = ammo_item
+							slot.loaded_ammo_amount = ammo_amount
+							slot.update()
+							
+							var player = get_tree().get_first_node_in_group("player")
+							if player and player.has_method("equip_ammo"):
+								player.equip_ammo(ammo_item)
+					
 	if "grid" in save_data:
 		for item_data in save_data["grid"]:
 			var index = item_data.index
@@ -307,6 +350,15 @@ func deserialize_inventory(save_data: Dictionary):
 					slot.amount = amount
 					slot.quality = quality
 					
+					if item_data.has("loaded_ammo_path") and item_data.has("loaded_ammo_amount"):
+						var ammo_path = item_data["loaded_ammo_path"]
+						var ammo_amount = item_data["loaded_ammo_amount"]
+						var ammo_item = load(ammo_path)
+						if ammo_item != null:
+							slot.loaded_ammo = ammo_item
+							slot.loaded_ammo_amount = ammo_amount
+							slot.update()
+					
 	if "equipment" in save_data:
 		var player = get_tree().get_first_node_in_group("player")
 		for item_data in save_data["equipment"]:
@@ -320,6 +372,19 @@ func deserialize_inventory(save_data: Dictionary):
 					slot.item = item_resource
 					slot.amount = 1
 					slot.quality = quality
+					
+					if item_data.has("loaded_ammo_path") and item_data.has("loaded_ammo_amount"):
+						var ammo_path = item_data["loaded_ammo_path"]
+						var ammo_amount = item_data["loaded_ammo_amount"]
+						var ammo_item = load(ammo_path)
+						if ammo_item != null:
+							slot.loaded_ammo = ammo_item
+							slot.loaded_ammo_amount = ammo_amount
+							slot.update()
+							
+							if player and player.has_method("equip_ammo"):
+								player.equip_ammo(ammo_item)
+					
 					if player and player.has_method("equip"):
 						player.equip(item_resource)
 
@@ -332,19 +397,4 @@ func deserialize_inventory(save_data: Dictionary):
 	if hotbar:
 		hotbar.update()
 
-	emit_signal("inventory_changed")
-
-func clear_inventory():
-	for slot in hotbar.get_children():
-		slot.item = null
-		slot.amount = 0
-		slot.quality = -1
-	for slot in grid.get_children():
-		slot.item = null
-		slot.amount = 0
-		slot.quality = -1
-	for slot in equipment.get_children():
-		slot.item = null
-		slot.amount = 0
-		slot.quality = -1
 	emit_signal("inventory_changed")
