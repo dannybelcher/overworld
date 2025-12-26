@@ -219,7 +219,7 @@ func use_item():
 	if can_move:
 		if currently_equipped:
 			equipped_item.texture = currently_equipped.sprite_sheet
-
+			equip_ammo()
 			match currently_equipped.item_type:
 				Item.ItemType.WATERING_CAN:
 					playback.travel("WaterState")
@@ -443,11 +443,9 @@ func fire_projectile() -> void:
 	get_tree().current_scene.add_child(proj_instance)
 	proj_instance.lifetime = projectile.duration
 
-func equip_ammo(item: Ammo):
-	current_ammo = item
-	$Sprites/Ammo.texture = current_ammo.sprite_sheet
-	
-func unequip_ammo():
-	current_ammo = null
-	$Sprites/Ammo.texture = null
-	
+func equip_ammo():
+	current_ammo = Inventory.hotbar.get_current().loaded_ammo
+	if current_ammo:
+		$Sprites/Ammo.texture = current_ammo.sprite_sheet	
+	else:
+		$Sprites/Ammo.texture = null

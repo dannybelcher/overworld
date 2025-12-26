@@ -311,10 +311,6 @@ func deserialize_inventory(save_data: Dictionary):
 							slot.loaded_ammo = ammo_item
 							slot.loaded_ammo_amount = ammo_amount
 							slot.update()
-							
-							var player = get_tree().get_first_node_in_group("player")
-							if player and player.has_method("equip_ammo"):
-								player.equip_ammo(ammo_item)
 					
 	if "grid" in save_data:
 		for item_data in save_data["grid"]:
@@ -381,12 +377,6 @@ func deserialize_inventory(save_data: Dictionary):
 							slot.loaded_ammo = ammo_item
 							slot.loaded_ammo_amount = ammo_amount
 							slot.update()
-							
-							if player and player.has_method("equip_ammo"):
-								player.equip_ammo(ammo_item)
-					
-					if player and player.has_method("equip"):
-						player.equip(item_resource)
 
 	if "gold" in save_data:
 		var player = get_tree().get_first_node_in_group("player")

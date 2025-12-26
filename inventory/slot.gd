@@ -136,7 +136,6 @@ func _try_load_ammo_to_bow(ammo_item: Item, ammo_amount: int) -> bool:
 		loaded_ammo_amount = ammo_amount
 		amount = amount
 		update()
-		player.equip_ammo(loaded_ammo)
 		return true
 
 func _unload_ammo_from_bow() -> bool:
@@ -150,7 +149,6 @@ func _unload_ammo_from_bow() -> bool:
 	loaded_ammo_amount = 0
 	amount = amount
 	update()
-	player.unequip_ammo()
 
 	return true
 
