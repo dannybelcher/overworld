@@ -32,17 +32,17 @@ class_name Slot
 		$Icon.texture = value.icon_texture
 		$Amount.visible = value.stackable
 
-		if item is Equipment:
-			$Icon.self_modulate = item.color
+		#if item is Equipment:
+			#$Icon.self_modulate = item.color
 			
 @export var amount: int = 0:
 	set(value):
 		amount = value
 		if _is_bow():
 			if loaded_ammo_amount:
-				$Amount.text = str(loaded_ammo_amount) + "↑"
+				$HBoxContainer/AmmoAmount.text = "x" + str(loaded_ammo_amount)
 			else:
-				$Amount.text = str(0) + "↑"
+				$HBoxContainer/AmmoAmount.text = "x" + str(0)
 
 		else:
 			$Amount.text = str(value)
@@ -132,6 +132,7 @@ func _try_load_ammo_to_bow(ammo_item: Item, ammo_amount: int) -> bool:
 		if loaded_ammo.resource_path == ammo_item.resource_path:
 			loaded_ammo_amount += ammo_amount
 			amount = amount
+			$HBoxContainer/AmmoIcon.texture = ammo_item.icon
 			update()
 			return true
 		else:
@@ -140,6 +141,7 @@ func _try_load_ammo_to_bow(ammo_item: Item, ammo_amount: int) -> bool:
 		loaded_ammo = ammo_item
 		loaded_ammo_amount = ammo_amount
 		amount = amount
+		$HBoxContainer/AmmoIcon.texture = ammo_item.icon
 		update()
 		return true
 
@@ -152,6 +154,7 @@ func _unload_ammo_from_bow() -> bool:
 	loaded_ammo = null
 	loaded_ammo_amount = 0
 	amount = amount
+	$HBoxContainer/AmmoIcon.texture = null
 	update()
 
 	return true
@@ -288,8 +291,7 @@ func _handle_click(event: InputEventMouseButton):
 
 func update():
 	if _is_bow() and loaded_ammo != null and loaded_ammo_amount >= 0:
-		$Amount.visible = true
-		$Amount.text = str(loaded_ammo_amount) + "↑"
+		$HBoxContainer/AmmoAmount.text = "x" + str(loaded_ammo_amount)
 		if loaded_ammo_amount == 0:
 			_unload_ammo_from_bow()
 
