@@ -259,6 +259,9 @@ func use_item():
 						stats.set_elemental_buff((1 + currently_equipped.element_modifier.tier))
 					
 					activate_weapon_hitbox(last_input_vector)
+					
+					if currently_equipped.name.to_lower().contains("bow") and current_ammo == null:
+						return
 					playback.travel(currently_equipped.name + "State")
 				Item.ItemType.FISHING_ROD:
 					if use_item_raycast.is_colliding():
