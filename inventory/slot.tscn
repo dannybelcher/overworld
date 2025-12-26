@@ -70,6 +70,32 @@ grow_horizontal = 2
 grow_vertical = 2
 expand_mode = 5
 
+[node name="AmmoIcon" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(4, 4)
+layout_mode = 0
+offset_top = 13.0
+offset_right = 2.0
+offset_bottom = 20.0
+expand_mode = 3
+stretch_mode = 5
+
+[node name="AmmoAmount" type="Label" parent="."]
+custom_minimum_size = Vector2(4, 4)
+layout_mode = 0
+offset_left = 7.0
+offset_top = 13.0
+offset_right = 12.0
+offset_bottom = 20.0
+theme_override_font_sizes/font_size = 4
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_top = 13.0
+offset_right = 16.0
+offset_bottom = 20.0
+
 [node name="QualityIcon" type="TextureRect" parent="."]
 visible = false
 custom_minimum_size = Vector2(4, 4)

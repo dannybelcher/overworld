@@ -38,8 +38,12 @@ class_name Slot
 @export var amount: int = 0:
 	set(value):
 		amount = value
-		if loaded_ammo != null and loaded_ammo_amount > 0:
-			$Amount.text = str(loaded_ammo_amount) + "↑"
+		if _is_bow():
+			if loaded_ammo_amount:
+				$Amount.text = str(loaded_ammo_amount) + "↑"
+			else:
+				$Amount.text = str(0) + "↑"
+
 		else:
 			$Amount.text = str(value)
 		if amount <= 0:
