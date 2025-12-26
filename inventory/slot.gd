@@ -27,25 +27,20 @@ class_name Slot
 			# Clear ammo when item is removed
 			loaded_ammo = null
 			loaded_ammo_amount = 0
+			$HBoxContainer/AmmoIcon.texture = null
+			$HBoxContainer/AmmoAmount.text = ""
 			return
 
 		$Icon.texture = value.icon_texture
 		$Amount.visible = value.stackable
+		
+		# Update ammo display when item changes
+		_update_ammo_display()
 
-		#if item is Equipment:
-			#$Icon.self_modulate = item.color
-			
 @export var amount: int = 0:
 	set(value):
 		amount = value
-		if _is_bow():
-			if loaded_ammo_amount:
-				$HBoxContainer/AmmoAmount.text = "x" + str(loaded_ammo_amount)
-			else:
-				$HBoxContainer/AmmoAmount.text = "x" + str(0)
-
-		else:
-			$Amount.text = str(value)
+		_update_ammo_display()
 		if amount <= 0:
 			item = null
 			quality = -1
@@ -87,6 +82,19 @@ func _process(delta):
 			mouse_pos.y = viewport_size.y - tooltip_size.y
 
 		tooltip_label.global_position = mouse_pos
+
+func _update_ammo_display():
+	if _is_bow():
+		if loaded_ammo != null and loaded_ammo_amount > 0:
+			$HBoxContainer/AmmoAmount.text = "x" + str(loaded_ammo_amount)
+			$HBoxContainer/AmmoIcon.texture = loaded_ammo.icon
+		else:
+			$HBoxContainer/AmmoAmount.text = ""
+			$HBoxContainer/AmmoIcon.texture = null
+	else:
+		$Amount.text = str(amount)
+		$HBoxContainer/AmmoAmount.text = ""
+		$HBoxContainer/AmmoIcon.texture = null
 		
 func _on_mouse_entered():
 	if item != null:
@@ -95,7 +103,6 @@ func _on_mouse_entered():
 		if loaded_ammo != null and loaded_ammo_amount > 0:
 			tooltip_text += "\nAmmo: " + loaded_ammo.name + " x" + str(loaded_ammo_amount)
 		tooltip_label.get_child(0).get_child(0).get_child(0).text = tooltip_text
-		#tooltip_label.get_child(0).get_child(1).text = item.description
 
 func _on_mouse_exited():
 	tooltip_label.visible = false
@@ -131,8 +138,7 @@ func _try_load_ammo_to_bow(ammo_item: Item, ammo_amount: int) -> bool:
 	if loaded_ammo != null:
 		if loaded_ammo.resource_path == ammo_item.resource_path:
 			loaded_ammo_amount += ammo_amount
-			amount = amount
-			$HBoxContainer/AmmoIcon.texture = ammo_item.icon
+			_update_ammo_display()
 			update()
 			return true
 		else:
@@ -140,8 +146,7 @@ func _try_load_ammo_to_bow(ammo_item: Item, ammo_amount: int) -> bool:
 	else:
 		loaded_ammo = ammo_item
 		loaded_ammo_amount = ammo_amount
-		amount = amount
-		$HBoxContainer/AmmoIcon.texture = ammo_item.icon
+		_update_ammo_display()
 		update()
 		return true
 
@@ -153,8 +158,7 @@ func _unload_ammo_from_bow() -> bool:
 	
 	loaded_ammo = null
 	loaded_ammo_amount = 0
-	amount = amount
-	$HBoxContainer/AmmoIcon.texture = null
+	_update_ammo_display()
 	update()
 
 	return true
@@ -254,6 +258,7 @@ func _handle_click(event: InputEventMouseButton):
 			quality = Inventory.cursor_quality
 			loaded_ammo = Inventory.cursor_loaded_ammo
 			loaded_ammo_amount = Inventory.cursor_loaded_ammo_amount
+			
 			Inventory.cursor_amount -= to_place
 			if Inventory.cursor_amount <= 0:
 				Inventory.cursor_item = null
@@ -270,6 +275,7 @@ func _handle_click(event: InputEventMouseButton):
 		var temp_ammo = loaded_ammo
 		var temp_ammo_amount = loaded_ammo_amount
 
+		# Clear current slot's ammo display first
 		loaded_ammo = null
 		loaded_ammo_amount = 0
 		
@@ -285,16 +291,11 @@ func _handle_click(event: InputEventMouseButton):
 		Inventory.cursor_loaded_ammo = temp_ammo
 		Inventory.cursor_loaded_ammo_amount = temp_ammo_amount
 		Inventory.cursor_source = null
-		
-		print(item, " ", amount)
 		update()
 
 func update():
-	if _is_bow() and loaded_ammo != null and loaded_ammo_amount >= 0:
-		$HBoxContainer/AmmoAmount.text = "x" + str(loaded_ammo_amount)
-		if loaded_ammo_amount == 0:
-			_unload_ammo_from_bow()
-
+	_update_ammo_display()
+	
 	if get_parent() and get_parent().has_method("update"):
 		get_parent().update()
 	if get_parent() and get_parent().name == "ContainerInventory":
