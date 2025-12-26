@@ -203,7 +203,6 @@ func serialize_inventory() -> Dictionary:
 				"quality": slot.quality
 			}
 			
-			# Save loaded ammo for bows
 			if slot.loaded_ammo != null:
 				slot_data["loaded_ammo_path"] = slot.loaded_ammo.resource_path if slot.loaded_ammo.resource_path != "" else slot.loaded_ammo.template_path
 				slot_data["loaded_ammo_amount"] = slot.loaded_ammo_amount
@@ -232,7 +231,6 @@ func serialize_inventory() -> Dictionary:
 				"quality": slot.quality
 			}
 			
-			# Save loaded ammo for bows
 			if slot.loaded_ammo != null:
 				slot_data["loaded_ammo_path"] = slot.loaded_ammo.resource_path if slot.loaded_ammo.resource_path != "" else slot.loaded_ammo.template_path
 				slot_data["loaded_ammo_amount"] = slot.loaded_ammo_amount

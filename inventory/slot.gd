@@ -140,7 +140,6 @@ func _try_load_ammo_to_bow(ammo_item: Item, ammo_amount: int) -> bool:
 		return true
 
 func _unload_ammo_from_bow() -> bool:
-	var player = get_tree().get_first_node_in_group("player")
 	if not _is_bow() or loaded_ammo == null:
 		return false
 	
@@ -168,7 +167,6 @@ func _handle_click(event: InputEventMouseButton):
 			Inventory.cursor_item = item
 			Inventory.cursor_amount = amount
 			Inventory.cursor_quality = quality
-			# Transfer ammo data to cursor
 			Inventory.cursor_loaded_ammo = loaded_ammo
 			Inventory.cursor_loaded_ammo_amount = loaded_ammo_amount
 			item = null
@@ -187,9 +185,10 @@ func _handle_click(event: InputEventMouseButton):
 			Inventory.cursor_item = item
 			Inventory.cursor_amount = to_pick
 			Inventory.cursor_quality = quality
-			# Transfer ammo data when picking up bow
+
 			Inventory.cursor_loaded_ammo = loaded_ammo
 			Inventory.cursor_loaded_ammo_amount = loaded_ammo_amount
+			
 			add_amount(-to_pick)
 			if amount <= 0:
 				item = null
@@ -246,7 +245,6 @@ func _handle_click(event: InputEventMouseButton):
 			item = Inventory.cursor_item
 			amount = to_place
 			quality = Inventory.cursor_quality
-			# Transfer ammo data from cursor
 			loaded_ammo = Inventory.cursor_loaded_ammo
 			loaded_ammo_amount = Inventory.cursor_loaded_ammo_amount
 			Inventory.cursor_amount -= to_place
@@ -258,14 +256,16 @@ func _handle_click(event: InputEventMouseButton):
 				Inventory.cursor_loaded_ammo_amount = 0
 			update()
 			return
-
-		# SWAP ITEMS
+				
 		var temp_item = item
 		var temp_amount = amount
 		var temp_quality = quality
 		var temp_ammo = loaded_ammo
 		var temp_ammo_amount = loaded_ammo_amount
 
+		loaded_ammo = null
+		loaded_ammo_amount = 0
+		
 		item = Inventory.cursor_item
 		amount = Inventory.cursor_amount
 		quality = Inventory.cursor_quality
@@ -278,6 +278,8 @@ func _handle_click(event: InputEventMouseButton):
 		Inventory.cursor_loaded_ammo = temp_ammo
 		Inventory.cursor_loaded_ammo_amount = temp_ammo_amount
 		Inventory.cursor_source = null
+		
+		print(item, " ", amount)
 		update()
 
 func update():
