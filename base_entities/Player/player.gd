@@ -451,7 +451,7 @@ func fire_projectile() -> void:
 func equip_ammo():
 	if Inventory.hotbar.get_current().loaded_ammo_amount > 0 and Inventory.hotbar.get_current().loaded_ammo:
 		current_ammo = Inventory.hotbar.get_current().loaded_ammo
-		$Sprites/Ammo.texture = current_ammo.sprite_sheet	
+		$Sprites/Ammo.texture = current_ammo.sprite_sheet
 	else:
 		$Sprites/Ammo.texture = null
 		current_ammo = null

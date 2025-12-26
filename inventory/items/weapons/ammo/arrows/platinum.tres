@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Ammo" load_steps=3 format=3 uid="uid://cbu1eu0nemj04"]
+
+[ext_resource type="Script" uid="uid://dej4omapo7vej" path="res://inventory/ammo_item.gd" id="1_le52k"]
+[ext_resource type="Texture2D" uid="uid://cur235tvoi211" path="res://assets/Base Character/Equipment/weapons/bows/arrows/platinum_arrow_master_sheet.png" id="2_le52k"]
+
+[resource]
+script = ExtResource("1_le52k")
+equipment_set = 3
+name = "Platinum arrow"
+item_type = 0
+sprite_sheet = ExtResource("2_le52k")
+metadata/_custom_type_script = "uid://dej4omapo7vej"
