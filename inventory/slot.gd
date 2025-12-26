@@ -259,10 +259,12 @@ func _handle_click(event: InputEventMouseButton):
 		update()
 
 func update():
-	if _is_bow() and loaded_ammo != null and loaded_ammo_amount > 0:
+	if _is_bow() and loaded_ammo != null and loaded_ammo_amount >= 0:
 		$Amount.visible = true
 		$Amount.text = str(loaded_ammo_amount) + "↑"
-	
+		if loaded_ammo_amount == 0:
+			_unload_ammo_from_bow()
+
 	if get_parent() and get_parent().has_method("update"):
 		get_parent().update()
 	if get_parent() and get_parent().name == "ContainerInventory":

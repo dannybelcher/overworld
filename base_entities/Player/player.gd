@@ -445,10 +445,13 @@ func fire_projectile() -> void:
 	proj_instance.rotation = direction.angle()
 	get_tree().current_scene.add_child(proj_instance)
 	proj_instance.lifetime = projectile.duration
-
+	Inventory.hotbar.get_current().loaded_ammo_amount = Inventory.hotbar.get_current().loaded_ammo_amount - 1
+	Inventory.hotbar.get_current().update()
+	
 func equip_ammo():
-	current_ammo = Inventory.hotbar.get_current().loaded_ammo
-	if current_ammo:
+	if Inventory.hotbar.get_current().loaded_ammo_amount > 0 and Inventory.hotbar.get_current().loaded_ammo:
+		current_ammo = Inventory.hotbar.get_current().loaded_ammo
 		$Sprites/Ammo.texture = current_ammo.sprite_sheet	
 	else:
 		$Sprites/Ammo.texture = null
+		current_ammo = null
