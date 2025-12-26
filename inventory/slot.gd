@@ -24,6 +24,9 @@ class_name Slot
 			$Amount.text = ""
 			$Icon.self_modulate = Color.WHITE
 			quality = -1
+			# Clear ammo when item is removed
+			loaded_ammo = null
+			loaded_ammo_amount = 0
 			return
 
 		$Icon.texture = value.icon_texture
@@ -115,8 +118,6 @@ func _is_ammo(check_item: Item) -> bool:
 	return "arrow" in item_name or "ammo" in item_name
 
 func _try_load_ammo_to_bow(ammo_item: Item, ammo_amount: int) -> bool:
-	var player = get_tree().get_first_node_in_group("player")
-
 	if not _is_bow():
 		return false
 	
@@ -167,9 +168,14 @@ func _handle_click(event: InputEventMouseButton):
 			Inventory.cursor_item = item
 			Inventory.cursor_amount = amount
 			Inventory.cursor_quality = quality
+			# Transfer ammo data to cursor
+			Inventory.cursor_loaded_ammo = loaded_ammo
+			Inventory.cursor_loaded_ammo_amount = loaded_ammo_amount
 			item = null
 			amount = 0
 			quality = -1
+			loaded_ammo = null
+			loaded_ammo_amount = 0
 			_clear_cursor_source_if_needed()
 			update()
 		elif is_right:
@@ -181,10 +187,15 @@ func _handle_click(event: InputEventMouseButton):
 			Inventory.cursor_item = item
 			Inventory.cursor_amount = to_pick
 			Inventory.cursor_quality = quality
+			# Transfer ammo data when picking up bow
+			Inventory.cursor_loaded_ammo = loaded_ammo
+			Inventory.cursor_loaded_ammo_amount = loaded_ammo_amount
 			add_amount(-to_pick)
 			if amount <= 0:
 				item = null
 				quality = -1
+				loaded_ammo = null
+				loaded_ammo_amount = 0
 			_clear_cursor_source_if_needed()
 			update()
 		return
@@ -235,11 +246,16 @@ func _handle_click(event: InputEventMouseButton):
 			item = Inventory.cursor_item
 			amount = to_place
 			quality = Inventory.cursor_quality
+			# Transfer ammo data from cursor
+			loaded_ammo = Inventory.cursor_loaded_ammo
+			loaded_ammo_amount = Inventory.cursor_loaded_ammo_amount
 			Inventory.cursor_amount -= to_place
 			if Inventory.cursor_amount <= 0:
 				Inventory.cursor_item = null
 				Inventory.cursor_quality = -1
 				Inventory.cursor_source = null
+				Inventory.cursor_loaded_ammo = null
+				Inventory.cursor_loaded_ammo_amount = 0
 			update()
 			return
 
@@ -247,14 +263,20 @@ func _handle_click(event: InputEventMouseButton):
 		var temp_item = item
 		var temp_amount = amount
 		var temp_quality = quality
+		var temp_ammo = loaded_ammo
+		var temp_ammo_amount = loaded_ammo_amount
 
 		item = Inventory.cursor_item
 		amount = Inventory.cursor_amount
 		quality = Inventory.cursor_quality
+		loaded_ammo = Inventory.cursor_loaded_ammo
+		loaded_ammo_amount = Inventory.cursor_loaded_ammo_amount
 
 		Inventory.cursor_item = temp_item
 		Inventory.cursor_amount = temp_amount
 		Inventory.cursor_quality = temp_quality
+		Inventory.cursor_loaded_ammo = temp_ammo
+		Inventory.cursor_loaded_ammo_amount = temp_ammo_amount
 		Inventory.cursor_source = null
 		update()
 
@@ -277,6 +299,8 @@ func _clear_cursor_source_if_needed():
 		Inventory.cursor_item = null
 		Inventory.cursor_amount = 0
 		Inventory.cursor_source = null
+		Inventory.cursor_loaded_ammo = null
+		Inventory.cursor_loaded_ammo_amount = 0
 
 func _on_gui_input(event):
 	if event is InputEventMouseButton and ShopSystem.mode == ShopSystem.MODE.ON:
