@@ -106,29 +106,55 @@ func add_gold(value: int):
 		player.stats.gold += value
 	set_gold()
 	
-func add_item(item: Item, amount: int = 1, quality: int = -1) -> void:
+func add_item(item: Item, amount: int = 1, quality: int = -1) -> bool:
 	if not item:
-		return
-		
+		return false
+	
+	var remaining = amount
+	
 	if item.stackable:
+		var max_stack = item.max_stack_size
+		
 		for slot in hotbar.get_children() + grid.get_children():
+			if remaining <= 0:
+				break
 			if slot.item != null \
 			and slot.item.resource_path == item.resource_path \
 			and slot.quality == quality:
-
-				slot.amount += amount
-				print("  → Stacked onto existing slot. New Amount =", slot.amount)
-
+				var space_left = max_stack - slot.amount
+				if space_left > 0:
+					var to_add = min(space_left, remaining)
+					slot.amount += to_add
+					remaining -= to_add
+		
+		while remaining > 0:
+			var slot_found = false
+			for slot in hotbar.get_children() + grid.get_children():
+				if slot.item == null:
+					var to_add = min(max_stack, remaining)
+					slot.item = item
+					slot.amount = to_add
+					slot.quality = quality
+					remaining -= to_add
+					slot_found = true
+					break
+			
+			if not slot_found:
 				emit_signal("inventory_changed")
-				return
-
-	for slot in hotbar.get_children() + grid.get_children():
-		if slot.item == null:
-			slot.item = item
-			slot.amount = amount
-			slot.quality = quality
-			emit_signal("inventory_changed")
-			return
+				return false
+	else:
+		for slot in hotbar.get_children() + grid.get_children():
+			if slot.item == null:
+				slot.item = item
+				slot.amount = amount
+				slot.quality = quality
+				emit_signal("inventory_changed")
+				return true
+		
+		return false
+	
+	emit_signal("inventory_changed")
+	return true
 
 func use_stackable_item():
 	hotbar.update()

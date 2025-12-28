@@ -34,6 +34,8 @@ var icon_texture: Texture2D:
 @export var sub_item_type: int = 0
 @export var primary_color: Color
 @export var secondary_color: Color
+@export var slotable_ammo: Array[Item] = []
+@export var slotable_items: Array[Item] = []
 
 enum ItemType { WEAPON, ARMOR, CONSUMABLE, WATERING_CAN, HOE, SICKLE, MATERIAL, SEED, FISHING_ROD, PICKAXE, AXE, MISC, FARM_PLACEABLE, HOUSE_PLACEABLE, ORE, PROCESSOR, CONTAINER, GLOVES, BOOTS, HAT, RING, INSTRUMENT, GEM, CARPET, WALL_DECOR, BANNER, AMMO }
 
