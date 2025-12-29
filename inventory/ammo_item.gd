@@ -30,10 +30,3 @@ var texture: Texture2D:
 		var folder := _get_base_folder()
 		var suffix := "_bolt.png" if is_bolt else "_arrow.png"
 		return load(folder + name + suffix)
-
-#sprite_sheet: Texture2D:
-	#get:
-		#var name = AMMO_NAMES.get(equipment_set, "bronze")
-		#var folder := _get_base_folder()
-		#var suffix := "_bolt_master_sheet.png" if is_bolt else "_arrow_master_sheet.png"
-		#return load(folder + name + suffix)

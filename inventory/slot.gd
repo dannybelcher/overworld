@@ -267,7 +267,6 @@ func _handle_click(event: InputEventMouseButton):
 		return
 	
 	if Inventory.cursor_item != null:
-		# Try to load ammo to bow
 		if _is_bow():
 			if _try_load_ammo_to_bow(Inventory.cursor_item, Inventory.cursor_amount):
 				Inventory.cursor_item = null
@@ -276,7 +275,6 @@ func _handle_click(event: InputEventMouseButton):
 				Inventory.cursor_source = null
 				return
 		
-		# Try to slot item
 		if _can_slot_items():
 			if _try_slot_item(Inventory.cursor_item):
 				Inventory.cursor_item = null

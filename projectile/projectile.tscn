@@ -59,4 +59,5 @@ visible = false
 self_modulate = Color(3.85046e-06, 0.850608, 0.946899, 1)
 process_material = SubResource("ParticleProcessMaterial_r8cug")
 
+[connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]
 [connection signal="hit_something" from="Hitbox" to="." method="_on_hitbox_hit_something"]

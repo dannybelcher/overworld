@@ -11,4 +11,5 @@ func _ready() -> void:
 
 func _on_area_entered(hurtbox: Area2D) -> void:
 	if hurtbox is Hurtbox:
+		print(4)
 		hit_something.emit()

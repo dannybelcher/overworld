@@ -426,7 +426,8 @@ func fire_projectile() -> void:
 
 	var proj_instance = projectile_scene.instantiate() as ProjectileObject
 	var proj: Projectile = projectile.duplicate()
-	proj.damage *= stats.levels[Stats.Skill.MAGIC]
+	proj.damage = current_ammo.damage
+	#proj.element = get from current slotted item
 	proj.icon = current_ammo.texture
 
 	proj_instance.projectile = proj

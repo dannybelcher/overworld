@@ -1,10 +1,7 @@
-[gd_scene load_steps=122 format=3 uid="uid://b4c4qctrvbtwc"]
+[gd_scene load_steps=119 format=3 uid="uid://b4c4qctrvbtwc"]
 
 [ext_resource type="Script" uid="uid://b3ia7vvyf65jh" path="res://base_entities/enemy/enemy.gd" id="1_fg2qn"]
 [ext_resource type="Texture2D" uid="uid://b5kq1nqr4oaej" path="res://base_entities/Player/Sprites/Player_sprites.png" id="2_l6evs"]
-[ext_resource type="Texture2D" uid="uid://chpa3x3el5t7l" path="res://assets/Base Character/Farming/axe.png" id="3_32gvw"]
-[ext_resource type="Texture2D" uid="uid://f80h8q5iol0u" path="res://assets/Base Character/Farming/pickaxe.png" id="4_loag0"]
-[ext_resource type="Texture2D" uid="uid://ex2dvmt00rrf" path="res://assets/Base Character/Attack/sword-air.png" id="5_bobyi"]
 [ext_resource type="Texture2D" uid="uid://cgahe5kxsfpaj" path="res://assets/animations/move_idle/idle-armor.png" id="6_pgrxh"]
 [ext_resource type="Texture2D" uid="uid://cflwdakr37ads" path="res://assets/animations/move_idle/idle-boots.png" id="7_uwelp"]
 [ext_resource type="Texture2D" uid="uid://i53dkusvu6f4" path="res://assets/animations/move_idle/idle-gloves.png" id="8_8aoic"]
@@ -321,9 +318,9 @@ transitions = ["Start", "MoveState", SubResource("AnimationNodeStateMachineTrans
 graph_offset = Vector2(157.8, 5.40006)
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_2v4gv"]
+nodes/output/position = Vector2(350, 180)
 nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_p1oc2")
 nodes/StateMachine/position = Vector2(70, 100)
-nodes/output/position = Vector2(350, 180)
 node_connections = [&"output", 0, &"StateMachine"]
 
 [sub_resource type="Animation" id="Animation_ep33s"]
@@ -2451,19 +2448,17 @@ position = Vector2(-1, -2)
 texture = ExtResource("2_l6evs")
 hframes = 36
 vframes = 3
-frame = 3
+frame = 1
 
 [node name="AxeSprite" type="Sprite2D" parent="."]
 visible = false
 position = Vector2(-2, -3)
-texture = ExtResource("3_32gvw")
 hframes = 6
 vframes = 3
 
 [node name="PickaxeSprite" type="Sprite2D" parent="."]
 visible = false
 position = Vector2(-2, -3)
-texture = ExtResource("4_loag0")
 hframes = 6
 vframes = 3
 frame = 6
@@ -2471,7 +2466,6 @@ frame = 6
 [node name="AttackSprite" type="Sprite2D" parent="."]
 visible = false
 position = Vector2(-2, -3)
-texture = ExtResource("5_bobyi")
 hframes = 6
 vframes = 3
 frame = 7

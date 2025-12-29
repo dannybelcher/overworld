@@ -158,7 +158,7 @@ func take_hit(other_hitbox: Hitbox) -> void:
 		else: 
 			velocity = other_hitbox.knockback_direction * attacker.stats.knockback / 2
 			on_no_health()
-			
+		
 func take_magic_damage(knockback_direction: Vector2, knockback: int, damage: int, type: GameManager.Element):
 	if stats.health > 0:
 		var damage_to_deal: float = get_magic_damage(damage, type)
