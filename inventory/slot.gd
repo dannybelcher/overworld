@@ -28,11 +28,14 @@ class_name Slot
 			loaded_ammo_amount = 0
 			$HBoxContainer/AmmoIcon.texture = null
 			$HBoxContainer/AmmoAmount.text = ""
+			slotted_item = null
+			$SlottedItemIcon.texture = null
 			return
 		
 		$Icon.texture = value.icon_texture
 		$Amount.visible = value.stackable
 		_update_ammo_display()
+		_update_slotted_item_display()
 
 @export var amount: int = 0:
 	set(value):
@@ -59,6 +62,7 @@ class_name Slot
 
 var loaded_ammo: Item = null
 var loaded_ammo_amount: int = 0
+var slotted_item: Item = null
 
 func _ready():
 	self.mouse_filter = MOUSE_FILTER_STOP
@@ -96,12 +100,22 @@ func _update_ammo_display():
 		$HBoxContainer/AmmoAmount.text = ""
 		$HBoxContainer/AmmoIcon.texture = null
 
+func _update_slotted_item_display():
+	if slotted_item != null:
+		$SlottedItemIcon.texture = slotted_item.icon
+		$SlottedItemIcon.visible = true
+	else:
+		$SlottedItemIcon.texture = null
+		$SlottedItemIcon.visible = false
+
 func _on_mouse_entered():
 	if item != null:
 		tooltip_label.visible = true
 		var tooltip_text = item.name
 		if loaded_ammo != null and loaded_ammo_amount > 0:
 			tooltip_text += "\nAmmo: " + loaded_ammo.name + " x" + str(loaded_ammo_amount)
+		if slotted_item != null:
+			tooltip_text += "\nSlotted: " + slotted_item.name
 		tooltip_label.get_child(0).get_child(0).get_child(0).text = tooltip_text
 
 func _on_mouse_exited():
@@ -119,6 +133,9 @@ func add_amount(value: int):
 
 func _is_bow() -> bool:
 	return item != null and "bow" in item.name.to_lower()
+
+func _can_slot_items() -> bool:
+	return item != null and item.slotable_items != null and item.slotable_items.size() > 0
 
 func _try_load_ammo_to_bow(ammo_item: Item, ammo_amount: int) -> bool:
 	if not _is_bow():
@@ -170,13 +187,43 @@ func _unload_ammo_from_bow() -> bool:
 	update()
 	return true
 
+func _try_slot_item(slot_item: Item) -> bool:
+	if not _can_slot_items():
+		return false
+	if not slot_item in item.slotable_items:
+		return false
+	
+	if slotted_item != null:
+		return false
+	
+	slotted_item = slot_item
+	_update_slotted_item_display()
+	update()
+	return true
+
+func _unslot_item() -> bool:
+	if not _can_slot_items() or slotted_item == null:
+		return false
+	
+	Inventory.add_item(slotted_item, 1)
+	slotted_item = null
+	_update_slotted_item_display()
+	update()
+	return true
+
 func _handle_click(event: InputEventMouseButton):
 	var is_shift = Input.is_key_pressed(KEY_SHIFT)
 	var is_right = event.button_index == MOUSE_BUTTON_RIGHT
 	var is_left = event.button_index == MOUSE_BUTTON_LEFT
 	
+	# Right-click to unload ammo from bow
 	if is_right and Inventory.cursor_item == null and _is_bow() and loaded_ammo != null:
 		_unload_ammo_from_bow()
+		return
+	
+	# Right-click with shift to unslot item
+	if is_right and is_shift and Inventory.cursor_item == null and _can_slot_items() and slotted_item != null:
+		_unslot_item()
 		return
 	
 	if Inventory.cursor_item == null and item != null:
@@ -187,11 +234,13 @@ func _handle_click(event: InputEventMouseButton):
 			Inventory.cursor_quality = quality
 			Inventory.cursor_loaded_ammo = loaded_ammo
 			Inventory.cursor_loaded_ammo_amount = loaded_ammo_amount
+			Inventory.cursor_slotted_item = slotted_item
 			item = null
 			amount = 0
 			quality = -1
 			loaded_ammo = null
 			loaded_ammo_amount = 0
+			slotted_item = null
 			_clear_cursor_source_if_needed()
 			update()
 		elif is_right:
@@ -205,24 +254,37 @@ func _handle_click(event: InputEventMouseButton):
 			Inventory.cursor_quality = quality
 			Inventory.cursor_loaded_ammo = loaded_ammo
 			Inventory.cursor_loaded_ammo_amount = loaded_ammo_amount
+			Inventory.cursor_slotted_item = slotted_item
 			add_amount(-to_pick)
 			if amount <= 0:
 				item = null
 				quality = -1
 				loaded_ammo = null
 				loaded_ammo_amount = 0
+				slotted_item = null
 			_clear_cursor_source_if_needed()
 			update()
 		return
 	
 	if Inventory.cursor_item != null:
+		# Try to load ammo to bow
 		if _is_bow():
 			if _try_load_ammo_to_bow(Inventory.cursor_item, Inventory.cursor_amount):
 				Inventory.cursor_item = null
 				Inventory.cursor_amount = 0
 				Inventory.cursor_quality = -1
 				Inventory.cursor_source = null
-			return
+				return
+		
+		# Try to slot item
+		if _can_slot_items():
+			if _try_slot_item(Inventory.cursor_item):
+				Inventory.cursor_item = null
+				Inventory.cursor_amount = 0
+				Inventory.cursor_quality = -1
+				Inventory.cursor_source = null
+				Inventory.cursor_slotted_item = null
+				return
 		
 		if item != null and item == Inventory.cursor_item and item.stackable and quality == Inventory.cursor_quality:
 			var max_stack = item.max_stack_size
@@ -235,6 +297,7 @@ func _handle_click(event: InputEventMouseButton):
 					Inventory.cursor_item = null
 					Inventory.cursor_quality = -1
 					Inventory.cursor_source = null
+					Inventory.cursor_slotted_item = null
 				update()
 			elif is_right and Inventory.cursor_amount > 0:
 				add_amount(1)
@@ -243,6 +306,7 @@ func _handle_click(event: InputEventMouseButton):
 					Inventory.cursor_item = null
 					Inventory.cursor_quality = -1
 					Inventory.cursor_source = null
+					Inventory.cursor_slotted_item = null
 				update()
 			return
 		
@@ -263,6 +327,7 @@ func _handle_click(event: InputEventMouseButton):
 			quality = Inventory.cursor_quality
 			loaded_ammo = Inventory.cursor_loaded_ammo
 			loaded_ammo_amount = Inventory.cursor_loaded_ammo_amount
+			slotted_item = Inventory.cursor_slotted_item
 			
 			Inventory.cursor_amount -= to_place
 			if Inventory.cursor_amount <= 0:
@@ -271,34 +336,37 @@ func _handle_click(event: InputEventMouseButton):
 				Inventory.cursor_source = null
 				Inventory.cursor_loaded_ammo = null
 				Inventory.cursor_loaded_ammo_amount = 0
+				Inventory.cursor_slotted_item = null
 			update()
 			return
 		
+		# Swap items
 		var temp_item = item
 		var temp_amount = amount
 		var temp_quality = quality
 		var temp_ammo = loaded_ammo
 		var temp_ammo_amount = loaded_ammo_amount
-		
-		loaded_ammo = null
-		loaded_ammo_amount = 0
+		var temp_slotted = slotted_item
 		
 		item = Inventory.cursor_item
 		amount = Inventory.cursor_amount
 		quality = Inventory.cursor_quality
 		loaded_ammo = Inventory.cursor_loaded_ammo
 		loaded_ammo_amount = Inventory.cursor_loaded_ammo_amount
+		slotted_item = Inventory.cursor_slotted_item
 		
 		Inventory.cursor_item = temp_item
 		Inventory.cursor_amount = temp_amount
 		Inventory.cursor_quality = temp_quality
 		Inventory.cursor_loaded_ammo = temp_ammo
 		Inventory.cursor_loaded_ammo_amount = temp_ammo_amount
+		Inventory.cursor_slotted_item = temp_slotted
 		Inventory.cursor_source = null
 		update()
 
 func update():
 	_update_ammo_display()
+	_update_slotted_item_display()
 	if get_parent() and get_parent().has_method("update"):
 		get_parent().update()
 	if get_parent() and get_parent().name == "ContainerInventory":
@@ -313,6 +381,7 @@ func _clear_cursor_source_if_needed():
 		Inventory.cursor_source = null
 		Inventory.cursor_loaded_ammo = null
 		Inventory.cursor_loaded_ammo_amount = 0
+		Inventory.cursor_slotted_item = null
 
 func _on_gui_input(event):
 	if event is InputEventMouseButton and ShopSystem.mode == ShopSystem.MODE.ON:

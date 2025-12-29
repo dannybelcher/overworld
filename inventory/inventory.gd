@@ -18,6 +18,7 @@ var cursor_amount: int = 0
 var cursor_quality: int = 0
 var cursor_loaded_ammo_amount: int = 0
 var cursor_loaded_ammo: Item = null
+var cursor_slotted_item: Item = null
 var cursor_source: Node = null
 
 var SAVE_FILE_PATH = ""
@@ -196,14 +197,17 @@ func clear_inventory():
 		slot.item = null
 		slot.amount = 0
 		slot.quality = -1
+		slot.slotted_item = null
 	for slot in grid.get_children():
 		slot.item = null
 		slot.amount = 0
 		slot.quality = -1
+		slot.slotted_item = null
 	for slot in equipment.get_children():
 		slot.item = null
 		slot.amount = 0
 		slot.quality = -1
+		slot.slotted_item = null
 	emit_signal("inventory_changed")
 
 func serialize_inventory() -> Dictionary:
@@ -233,6 +237,9 @@ func serialize_inventory() -> Dictionary:
 				slot_data["loaded_ammo_path"] = slot.loaded_ammo.resource_path if slot.loaded_ammo.resource_path != "" else slot.loaded_ammo.template_path
 				slot_data["loaded_ammo_amount"] = slot.loaded_ammo_amount
 			
+			if slot.slotted_item != null:
+				slot_data["slotted_item_path"] = slot.slotted_item.resource_path if slot.slotted_item.resource_path != "" else slot.slotted_item.template_path
+			
 			if slot.item.name.to_lower() == "banner":
 				slot_data["primary_color"] = var_to_str(slot.item.primary_color)
 				slot_data["secondary_color"] = var_to_str(slot.item.secondary_color)
@@ -261,6 +268,9 @@ func serialize_inventory() -> Dictionary:
 				slot_data["loaded_ammo_path"] = slot.loaded_ammo.resource_path if slot.loaded_ammo.resource_path != "" else slot.loaded_ammo.template_path
 				slot_data["loaded_ammo_amount"] = slot.loaded_ammo_amount
 			
+			if slot.slotted_item != null:
+				slot_data["slotted_item_path"] = slot.slotted_item.resource_path if slot.slotted_item.resource_path != "" else slot.slotted_item.template_path
+			
 			if slot.item.name.to_lower() == "banner":
 				slot_data["primary_color"] = var_to_str(slot.item.primary_color)
 				slot_data["secondary_color"] = var_to_str(slot.item.secondary_color)
@@ -284,10 +294,12 @@ func serialize_inventory() -> Dictionary:
 				"quality": slot.quality
 			}
 			
-			# Save loaded ammo for bows in equipment
 			if slot.loaded_ammo != null:
 				slot_data["loaded_ammo_path"] = slot.loaded_ammo.resource_path if slot.loaded_ammo.resource_path != "" else slot.loaded_ammo.template_path
 				slot_data["loaded_ammo_amount"] = slot.loaded_ammo_amount
+			
+			if slot.slotted_item != null:
+				slot_data["slotted_item_path"] = slot.slotted_item.resource_path if slot.slotted_item.resource_path != "" else slot.slotted_item.template_path
 			
 			save_data["equipment"].append(slot_data)
 
@@ -336,7 +348,14 @@ func deserialize_inventory(save_data: Dictionary):
 						if ammo_item != null:
 							slot.loaded_ammo = ammo_item
 							slot.loaded_ammo_amount = ammo_amount
-							slot.update()
+					
+					if item_data.has("slotted_item_path"):
+						var slotted_path = item_data["slotted_item_path"]
+						var slotted_item = load(slotted_path)
+						if slotted_item != null:
+							slot.slotted_item = slotted_item
+					
+					slot.update()
 					
 	if "grid" in save_data:
 		for item_data in save_data["grid"]:
@@ -379,7 +398,14 @@ func deserialize_inventory(save_data: Dictionary):
 						if ammo_item != null:
 							slot.loaded_ammo = ammo_item
 							slot.loaded_ammo_amount = ammo_amount
-							slot.update()
+					
+					if item_data.has("slotted_item_path"):
+						var slotted_path = item_data["slotted_item_path"]
+						var slotted_item = load(slotted_path)
+						if slotted_item != null:
+							slot.slotted_item = slotted_item
+					
+					slot.update()
 					
 	if "equipment" in save_data:
 		var player = get_tree().get_first_node_in_group("player")
@@ -402,7 +428,14 @@ func deserialize_inventory(save_data: Dictionary):
 						if ammo_item != null:
 							slot.loaded_ammo = ammo_item
 							slot.loaded_ammo_amount = ammo_amount
-							slot.update()
+					
+					if item_data.has("slotted_item_path"):
+						var slotted_path = item_data["slotted_item_path"]
+						var slotted_item = load(slotted_path)
+						if slotted_item != null:
+							slot.slotted_item = slotted_item
+					
+					slot.update()
 
 	if "gold" in save_data:
 		var player = get_tree().get_first_node_in_group("player")
