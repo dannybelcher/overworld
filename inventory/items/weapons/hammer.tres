@@ -1,13 +1,16 @@
-[gd_resource type="Resource" script_class="WeaponItem" load_steps=3 format=3 uid="uid://cw2748ew3pjeb"]
+[gd_resource type="Resource" script_class="WeaponItem" load_steps=4 format=3 uid="uid://cw2748ew3pjeb"]
 
 [ext_resource type="Script" uid="uid://dgjkfwcnkkdig" path="res://inventory/weapon_item.gd" id="1_1oxr7"]
-[ext_resource type="Texture2D" uid="uid://opyt6sk2lelq" path="res://assets/Base Character/Farming/hammer.png" id="1_qimom"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="2_qimom"]
+
+[sub_resource type="Resource" id="Resource_qs2k6"]
+metadata/__load_path__ = "res://assets/Base Character/Farming/hammer.png"
 
 [resource]
 script = ExtResource("1_1oxr7")
-weapon_class = 5
+weapon_class = 3
 hitbox_size = Vector2i(8, 8)
 name = "Hammer"
-icon = ExtResource("1_qimom")
+icon = SubResource("Resource_qs2k6")
 item_type = 0
 metadata/_custom_type_script = "uid://dgjkfwcnkkdig"

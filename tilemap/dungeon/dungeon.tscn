@@ -12,7 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://dbpbqnavascpf" path="res://tilemap/dungeon/sprites/props/animated props/Trap/pressure_plate.tscn" id="8_3gsfx"]
 [ext_resource type="PackedScene" uid="uid://rdqyogdfvuij" path="res://tilemap/dungeon/pushable.tscn" id="10_1ua6u"]
 [ext_resource type="PackedScene" uid="uid://b4dyxa3q57wb1" path="res://destructibles/respawnable.tscn" id="11_7oxy6"]
-[ext_resource type="PackedScene" uid="uid://b4c4qctrvbtwc" path="res://base_entities/enemy/enemy.tscn" id="14_iyh4r"]
+[ext_resource type="PackedScene" uid="uid://b4c4qctrvbtwc" path="res://base_entities/enemy/Enemy.tscn" id="14_iyh4r"]
 [ext_resource type="Script" uid="uid://bikrwtrm3yqxf" path="res://resources/stats.gd" id="15_at55a"]
 [ext_resource type="Texture2D" uid="uid://b1t8kldlv5tvc" path="res://assets/white_square.png" id="16_5kioo"]
 [ext_resource type="PackedScene" uid="uid://dfrqks40a6fkj" path="res://tilemap/dungeon/sprites/props/animated props/Entrance/entrance_animated.tscn" id="17_iyh4r"]
@@ -21,30 +21,10 @@
 
 [sub_resource type="Resource" id="Resource_iyh4r"]
 script = ExtResource("15_at55a")
-name = ""
-max_health = 3
-health = 3
-min_resonance = 0
-max_resonance = 100
-resonance = 0.0
-resonance_build = 1
-mode_switch_cost = 15
-damage = 1
-knockback = 0
-speed = 30
-defense_bonus = 0
-defense = 0
-attack = 0
-gold = 0
-race = 0
-current_status_effects = Array[int]([])
 resistances = Array[int]([4])
-weakness = 0
-type = 0
-elemental_buff = 1
+weakness = 3
 is_enemy = true
 tier = 2
-level = 1.0
 metadata/_custom_type_script = "uid://bikrwtrm3yqxf"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_te0ss"]

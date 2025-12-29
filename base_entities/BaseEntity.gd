@@ -172,7 +172,6 @@ func take_magic_damage(knockback_direction: Vector2, knockback: int, damage: int
 		)
 
 		stats.health -= clamped_damage
-
 		blink_red_flash(3, 0.1)
 
 		if GameManager.music_mode == GameManager.MusicMode.MAJOR:

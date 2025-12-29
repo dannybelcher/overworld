@@ -36,6 +36,7 @@ var can_interact := false
 var is_swimming: bool = false
 var projectile: Projectile = preload("uid://bp17ohfitw02e")
 var current_ammo: Ammo = null
+var current_slotted_item: Item = null
 
 func entity_ready() -> void:
 	GameManager.music_mode_changed.connect(on_music_mode_changed)
@@ -220,6 +221,7 @@ func use_item():
 		if currently_equipped:
 			equipped_item.texture = currently_equipped.sprite_sheet
 			equip_ammo()
+			current_slotted_item = get_slotted_item()
 			match currently_equipped.item_type:
 				Item.ItemType.WATERING_CAN:
 					playback.travel("WaterState")
@@ -253,11 +255,7 @@ func use_item():
 					stats.set_damage(currently_equipped.damage)
 					stats.set_resonance_build(currently_equipped.resonance_build)
 					stats.knockback = currently_equipped.knockback
-					
-					if currently_equipped.element_modifier:
-						stats.set_type(currently_equipped.element_modifier.element)
-						stats.set_elemental_buff((1 + currently_equipped.element_modifier.tier))
-					
+
 					activate_weapon_hitbox(last_input_vector)
 					
 					if currently_equipped.name.to_lower().contains("bow") and current_ammo == null:
@@ -427,7 +425,7 @@ func fire_projectile() -> void:
 	var proj_instance = projectile_scene.instantiate() as ProjectileObject
 	var proj: Projectile = projectile.duplicate()
 	proj.damage = current_ammo.damage
-	#proj.element = get from current slotted item
+	proj.element = current_slotted_item.element
 	proj.icon = current_ammo.texture
 
 	proj_instance.projectile = proj
@@ -456,3 +454,9 @@ func equip_ammo():
 	else:
 		$Sprites/Ammo.texture = null
 		current_ammo = null
+
+func get_slotted_item() -> Item:
+	if Inventory.hotbar.get_current().slotted_item:
+		return Inventory.hotbar.get_current().slotted_item
+	else:
+		return null

@@ -1,7 +1,7 @@
 extends Item
 class_name WeaponItem
 
-enum WeaponClass { DAGGER, SWORD, SPEAR, BOW, CROSSBOW, HAMMER, WAND }
+enum WeaponClass { SWORD, SPEAR, BOW, HAMMER, CROSSBOW, WAND }
 @export var damage: float:
 	get:
 		return (weapon_class * 2) + ((equipment_set + 1) * 10)
@@ -9,8 +9,8 @@ enum WeaponClass { DAGGER, SWORD, SPEAR, BOW, CROSSBOW, HAMMER, WAND }
 @export var speed: float:
 	get:
 		match weapon_class:
-			WeaponClass.DAGGER: 
-				return 5 #1
+			WeaponClass.CROSSBOW: 
+				return 1.5 #1
 			WeaponClass.SWORD: 
 				return 4 #2
 			WeaponClass.SPEAR:

@@ -1,10 +1,29 @@
 extends Resource
 class_name Item
 
+# ==================================================
+# BASIC INFO
+# ==================================================
+@export_group("Basic Info")
 @export var name: String = ""
 @export var description: String = ""
 @export var template_path: String = ""
+@export var value: int = 1
+
+# ==================================================
+# VISUALS
+# ==================================================
+@export_group("Visuals")
 @export var icon: Texture2D
+@export var sprite_sheet: Texture2D
+@export var primary_color: Color
+@export var secondary_color: Color
+
+@export_subgroup("Icon Region")
+@export var use_region: bool = false
+@export var region_pos: Vector2i = Vector2i(16, 16)
+@export var region_size: Vector2i = Vector2i(16, 16)
+
 var icon_texture: Texture2D:
 	get:
 		if use_region and icon:
@@ -13,32 +32,62 @@ var icon_texture: Texture2D:
 			atlas.region = Rect2(region_pos, region_size)
 			atlas.filter_clip = true
 			return atlas
-		else:
-			return icon
-			
+		return icon
+
+# ==================================================
+# INVENTORY
+# ==================================================
+@export_group("Inventory")
 @export var actions: Array[String] = ["Use", "Drop", "Inspect"]
 @export var stackable: bool = true
-@export var max_stack_size: int = 64
-@export var tier: GameManager.Tier = GameManager.Tier.COMMON
-@export var quality: GameManager.Quality = -1
-@export var item_type: ItemType = ItemType.MISC
-@export var value: int = 1
-@export var use_region: bool = false
-@export var region_pos: Vector2i = Vector2i(16, 16)
-@export var region_size: Vector2i = Vector2i(16, 16)
-@export var placement_size: Vector2 = Vector2i(1, 1)
+@export var max_stack_size: int = 99
 @export var giftable: bool = true
-@export var collision_size: Vector2 = Vector2(16, 16)
-@export var collision_offset: Vector2 = Vector2.ZERO
-@export var placeable_scene: PackedScene = null
-@export var sub_item_type: int = 0
-@export var primary_color: Color
-@export var secondary_color: Color
 @export var slotable_ammo: Array[Item] = []
 @export var slotable_items: Array[Item] = []
 
-enum ItemType { WEAPON, ARMOR, CONSUMABLE, WATERING_CAN, HOE, SICKLE, MATERIAL, SEED, FISHING_ROD, PICKAXE, AXE, MISC, FARM_PLACEABLE, HOUSE_PLACEABLE, ORE, PROCESSOR, CONTAINER, GLOVES, BOOTS, HAT, RING, INSTRUMENT, GEM, CARPET, WALL_DECOR, BANNER, AMMO }
+# ==================================================
+# CLASSIFICATION
+# ==================================================
+enum ItemType {
+	WEAPON,
+	ARMOR,
+	CONSUMABLE,
+	WATERING_CAN,
+	HOE,
+	SICKLE,
+	MATERIAL,
+	SEED,
+	FISHING_ROD,
+	PICKAXE,
+	AXE,
+	MISC,
+	FARM_PLACEABLE,
+	HOUSE_PLACEABLE,
+	ORE,
+	PROCESSOR,
+	CONTAINER,
+	GLOVES,
+	BOOTS,
+	HAT,
+	RING,
+	INSTRUMENT,
+	GEM,
+	CARPET,
+	WALL_DECOR,
+	BANNER,
+	AMMO
+}
 
+@export_group("Classification")
+@export var item_type: ItemType = ItemType.MISC
+@export var sub_item_type: int = 0
+@export var tier: GameManager.Tier = GameManager.Tier.COMMON
+@export var element: GameManager.Element = GameManager.Element.NORMAL
+@export var quality: GameManager.Quality = -1
+
+# ==================================================
+# EFFECTS
+# ==================================================
 enum EffectType {
 	NONE,
 	HEAL,
@@ -47,11 +96,26 @@ enum EffectType {
 	BUFF_DAMAGE,
 	BUFF_SPEED,
 }
+
+@export_group("Effects")
 @export var effect_type: EffectType = EffectType.NONE
 @export var effect_value: int = 0
-#@export var effect_duration: float = 0.0
-@export var sprite_sheet: Texture2D
+# @export var effect_duration: float = 0.0
 
+# ==================================================
+# WORLD / PLACEMENT
+# ==================================================
+@export_group("World Placement")
+@export var placement_size: Vector2 = Vector2i(1, 1)
+@export var placeable_scene: PackedScene
+
+@export_subgroup("Collision")
+@export var collision_size: Vector2 = Vector2(16, 16)
+@export var collision_offset: Vector2 = Vector2.ZERO
+
+# ==================================================
+# HELPERS
+# ==================================================
 func get_rarity_color() -> Color:
 	match tier:
 		GameManager.Tier.COMMON: return Color.WHITE

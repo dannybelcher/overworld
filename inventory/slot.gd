@@ -88,7 +88,7 @@ func _update_ammo_display():
 	if _is_bow():
 		if loaded_ammo != null and loaded_ammo_amount > 0:
 			$HBoxContainer/AmmoAmount.text = "x" + str(loaded_ammo_amount)
-			$HBoxContainer/AmmoIcon.texture = loaded_ammo.icon
+			$HBoxContainer/AmmoIcon.texture = loaded_ammo.icon_texture
 		else:
 			$HBoxContainer/AmmoAmount.text = ""
 			$HBoxContainer/AmmoIcon.texture = null
@@ -102,7 +102,7 @@ func _update_ammo_display():
 
 func _update_slotted_item_display():
 	if slotted_item != null:
-		$SlottedItemIcon.texture = slotted_item.icon
+		$SlottedItemIcon.texture = slotted_item.icon_texture
 		$SlottedItemIcon.visible = true
 	else:
 		$SlottedItemIcon.texture = null

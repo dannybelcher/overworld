@@ -5,7 +5,8 @@ class_name Ammo
 
 var damage: int:
 	get:
-		return (equipment_set + 1) * 2
+		var type_damage = 4 if not is_bolt else 8
+		return type_damage + ((equipment_set + 1) * 10)
 
 const AMMO_NAMES := {
 	EquipmentSet.BRONZE: "bronze",

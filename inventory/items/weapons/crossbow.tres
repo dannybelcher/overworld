@@ -1,15 +1,16 @@
-[gd_resource type="Resource" script_class="WeaponItem" load_steps=4 format=3 uid="uid://dy07tdlcqcviw"]
+[gd_resource type="Resource" script_class="WeaponItem" load_steps=5 format=3 uid="uid://dy07tdlcqcviw"]
 
 [ext_resource type="Script" uid="uid://dgjkfwcnkkdig" path="res://inventory/weapon_item.gd" id="1_i0dt0"]
 [ext_resource type="Texture2D" uid="uid://bwxkysenp7i8s" path="res://icons/swords.png" id="1_qapti"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="3_b5ewk"]
 [ext_resource type="Texture2D" uid="uid://vrixhbx5f6wr" path="res://assets/Base Character/Equipment/weapons/crossbows/bolts/crossbow_master_sheet.png" id="3_nvck6"]
 
 [resource]
 script = ExtResource("1_i0dt0")
-sprite_sheet = ExtResource("3_nvck6")
-weapon_class = 3
+weapon_class = 4
 hitbox_size = Vector2i(500, 8)
 name = "Crossbow"
 icon = ExtResource("1_qapti")
+sprite_sheet = ExtResource("3_nvck6")
 item_type = 0
 metadata/_custom_type_script = "uid://dgjkfwcnkkdig"
