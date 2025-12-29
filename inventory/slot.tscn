@@ -26,6 +26,7 @@ script = ExtResource("1_c24ra")
 tooltip_label = NodePath("TooltipPanel")
 
 [node name="TooltipPanel" type="PanelContainer" parent="."]
+visible = false
 z_index = 1
 layout_mode = 0
 offset_left = 16.0
@@ -77,8 +78,9 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -18.0
+offset_left = -20.0
 offset_top = -7.0
+offset_bottom = 1.0
 grow_horizontal = 0
 grow_vertical = 0
 theme_override_constants/separation = 0
@@ -129,5 +131,13 @@ grow_vertical = 0
 theme_override_font_sizes/font_size = 4
 horizontal_alignment = 2
 vertical_alignment = 2
+
+[node name="SlottedItemIcon" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(8, 8)
+layout_mode = 1
+offset_right = 7.0
+offset_bottom = 7.0
+expand_mode = 3
+stretch_mode = 5
 
 [connection signal="gui_input" from="." to="." method="_on_gui_input"]

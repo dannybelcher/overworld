@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="WeaponItem" load_steps=7 format=3 uid="uid://rnmqdlte5f8k"]
+[gd_resource type="Resource" script_class="WeaponItem" load_steps=8 format=3 uid="uid://rnmqdlte5f8k"]
 
 [ext_resource type="Texture2D" uid="uid://cates1e0s3gme" path="res://icons/string.png" id="1_nvck6"]
 [ext_resource type="Script" uid="uid://dgjkfwcnkkdig" path="res://inventory/weapon_item.gd" id="2_e5bmf"]
@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://befqlyr6qoaqp" path="res://assets/Base Character/Equipment/weapons/bows/birch_bow_master_sheet.png" id="3_nvck6"]
 [ext_resource type="Resource" uid="uid://dqfycc66m8v2c" path="res://inventory/items/weapons/ammo/arrows/bronze.tres" id="4_d3jd2"]
 [ext_resource type="Resource" uid="uid://cbu1eu0nemj04" path="res://inventory/items/weapons/ammo/arrows/platinum.tres" id="5_pqteg"]
+[ext_resource type="Resource" uid="uid://iacq8dr8fd6w" path="res://inventory/items/farming/fishing_rod.tres" id="6_d3jd2"]
 
 [resource]
 script = ExtResource("2_e5bmf")
@@ -16,5 +17,6 @@ icon = ExtResource("1_nvck6")
 stackable = false
 item_type = 0
 slotable_ammo = Array[ExtResource("3_doa6q")]([ExtResource("4_d3jd2"), ExtResource("5_pqteg")])
+slotable_items = Array[ExtResource("3_doa6q")]([ExtResource("6_d3jd2")])
 sprite_sheet = ExtResource("3_nvck6")
 metadata/_custom_type_script = "uid://dgjkfwcnkkdig"
