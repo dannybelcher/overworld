@@ -11,7 +11,7 @@ class_name Equipment
 			return equipment_set + 1
 		return 0
 		
-enum EquipmentSet { BRONZE, STEEL, GOLD, PLATINUM, ORICHALCUM, MYTHRIL, ADAMANTITE, COSMIC }
+enum EquipmentSet { STONE, BRONZE, STEEL, GOLD, PLATINUM, ORICHALCUM, MYTHRIL, ADAMANTITE, COSMIC }
 @export var equipment_set: EquipmentSet = EquipmentSet.BRONZE
 
 var is_primary_color: bool:

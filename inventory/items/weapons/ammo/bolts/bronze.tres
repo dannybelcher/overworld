@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Ammo" load_steps=3 format=3 uid="uid://f8stjyua0om8"]
+
+[ext_resource type="Script" uid="uid://dej4omapo7vej" path="res://inventory/ammo_item.gd" id="1_xsefe"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="2_0bwll"]
+
+[resource]
+script = ExtResource("1_xsefe")
+is_bolt = true
+name = "Bronze bolt"
+metadata/_custom_type_script = "uid://dej4omapo7vej"

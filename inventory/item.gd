@@ -26,13 +26,7 @@ class_name Item
 
 var icon_texture: Texture2D:
 	get:
-		if use_region and icon:
-			var atlas := AtlasTexture.new()
-			atlas.atlas = icon
-			atlas.region = Rect2(region_pos, region_size)
-			atlas.filter_clip = true
-			return atlas
-		return icon
+		return get_icon()
 
 # ==================================================
 # INVENTORY
@@ -130,3 +124,12 @@ func can_use() -> bool:
 
 func can_drop() -> bool:
 	return "Drop" in actions
+
+func get_icon():
+	if use_region and icon:
+		var atlas := AtlasTexture.new()
+		atlas.atlas = icon
+		atlas.region = Rect2(region_pos, region_size)
+		atlas.filter_clip = true
+		return atlas
+	return icon

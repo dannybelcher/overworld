@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Ammo" load_steps=3 format=3 uid="uid://bips7b2am1ae5"]
+
+[ext_resource type="Script" uid="uid://dej4omapo7vej" path="res://inventory/ammo_item.gd" id="1_uw1p8"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="2_kx4jg"]
+
+[resource]
+script = ExtResource("1_uw1p8")
+is_bolt = true
+equipment_set = 5
+name = "Orichalcum bolt"
+metadata/_custom_type_script = "uid://dej4omapo7vej"

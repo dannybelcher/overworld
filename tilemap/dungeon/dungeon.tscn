@@ -22,7 +22,7 @@
 [sub_resource type="Resource" id="Resource_iyh4r"]
 script = ExtResource("15_at55a")
 resistances = Array[int]([4])
-weakness = 3
+weakness = 1
 is_enemy = true
 tier = 2
 metadata/_custom_type_script = "uid://bikrwtrm3yqxf"
