@@ -1,4 +1,4 @@
-[gd_scene load_steps=317 format=3 uid="uid://b8fidd43ye5if"]
+[gd_scene load_steps=316 format=3 uid="uid://b8fidd43ye5if"]
 
 [ext_resource type="Script" uid="uid://rd2mhb3rqqqv" path="res://base_entities/Player/player.gd" id="1_v0rbw"]
 [ext_resource type="Script" uid="uid://bikrwtrm3yqxf" path="res://resources/stats.gd" id="2_a8nfq"]
@@ -7,7 +7,6 @@
 [ext_resource type="Texture2D" uid="uid://b8cqdx56l6fhd" path="res://assets/Base Character/hand_secondary_master_sheet.png" id="4_61iqv"]
 [ext_resource type="Texture2D" uid="uid://4jkenui4sr68" path="res://assets/Base Character/skin_master_sheet.png" id="4_yrx1h"]
 [ext_resource type="Script" uid="uid://cmmcmnjiu8y6l" path="res://base_entities/damage_boxes/hurtbox.gd" id="5_dagc5"]
-[ext_resource type="Texture2D" uid="uid://dcypcuqef7ggt" path="res://assets/Base Character/Equipment/weapons/bows/maple_bow_master_sheet.png" id="6_61iqv"]
 [ext_resource type="Texture2D" uid="uid://peflha0qf4xa" path="res://assets/Base Character/hand_primary_master_sheet.png" id="6_yrx1h"]
 [ext_resource type="Texture2D" uid="uid://b7tn6y3n8ghw0" path="res://assets/Base Character/Equipment/weapons/crossbows/bolts/gold_bolt_master_sheet.png" id="7_61iqv"]
 [ext_resource type="PackedScene" uid="uid://dqvher5kimyl1" path="res://instrument/instrument.tscn" id="7_86gxa"]
@@ -10081,47 +10080,46 @@ self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("4_61iqv")
 hframes = 24
 vframes = 22
-frame = 417
+frame = 167
 
 [node name="Skin" type="Sprite2D" parent="Sprites"]
 self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("4_yrx1h")
 hframes = 24
 vframes = 22
-frame = 417
+frame = 167
 
 [node name="Outfit" type="Sprite2D" parent="Sprites"]
 texture = ExtResource("9_yrx1h")
 hframes = 24
 vframes = 22
-frame = 417
+frame = 167
 
 [node name="Hand1" type="Sprite2D" parent="Sprites"]
 self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("6_yrx1h")
 hframes = 24
 vframes = 22
-frame = 417
+frame = 167
 
 [node name="Head" type="Sprite2D" parent="Sprites"]
 visible = false
 texture = ExtResource("4_yrx1h")
 hframes = 24
 vframes = 22
-frame = 417
+frame = 167
 
 [node name="Boots" type="Sprite2D" parent="Sprites"]
 visible = false
 texture = ExtResource("4_yrx1h")
 hframes = 24
 vframes = 22
-frame = 417
+frame = 167
 
 [node name="EquippedItem" type="Sprite2D" parent="Sprites"]
-texture = ExtResource("6_61iqv")
 hframes = 24
 vframes = 22
-frame = 417
+frame = 167
 
 [node name="Ammo" type="Sprite2D" parent="Sprites"]
 texture = ExtResource("7_61iqv")
