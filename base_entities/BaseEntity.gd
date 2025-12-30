@@ -161,9 +161,7 @@ func take_hit(other_hitbox: Hitbox) -> void:
 		
 func take_magic_damage(knockback_direction: Vector2, knockback: int, damage: int, type: GameManager.Element):
 	if stats.health > 0:
-		print(damage)
 		var damage_to_deal: float = get_magic_damage(damage, type)
-		print(damage_to_deal)
 		var total_defense = stats.defense_bonus + stats.defense + stats.racial_bonus_defense
 		var raw_damage = damage_to_deal - total_defense
 

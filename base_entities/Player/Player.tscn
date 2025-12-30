@@ -1,4 +1,4 @@
-[gd_scene load_steps=316 format=3 uid="uid://b8fidd43ye5if"]
+[gd_scene load_steps=317 format=3 uid="uid://b8fidd43ye5if"]
 
 [ext_resource type="Script" uid="uid://rd2mhb3rqqqv" path="res://base_entities/Player/player.gd" id="1_v0rbw"]
 [ext_resource type="Script" uid="uid://bikrwtrm3yqxf" path="res://resources/stats.gd" id="2_a8nfq"]
@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://b7tn6y3n8ghw0" path="res://assets/Base Character/Equipment/weapons/crossbows/bolts/gold_bolt_master_sheet.png" id="7_61iqv"]
 [ext_resource type="PackedScene" uid="uid://dqvher5kimyl1" path="res://instrument/instrument.tscn" id="7_86gxa"]
 [ext_resource type="Texture2D" uid="uid://dh5panqgu8nxd" path="res://icons/circle.png" id="9_ry8fs"]
+[ext_resource type="Texture2D" uid="uid://cjmv73151q3k0" path="res://assets/Base Character/tunic_master_sheet.png" id="9_yrx1h"]
 
 [sub_resource type="Resource" id="Resource_wo0do"]
 script = ExtResource("2_a8nfq")
@@ -6584,7 +6585,6 @@ tracks/7/keys = {
 [sub_resource type="Animation" id="Animation_nbr5b"]
 resource_name = "spear2_down"
 length = 0.6
-loop_mode = 2
 step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -10081,48 +10081,47 @@ self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("4_61iqv")
 hframes = 24
 vframes = 22
-frame = 3
+frame = 417
 
 [node name="Skin" type="Sprite2D" parent="Sprites"]
 self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("4_yrx1h")
 hframes = 24
 vframes = 22
-frame = 3
+frame = 417
+
+[node name="Outfit" type="Sprite2D" parent="Sprites"]
+texture = ExtResource("9_yrx1h")
+hframes = 24
+vframes = 22
+frame = 417
 
 [node name="Hand1" type="Sprite2D" parent="Sprites"]
 self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("6_yrx1h")
 hframes = 24
 vframes = 22
-frame = 3
+frame = 417
 
 [node name="Head" type="Sprite2D" parent="Sprites"]
 visible = false
 texture = ExtResource("4_yrx1h")
 hframes = 24
 vframes = 22
-frame = 3
-
-[node name="Outfit" type="Sprite2D" parent="Sprites"]
-visible = false
-texture = ExtResource("4_yrx1h")
-hframes = 24
-vframes = 22
-frame = 3
+frame = 417
 
 [node name="Boots" type="Sprite2D" parent="Sprites"]
 visible = false
 texture = ExtResource("4_yrx1h")
 hframes = 24
 vframes = 22
-frame = 3
+frame = 417
 
 [node name="EquippedItem" type="Sprite2D" parent="Sprites"]
 texture = ExtResource("6_61iqv")
 hframes = 24
 vframes = 22
-frame = 3
+frame = 417
 
 [node name="Ammo" type="Sprite2D" parent="Sprites"]
 texture = ExtResource("7_61iqv")
