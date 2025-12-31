@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cjmv73151q3k0"
-path="res://.godot/imported/_tunic_master_sheet.png-d5943ed8318db0c7dc40fca7997a0709.ctex"
+uid="uid://d0k83ya5hafd5"
+path="res://.godot/imported/cloak_master_sheet.png-db9279e1c6a02632e144e94984952e25.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Base Character/Equipment/clothing/_tunic_master_sheet.png"
-dest_files=["res://.godot/imported/_tunic_master_sheet.png-d5943ed8318db0c7dc40fca7997a0709.ctex"]
+source_file="res://assets/Base Character/Equipment/clothing/cloaks/cloak_master_sheet.png"
+dest_files=["res://.godot/imported/cloak_master_sheet.png-db9279e1c6a02632e144e94984952e25.ctex"]
 
 [params]
 

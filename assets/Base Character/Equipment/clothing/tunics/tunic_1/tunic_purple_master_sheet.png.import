@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dr230gyjh6tjx"
-path="res://.godot/imported/outline_robe_master_sheet.png-4466479f43c90de2948482f3b41ac8e0.ctex"
+uid="uid://ch1pm42r3ht6g"
+path="res://.godot/imported/tunic_purple_master_sheet.png-dc38964488538247c9f7ea7fe2edc47d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Base Character/outline_robe_master_sheet.png"
-dest_files=["res://.godot/imported/outline_robe_master_sheet.png-4466479f43c90de2948482f3b41ac8e0.ctex"]
+source_file="res://assets/Base Character/Equipment/clothing/tunics/tunic_1/tunic_purple_master_sheet.png"
+dest_files=["res://.godot/imported/tunic_purple_master_sheet.png-dc38964488538247c9f7ea7fe2edc47d.ctex"]
 
 [params]
 
