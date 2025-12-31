@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d0k83ya5hafd5"
-path="res://.godot/imported/cloak_master_sheet.png-db9279e1c6a02632e144e94984952e25.ctex"
+uid="uid://peflha0qf4xa"
+path="res://.godot/imported/hand_primary_no_outline_master_sheet.png-9ba498011807657d5fbe697a5229d9a8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Base Character/Equipment/clothing/cloaks/cloak_master_sheet.png"
-dest_files=["res://.godot/imported/cloak_master_sheet.png-db9279e1c6a02632e144e94984952e25.ctex"]
+source_file="res://assets/Base Character/hand_primary_no_outline_master_sheet.png"
+dest_files=["res://.godot/imported/hand_primary_no_outline_master_sheet.png-9ba498011807657d5fbe697a5229d9a8.ctex"]
 
 [params]
 
