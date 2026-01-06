@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://b64rv15do7pks"]
+
+[ext_resource type="Script" uid="uid://cqm6t1cv6njii" path="res://tilemap/interior/telescope.gd" id="1_enfby"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_0x8a4"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0x8a4"]
+size = Vector2(16, 16)
+
+[node name="Telescope" type="StaticBody2D"]
+collision_layer = 769
+script = ExtResource("1_enfby")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = SubResource("PlaceholderTexture2D_0x8a4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_0x8a4")

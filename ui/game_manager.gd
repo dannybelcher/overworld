@@ -19,7 +19,13 @@ var time: String = ""
 var float_time: float = 0
 
 enum Weather { SUN, RAIN, SNOW, WIND, STORM, BLIZZARD }
-var weather: int = Weather.SUN
+var weather: Weather = Weather.SUN
+
+enum MoonPhase { NEW, WAXING, FULL, WANING }
+var moon_phase: MoonPhase = MoonPhase.NEW
+
+enum StarPhase { NONE, WATER, FIRE, ICE, NATURE, LIGHTNING }
+var star_phase: StarPhase = StarPhase.NONE
 
 var season_precip_chance := {
 	Season.SPRING: 0.15,
