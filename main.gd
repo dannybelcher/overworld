@@ -12,10 +12,14 @@ func _ready() -> void:
 	for entity in get_all_entities():
 		entity.initialize()
 	
-	get_tree().get_first_node_in_group("farming_layer").initialize()
-	get_tree().get_first_node_in_group("house_layer").initialize()
-	get_tree().get_first_node_in_group("carpet_layer").initialize()
-	get_tree().get_first_node_in_group("wall_decor_layer").initialize()
+	if get_tree().get_first_node_in_group("farming_layer"):
+		get_tree().get_first_node_in_group("farming_layer").initialize()
+	if get_tree().get_first_node_in_group("house_layer"):
+		get_tree().get_first_node_in_group("house_layer").initialize()
+	if get_tree().get_first_node_in_group("carpet_layer"):
+		get_tree().get_first_node_in_group("carpet_layer").initialize()
+	if get_tree().get_first_node_in_group("wall_decor_layer"):
+		get_tree().get_first_node_in_group("wall_decor_layer").initialize()
 	
 	Inventory.initialize()
 	NPCManager.initialize()

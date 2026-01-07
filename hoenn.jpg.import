@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://q3203fa20m7l"
-path="res://.godot/imported/hnryxziric181.jpg-cf6d86a111a21997596c1a14d5132b71.ctex"
+path="res://.godot/imported/hoenn.jpg-259f4fd62172275d3cf59a85b0634dda.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://hnryxziric181.jpg"
-dest_files=["res://.godot/imported/hnryxziric181.jpg-cf6d86a111a21997596c1a14d5132b71.ctex"]
+source_file="res://hoenn.jpg"
+dest_files=["res://.godot/imported/hoenn.jpg-259f4fd62172275d3cf59a85b0634dda.ctex"]
 
 [params]
 

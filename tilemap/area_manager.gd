@@ -115,7 +115,6 @@ func get_area_rect(area: Node2D) -> Rect2:
 
 func set_active_area(area: Node2D) -> void:
 	for node in get_tree().get_nodes_in_group("tilemap_area"):
-		pass
 		node.visible = (node == area)
 
 	for layer in get_tree().get_nodes_in_group("layers"):
