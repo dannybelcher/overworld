@@ -55,7 +55,6 @@ func initialize() -> void:
 		area.visible = false
 
 	if player:
-		print("***************")
 		var start_area = get_area_under_player()
 		if start_area:
 			set_active_area(start_area)
@@ -136,6 +135,7 @@ func set_active_area(area: Node2D) -> void:
 func update_camera_bounds(area: Node2D) -> void:
 	if not camera:
 		return
+
 	var rect = get_area_rect(area)
 	var viewport_size = get_viewport().get_visible_rect().size
 	rect.position.x -= PADDING_X

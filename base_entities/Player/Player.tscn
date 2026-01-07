@@ -18,6 +18,7 @@ script = ExtResource("2_a8nfq")
 name = "player"
 max_health = 100
 health = 100
+speed = 50
 metadata/_custom_type_script = "uid://bikrwtrm3yqxf"
 
 [sub_resource type="Animation" id="Animation_yp6y1"]
@@ -10080,46 +10081,46 @@ self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("4_61iqv")
 hframes = 24
 vframes = 22
-frame = 3
+frame = 2
 
 [node name="Skin" type="Sprite2D" parent="Sprites"]
 self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("4_yrx1h")
 hframes = 24
 vframes = 22
-frame = 3
+frame = 2
 
 [node name="Outfit" type="Sprite2D" parent="Sprites"]
 texture = ExtResource("5_61iqv")
 hframes = 24
 vframes = 22
-frame = 3
+frame = 2
 
 [node name="Hand1" type="Sprite2D" parent="Sprites"]
 self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("6_yrx1h")
 hframes = 24
 vframes = 22
-frame = 3
+frame = 2
 
 [node name="Head" type="Sprite2D" parent="Sprites"]
 visible = false
 texture = ExtResource("4_yrx1h")
 hframes = 24
 vframes = 22
-frame = 3
+frame = 2
 
 [node name="Boots" type="Sprite2D" parent="Sprites"]
 visible = false
 texture = ExtResource("4_yrx1h")
 hframes = 24
 vframes = 22
-frame = 3
+frame = 2
 
 [node name="EquippedItem" type="Sprite2D" parent="Sprites"]
 hframes = 24
 vframes = 22
-frame = 3
+frame = 2
 
 [node name="Ammo" type="Sprite2D" parent="Sprites"]
 texture = ExtResource("7_61iqv")
@@ -10204,7 +10205,6 @@ shape = SubResource("RectangleShape2D_0pcia")
 [node name="Camera2D" type="Camera2D" parent="." groups=["camera"]]
 position = Vector2(0, -3)
 process_callback = 0
-limit_enabled = false
 limit_left = -200
 limit_top = -100
 limit_right = 200
