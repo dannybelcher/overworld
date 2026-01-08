@@ -10068,7 +10068,7 @@ size = Vector2(11, 11)
 [node name="Player" type="CharacterBody2D" groups=["player"]]
 light_mask = 0
 collision_layer = 2
-collision_mask = 1152
+collision_mask = 1153
 motion_mode = 1
 script = ExtResource("1_v0rbw")
 stats = SubResource("Resource_wo0do")
@@ -10081,46 +10081,46 @@ self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("4_61iqv")
 hframes = 24
 vframes = 22
-frame = 2
+frame = 1
 
 [node name="Skin" type="Sprite2D" parent="Sprites"]
 self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("4_yrx1h")
 hframes = 24
 vframes = 22
-frame = 2
+frame = 1
 
 [node name="Outfit" type="Sprite2D" parent="Sprites"]
 texture = ExtResource("5_61iqv")
 hframes = 24
 vframes = 22
-frame = 2
+frame = 1
 
 [node name="Hand1" type="Sprite2D" parent="Sprites"]
 self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("6_yrx1h")
 hframes = 24
 vframes = 22
-frame = 2
+frame = 1
 
 [node name="Head" type="Sprite2D" parent="Sprites"]
 visible = false
 texture = ExtResource("4_yrx1h")
 hframes = 24
 vframes = 22
-frame = 2
+frame = 1
 
 [node name="Boots" type="Sprite2D" parent="Sprites"]
 visible = false
 texture = ExtResource("4_yrx1h")
 hframes = 24
 vframes = 22
-frame = 2
+frame = 1
 
 [node name="EquippedItem" type="Sprite2D" parent="Sprites"]
 hframes = 24
 vframes = 22
-frame = 2
+frame = 1
 
 [node name="Ammo" type="Sprite2D" parent="Sprites"]
 texture = ExtResource("7_61iqv")

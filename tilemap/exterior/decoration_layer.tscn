@@ -1,9 +1,10 @@
-[gd_scene load_steps=11 format=3 uid="uid://c5rvvquk1lpek"]
+[gd_scene load_steps=13 format=3 uid="uid://c5rvvquk1lpek"]
 
 [ext_resource type="Texture2D" uid="uid://55odo44sxmad" path="res://tilemap/exterior/sprites/Tileset/Seasonal/SpringDecoration.png" id="1_uvqo7"]
 [ext_resource type="Texture2D" uid="uid://dpllrl7soxan" path="res://tilemap/exterior/sprites/Props/Other.png" id="2_1v7uw"]
 [ext_resource type="Texture2D" uid="uid://b0kp5x6m4u2hl" path="res://assets/Topdown Tileset/Props/Flower.png" id="3_mv4kc"]
 [ext_resource type="Texture2D" uid="uid://cf0c5mvl8nqee" path="res://assets/Topdown Tileset/Props/Tree.png" id="4_rsxsr"]
+[ext_resource type="Texture2D" uid="uid://b1n117fyrcf33" path="res://assets/Topdown Tileset/Props/tree_test.png" id="5_aefm5"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_frwll"]
 vertices = PackedVector2Array(8, 8, -8, 8, -8, -8, 8, -8)
@@ -483,6 +484,13 @@ texture = ExtResource("4_rsxsr")
 30:11/0 = 0
 31:11/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_47p02"]
+texture = ExtResource("5_aefm5")
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
 [sub_resource type="TileSet" id="TileSet_cv00k"]
 physics_layer_0/collision_layer = 1
 navigation_layer_0/layers = 1
@@ -492,6 +500,7 @@ sources/0 = SubResource("TileSetAtlasSource_1v7uw")
 sources/1 = SubResource("TileSetAtlasSource_cv00k")
 sources/2 = SubResource("TileSetAtlasSource_rsxsr")
 sources/3 = SubResource("TileSetAtlasSource_aefm5")
+sources/4 = SubResource("TileSetAtlasSource_47p02")
 
 [node name="Decoration" type="TileMapLayer"]
 tile_set = SubResource("TileSet_cv00k")
