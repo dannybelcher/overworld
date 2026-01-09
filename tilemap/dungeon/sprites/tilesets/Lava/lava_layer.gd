@@ -2,11 +2,9 @@ extends TileMapLayer
 class_name Lava
 @export var is_deep: bool = true
 @export var is_fishable: bool = true
-@export var bulb_spawn_chance: float = 0.5
-@export var min_bulb_distance: float = 16.0
-@export var min_spawn_interval: float = 0.1
-@export var max_spawn_interval: float = 0.75
-@export var max_concurrent_bulbs: int = 15
+@export var bulb_spawn_chance: float = 0.15
+@export var min_tile_check_interval: float = 0.3
+@export var max_tile_check_interval: float = 2.0
 
 const LAVA_BULB = preload("uid://dmqv7474lk6o0")
 const SHALLOW_FRAMES = {
@@ -36,16 +34,14 @@ const DEEP_FRAMES = {
 var frame_index := 0
 var frame_time := 0.1
 var time_accum := 0.0
-var spawned_bulbs: Array[Vector2] = []
-var active_bulb_count := 0
-var spawn_timer := 0.0
-var next_spawn_time := 0.0
+var tiles_with_bulbs: Dictionary = {}
+var tile_timers: Dictionary = {}
+var eligible_tiles: Array[Vector2i] = []
 
 func _ready():
 	_make_unique_tileset()
 	_update_tileset()
-	_set_next_spawn_time()
-	_spawn_single_bulb()
+	_initialize_tile_timers()
 
 func _process(delta):
 	var frames = _get_frames()
@@ -56,12 +52,7 @@ func _process(delta):
 		frame_index = (frame_index + 1) % frames.size()
 		_update_tileset()
 	
-	spawn_timer += delta
-	if spawn_timer >= next_spawn_time:
-		spawn_timer = 0.0
-		if active_bulb_count < max_concurrent_bulbs:
-			_spawn_single_bulb()
-		_set_next_spawn_time()
+	_update_tile_timers(delta)
 
 func _get_frames():
 	return (DEEP_FRAMES if is_deep else SHALLOW_FRAMES)[0]
@@ -81,70 +72,40 @@ func _apply_to_sources(tex):
 func _make_unique_tileset():
 	tile_set = tile_set.duplicate(true)
 
-func _spawn_lava_bulbs():
+func _initialize_tile_timers():
 	var lava_tiles = get_used_cells()
 	
 	for tile_coords in lava_tiles:
-		if randf() > bulb_spawn_chance:
-			continue
-		
-		var world_pos = map_to_local(tile_coords)
-		
-		if _is_too_close_to_existing_bulbs(world_pos):
-			continue
-		
-		var bulb = LAVA_BULB.instantiate()
-		bulb.global_position = world_pos
-		bulb.type = randi_range(0, 4)
-		add_child(bulb)
-		
-		spawned_bulbs.append(world_pos)
-		active_bulb_count += 1
-		
-		bulb.tree_exiting.connect(_on_bulb_removed.bind(world_pos))
+		var atlas_coords = get_cell_atlas_coords(tile_coords)
+		if atlas_coords == Vector2i(1, 1):
+			eligible_tiles.append(tile_coords)
+			tile_timers[tile_coords] = randf_range(0.0, max_tile_check_interval)
 
-func _spawn_single_bulb():
-	var lava_tiles = get_used_cells()
-	if lava_tiles.is_empty():
+func _update_tile_timers(delta):
+	for tile_coords in eligible_tiles:
+		if tiles_with_bulbs.has(tile_coords):
+			continue
+		
+		tile_timers[tile_coords] -= delta
+		
+		if tile_timers[tile_coords] <= 0.0:
+			_check_tile_for_spawn(tile_coords)
+			tile_timers[tile_coords] = randf_range(min_tile_check_interval, max_tile_check_interval)
+
+func _check_tile_for_spawn(tile_coords: Vector2i):
+	if randf() > bulb_spawn_chance:
 		return
 	
-	lava_tiles.shuffle()
+	var world_pos = map_to_local(tile_coords)
 	
-	for tile_coords in lava_tiles:
-		var tile_data = get_cell_tile_data(tile_coords)
-		if tile_data:
-			var atlas_coords = get_cell_atlas_coords(tile_coords)
-			if atlas_coords != Vector2i(1, 1):
-				continue
-		
-		var world_pos = map_to_local(tile_coords)
-		
-		if _is_too_close_to_existing_bulbs(world_pos):
-			continue
-		
-		if randf() > bulb_spawn_chance:
-			continue
-		
-		var bulb = LAVA_BULB.instantiate()
-		bulb.global_position = world_pos
-		bulb.type = randi_range(0, 4)
-		add_child(bulb)
-		
-		spawned_bulbs.append(world_pos)
-		
-		bulb.tree_exiting.connect(_on_bulb_removed.bind(world_pos))
-		
-		return
+	var bulb = LAVA_BULB.instantiate()
+	bulb.global_position = world_pos
+	bulb.type = randi_range(0, 4)
+	add_child(bulb)
+	
+	tiles_with_bulbs[tile_coords] = true
+	
+	bulb.tree_exiting.connect(_on_bulb_removed.bind(tile_coords))
 
-func _set_next_spawn_time():
-	next_spawn_time = randf_range(min_spawn_interval, max_spawn_interval)
-
-func _is_too_close_to_existing_bulbs(pos: Vector2) -> bool:
-	for bulb_pos in spawned_bulbs:
-		if pos.distance_to(bulb_pos) < min_bulb_distance:
-			return true
-	return false
-
-func _on_bulb_removed(pos: Vector2):
-	spawned_bulbs.erase(pos)
-	active_bulb_count -= 1
+func _on_bulb_removed(tile_coords: Vector2i):
+	tiles_with_bulbs.erase(tile_coords)
