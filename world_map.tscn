@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://756d1d1b8ov6" path="res://farming/farming_layer.tscn" id="2_124hm"]
 [ext_resource type="PackedScene" uid="uid://ohru73ocit3c" path="res://tilemap/exterior/ground_layer.tscn" id="2_deu6t"]
 [ext_resource type="PackedScene" uid="uid://cvrsy8fhd3n06" path="res://tilemap/exterior/water_layer.tscn" id="3_4ojr4"]
-[ext_resource type="PackedScene" uid="uid://b3p1syhi6k0mg" path="res://tilemap/exterior/sprites/tree_layer.tscn" id="4_7b4d5"]
+[ext_resource type="PackedScene" uid="uid://b3p1syhi6k0mg" path="res://tilemap/exterior/tree_layer.tscn" id="4_7b4d5"]
 [ext_resource type="PackedScene" uid="uid://bps8ngda1c88e" path="res://tilemap/exterior/wall_layer.tscn" id="4_ivuc1"]
 [ext_resource type="PackedScene" uid="uid://dy622qyhrj8pu" path="res://tilemap/exterior_layer.tscn" id="5_idl5h"]
 [ext_resource type="PackedScene" uid="uid://c6ixjs31qaqe7" path="res://tilemap/waterfall_layer.tscn" id="5_v45hq"]
