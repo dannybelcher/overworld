@@ -1,4 +1,5 @@
 extends DestructibleObject
+class_name TreeObject
 
 enum TreeType { PINE, SPRUCE, BIRCH, MAPLE }
 

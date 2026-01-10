@@ -82,12 +82,12 @@ const TYPES := {
 var spawned_object: Node = null
 
 func _ready() -> void:
-	GameManager.day_changed.connect(on_day_changed)
+	#GameManager.day_changed.connect(on_day_changed)
 	check_or_spawn()
 
-func on_day_changed(new_day: int, new_day_of_week: int, new_week: int) -> void:
-	if respawn:
-		check_or_spawn()
+#func on_day_changed(new_day: int, new_day_of_week: int, new_week: int) -> void:
+	#if respawn:
+		#check_or_spawn()
 
 func check_or_spawn() -> void:
 	if spawned_object:

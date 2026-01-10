@@ -4,10 +4,11 @@
 [ext_resource type="Texture2D" uid="uid://baorv85ujfspv" path="res://assets/Topdown Tileset/Props/Tree_2.png" id="2_w2qr0"]
 [ext_resource type="Script" uid="uid://ds0ctk3lv3ptq" path="res://tilemap/exterior/sprites/tree_spawn_layer.gd" id="3_w2qr0"]
 [ext_resource type="PackedScene" uid="uid://don3rcngadnav" path="res://destructibles/resources/tree.tscn" id="4_65hdk"]
-[ext_resource type="PackedScene" uid="uid://b4dyxa3q57wb1" path="res://destructibles/respawnable.tscn" id="5_ntci0"]
+[ext_resource type="PackedScene" uid="uid://dsiiejt0410bq" path="res://destructibles/destructible.tscn" id="5_ntci0"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ft3g5"]
 texture = ExtResource("1_6s1hy")
+texture_region_size = Vector2i(32, 48)
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 1:0/0 = 0
@@ -563,3 +564,7 @@ spawnables = Dictionary[PackedScene, int]({
 ExtResource("4_65hdk"): 50,
 ExtResource("5_ntci0"): 50
 })
+tree_spawn_chance = null
+min_tree_distance = null
+should_reset = null
+rock_types = null
