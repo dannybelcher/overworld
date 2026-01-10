@@ -1,7 +1,7 @@
 [gd_scene load_steps=6 format=3 uid="uid://jot0oicfupvr"]
 
 [ext_resource type="Texture2D" uid="uid://bpwmjdhs0qxnx" path="res://assets/Fantasy Interior/Props/Carpet/carpet_1_bg.png" id="1_ou8ix"]
-[ext_resource type="Script" uid="uid://bl4wpxey5dr88" path="res://carpet_design.gd" id="1_sx03t"]
+[ext_resource type="Script" uid="uid://bl4wpxey5dr88" path="res://inventory/shop/carpet_design.gd" id="1_sx03t"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sx03t"]
 texture = ExtResource("1_ou8ix")

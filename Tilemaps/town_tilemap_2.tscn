@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=4 uid="uid://deidy68m54bw"]
+[gd_scene load_steps=4 format=4 uid="uid://030s83ntyews"]
 
 [ext_resource type="PackedScene" uid="uid://ca67krhg3x366" path="res://tilemap/exterior/dirt_layer.tscn" id="1_kcgf0"]
 [ext_resource type="PackedScene" uid="uid://ohru73ocit3c" path="res://tilemap/exterior/ground_layer.tscn" id="2_1wd4s"]

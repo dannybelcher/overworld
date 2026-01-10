@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://ri7w7kd0c5je" path="res://tilemap/interior/sprites/Props/shelf.png" id="1_6kd7e"]
 [ext_resource type="Script" uid="uid://dims768q6qlt" path="res://inventory/placeable_item.gd" id="2_7isvh"]
-[ext_resource type="PackedScene" uid="uid://jot0oicfupvr" path="res://carpet_design.tscn" id="2_cg7nn"]
+[ext_resource type="PackedScene" uid="uid://jot0oicfupvr" path="res://inventory/shop/carpet_design.tscn" id="2_cg7nn"]
 
 [resource]
 script = ExtResource("2_7isvh")

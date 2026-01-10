@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://dlw4f36esu5s"
+path="res://.godot/imported/telescope.dialogue-b447ab1d6d675147b1eb46884c85edd8.tres"
+
+[deps]
+
+source_file="res://dialogue/telescope.dialogue"
+dest_files=["res://.godot/imported/telescope.dialogue-b447ab1d6d675147b1eb46884c85edd8.tres"]
+
+[params]
+
+defaults=true

@@ -1,9 +1,9 @@
-[gd_scene load_steps=5 format=4 uid="uid://bnd2jd1yfcn1y"]
+[gd_scene load_steps=5 format=4 uid="uid://bgear4sql30fg"]
 
 [ext_resource type="PackedScene" uid="uid://ca67krhg3x366" path="res://tilemap/exterior/dirt_layer.tscn" id="1_8dsjf"]
 [ext_resource type="PackedScene" uid="uid://ohru73ocit3c" path="res://tilemap/exterior/ground_layer.tscn" id="2_pb7ru"]
 [ext_resource type="PackedScene" uid="uid://cvrsy8fhd3n06" path="res://tilemap/exterior/water_layer.tscn" id="3_2ooq5"]
-[ext_resource type="PackedScene" uid="uid://dy622qyhrj8pu" path="res://exterior_layer.tscn" id="4_n1ndu"]
+[ext_resource type="PackedScene" uid="uid://dy622qyhrj8pu" path="res://tilemap/exterior_layer.tscn" id="4_n1ndu"]
 
 [node name="ForestTilemap1" type="Node2D" groups=["tilemap_area"]]
 

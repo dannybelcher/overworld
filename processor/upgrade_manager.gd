@@ -12,8 +12,6 @@ var mode = MODE.OFF
 
 var initialized := false
 
-const AQUAMARINE_MODIFIER = preload("res://aquamarine_modifier.tres")
-
 func _ready() -> void:
 	ui.hide()
 
@@ -26,9 +24,6 @@ func initialize() -> void:
 	
 func _on_combine_button_pressed() -> void:
 	if weapon_slot.item and modifier_slot.item:
-		if modifier_slot.item.name == "Aquamarine":
-			(get_tree().get_first_node_in_group("instrument") as Instrument).element_modifier = AQUAMARINE_MODIFIER
- 
 		weapon_slot.item.equipment_set = 2
 		modifier_slot.amount -= 1
 

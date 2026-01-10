@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://bx11wt7r81xdi"
+path="res://.godot/imported/dryad.dialogue-426aa80db2b5a89a4df71066587a039e.tres"
+
+[deps]
+
+source_file="res://dialogue/dryad.dialogue"
+dest_files=["res://.godot/imported/dryad.dialogue-426aa80db2b5a89a4df71066587a039e.tres"]
+
+[params]
+
+defaults=true

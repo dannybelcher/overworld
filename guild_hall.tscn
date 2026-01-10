@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=4 uid="uid://cb56bq1gnfqm7"]
+[gd_scene load_steps=5 format=4 uid="uid://b8o0d324yxooi"]
 
 [ext_resource type="PackedScene" uid="uid://wsxob8efhjl0" path="res://tilemap/interior/interior_floor_layer.tscn" id="1_ph5a4"]
 [ext_resource type="PackedScene" uid="uid://dxq0vqqibwqt8" path="res://tilemap/interior/interior_decoration_layer.tscn" id="2_d0r2u"]
