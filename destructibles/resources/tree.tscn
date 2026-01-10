@@ -1,7 +1,10 @@
-[gd_scene load_steps=7 format=4 uid="uid://don3rcngadnav"]
+[gd_scene load_steps=8 format=4 uid="uid://don3rcngadnav"]
 
 [ext_resource type="Script" uid="uid://bfkf6h3pd0l5q" path="res://destructibles/resources/tree.gd" id="1_yr3t0"]
 [ext_resource type="Texture2D" uid="uid://cf0c5mvl8nqee" path="res://assets/Topdown Tileset/Props/Tree.png" id="2_oq5jr"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8ohyo"]
+radius = 8.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_brfkd"]
 radius = 4.47214
@@ -286,8 +289,8 @@ collision_layer = 2561
 script = ExtResource("1_yr3t0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, 4)
-shape = SubResource("CircleShape2D_brfkd")
+position = Vector2(0, 2)
+shape = SubResource("CircleShape2D_8ohyo")
 
 [node name="Navigation" type="Area2D" parent="."]
 collision_layer = 512
