@@ -36,28 +36,33 @@ func _apply_visuals_and_stats():
 	type = object_type.type
 	health = object_type.health
 
-func deal_damage(attack_type : Item.ItemType, amount : float = 1.0, timer_length: float = 0.0):
-	pending_damage_amount = amount
-	pending_attack_type = attack_type
-	damage_timer.start(timer_length)
+func deal_damage(
+	attack_type: Item.ItemType,
+	amount: float = 1.0,
+	timer_length: float = 0.0
+) -> void:
+
+	# 🚫 Ignore damage while timer is running
+	if not damage_timer.is_stopped():
+		return
+
+	# Apply damage immediately
+	if attack_type == type:
+		health -= amount
+		play_hit_scale_effect()
+
+	# Start cooldown
+	if timer_length > 0.0:
+		damage_timer.start(timer_length)
+
+func _on_damage_timer_timeout() -> void:
+	# Nothing needed — timer ending just re-enables damage
+	pass
 
 func play_hit_scale_effect():
 	var tween = create_tween()
-	tween.tween_property(self, "scale", Vector2(1.2, 1.2), 0.1).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
-	tween.tween_property(self, "scale", Vector2(1, 1), 0.1).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_IN)
+	tween.tween_property(self, "scale", Vector2(1.2, 1.2), 0.1)
+	tween.tween_property(self, "scale", Vector2(1, 1), 0.1)
 
 func on_destroyed() -> void:
-	if object_type:
-		Inventory.add_item(object_type.item, object_type.amount)
-	if get_parent():
-		if get_parent() is Respawnable:
-			get_parent().spawned_object.queue_free()
-		else:
-			get_parent().queue_free()
-	else:
-		queue_free()
-
-func _on_damage_timer_timeout() -> void:
-	if pending_attack_type == type:
-		health -= pending_damage_amount
-		play_hit_scale_effect()
+	queue_free()

@@ -9556,7 +9556,7 @@ animation = &"pickaxe_side"
 animation = &"pickaxe_down"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_38s4l"]
-animation = &"pickaxe_up"
+animation = &"pickaxe_down"
 
 [sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_5ydoo"]
 blend_point_0/node = SubResource("AnimationNodeAnimation_k6sdt")
@@ -10081,46 +10081,39 @@ self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("4_61iqv")
 hframes = 24
 vframes = 22
-frame = 300
 
 [node name="Skin" type="Sprite2D" parent="Sprites"]
 self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("4_yrx1h")
 hframes = 24
 vframes = 22
-frame = 300
 
 [node name="Outfit" type="Sprite2D" parent="Sprites"]
 texture = ExtResource("5_61iqv")
 hframes = 24
 vframes = 22
-frame = 300
 
 [node name="Hand1" type="Sprite2D" parent="Sprites"]
 self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("6_yrx1h")
 hframes = 24
 vframes = 22
-frame = 300
 
 [node name="Head" type="Sprite2D" parent="Sprites"]
 visible = false
 texture = ExtResource("4_yrx1h")
 hframes = 24
 vframes = 22
-frame = 300
 
 [node name="Boots" type="Sprite2D" parent="Sprites"]
 visible = false
 texture = ExtResource("4_yrx1h")
 hframes = 24
 vframes = 22
-frame = 300
 
 [node name="EquippedItem" type="Sprite2D" parent="Sprites"]
 hframes = 24
 vframes = 22
-frame = 300
 
 [node name="Ammo" type="Sprite2D" parent="Sprites"]
 texture = ExtResource("7_61iqv")
@@ -10158,7 +10151,7 @@ parameters/StateMachine/JumpState/blend_position = Vector2(0, 0)
 parameters/StateMachine/MoveState/Idle/blend_position = Vector2(-0.904, -0.00813007)
 parameters/StateMachine/MoveState/Run/blend_position = Vector2(0, 0)
 parameters/StateMachine/MoveState/Walk/blend_position = Vector2(-0.9, -0.0160428)
-parameters/StateMachine/PickaxeState/blend_position = Vector2(-0.895921, -0.00817442)
+parameters/StateMachine/PickaxeState/blend_position = Vector2(0.003937006, -0.99553573)
 parameters/StateMachine/PickupState/blend_position = Vector2(0, 0)
 parameters/StateMachine/PlantState/blend_position = Vector2(0, 0)
 parameters/StateMachine/ShovelState/blend_position = Vector2(0, 0)
