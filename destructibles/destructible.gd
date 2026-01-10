@@ -36,7 +36,7 @@ func _apply_visuals_and_stats():
 	type = object_type.type
 	health = object_type.health
 
-func deal_damage(attack_type : Item.ItemType, amount : float = 1.0, timer_length: float = 0.1):
+func deal_damage(attack_type : Item.ItemType, amount : float = 1.0, timer_length: float = 0.0):
 	pending_damage_amount = amount
 	pending_attack_type = attack_type
 	damage_timer.start(timer_length)
