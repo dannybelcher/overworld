@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="Song" load_steps=3 format=3 uid="uid://6kyg8dvtny0w"]
 
-[ext_resource type="Script" uid="uid://dampma8yygjmo" path="res://song.gd" id="1_c2ql2"]
+[ext_resource type="Script" uid="uid://dampma8yygjmo" path="res://instrument/song.gd" id="1_c2ql2"]
 [ext_resource type="PackedScene" uid="uid://cf8pkp62eva5j" path="res://base_entities/WoodcutterSummon.tscn" id="2_7fcqb"]
 
 [resource]

@@ -1,6 +1,6 @@
 [gd_scene load_steps=7 format=3 uid="uid://dxee4iej7bs2y"]
 
-[ext_resource type="Script" uid="uid://bc8pag62i068n" path="res://fence_gate.gd" id="1_san6f"]
+[ext_resource type="Script" uid="uid://bc8pag62i068n" path="res://tilemap/fence_gate.gd" id="1_san6f"]
 [ext_resource type="Texture2D" uid="uid://dvv66so45imqt" path="res://assets/Topdown Tileset/Props/Fence/Fence - wood.png" id="2_enqu3"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gh2bq"]

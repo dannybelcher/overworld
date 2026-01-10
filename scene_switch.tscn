@@ -1,9 +1,0 @@
-[gd_scene load_steps=2 format=3 uid="uid://bxxy52dssbkid"]
-
-[ext_resource type="Script" uid="uid://idd1yp05ltij" path="res://scene_switch.gd" id="1_oej5j"]
-
-[node name="SceneSwitch" type="Area2D"]
-script = ExtResource("1_oej5j")
-
-[connection signal="area_entered" from="." to="." method="_on_area_entered"]
-[connection signal="area_exited" from="." to="." method="_on_area_exited"]

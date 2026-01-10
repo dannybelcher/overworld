@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="Song" load_steps=3 format=3 uid="uid://jxgwoh4w4puw"]
 
-[ext_resource type="Script" uid="uid://dampma8yygjmo" path="res://song.gd" id="1_4tytl"]
+[ext_resource type="Script" uid="uid://dampma8yygjmo" path="res://instrument/song.gd" id="1_4tytl"]
 [ext_resource type="Resource" uid="uid://bp17ohfitw02e" path="res://projectile/arrow_projectile.tres" id="1_s00nm"]
 
 [resource]
