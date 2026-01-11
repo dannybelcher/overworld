@@ -1,13 +1,13 @@
 [gd_scene load_steps=9 format=3 uid="uid://cgrn7hf2jeli4"]
 
-[ext_resource type="Texture2D" uid="uid://cf0c5mvl8nqee" path="res://assets/Topdown Tileset/Props/Tree.png" id="1_6s1hy"]
-[ext_resource type="Texture2D" uid="uid://baorv85ujfspv" path="res://assets/Topdown Tileset/Props/Tree_2.png" id="2_w2qr0"]
-[ext_resource type="Script" uid="uid://ds0ctk3lv3ptq" path="res://tilemap/exterior/sprites/tree_spawn_layer.gd" id="3_w2qr0"]
-[ext_resource type="PackedScene" uid="uid://don3rcngadnav" path="res://destructibles/resources/tree.tscn" id="4_65hdk"]
-[ext_resource type="PackedScene" uid="uid://dsiiejt0410bq" path="res://destructibles/destructible.tscn" id="5_ntci0"]
+[ext_resource type="Texture2D" uid="uid://cf0c5mvl8nqee" path="res://assets/Topdown Tileset/Props/Tree.png" id="1_4qyno"]
+[ext_resource type="Texture2D" uid="uid://baorv85ujfspv" path="res://assets/Topdown Tileset/Props/Tree_2.png" id="2_cys1d"]
+[ext_resource type="Script" uid="uid://ds0ctk3lv3ptq" path="res://tilemap/exterior/sprites/spawn_layer.gd" id="3_f71es"]
+[ext_resource type="PackedScene" uid="uid://don3rcngadnav" path="res://destructibles/resources/tree.tscn" id="4_wungk"]
+[ext_resource type="PackedScene" uid="uid://dsiiejt0410bq" path="res://destructibles/destructible.tscn" id="5_6ixoj"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ft3g5"]
-texture = ExtResource("1_6s1hy")
+texture = ExtResource("1_4qyno")
 texture_region_size = Vector2i(32, 48)
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
@@ -280,7 +280,7 @@ texture_region_size = Vector2i(32, 48)
 6:4/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3e7gc"]
-texture = ExtResource("2_w2qr0")
+texture = ExtResource("2_cys1d")
 texture_region_size = Vector2i(32, 48)
 0:0/0 = 0
 1:0/0 = 0
@@ -556,15 +556,11 @@ physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_ft3g5")
 sources/2 = SubResource("TileSetAtlasSource_3e7gc")
 
-[node name="TreeSpawnLayer" type="TileMapLayer"]
+[node name="SpawnLayer" type="TileMapLayer"]
 y_sort_enabled = true
 tile_set = SubResource("TileSet_3e7gc")
-script = ExtResource("3_w2qr0")
+script = ExtResource("3_f71es")
 spawnables = Dictionary[PackedScene, int]({
-ExtResource("4_65hdk"): 50,
-ExtResource("5_ntci0"): 50
+ExtResource("4_wungk"): 50,
+ExtResource("5_6ixoj"): 50
 })
-tree_spawn_chance = null
-min_tree_distance = null
-should_reset = null
-rock_types = null

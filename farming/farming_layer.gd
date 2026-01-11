@@ -11,6 +11,8 @@ class_name PlacementLayerFarming
 @export var farming_slot: PackedScene
 @export var can_farm: bool = true
 
+@export var spawn_layer: SpawnLayer
+
 @onready var timer: Timer = $HoeTimer
 
 enum Fertilizer {
@@ -331,8 +333,12 @@ func _on_save_game():
 	save_data()
 
 func save_data() -> bool:
-	var save_dict = {"farm_slots": {}, "placed_objects": {}}
-
+	var save_dict = {
+		"farm_slots": {},
+		"placed_objects": {},
+		"spawn_layer": spawn_layer.get_save_data() if spawn_layer else []
+	}
+	
 	for pos in farm_slots.keys():
 		var slot = farm_slots[pos]
 		if is_instance_valid(slot):
@@ -387,6 +393,9 @@ func load_data() -> bool:
 			obj.queue_free()
 	placed_objects.clear()
 
+	if data.has("spawn_layer") and spawn_layer:
+		spawn_layer.load_save_data(data.spawn_layer)
+		
 	if data.has("farm_slots"):
 		for pos_str in data.farm_slots.keys():
 			var pos = str_to_var(pos_str)

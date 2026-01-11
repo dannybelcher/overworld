@@ -124,7 +124,7 @@ func save_to_json():
 		file.close()
 		
 	emit_signal("save_game")
-
+	print(0)
 func load_from_json():
 	if not FileAccess.file_exists(save_path):
 		return false
@@ -267,8 +267,7 @@ func _unhandled_input(event: InputEvent):
 			emit_signal("toggle_crafting")
 		if event.is_action_pressed("toggle_inventory"):
 			if ShopSystem.mode != ShopSystem.MODE.ON and ContainerManager.mode != ContainerManager.MODE.ON:
-				Inventory.toggle()
-		
+				Inventory.toggle()		
 func apply_pending_player_stats():
 	var player = get_tree().get_first_node_in_group("player")
 	
