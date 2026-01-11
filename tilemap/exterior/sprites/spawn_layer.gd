@@ -11,12 +11,7 @@ class_name SpawnLayer
 var spawned: Array[Node] = []
 var spawned_positions: Array[Vector2] = []
 
-# Prevents random spawning when loading from save
 var loaded_from_save: bool = false
-
-# -------------------------------------------------------------------
-# READY
-# -------------------------------------------------------------------
 
 func _ready() -> void:
 	await get_tree().process_frame
@@ -27,13 +22,8 @@ func _ready() -> void:
 
 	GameManager.day_changed.connect(_on_day_changed)
 
-	# Only spawn if NOT loading from save
 	if not loaded_from_save:
 		_spawn_all()
-
-# -------------------------------------------------------------------
-# SPAWNING
-# -------------------------------------------------------------------
 
 func _spawn_all() -> void:
 	var tiles = get_used_cells()
@@ -69,7 +59,6 @@ func _spawn_instance(scene: PackedScene, world_pos: Vector2) -> void:
 	spawned.append(instance)
 	spawned_positions.append(world_pos)
 
-	# Auto-clean references when freed
 	instance.tree_exited.connect(func():
 		_remove_spawn_reference(instance)
 	)
@@ -79,10 +68,6 @@ func _remove_spawn_reference(instance: Node) -> void:
 	if idx != -1:
 		spawned.remove_at(idx)
 		spawned_positions.remove_at(idx)
-
-# -------------------------------------------------------------------
-# HELPERS
-# -------------------------------------------------------------------
 
 func _pick_weighted_spawnable() -> PackedScene:
 	if spawnables.is_empty():
@@ -116,19 +101,11 @@ func _destroy_all_() -> void:
 	spawned.clear()
 	spawned_positions.clear()
 
-# -------------------------------------------------------------------
-# DAY RESET
-# -------------------------------------------------------------------
-
 func _on_day_changed(_day: int, _dow: int, _week: int) -> void:
 	if should_reset:
 		_destroy_all_()
 		await get_tree().process_frame
 		_spawn_all()
-
-# -------------------------------------------------------------------
-# SAVE / LOAD
-# -------------------------------------------------------------------
 
 func get_save_data() -> Array:
 	var data: Array = []
