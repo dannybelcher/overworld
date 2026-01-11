@@ -6,6 +6,7 @@ class_name SpawnLayer
 @export var min_distance: float = 16
 @export var should_reset: bool = true
 @export var rock_types: Array[Destructible]
+@export var tree_types: Array[TreeObject.TreeType]
 
 var spawned: Array[Node] = []
 var spawned_positions: Array[Vector2] = []
@@ -59,6 +60,9 @@ func _spawn_instance(scene: PackedScene, world_pos: Vector2) -> void:
 	if instance is DestructibleObject and not (instance is TreeObject):
 		instance.object_type = rock_types.pick_random()
 
+	if instance is TreeObject:
+		instance.tree_type = tree_types.pick_random()
+		
 	instance.global_position = world_pos
 	add_child(instance)
 

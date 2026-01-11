@@ -25,7 +25,6 @@ const SEASON_LENGTH_WEEKS := 4
 
 func _ready() -> void:
 	damage_timer.timeout.connect(_on_damage_timer_timeout)
-	tree_type = randi() % TreeType.size()
 	match tree_type:
 		TreeType.PINE: object_type = PINE_TREE_DESTRUCTIBLE
 		TreeType.SPRUCE: object_type = SPRUCE_TREE_DESTRUCTIBLE
