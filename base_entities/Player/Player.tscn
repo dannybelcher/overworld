@@ -10068,7 +10068,7 @@ size = Vector2(11, 11)
 [node name="Player" type="CharacterBody2D" groups=["player"]]
 light_mask = 0
 collision_layer = 2
-collision_mask = 1152
+collision_mask = 1153
 motion_mode = 1
 script = ExtResource("1_v0rbw")
 stats = SubResource("Resource_wo0do")

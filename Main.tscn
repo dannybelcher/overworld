@@ -65,7 +65,7 @@ stats = SubResource("Resource_o7g6l")
 skin_tone = Color(0.720858, 0.766427, 1, 1)
 
 [node name="Player" parent="YSort" node_paths=PackedStringArray("spawn_pos") instance=ExtResource("36_5mkgo")]
-position = Vector2(336, -1072)
+position = Vector2(-816, 776)
 spawn_pos = NodePath("../../PlayerSpawn")
 
 [node name="PlayerSpawn" type="Marker2D" parent="."]
