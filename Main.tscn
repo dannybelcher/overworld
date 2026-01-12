@@ -39,8 +39,7 @@ offset_bottom = 40.0
 visible = false
 layout_mode = 0
 mouse_filter = 2
-cycle_length = 10.0
-stop_time = true
+cycle_length = 1800.0
 
 [node name="BuildingLayer" parent="." instance=ExtResource("4_yf3a2")]
 allowed_items = Array[int]([13, 15, 16])
@@ -66,7 +65,7 @@ stats = SubResource("Resource_o7g6l")
 skin_tone = Color(0.720858, 0.766427, 1, 1)
 
 [node name="Player" parent="YSort" node_paths=PackedStringArray("spawn_pos") instance=ExtResource("36_5mkgo")]
-position = Vector2(376, -528)
+position = Vector2(336, -1072)
 spawn_pos = NodePath("../../PlayerSpawn")
 
 [node name="PlayerSpawn" type="Marker2D" parent="."]
