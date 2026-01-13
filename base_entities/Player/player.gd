@@ -240,7 +240,7 @@ func use_item():
 					if use_item_raycast.is_colliding():
 						var target = use_item_raycast.get_collider()
 
-						if target.type == Item.ItemType.PICKAXE:
+						if target and target.type == Item.ItemType.PICKAXE:
 							target.deal_damage(Item.ItemType.PICKAXE, 1 + currently_equipped.tier, 0.35)
 							stats.add_experience(Stats.Skill.MINING, 1)
 					return
@@ -248,7 +248,7 @@ func use_item():
 					playback.travel("AxeState")
 					if use_item_raycast.is_colliding():
 						var target = use_item_raycast.get_collider()
-						if target.type == Item.ItemType.AXE:
+						if target and target.type == Item.ItemType.AXE:
 							target.deal_damage(Item.ItemType.AXE, 1 + currently_equipped.tier, 0.35)
 					return
 				Item.ItemType.WEAPON:
