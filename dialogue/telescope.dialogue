@@ -6,7 +6,7 @@ What would you like to check?
 - Weather => weather
 - Moon phase => moon
 - Star phase => stars
-- None => END!
+- Exit Telescope => END!
 
 ~ weather
 The weather for tomorrow is {{GameManager.weather}}.

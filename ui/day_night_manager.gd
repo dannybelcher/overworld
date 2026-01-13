@@ -16,10 +16,10 @@ var str_time: String = ""
 var last_displayed_minutes: int = -1
 var day_tracked: int = 0
 
-var day_color     = Color(1.0, 1.0, 1.0)
-var night_color   = Color(0.05, 0.05, 0.5)
-var dawn_orange   = Color(1.0, 0.75, 0.5)
-var dusk_orange   = Color(1.0, 0.55, 0.5)
+var day_color   = Color(1.0, 1.0, 1.0)
+var dawn_orange = Color(1.0, 0.65, 0.5)
+var dusk_orange = Color(1.0, 0.55, 0.5)
+var night_color = Color(0.45, 0.45, 0.05)
 
 var dawn_start  = 0.25
 var day_start   = 0.375
