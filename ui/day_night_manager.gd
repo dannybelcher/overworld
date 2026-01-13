@@ -21,10 +21,10 @@ var night_color   = Color(0.05, 0.05, 0.5)
 var dawn_orange   = Color(1.0, 0.75, 0.5)
 var dusk_orange   = Color(1.0, 0.55, 0.5)
 
-var dawn_start  = 0.208
-var day_start   = 0.333
-var dusk_start  = 0.708
-var night_start = 0.833
+var dawn_start  = 0.25
+var day_start   = 0.375
+var dusk_start  = 0.75
+var night_start = 0.875
 
 var triggered_sleep: bool = false
 
