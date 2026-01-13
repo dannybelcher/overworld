@@ -47,6 +47,17 @@ allowed_items = Array[int]([13, 15, 16])
 
 [node name="WorldMap" parent="." instance=ExtResource("7_5vvyt")]
 
+[node name="PlayerSpawn" type="Marker2D" parent="."]
+position = Vector2(-816, 776)
+
+[node name="Navigation" parent="." instance=ExtResource("2_hri7i")]
+navigation_source_id = 0
+navigation_atlas_coords = Vector2i(0, 0)
+collision_layer_to_check = 10
+
+[node name="Telescope" parent="." instance=ExtResource("13_c6i3y")]
+position = Vector2(-792, 808)
+
 [node name="YSort" type="Node2D" parent="." groups=["world"]]
 y_sort_enabled = true
 
@@ -61,16 +72,5 @@ stats = SubResource("Resource_o7g6l")
 skin_tone = Color(0.720858, 0.766427, 1, 1)
 
 [node name="Player" parent="YSort" node_paths=PackedStringArray("spawn_pos") instance=ExtResource("36_5mkgo")]
-position = Vector2(-816, 776)
+position = Vector2(208, 2144)
 spawn_pos = NodePath("../../PlayerSpawn")
-
-[node name="PlayerSpawn" type="Marker2D" parent="."]
-position = Vector2(-816, 776)
-
-[node name="Navigation" parent="." instance=ExtResource("2_hri7i")]
-navigation_source_id = 0
-navigation_atlas_coords = Vector2i(0, 0)
-collision_layer_to_check = 10
-
-[node name="Telescope" parent="." instance=ExtResource("13_c6i3y")]
-position = Vector2(-792, 808)
