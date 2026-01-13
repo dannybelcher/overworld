@@ -10,29 +10,27 @@ var last_bounds_area: Node2D = null
 const PADDING_X := 0
 const PADDING_Y := 0
 
-#const BEACH_TILEMAP_LAYERS = preload("res://tilemap/layers/BeachTilemapLayers.tscn")
-#const CLIFF_TILEMAP_LAYERS = preload("res://tilemap/layers/CliffTilemapLayers.tscn")
-#const FARM_TILEMAP_LAYERS = preload("res://tilemap/layers/FarmTilemapLayers.tscn")
-#const FOREST_TILEMAP_1_LAYERS = preload("res://tilemap/layers/ForestTilemap1Layers.tscn")
-#const FOREST_TILEMAP_2_LAYERS = preload("res://tilemap/layers/ForestTilemap2Layers.tscn")
-#const FOREST_TILEMAP_3_LAYERS = preload("res://tilemap/layers/ForestTilemap3Layers.tscn")
-#const FOREST_TILEMAP_4_LAYERS = preload("res://tilemap/layers/ForestTilemap4Layers.tscn")
-#const FOREST_TILEMAP_5_LAYERS = preload("res://tilemap/layers/ForestTilemap5Layers.tscn")
-#const TOWN_TILEMAP_LAYERS = preload("res://tilemap/layers/TownTilemapLayers.tscn")
-#const TOWN_TILEMAP_2_LAYERS = preload("res://tilemap/layers/TownTilemap2Layers.tscn")
-#
-#var AREA_LAYERS: Dictionary = {
-	#"BeachTilemap": BEACH_TILEMAP_LAYERS,
-	#"CliffTilemap": CLIFF_TILEMAP_LAYERS,
-	#"FarmTilemap": FARM_TILEMAP_LAYERS,
-	#"ForestTilemap1": FOREST_TILEMAP_1_LAYERS,
-	#"ForestTilemap2": FOREST_TILEMAP_2_LAYERS,
-	#"ForestTilemap3": FOREST_TILEMAP_3_LAYERS,
-	#"ForestTilemap4": FOREST_TILEMAP_4_LAYERS,
-	#"ForestTilemap5": FOREST_TILEMAP_5_LAYERS,
-	#"TownTilemap": TOWN_TILEMAP_LAYERS,
-	#"TownTilemap2": TOWN_TILEMAP_2_LAYERS,
-#}
+const BEACH_LAYERS = preload("uid://b41uq7mwdty6i")
+const CLIFF_LAYERS = preload("uid://clhtskoss4h1a")
+const CLIFF_PATH_LAYERS = preload("uid://cnnd0ro3qyyw2")
+const DARK_FOREST_LAYERS = preload("uid://04kccnvyjgk7")
+const FARM_LAYERS = preload("uid://cojhfc4sv1fju")
+const FOREST_LAYERS = preload("uid://ck0wgafvwhx0u")
+const GUILD_LAYERS = preload("uid://cjcti5dj6rddu")
+const TOWN_LAYERS = preload("uid://duo8jcir4mftv")
+const TOWN_PATH_LAYERS = preload("uid://do85fkkugtf0a")
+
+var AREA_LAYERS: Dictionary = {
+	"Beach": BEACH_LAYERS,
+	"Cliffs": CLIFF_LAYERS,
+	"CliffPath": CLIFF_PATH_LAYERS,
+	"Farm": FARM_LAYERS,
+	"Forest": FOREST_LAYERS,
+	"DarkForest": DARK_FOREST_LAYERS,
+	"TownPath": TOWN_PATH_LAYERS,
+	"Town": TOWN_LAYERS,
+	"Guild": GUILD_LAYERS
+}
 
 var initialized := false
 
@@ -124,11 +122,11 @@ func set_active_area(area: Node2D) -> void:
 
 	var layers_node: Node = current_area.get_node_or_null("Layers")
 	
-	#if layers_node:
-		#var layers_scene: PackedScene = AREA_LAYERS.get(current_area.name, null)
-		#if layers_scene:
-			#var instance = layers_scene.instantiate()
-			#layers_node.add_child(instance)
+	if layers_node:
+		var layers_scene: PackedScene = AREA_LAYERS.get(current_area.name, null)
+		if layers_scene:
+			var instance = layers_scene.instantiate()
+			layers_node.add_child(instance)
 
 	update_camera_bounds(area)
 
