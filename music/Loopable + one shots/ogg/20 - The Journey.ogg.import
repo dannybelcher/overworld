@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://d4hp8kp4aimsv"
+path="res://.godot/imported/20 - The Journey.ogg-1b16af184975d07ee6721e7c38dfd3ec.oggvorbisstr"
+
+[deps]
+
+source_file="res://music/Loopable + one shots/ogg/20 - The Journey.ogg"
+dest_files=["res://.godot/imported/20 - The Journey.ogg-1b16af184975d07ee6721e7c38dfd3ec.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

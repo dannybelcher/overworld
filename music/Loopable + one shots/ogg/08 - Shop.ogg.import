@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dgs0xusr0cmr0"
+path="res://.godot/imported/08 - Shop.ogg-6197a76d693587ca6080bfc96fdb7d82.oggvorbisstr"
+
+[deps]
+
+source_file="res://music/Loopable + one shots/ogg/08 - Shop.ogg"
+dest_files=["res://.godot/imported/08 - Shop.ogg-6197a76d693587ca6080bfc96fdb7d82.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://6v3tilcfvilt"
+path="res://.godot/imported/15 - Peaceful Night.ogg-c3412bf04c1e7987174bb44846cf2671.oggvorbisstr"
+
+[deps]
+
+source_file="res://music/Loopable + one shots/ogg/15 - Peaceful Night.ogg"
+dest_files=["res://.godot/imported/15 - Peaceful Night.ogg-c3412bf04c1e7987174bb44846cf2671.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

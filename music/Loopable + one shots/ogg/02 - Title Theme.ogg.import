@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://d26b0h5ynbmi2"
+path="res://.godot/imported/02 - Title Theme.ogg-12da6f927f18bb31547bc97bf9553fca.oggvorbisstr"
+
+[deps]
+
+source_file="res://music/Loopable + one shots/ogg/02 - Title Theme.ogg"
+dest_files=["res://.godot/imported/02 - Title Theme.ogg-12da6f927f18bb31547bc97bf9553fca.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

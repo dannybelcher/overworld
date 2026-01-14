@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dfqpt7ic3x4c5"
+path="res://.godot/imported/21 - Final Battle - For Love.ogg-a7de68109a1f3897932743a29534f5ce.oggvorbisstr"
+
+[deps]
+
+source_file="res://music/Loopable + one shots/ogg/21 - Final Battle - For Love.ogg"
+dest_files=["res://.godot/imported/21 - Final Battle - For Love.ogg-a7de68109a1f3897932743a29534f5ce.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

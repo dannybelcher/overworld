@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://doyvxdbgbpoxj"
+path="res://.godot/imported/06 - Victory!.ogg-447428d8c152b1c6d20f5e8067a2074a.oggvorbisstr"
+
+[deps]
+
+source_file="res://music/Loopable + one shots/ogg/06 - Victory!.ogg"
+dest_files=["res://.godot/imported/06 - Victory!.ogg-447428d8c152b1c6d20f5e8067a2074a.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

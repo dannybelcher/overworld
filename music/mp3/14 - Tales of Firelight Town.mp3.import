@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b4rqryq6r4ygf"
+path="res://.godot/imported/14 - Tales of Firelight Town.mp3-0c763f8d577b35232390287189c1fe51.mp3str"
+
+[deps]
+
+source_file="res://music/mp3/14 - Tales of Firelight Town.mp3"
+dest_files=["res://.godot/imported/14 - Tales of Firelight Town.mp3-0c763f8d577b35232390287189c1fe51.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

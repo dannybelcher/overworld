@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://brwp1yqx3xn1j"
+path="res://.godot/imported/09 - Battle 2.ogg-29f4e9c9dbb5021e320279bf1b834d1a.oggvorbisstr"
+
+[deps]
+
+source_file="res://music/Loopable + one shots/ogg/09 - Battle 2.ogg"
+dest_files=["res://.godot/imported/09 - Battle 2.ogg-29f4e9c9dbb5021e320279bf1b834d1a.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

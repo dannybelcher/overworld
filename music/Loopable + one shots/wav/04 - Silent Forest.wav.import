@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://byi7scy64uy7k"
+path="res://.godot/imported/04 - Silent Forest.wav-9c190f0174a0d1d63cee2a232c8ecbae.sample"
+
+[deps]
+
+source_file="res://music/Loopable + one shots/wav/04 - Silent Forest.wav"
+dest_files=["res://.godot/imported/04 - Silent Forest.wav-9c190f0174a0d1d63cee2a232c8ecbae.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -1,5 +1,7 @@
 extends Node
 
+signal changed_area(new_area: String)
+
 var player: Node2D = null
 var camera: Camera2D = null
 var current_area: Node2D = null
@@ -81,6 +83,7 @@ func get_area_under_player() -> Node2D:
 				var local_pos = child.to_local(pos)
 				var cell = child.local_to_map(local_pos)
 				if child.get_cell_source_id(cell) != -1:
+					emit_signal("changed_area", area.name)
 					return area
 	return null
 

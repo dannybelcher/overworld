@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3 uid="uid://c4xvcvuqmr2iu"]
+
+[ext_resource type="AudioStream" uid="uid://cdguu38b0v2bl" path="res://music/mp3/03 - Definitely Our Town.mp3" id="1_rjr7q"]
+[ext_resource type="Script" uid="uid://bcn25j1y8umjy" path="res://music_manager.gd" id="1_tylfe"]
+
+[node name="MusicManager" type="AudioStreamPlayer"]
+stream = ExtResource("1_rjr7q")
+script = ExtResource("1_tylfe")

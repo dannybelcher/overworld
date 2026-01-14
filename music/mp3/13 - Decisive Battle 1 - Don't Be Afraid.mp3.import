@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cqlg4vl7q6yy6"
+path="res://.godot/imported/13 - Decisive Battle 1 - Don't Be Afraid.mp3-2510841f538726487478ff7058a93c3a.mp3str"
+
+[deps]
+
+source_file="res://music/mp3/13 - Decisive Battle 1 - Don't Be Afraid.mp3"
+dest_files=["res://.godot/imported/13 - Decisive Battle 1 - Don't Be Afraid.mp3-2510841f538726487478ff7058a93c3a.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
