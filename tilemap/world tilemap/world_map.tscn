@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=4 uid="uid://b40tdqtgs22q"]
+[gd_scene load_steps=21 format=4 uid="uid://b40tdqtgs22q"]
 
 [ext_resource type="PackedScene" uid="uid://ca67krhg3x366" path="res://tilemap/exterior/dirt_layer.tscn" id="1_dpikr"]
 [ext_resource type="PackedScene" uid="uid://756d1d1b8ov6" path="res://farming/farming_layer.tscn" id="2_124hm"]
@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://b41uq7mwdty6i" path="res://tilemap/world tilemap/layers/beach_layers.tscn" id="7_p4f8y"]
 [ext_resource type="PackedScene" uid="uid://do85fkkugtf0a" path="res://tilemap/world tilemap/layers/town_path_layers.tscn" id="8_j715a"]
 [ext_resource type="PackedScene" uid="uid://cgrn7hf2jeli4" path="res://tilemap/exterior/sprites/spawn_layer.tscn" id="9_87xij"]
+[ext_resource type="PackedScene" uid="uid://ce73s1y7u22c0" path="res://goddess_statue.tscn" id="9_oqpn2"]
 [ext_resource type="PackedScene" uid="uid://duo8jcir4mftv" path="res://tilemap/world tilemap/layers/town_layers.tscn" id="9_xqt4u"]
 [ext_resource type="PackedScene" uid="uid://ck0wgafvwhx0u" path="res://tilemap/world tilemap/layers/forest_layers.tscn" id="10_xhik4"]
 [ext_resource type="PackedScene" uid="uid://04kccnvyjgk7" path="res://tilemap/world tilemap/layers/dark_forest_layers.tscn" id="11_oqpn2"]
@@ -62,6 +63,13 @@ tile_map_data = PackedByteArray("AADt/zAAAAABAAEAAADt/zEAAAABAAEAAADt/zIAAAABAAE
 [node name="Layers" type="Node2D" parent="HumanZone/TownPath"]
 
 [node name="Layers" parent="HumanZone/TownPath/Layers" instance=ExtResource("8_j715a")]
+
+[node name="GoddessStatue" parent="HumanZone/TownPath" node_paths=PackedStringArray("spawn_point") instance=ExtResource("9_oqpn2")]
+position = Vector2(-232, 824)
+spawn_point = NodePath("Marker2D")
+
+[node name="Marker2D" type="Marker2D" parent="HumanZone/TownPath/GoddessStatue"]
+position = Vector2(-16, 0)
 
 [node name="Town" type="Node2D" parent="HumanZone" groups=["tilemap_area"]]
 

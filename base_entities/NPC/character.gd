@@ -186,6 +186,7 @@ func update_schedule() -> void:
 	var current_day = GameManager.day
 	var weather_key = GameManager.Weather.keys()[GameManager.weather].to_lower()
 
+
 	var npc_schedule = NPCManager.npcs[stats.name.to_lower()].schedule
 	var schedule = []
 

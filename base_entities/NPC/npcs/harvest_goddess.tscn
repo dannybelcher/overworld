@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://dbmjdxr5dyoor"]
+
+[ext_resource type="PackedScene" uid="uid://dx2ibodqbxnj8" path="res://base_entities/NPC/character.tscn" id="1_mmypy"]
+[ext_resource type="Script" uid="uid://bikrwtrm3yqxf" path="res://resources/stats.gd" id="2_wubne"]
+
+[sub_resource type="Resource" id="Resource_5nbcn"]
+script = ExtResource("2_wubne")
+name = "harvest_goddess"
+metadata/_custom_type_script = "uid://bikrwtrm3yqxf"
+
+[node name="Character" instance=ExtResource("1_mmypy")]
+stats = SubResource("Resource_5nbcn")
+
+[node name="Sprite2D" parent="." index="0"]
+modulate = Color(0.94484836, 0.8216571, 0.7290536, 1)
+frame = 2
+
+[node name="ArmorSprite" parent="EquipmentSprites/MoveIdle" index="0"]
+modulate = Color(0.6201379, 0.98522, 0.65735465, 1)
+
+[node name="BootsSprite" parent="EquipmentSprites/MoveIdle" index="1"]
+modulate = Color(0.73294675, 0.39050597, 0.35622025, 1)
+
+[node name="GlovesSprite" parent="EquipmentSprites/MoveIdle" index="2"]
+modulate = Color(0.61960787, 0.9843137, 0.65882355, 1)

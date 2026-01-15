@@ -1,4 +1,319 @@
 {
+	"harvest_goddess": {
+		"birthday": {
+			"day": 13.0,
+			"season": 1.0
+		},
+		"daily_talked": false,
+		"dialogue_resource": "res://dialogue/harvest_goddess.dialogue",
+		"events": {
+			"event_1": {
+				"event_dialogue": "event_1",
+				"has_seen": false
+			},
+			"event_2": {
+				"event_dialogue": "event_2",
+				"has_seen": false
+			},
+			"event_3": {
+				"event_dialogue": "event_3",
+				"has_seen": false
+			}
+		},
+		"flags": {
+
+		},
+		"gift_preferences": {
+			"dislikes": [],
+			"hates": [],
+			"likes": [],
+			"loves": [],
+			"neutral": []
+		},
+		"gifted_today": false,
+		"gifts_this_week": 0.0,
+		"has_bouquet": false,
+		"has_met": false,
+		"hearts": 0.0,
+		"is_marriageable": true,
+		"is_married": false,
+		"mood": {
+			"current": "neutral",
+			"length": 0.0
+		},
+		"name": "Harvest Goddess",
+		"relationship_level": 0.0,
+		"relationships": {
+			"family": [],
+			"friends": [],
+			"rivals": []
+		},
+		"schedule": {
+			"Fri": [
+				{
+					"area": "overworld",
+					"direction": 0.0,
+					"marker": "marker_1",
+					"time": "6:30 AM"
+				},
+				{
+					"area": "shop_1",
+					"direction": 1.0,
+					"marker": "marker_3",
+					"time": "5:00 PM"
+				},
+				{
+					"area": "overworld",
+					"direction": 3.0,
+					"marker": "marker_4",
+					"time": "9:00 PM"
+				}
+			],
+			"Mon": [
+				{
+					"area": "overworld",
+					"direction": 0.0,
+					"marker": "marker_1",
+					"time": "6:00 AM"
+				},
+				{
+					"area": "shop_1",
+					"direction": 1.0,
+					"marker": "marker_2",
+					"time": "12:00 PM"
+				},
+				{
+					"area": "overworld",
+					"direction": 3.0,
+					"marker": "marker_4",
+					"time": "6:00 PM"
+				}
+			],
+			"Sat": [
+				{
+					"area": "overworld",
+					"direction": 0.0,
+					"marker": "marker_2",
+					"time": "8:00 AM"
+				},
+				{
+					"area": "shop_1",
+					"direction": 2.0,
+					"marker": "marker_3",
+					"time": "2:00 PM"
+				},
+				{
+					"area": "overworld",
+					"direction": 3.0,
+					"marker": "marker_4",
+					"time": "7:00 PM"
+				}
+			],
+			"Sun": [
+				{
+					"area": "overworld",
+					"direction": 1.0,
+					"marker": "marker_3",
+					"time": "10:00 AM"
+				},
+				{
+					"area": "shop_1",
+					"direction": 0.0,
+					"marker": "marker_2",
+					"time": "1:00 PM"
+				},
+				{
+					"area": "overworld",
+					"direction": 3.0,
+					"marker": "marker_4",
+					"time": "6:00 PM"
+				}
+			],
+			"Thu": [
+				{
+					"area": "overworld",
+					"direction": 0.0,
+					"marker": "marker_1",
+					"time": "9:00 AM"
+				},
+				{
+					"area": "shop_1",
+					"direction": 2.0,
+					"marker": "marker_2",
+					"time": "3:00 PM"
+				},
+				{
+					"area": "overworld",
+					"direction": 3.0,
+					"marker": "marker_4",
+					"time": "8:00 PM"
+				}
+			],
+			"Tue": [
+				{
+					"area": "overworld",
+					"direction": 0.0,
+					"marker": "marker_1",
+					"time": "7:00 AM"
+				},
+				{
+					"area": "shop_1",
+					"direction": 2.0,
+					"marker": "marker_3",
+					"time": "1:00 PM"
+				},
+				{
+					"area": "overworld",
+					"direction": 3.0,
+					"marker": "marker_4",
+					"time": "7:00 PM"
+				}
+			],
+			"Wed": [
+				{
+					"area": "overworld",
+					"direction": 1.0,
+					"marker": "marker_2",
+					"time": "8:00 AM"
+				},
+				{
+					"area": "shop_1",
+					"direction": 0.0,
+					"marker": "marker_1",
+					"time": "2:00 PM"
+				},
+				{
+					"area": "overworld",
+					"direction": 3.0,
+					"marker": "marker_4",
+					"time": "6:30 PM"
+				}
+			],
+			"fall": [
+				{
+					"area": "overworld",
+					"direction": 0.0,
+					"marker": "marker_1",
+					"time": "7:00 AM"
+				},
+				{
+					"area": "shop_1",
+					"direction": 0.0,
+					"marker": "marker_2",
+					"time": "1:00 PM"
+				},
+				{
+					"area": "overworld",
+					"direction": 3.0,
+					"marker": "marker_4",
+					"time": "6:30 PM"
+				}
+			],
+			"rain": [
+				{
+					"area": "overworld",
+					"direction": 0.0,
+					"marker": "marker_2",
+					"time": "9:00 AM"
+				},
+				{
+					"area": "shop_1",
+					"direction": 1.0,
+					"marker": "marker_3",
+					"time": "2:00 PM"
+				},
+				{
+					"area": "overworld",
+					"direction": 3.0,
+					"marker": "marker_4",
+					"time": "7:00 PM"
+				}
+			],
+			"spring": [
+				{
+					"area": "overworld",
+					"direction": 0.0,
+					"marker": "marker_1",
+					"time": "6:00 AM"
+				},
+				{
+					"area": "shop_1",
+					"direction": 2.0,
+					"marker": "marker_2",
+					"time": "12:00 PM"
+				},
+				{
+					"area": "overworld",
+					"direction": 3.0,
+					"marker": "marker_4",
+					"time": "6:30 PM"
+				}
+			],
+			"summer": [
+				{
+					"area": "overworld",
+					"direction": 0.0,
+					"marker": "marker_1",
+					"time": "5:30 AM"
+				},
+				{
+					"area": "shop_1",
+					"direction": 1.0,
+					"marker": "marker_3",
+					"time": "11:30 AM"
+				},
+				{
+					"area": "overworld",
+					"direction": 3.0,
+					"marker": "marker_4",
+					"time": "7:00 PM"
+				}
+			],
+			"winter": [
+				{
+					"area": "overworld",
+					"direction": 0.0,
+					"marker": "marker_1",
+					"time": "9:00 AM"
+				},
+				{
+					"area": "shop_1",
+					"direction": 1.0,
+					"marker": "marker_2",
+					"time": "2:00 PM"
+				},
+				{
+					"area": "overworld",
+					"direction": 3.0,
+					"marker": "marker_4",
+					"time": "6:00 PM"
+				}
+			]
+		},
+		"social_tags": {
+			"factions": [
+				"musicians_guild",
+				"adventurers_guild",
+				"necromancers_guild",
+				"seafarers_guild",
+				"scholars_guild"
+			],
+			"roles": [
+				"villager",
+				"merchant",
+				"knight",
+				"traveler",
+				"clergy"
+			],
+			"status": [
+				"commoner",
+				"noble",
+				"elder",
+				"leader",
+				"guildmaster"
+			]
+		}
+	},
 	"joey": {
 		"birthday": {
 			"day": 13.0,
@@ -31,10 +346,10 @@
 			"neutral": []
 		},
 		"gifted_today": false,
-		"gifts_this_week": 0,
+		"gifts_this_week": 0.0,
 		"has_bouquet": false,
 		"has_met": false,
-		"hearts": 0,
+		"hearts": 0.0,
 		"is_marriageable": true,
 		"is_married": false,
 		"mood": {
@@ -254,10 +569,10 @@
 			"neutral": []
 		},
 		"gifted_today": false,
-		"gifts_this_week": 0,
+		"gifts_this_week": 0.0,
 		"has_bouquet": false,
 		"has_met": false,
-		"hearts": 0,
+		"hearts": 0.0,
 		"is_marriageable": true,
 		"is_married": false,
 		"mood": {
@@ -451,10 +766,10 @@
 			"neutral": []
 		},
 		"gifted_today": false,
-		"gifts_this_week": 0,
+		"gifts_this_week": 0.0,
 		"has_bouquet": false,
 		"has_met": false,
-		"hearts": 0,
+		"hearts": 0.0,
 		"is_marriageable": true,
 		"is_married": false,
 		"mood": {
