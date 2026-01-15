@@ -1,7 +1,6 @@
-[gd_scene load_steps=17 format=3 uid="uid://6btlbjwqwq1e"]
+[gd_scene load_steps=16 format=3 uid="uid://6btlbjwqwq1e"]
 
 [ext_resource type="Script" uid="uid://r1ec0sa5g4oi" path="res://main.gd" id="1_0rl1p"]
-[ext_resource type="PackedScene" uid="uid://c4xvcvuqmr2iu" path="res://music_manager.tscn" id="2_c2ibq"]
 [ext_resource type="PackedScene" uid="uid://b3atv84x0m2ym" path="res://tilemap/navigation_layer.tscn" id="2_hri7i"]
 [ext_resource type="PackedScene" uid="uid://b2p5fwxw28cnw" path="res://ui/ui.tscn" id="3_hhcpw"]
 [ext_resource type="PackedScene" uid="uid://dmipe5aememju" path="res://tilemap/building_layer.tscn" id="4_yf3a2"]
@@ -26,9 +25,6 @@ metadata/_custom_type_script = "uid://bikrwtrm3yqxf"
 material = SubResource("ShaderMaterial_5mkgo")
 script = ExtResource("1_0rl1p")
 metadata/_edit_vertical_guides_ = [440.0, 3968.0]
-
-[node name="MusicManager" parent="." instance=ExtResource("2_c2ibq")]
-autoplay = true
 
 [node name="UI" type="Control" parent="."]
 layout_mode = 3
@@ -77,5 +73,5 @@ stats = SubResource("Resource_o7g6l")
 skin_tone = Color(0.720858, 0.766427, 1, 1)
 
 [node name="Player" parent="YSort" node_paths=PackedStringArray("spawn_pos") instance=ExtResource("36_5mkgo")]
-position = Vector2(-832, 888)
+position = Vector2(-152, 848)
 spawn_pos = NodePath("../../PlayerSpawn")

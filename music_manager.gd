@@ -4,19 +4,18 @@ var music: Dictionary = {
 	"Beach": preload("uid://cml3r58jev4kp"),
 	"Cliffs": preload("uid://cdguu38b0v2bl"),
 	"CliffPath": preload("uid://cdguu38b0v2bl"),
-	"Farm": preload("uid://cml3r58jev4kp"),
-	"Forest": preload("uid://e18umplk64cp"),
+	"Farm": preload("uid://cdguu38b0v2bl"),
+	"Forest": preload("uid://cdguu38b0v2bl"),
 	"DarkForest": preload("uid://e18umplk64cp"),
 	"TownPath": preload("uid://cdguu38b0v2bl"),
 	"Town": preload("uid://cdguu38b0v2bl"),
-	"Guild": preload("uid://caq0r0hfdbbjs"),
+	"Guild": preload("uid://cdguu38b0v2bl"),
 }
 
 var fade_duration: float = 1.0
 var is_transitioning: bool = false
 
 func _ready():
-	stream = music["Beach"]
 	volume_db = 0
 	play()
 	AreaManager.changed_area.connect(on_area_changed)
