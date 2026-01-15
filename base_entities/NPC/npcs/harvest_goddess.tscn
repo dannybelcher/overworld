@@ -11,15 +11,23 @@ metadata/_custom_type_script = "uid://bikrwtrm3yqxf"
 [node name="Character" instance=ExtResource("1_mmypy")]
 stats = SubResource("Resource_5nbcn")
 
-[node name="Sprite2D" parent="." index="0"]
-modulate = Color(0.94484836, 0.8216571, 0.7290536, 1)
-frame = 0
+[node name="Hand2" parent="Sprites" index="0"]
+frame = 3
 
-[node name="ArmorSprite" parent="EquipmentSprites/MoveIdle" index="0"]
-modulate = Color(0.6201379, 0.98522, 0.65735465, 1)
+[node name="Skin" parent="Sprites" index="1"]
+frame = 3
 
-[node name="BootsSprite" parent="EquipmentSprites/MoveIdle" index="1"]
-modulate = Color(0.73294675, 0.39050597, 0.35622025, 1)
+[node name="Outfit" parent="Sprites" index="2"]
+frame = 3
 
-[node name="GlovesSprite" parent="EquipmentSprites/MoveIdle" index="2"]
-modulate = Color(0.61960787, 0.9843137, 0.65882355, 1)
+[node name="Hand1" parent="Sprites" index="3"]
+frame = 3
+
+[node name="Head" parent="Sprites" index="4"]
+frame = 3
+
+[node name="Boots" parent="Sprites" index="5"]
+frame = 3
+
+[node name="EquippedItem" parent="Sprites" index="6"]
+frame = 3
