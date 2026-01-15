@@ -7,7 +7,7 @@ class_name GoddessStatue
 var is_summoned: bool = false
 var goddess_ref: Node2D
 func interact():
-	DialogueManager.show_dialogue_balloon(load("res://dialogue/goddess_statue.dialogue"), "start")
+	DialogueManager.show_dialogue_balloon(load("res://dialogue/goddess_statue.dialogue"), str(is_summoned))
 
 func summon():
 	if !is_summoned:
