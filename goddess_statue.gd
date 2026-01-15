@@ -8,7 +8,6 @@ func interact():
 	DialogueManager.show_dialogue_balloon(load("res://dialogue/goddess_statue.dialogue"), "start")
 
 func summon():
-	print(9)
 	var npc = goddess_npc.instantiate()
 	npc.position = spawn_point.position
 	add_child(npc)

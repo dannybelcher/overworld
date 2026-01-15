@@ -1,0 +1,49 @@
+~ introduction
+{{RelationshipManager.current_npc.name}}: Hi! Nice to meet you! I am the {{RelationshipManager.current_npc.name}}
+do RelationshipManager.current_npc.has_met = true
+do RelationshipManager.current_npc.daily_talked = true
+
+=> END
+
+~ main
+{{RelationshipManager.current_npc.name}}: Did you need something?
+=> END
+
+~ daily_greeting
+{{RelationshipManager.current_npc.name}}: Nice to see you today!
+do RelationshipManager.current_npc.daily_talked = true
+do RelationshipManager.current_npc.relationship_level += 10
+
+=> main
+
+~ gift_love
+{{RelationshipManager.current_npc.name}}: I love this gift.
+	
+=> END
+
+~ gift_like
+{{RelationshipManager.current_npc.name}}: I like this gift.
+
+=> END
+
+~ gift_neutral
+{{RelationshipManager.current_npc.name}}: I am neutral about this gift.
+	
+=> END
+
+~ gift_dislike
+{{RelationshipManager.current_npc.name}}: I dislike this gift.
+	
+=> END
+
+~ gift_hate
+{{RelationshipManager.current_npc.name}}: I hate this gift.
+
+=> END
+
+~ gift_birthday
+{{RelationshipManager.current_npc.name}}: Thank you for the birthday gift!
+	
+=> END
+
+
