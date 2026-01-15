@@ -98,6 +98,7 @@ mouse_filter = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="Balloon/MarginContainer/PanelContainer"]
 layout_mode = 2
+theme_override_constants/margin_right = 100
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Balloon/MarginContainer/PanelContainer/MarginContainer"]
 layout_mode = 2
@@ -126,9 +127,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -128.0
+offset_left = -256.0
 offset_top = 20.0
-offset_right = 255.0
+offset_right = 127.0
 offset_bottom = 72.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -143,10 +144,10 @@ layout_mode = 2
 text = "Response example"
 
 [node name="TextureRect" type="TextureRect" parent="."]
-offset_left = 72.0
-offset_top = 136.0
-offset_right = 176.0
-offset_bottom = 240.0
+offset_left = 480.0
+offset_top = 256.0
+offset_right = 568.0
+offset_bottom = 344.0
 texture = ExtResource("4_nlsx6")
 expand_mode = 1
 
