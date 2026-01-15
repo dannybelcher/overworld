@@ -51,6 +51,7 @@ var mutation_cooldown: Timer = Timer.new()
 ## The menu of responses
 @onready var responses_menu: DialogueResponsesMenu = %ResponsesMenu
 
+@onready var portrait: TextureRect = $TextureRect
 
 func _ready() -> void:
 	balloon.hide()

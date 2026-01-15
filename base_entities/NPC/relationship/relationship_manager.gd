@@ -36,7 +36,7 @@ func start_dialogue(npc_id: String) -> void:
 	else:
 		start_title = "main"
 
-	DialogueManager.show_dialogue_balloon(dialogue_res, start_title)
+	DialogueManager.show_dialogue_balloon(dialogue_res, start_title, [], get_portrait_path())
 
 
 func set_npc_flag(npc_id: String, flag: String, value: bool) -> void:
@@ -87,7 +87,7 @@ func give_gift(item: Item, npc_id: String) -> bool:
 			current_npc.birthday.season == GameManager.season and \
 			not current_npc.gifted_today and\
 			current_npc.has_met:
-		DialogueManager.show_dialogue_balloon(dialogue_res, "gift_birthday")
+		DialogueManager.show_dialogue_balloon(dialogue_res, "gift_birthday", [], get_portrait_path())
 		current_npc.gifted_today = true
 		current_npc.relationship_level += gift_pref_bonus * BIRTHDAY_MULTIPLIER
 		return true
@@ -95,7 +95,7 @@ func give_gift(item: Item, npc_id: String) -> bool:
 	if not current_npc.gifted_today and\
 			current_npc.gifts_this_week < max_gifts_per_week and\
 			current_npc.has_met:
-		DialogueManager.show_dialogue_balloon(dialogue_res, start_title)
+		DialogueManager.show_dialogue_balloon(dialogue_res, start_title, [], get_portrait_path())
 		current_npc.gifts_this_week += 1
 		current_npc.gifted_today = true
 		current_npc.relationship_level += gift_pref_bonus
@@ -103,6 +103,9 @@ func give_gift(item: Item, npc_id: String) -> bool:
 
 	return false
 
+func get_portrait_path(mood: String = "neutral"):
+	print("res://dialogue/portraits/" + current_npc["name"].to_lower() + "/" + mood + ".png")
+	return load("res://dialogue/portraits/" + current_npc["name"].to_lower() + "/" + mood + ".png")
 func on_end_dialogue(resource: DialogueResource) -> void:
 	GameManager.set_is_paused(false)
 	current_npc = {}
