@@ -69,6 +69,9 @@ func _process(delta: float) -> void:
 
 	var new_area = get_area_under_player()
 	if new_area and new_area != current_area:
+		var statue = get_tree().get_first_node_in_group("goddess_statue")
+		if statue and statue.is_summoned:
+			statue.dismiss()
 		set_active_area(new_area)
 	elif new_area and new_area != last_bounds_area:
 		update_camera_bounds(new_area)

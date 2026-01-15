@@ -13,7 +13,7 @@ stats = SubResource("Resource_5nbcn")
 
 [node name="Sprite2D" parent="." index="0"]
 modulate = Color(0.94484836, 0.8216571, 0.7290536, 1)
-frame = 2
+frame = 0
 
 [node name="ArmorSprite" parent="EquipmentSprites/MoveIdle" index="0"]
 modulate = Color(0.6201379, 0.98522, 0.65735465, 1)
