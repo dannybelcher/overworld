@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=4 uid="uid://b40tdqtgs22q"]
+[gd_scene load_steps=22 format=4 uid="uid://b40tdqtgs22q"]
 
 [ext_resource type="PackedScene" uid="uid://ca67krhg3x366" path="res://tilemap/exterior/dirt_layer.tscn" id="1_dpikr"]
 [ext_resource type="PackedScene" uid="uid://756d1d1b8ov6" path="res://farming/farming_layer.tscn" id="2_124hm"]
@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://04kccnvyjgk7" path="res://tilemap/world tilemap/layers/dark_forest_layers.tscn" id="11_oqpn2"]
 [ext_resource type="PackedScene" uid="uid://cjcti5dj6rddu" path="res://tilemap/world tilemap/layers/guild_layers.tscn" id="12_317is"]
 [ext_resource type="PackedScene" uid="uid://cnnd0ro3qyyw2" path="res://tilemap/world tilemap/layers/cliff_path_layers.tscn" id="13_2nsy6"]
+[ext_resource type="PackedScene" uid="uid://don3rcngadnav" path="res://destructibles/resources/tree.tscn" id="13_317is"]
 [ext_resource type="Texture2D" uid="uid://7qx7e46aukex" path="res://tilemap/dungeon/sprites/props/entrance - wooden.png" id="13_m30ts"]
 [ext_resource type="PackedScene" uid="uid://clhtskoss4h1a" path="res://tilemap/world tilemap/layers/cliff_layers.tscn" id="14_8m7my"]
 [ext_resource type="PackedScene" uid="uid://cvrsy8fhd3n06" path="res://tilemap/exterior/water_layer.tscn" id="16_p4f8y"]
@@ -63,13 +64,6 @@ tile_map_data = PackedByteArray("AADt/zAAAAABAAEAAADt/zEAAAABAAEAAADt/zIAAAABAAE
 [node name="Layers" type="Node2D" parent="HumanZone/TownPath"]
 
 [node name="Layers" parent="HumanZone/TownPath/Layers" instance=ExtResource("8_j715a")]
-
-[node name="GoddessStatue" parent="HumanZone/TownPath" node_paths=PackedStringArray("spawn_point") instance=ExtResource("9_oqpn2")]
-position = Vector2(-232, 824)
-spawn_point = NodePath("Marker2D")
-
-[node name="Marker2D" type="Marker2D" parent="HumanZone/TownPath/GoddessStatue"]
-position = Vector2(-16, 0)
 
 [node name="Town" type="Node2D" parent="HumanZone" groups=["tilemap_area"]]
 
@@ -123,6 +117,21 @@ tile_map_data = PackedByteArray("AAALALL/AAABAAEAAAALALP/AAABAAEAAAALALT/AAABAAE
 [node name="Layers" type="Node2D" parent="HumanZone/CliffPath"]
 
 [node name="Layers" parent="HumanZone/CliffPath/Layers" instance=ExtResource("13_2nsy6")]
+
+[node name="GoddessStatue" parent="HumanZone/CliffPath" node_paths=PackedStringArray("spawn_point") instance=ExtResource("9_oqpn2")]
+position = Vector2(464, -1080)
+spawn_point = NodePath("Marker2D")
+
+[node name="Marker2D" type="Marker2D" parent="HumanZone/CliffPath/GoddessStatue"]
+position = Vector2(16, 16)
+
+[node name="SpawnLayer" parent="HumanZone" instance=ExtResource("9_87xij")]
+position = Vector2(560, 256)
+tile_map_data = PackedByteArray("AAAYAML/AAAFAAEAAAAYAMP/AAAFAAEAAAAZAML/AAAFAAEAAAAZAMP/AAAFAAEAAAAaAML/AAAFAAEAAAAaAMP/AAAFAAEAAAAbAML/AAAFAAEAAAAbAMP/AAAFAAEAAAAcAML/AAAFAAEAAAAcAMP/AAAFAAEAAAAdAML/AAAFAAEAAAAdAMP/AAAFAAEAAAAeAML/AAAFAAEAAAAeAMP/AAAFAAEAAAAfAML/AAAFAAEAAAAfAMP/AAAFAAEAAAAgAML/AAAFAAEAAAAgAMP/AAAFAAEAAAAbAMT/AAAFAAEAAAAbAMX/AAAFAAEAAAAbAMb/AAAFAAEAAAAbAMf/AAAFAAEAAAAbAMj/AAAFAAEAAAAcAMT/AAAFAAEAAAAcAMX/AAAFAAEAAAAcAMb/AAAFAAEAAAAcAMf/AAAFAAEAAAAcAMj/AAAFAAEAAAAdAMT/AAAFAAEAAAAdAMX/AAAFAAEAAAAdAMb/AAAFAAEAAAAdAMf/AAAFAAEAAAAdAMj/AAAFAAEAAAAeAMT/AAAFAAEAAAAeAMX/AAAFAAEAAAAeAMb/AAAFAAEAAAAeAMf/AAAFAAEAAAAeAMj/AAAFAAEAAAAfAMT/AAAFAAEAAAAfAMX/AAAFAAEAAAAfAMb/AAAFAAEAAAAfAMf/AAAFAAEAAAAfAMj/AAAFAAEAAAAgAMT/AAAFAAEAAAAgAMX/AAAFAAEAAAAgAMb/AAAFAAEAAAAgAMf/AAAFAAEAAAAgAMj/AAAFAAEAAAAfALz/AAAFAAEAAAAfAL3/AAAFAAEAAAAfAL7/AAAFAAEAAAAfAL//AAAFAAEAAAAfAMD/AAAFAAEAAAAfAMH/AAAFAAEAAAAgALz/AAAFAAEAAAAgAL3/AAAFAAEAAAAgAL7/AAAFAAEAAAAgAL//AAAFAAEAAAAgAMD/AAAFAAEAAAAgAMH/AAAFAAEAAAAYALz/AAAFAAEAAAAYAL3/AAAFAAEAAAAYAL7/AAAFAAEAAAAZALz/AAAFAAEAAAAZAL3/AAAFAAEAAAAZAL7/AAAFAAEAAAAaALz/AAAFAAEAAAAaAL3/AAAFAAEAAAAaAL7/AAAFAAEAAAA=")
+spawnables = Dictionary[PackedScene, int]({
+ExtResource("13_317is"): 100
+})
+tree_types = Array[int]([0, 1])
 
 [node name="Cliffs" type="Node2D" parent="HumanZone" groups=["tilemap_area"]]
 position = Vector2(352, 256)

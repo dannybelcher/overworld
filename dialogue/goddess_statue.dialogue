@@ -4,5 +4,7 @@ Would you like to talk to the Harvest Goddess?
 	You play the tune to summon the goddess.
 	do GameManager.get_tree().get_first_node_in_group("goddess_statue").summon()
 - No
+	do GameManager.get_tree().get_first_node_in_group("goddess_statue").dismiss()
+
 	=> END
 => END
