@@ -106,6 +106,10 @@ func give_gift(item: Item, npc_id: String) -> bool:
 func get_portrait_path(mood: String = "neutral"):
 	print("res://dialogue/portraits/" + current_npc["name"].to_lower() + "/" + mood + ".png")
 	return load("res://dialogue/portraits/" + current_npc["name"].to_lower() + "/" + mood + ".png")
+
+func set_portrait(mood: String = "neutral"):
+	get_tree().get_first_node_in_group("portrait").texture = get_portrait_path(mood)
+	
 func on_end_dialogue(resource: DialogueResource) -> void:
 	GameManager.set_is_paused(false)
 	current_npc = {}

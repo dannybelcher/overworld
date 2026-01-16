@@ -17,7 +17,7 @@ do RelationshipManager.current_npc.relationship_level += 10
 => main
 
 ~ gift_love
-{{RelationshipManager.current_npc.name}}: I love this gift.
+{{RelationshipManager.current_npc.name}}: I love this gift!
 	
 => END
 

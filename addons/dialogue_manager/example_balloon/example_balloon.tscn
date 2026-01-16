@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://d1wt4ma6055l8" path="res://addons/dialogue_manager/example_balloon/example_balloon.gd" id="1_36de5"]
 [ext_resource type="PackedScene" uid="uid://ckvgyvclnwggo" path="res://addons/dialogue_manager/dialogue_label.tscn" id="2_a8ve6"]
 [ext_resource type="Script" uid="uid://bb52rsfwhkxbn" path="res://addons/dialogue_manager/dialogue_responses_menu.gd" id="3_72ixx"]
-[ext_resource type="Texture2D" uid="uid://gulsq7yci838" path="res://dialogue/portraits/harvest goddess/neutral.png" id="4_nlsx6"]
+[ext_resource type="Texture2D" uid="uid://cab1gbbt5t1no" path="res://dialogue/portraits/harvest goddess/happy.png" id="4_nlsx6"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_spyqn"]
 bg_color = Color(0, 0, 0, 1)
@@ -143,13 +143,12 @@ response_template = NodePath("ResponseExample")
 layout_mode = 2
 text = "Response example"
 
-[node name="TextureRect" type="TextureRect" parent="."]
-offset_left = 480.0
-offset_top = 256.0
-offset_right = 568.0
-offset_bottom = 344.0
+[node name="TextureRect" type="TextureRect" parent="." groups=["portrait"]]
+offset_left = 496.0
+offset_top = 264.0
+offset_right = 560.0
+offset_bottom = 328.0
 texture = ExtResource("4_nlsx6")
-expand_mode = 1
 
 [connection signal="gui_input" from="Balloon" to="." method="_on_balloon_gui_input"]
 [connection signal="response_selected" from="Balloon/ResponsesMenu" to="." method="_on_responses_menu_response_selected"]

@@ -79,6 +79,7 @@ default_bed=""
 bed=""
 fishing_minigame=""
 goddess_statue=""
+portrait=""
 
 [input]
 

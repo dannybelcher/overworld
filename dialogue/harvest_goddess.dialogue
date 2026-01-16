@@ -1,5 +1,7 @@
 ~ introduction
+do RelationshipManager.set_portrait("happy")
 {{RelationshipManager.current_npc.name}}: Hi! Nice to meet you! I am the {{RelationshipManager.current_npc.name}}.
+do RelationshipManager.set_portrait("neutral")
 {{RelationshipManager.current_npc.name}}: You can summon me any time by playing my tune.
 do RelationshipManager.current_npc.has_met = true
 do RelationshipManager.current_npc.daily_talked = true
@@ -7,17 +9,36 @@ do RelationshipManager.current_npc.daily_talked = true
 => END
 
 ~ main
-{{RelationshipManager.current_npc.name}}: Was there a reason you wanted to chat today?
-
+{{RelationshipManager.current_npc.name}}: Was there a reason you summoned me today?
+- Chat
+	=> chat
+- Ask favor
+	=> favor
+- No reason
+	{{RelationshipManager.current_npc.name}}: .......
+	{{RelationshipManager.current_npc.name}}: .......
+	{{RelationshipManager.current_npc.name}}: .......
+	do RelationshipManager.set_portrait("happy")
+	{{RelationshipManager.current_npc.name}}: There! Now we've both wasted each other's time.
+	=> END
 => END
 
 ~ daily_greeting
+do RelationshipManager.set_portrait("happy")
 {{RelationshipManager.current_npc.name}}: Nice to see you today!
 do RelationshipManager.current_npc.daily_talked = true
 do RelationshipManager.current_npc.relationship_level += 10
 
 => main
 
+
+~ chat
+
+=> END
+
+~ favor
+
+=> END
 ~ gift_love
 {{RelationshipManager.current_npc.name}}: I love this gift.
 	
