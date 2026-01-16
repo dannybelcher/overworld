@@ -81,6 +81,10 @@ fishing_minigame=""
 goddess_statue=""
 portrait=""
 
+[gui]
+
+theme/custom_font="uid://drwjqx1mv6ba8"
+
 [input]
 
 left={

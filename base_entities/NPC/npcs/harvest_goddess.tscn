@@ -15,28 +15,28 @@ skin_tone = 4
 
 [node name="Hand2" parent="Sprites" index="0"]
 self_modulate = Color(0.96645135, 0.7562643, 0.60113484, 1)
-frame = 0
+frame = 3
 
 [node name="Skin" parent="Sprites" index="1"]
 self_modulate = Color(0.9647059, 0.75686276, 0.6, 1)
-frame = 0
+frame = 3
 
 [node name="Outfit" parent="Sprites" index="2"]
 texture = ExtResource("3_5nbcn")
-frame = 0
+frame = 3
 
 [node name="Hand1" parent="Sprites" index="3"]
 self_modulate = Color(0.9647059, 0.75686276, 0.6, 1)
-frame = 0
+frame = 3
 
 [node name="Head" parent="Sprites" index="4"]
-frame = 0
+frame = 3
 
 [node name="Boots" parent="Sprites" index="5"]
-frame = 0
+frame = 3
 
 [node name="EquippedItem" parent="Sprites" index="6"]
-frame = 0
+frame = 3
 
 [node name="RayCast2D" parent="." index="4"]
 visible = false
