@@ -1,14 +1,16 @@
-[gd_scene load_steps=6 format=3 uid="uid://b7kyh1eyhhrcn"]
+[gd_scene load_steps=7 format=3 uid="uid://b7kyh1eyhhrcn"]
 
+[ext_resource type="Texture2D" uid="uid://dj23rsysjb6so" path="res://assets/UI/UI/UI_Frames.png" id="1_87gbl"]
 [ext_resource type="Script" uid="uid://oa77xgqagbu" path="res://inventory/slot.gd" id="1_c24ra"]
 [ext_resource type="Texture2D" uid="uid://cmpc2rx2e4sm8" path="res://icons/circle1.png" id="2_sthnt"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u4i3g"]
-bg_color = Color(0.525845, 0.293637, 0.17271, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ecxla"]
+texture = ExtResource("1_87gbl")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+region_rect = Rect2(1151, 303, 18, 18)
 
 [sub_resource type="LabelSettings" id="LabelSettings_sthnt"]
 font_size = 8
@@ -21,7 +23,7 @@ z_index = -1
 custom_minimum_size = Vector2(20, 20)
 offset_right = 20.0
 offset_bottom = 20.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_u4i3g")
+theme_override_styles/panel = SubResource("StyleBoxTexture_ecxla")
 script = ExtResource("1_c24ra")
 tooltip_label = NodePath("TooltipPanel")
 

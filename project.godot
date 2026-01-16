@@ -83,6 +83,7 @@ portrait=""
 
 [gui]
 
+theme/custom="uid://bq615jp2u0rat"
 theme/custom_font="uid://drwjqx1mv6ba8"
 
 [input]

@@ -449,7 +449,7 @@ func show_dialogue_balloon_scene(balloon_scene, resource: DialogueResource, titl
 	await balloon._ready()
 	
 	balloon.portrait.texture = portrait
-
+	balloon.panel_container.visible = not portrait == null
 	_start_balloon.call_deferred(balloon, resource, title, extra_game_states)
 	return balloon
 
