@@ -5,9 +5,6 @@ extends CharacterBody2D
 @export var RUN_MULTIPLIER: float = 1.5
 @export var FRICTION: float = 500.0
 @export var OUTLINE_COLOR: Color
-@export var glove_sprites: Array[Node]
-@export var armor_sprites: Array[Node]
-@export var boots_sprites: Array[Node]
 @export var skin_tone: GameManager.SkinTone
 
 @onready var sprite_2d: Sprite2D = $Sprite2D
@@ -240,55 +237,39 @@ func get_player() -> Player:
 
 func update_blend_position(direction_vector: Vector2) -> void:
 	pass
-
-func find_gloves_sprites():
-	glove_sprites = find_children("GlovesSprite", "", true, false)
-
-func find_armor_sprites():
-	armor_sprites = find_children("ArmorSprite", "", true, false)
-
-func find_boots_sprites():
-	boots_sprites = find_children("BootsSprite", "", true, false)
-
+	
 func equip(item: Equipment):
 	match item.item_type:
-		#Item.ItemType.HAT:
-			#hat_sprite.visible = true
+		Item.ItemType.HAT:
+			pass
 		Item.ItemType.ARMOR:
-			for sprite in armor_sprites:
-				sprite.self_modulate = item.color
+			pass
 		Item.ItemType.GLOVES:
-			for sprite in glove_sprites:
-				sprite.self_modulate = item.color
+			pass
 		Item.ItemType.BOOTS:
-			for sprite in boots_sprites:
-				sprite.self_modulate = item.color
-			stats.add_resistance(GameManager.Element.FIRE)
+			pass
 		Item.ItemType.INSTRUMENT:
 			get_tree().get_first_node_in_group("instrument").is_equipped = true
-		#Item.ItemType.RING:
-			#pass	
+		Item.ItemType.RING:
+			pass
 	stats.defense_bonus += item.defense_effect
 	
 func unequip(item: Equipment):
 	match item.item_type:
-		#Item.ItemType.HAT:
-			#hat_sprite.visible = false
+		Item.ItemType.HAT:
+			pass
 		Item.ItemType.ARMOR:
-			for sprite in armor_sprites:
-				sprite.self_modulate = skin_tone
+			pass
 		Item.ItemType.GLOVES:
-			for sprite in glove_sprites:
-				sprite.self_modulate = skin_tone
+			pass
 		Item.ItemType.BOOTS:
-			for sprite in boots_sprites:
-				sprite.self_modulate = skin_tone
-			stats.remove_resistance(GameManager.Element.FIRE)
-
+			pass
+		Item.ItemType.INSTRUMENT:
+			get_tree().get_first_node_in_group("instrument").is_equipped = true
+		Item.ItemType.RING:
+			pass
 		Item.ItemType.INSTRUMENT:
 			get_tree().get_first_node_in_group("instrument").is_equipped = false
-		#Item.ItemType.RING:
-			#pass	
 	stats.defense_bonus -= item.defense_effect
 
 func flip_sprites(flip: bool, sprites) -> void:

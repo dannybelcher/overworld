@@ -11,19 +11,32 @@ metadata/_custom_type_script = "uid://bikrwtrm3yqxf"
 
 [node name="HarvestGoddess" instance=ExtResource("1_mmypy")]
 stats = SubResource("Resource_5nbcn")
-skin_tone = 1
+skin_tone = 4
 
 [node name="Hand2" parent="Sprites" index="0"]
 self_modulate = Color(0.96645135, 0.7562643, 0.60113484, 1)
+frame = 0
 
 [node name="Skin" parent="Sprites" index="1"]
 self_modulate = Color(0.9647059, 0.75686276, 0.6, 1)
+frame = 0
 
 [node name="Outfit" parent="Sprites" index="2"]
 texture = ExtResource("3_5nbcn")
+frame = 0
 
 [node name="Hand1" parent="Sprites" index="3"]
 self_modulate = Color(0.9647059, 0.75686276, 0.6, 1)
+frame = 0
+
+[node name="Head" parent="Sprites" index="4"]
+frame = 0
+
+[node name="Boots" parent="Sprites" index="5"]
+frame = 0
+
+[node name="EquippedItem" parent="Sprites" index="6"]
+frame = 0
 
 [node name="RayCast2D" parent="." index="4"]
 visible = false
