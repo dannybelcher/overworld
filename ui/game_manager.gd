@@ -78,6 +78,66 @@ var save_number = 0
 var save_path = ""
 var pending_player_stats = null
 
+enum SkinTone {
+	HUMAN_TONE_1,
+	HUMAN_TONE_2,
+	HUMAN_TONE_3,
+	HUMAN_TONE_4,
+
+	ELF_TONE_1,
+	ELF_TONE_2,
+	ELF_TONE_3,
+	ELF_TONE_4,
+
+	FROSTKIN_TONE_1,
+	FROSTKIN_TONE_2,
+	FROSTKIN_TONE_3,
+	FROSTKIN_TONE_4,
+
+	MER_TONE_1,
+	MER_TONE_2,
+	MER_TONE_3,
+	MER_TONE_4,
+
+	DURN_TONE_1,
+	DURN_TONE_2,
+	DURN_TONE_3,
+	DURN_TONE_4
+}
+
+const SKIN_TONES: Array[Color] = [
+	# Human
+	Color("#f5d6c6"),
+	Color("#d2a679"),
+	Color("#8d5524"),
+	Color("#5c4033"),
+
+	# ELF
+	Color("#f8b79f"),
+	Color("#f4947a"),
+	Color("#f17256"),
+	Color("#d95a3f"),
+
+	# FROSTKIN
+	Color("#b5e3f6"),
+	Color("#89c3f9"),
+	Color("#6a8ee8"),
+	Color("#7b7ed9"),
+
+	# MER
+	Color("#d5e7a0"),
+	Color("#9ed9a0"),
+	Color("#6cc4a0"),
+	Color("#3ba58c"),
+
+	# DURN
+	Color("#b0a89d"),
+	Color("#8f867d"),
+	Color("#6f675f"),
+	Color("#625c56")
+]
+
+
 var initialized := false
 	
 func initialize() -> void:
@@ -124,7 +184,7 @@ func save_to_json():
 		file.close()
 		
 	emit_signal("save_game")
-	print(0)
+
 func load_from_json():
 	if not FileAccess.file_exists(save_path):
 		return false

@@ -4,7 +4,7 @@
 			"day": 13.0,
 			"season": 1.0
 		},
-		"daily_talked": true,
+		"daily_talked": false,
 		"dialogue_resource": "res://dialogue/harvest_goddess.dialogue",
 		"events": {
 			"event_1": {
@@ -33,7 +33,7 @@
 		"gifted_today": false,
 		"gifts_this_week": 0,
 		"has_bouquet": false,
-		"has_met": true,
+		"has_met": false,
 		"hearts": 0,
 		"is_marriageable": true,
 		"is_married": false,

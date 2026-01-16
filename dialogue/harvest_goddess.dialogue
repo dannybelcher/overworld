@@ -1,12 +1,14 @@
 ~ introduction
-{{RelationshipManager.current_npc.name}}: Hi! Nice to meet you! I am the {{RelationshipManager.current_npc.name}}
+{{RelationshipManager.current_npc.name}}: Hi! Nice to meet you! I am the {{RelationshipManager.current_npc.name}}.
+{{RelationshipManager.current_npc.name}}: You can summon me any time by playing my tune.
 do RelationshipManager.current_npc.has_met = true
 do RelationshipManager.current_npc.daily_talked = true
 
 => END
 
 ~ main
-{{RelationshipManager.current_npc.name}}: Did you need something?
+{{RelationshipManager.current_npc.name}}: Was there a reason you wanted to chat today?
+
 => END
 
 ~ daily_greeting

@@ -8,7 +8,7 @@ extends CharacterBody2D
 @export var glove_sprites: Array[Node]
 @export var armor_sprites: Array[Node]
 @export var boots_sprites: Array[Node]
-@export var skin_tone: Color
+@export var skin_tone: GameManager.SkinTone
 
 @onready var sprite_2d: Sprite2D = $Sprite2D
 @onready var animation_tree: AnimationTree = $AnimationTree
@@ -26,6 +26,7 @@ var can_move: bool = true
 var initialized := false
 
 func initialize() -> void:
+	print(9)
 	if initialized:
 		return
 	initialized = true
@@ -33,9 +34,9 @@ func initialize() -> void:
 	setup_stats()
 	setup_connections()
 	entity_ready()
-	find_armor_sprites()
-	find_boots_sprites()
-	find_gloves_sprites()
+	#find_armor_sprites()
+	#find_boots_sprites()
+	#find_gloves_sprites()
 	setup_material()
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -56,16 +57,13 @@ func _physics_process(delta: float) -> void:
 	handle_state_machine(delta)
 
 func setup_material() -> void:
+	var color = GameManager.SKIN_TONES[skin_tone]
 	if name == "Player":
-		skin_tone = GameManager.player_skin_tone
-	if sprite_2d:
-		sprite_2d.self_modulate = skin_tone
-		for sprite in glove_sprites:
-			sprite.self_modulate = skin_tone
-		for sprite in armor_sprites:
-			sprite.self_modulate = skin_tone
-		for sprite in boots_sprites:
-			sprite.self_modulate = skin_tone
+		color = GameManager.player_skin_tone
+
+	$Sprites/Hand2.self_modulate = color
+	$Sprites/Skin.self_modulate = color
+	$Sprites/Hand1.self_modulate = color
 
 func setup_stats() -> void:
 	stats = stats.duplicate()

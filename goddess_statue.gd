@@ -12,6 +12,7 @@ func interact():
 func summon():
 	if !is_summoned:
 		goddess_ref = goddess_npc.instantiate()
+		goddess_ref.initialize()
 		goddess_ref.position = spawn_point.position
 		add_child(goddess_ref)
 		is_summoned = true
