@@ -9,6 +9,9 @@ var inventory : Dictionary = {
 @export var grid : GridContainer
 @export var equipment : GridContainer
 @onready var ui: CanvasLayer = $UI
+@onready var hotbar_bg: NinePatchRect = $UI/HotbarBG
+@onready var grid_bg: NinePatchRect = $UI/GridBG
+@onready var equipment_bg: NinePatchRect = $UI/EquipmentBG
 
 @onready var gold: Label = $UI/Gold
 @onready var cursor_icon: Control = $UI/CursorItemDisplay
@@ -56,6 +59,9 @@ func has_item(item: Item, amount: int = 1) -> bool:
 func toggle():
 	if initialized:
 		Inventory.grid.visible = !Inventory.grid.visible
+		grid_bg.visible = !grid_bg.visible
+		hotbar_bg.visible = !hotbar_bg.visible
+		equipment_bg.visible = !equipment_bg.visible
 		Inventory.equipment.visible = !Inventory.equipment.visible
 		GameManager.set_is_paused(Inventory.grid.visible)
 

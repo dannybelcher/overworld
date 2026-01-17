@@ -24,11 +24,39 @@ equipment = NodePath("UI/Equipment")
 [node name="UI" type="CanvasLayer" parent="."]
 layer = 10
 
-[node name="NinePatchRect" type="NinePatchRect" parent="UI"]
+[node name="HotbarBG" type="NinePatchRect" parent="UI"]
 z_index = -1
 offset_left = 174.0
 offset_top = 324.0
 offset_right = 466.0
+offset_bottom = 355.0
+texture = ExtResource("2_wbsyq")
+region_rect = Rect2(10, 10, 28, 31)
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 8
+
+[node name="GridBG" type="NinePatchRect" parent="UI"]
+visible = false
+z_index = -1
+offset_left = 174.0
+offset_top = 276.0
+offset_right = 466.0
+offset_bottom = 355.0
+texture = ExtResource("2_wbsyq")
+region_rect = Rect2(10, 10, 28, 31)
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 8
+
+[node name="EquipmentBG" type="NinePatchRect" parent="UI"]
+visible = false
+z_index = -1
+offset_left = 121.0
+offset_top = 276.0
+offset_right = 173.0
 offset_bottom = 355.0
 texture = ExtResource("2_wbsyq")
 region_rect = Rect2(10, 10, 28, 31)
@@ -206,9 +234,9 @@ text = "1"
 label_settings = SubResource("LabelSettings_wbsyq")
 
 [node name="Equipment" type="GridContainer" parent="UI"]
-offset_left = 112.0
+offset_left = 125.0
 offset_top = 280.0
-offset_right = 156.0
+offset_right = 169.0
 offset_bottom = 348.0
 columns = 2
 
