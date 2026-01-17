@@ -12,10 +12,6 @@ func _ready() -> void:
 	await get_tree().process_frame
 	
 	cache_skill_labels()
-	health_bar.add_theme_stylebox_override("fill", health_bar.get_theme_stylebox("fill").duplicate())
-	mana_bar.add_theme_stylebox_override("fill", mana_bar.get_theme_stylebox("fill").duplicate())
-	stamina_bar.add_theme_stylebox_override("fill", mana_bar.get_theme_stylebox("fill").duplicate())
-	
 	var player = get_tree().get_first_node_in_group("player")
 	if player and player.stats:
 		player_stats = player.stats
@@ -29,14 +25,11 @@ func _ready() -> void:
 		update_display()
 		update_all_skill_displays()
 
-		set_health_bar_color(Color.RED)
-		set_mana_bar_color(Color.BLUE)
-		set_stamina_bar_color(Color.GREEN)
-
 	else:
 		show_placeholder()
 
 func cache_skill_labels() -> void:
+	pass
 	for child in h_box_container.get_children():
 		var skill_name = str(child.name)
 		var label_node = child.get_child(1)
@@ -91,25 +84,6 @@ func update_display(_value = null) -> void:
 	health_bar.value = player_stats.health
 	mana_bar.value = player_stats.resonance
 	stamina_bar.value = player_stats.stamina
-
-	set_health_bar_color(Color.RED)
-	set_mana_bar_color(Color.BLUE)
-	set_stamina_bar_color(Color.GREEN)
-
-func set_health_bar_color(color: Color) -> void:
-	var fill_style = health_bar.get_theme_stylebox("fill")
-	if fill_style is StyleBoxFlat:
-		fill_style.bg_color = color
-
-func set_mana_bar_color(color: Color) -> void:
-	var fill_style = mana_bar.get_theme_stylebox("fill")
-	if fill_style is StyleBoxFlat:
-		fill_style.bg_color = color
-
-func set_stamina_bar_color(color: Color) -> void:
-	var fill_style = stamina_bar.get_theme_stylebox("fill")
-	if fill_style is StyleBoxFlat:
-		fill_style.bg_color = color
 
 func show_placeholder() -> void:
 	mana_bar.value = 0
