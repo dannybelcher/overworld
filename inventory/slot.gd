@@ -50,6 +50,7 @@ class_name Slot
 @export var accepted_items: Array[Item.ItemType] = []
 @export var tooltip_label: PanelContainer
 @onready var quality_icon: TextureRect = $QualityIcon
+@onready var selector: NinePatchRect = $Selector
 
 @export var quality: int = -1:
 	set(value):
@@ -69,6 +70,7 @@ func _ready():
 	connect("mouse_entered", Callable(self, "_on_mouse_entered"))
 	connect("mouse_exited", Callable(self, "_on_mouse_exited"))
 	tooltip_label.visible = false
+	selector.visible = false
 	quality = -1
 
 func _process(delta):
