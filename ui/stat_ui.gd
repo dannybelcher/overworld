@@ -1,9 +1,9 @@
 extends Control
 
-@onready var health_bar: ProgressBar = $HealthBar 
-@onready var mana_bar: ProgressBar = $ManaBar
-@onready var stamina_bar: ProgressBar = $StaminaBar
-@onready var h_box_container: HBoxContainer = $HBoxContainer
+@onready var health_bar: ProgressBar = %HealthBar 
+@onready var mana_bar: ProgressBar = %ManaBar
+@onready var stamina_bar: ProgressBar = %StaminaBar
+@onready var h_box_container: HBoxContainer = %HBoxContainer
 
 var skill_labels := {}
 var player_stats: Stats
