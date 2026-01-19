@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=35 format=3 uid="uid://bq615jp2u0rat"]
+[gd_resource type="Theme" load_steps=40 format=3 uid="uid://bq615jp2u0rat"]
 
 [ext_resource type="Texture2D" uid="uid://dj23rsysjb6so" path="res://assets/UI/UI/UI_Frames.png" id="1_hjn8r"]
 [ext_resource type="Texture2D" uid="uid://bmfven47dwys3" path="res://assets/UI/UI/UI_Buttons.png" id="1_ju8y4"]
@@ -45,6 +45,29 @@ texture_margin_right = 4.0
 texture_margin_bottom = 8.0
 region_rect = Rect2(65, 3, 30, 12)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_11awm"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4luo7"]
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_auftj"]
 texture = ExtResource("1_hjn8r")
 texture_margin_left = 4.0
@@ -76,6 +99,24 @@ texture_margin_top = 8.0
 texture_margin_right = 8.0
 texture_margin_bottom = 8.0
 region_rect = Rect2(161, 2, 30, 12)
+
+[sub_resource type="Image" id="Image_11awm"]
+data = {
+"data": PackedByteArray(255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255),
+"format": "RGBA8",
+"height": 2,
+"mipmaps": false,
+"width": 2
+}
+
+[sub_resource type="ImageTexture" id="ImageTexture_4luo7"]
+image = SubResource("Image_11awm")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ugfru"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
 
 [sub_resource type="DPITexture" id="DPITexture_bynpe"]
 _source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><path fill=\"#fff\" fill-opacity=\".75\" d=\"m1 3 2-2 5 5 5-5 2 2-5 5 5 5-2 2-5-5-5 5-2-2 5-5z\"/></svg>
@@ -181,7 +222,7 @@ region_rect = Rect2(964, 4, 40, 41)
 [resource]
 default_font = ExtResource("2_ju8y4")
 default_font_size = 16
-Button/colors/font_color = Color(0.875, 0.875, 0.875, 1)
+Button/colors/font_color = Color(0.24705882, 0.15686275, 0.19607843, 1)
 Button/colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
 Button/colors/font_focus_color = Color(0.95, 0.95, 0.95, 1)
 Button/colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
@@ -203,6 +244,16 @@ Button/styles/focus = SubResource("StyleBoxTexture_4luo7")
 Button/styles/hover = SubResource("StyleBoxTexture_ugfru")
 Button/styles/normal = SubResource("StyleBoxTexture_qe7yt")
 Button/styles/pressed = SubResource("StyleBoxTexture_1bwxx")
+Label/colors/font_color = Color(0.24705882, 0.15686275, 0.19607843, 1)
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/colors/font_shadow_color = Color(0, 0, 0, 0)
+Label/constants/line_spacing = 3
+Label/constants/outline_size = 0
+Label/constants/shadow_offset_x = 1
+Label/constants/shadow_offset_y = 1
+Label/constants/shadow_outline_size = 1
+Label/styles/focus = SubResource("StyleBoxFlat_11awm")
+Label/styles/normal = SubResource("StyleBoxEmpty_4luo7")
 Panel/styles/panel = SubResource("StyleBoxTexture_auftj")
 PanelContainer/styles/panel = SubResource("StyleBoxTexture_hjn8r")
 ProgressBar/colors/font_color = Color(0.95, 0.95, 0.95, 1)
@@ -210,6 +261,29 @@ ProgressBar/colors/font_outline_color = Color(0, 0, 0, 1)
 ProgressBar/constants/outline_size = 0
 ProgressBar/styles/background = SubResource("StyleBoxTexture_5lb08")
 ProgressBar/styles/fill = SubResource("StyleBoxTexture_llrle")
+RichTextLabel/colors/default_color = Color(0.24705882, 0.15686275, 0.19607843, 1)
+RichTextLabel/colors/font_outline_color = Color(0, 0, 0, 1)
+RichTextLabel/colors/font_selected_color = Color(0, 0, 0, 0)
+RichTextLabel/colors/font_shadow_color = Color(0, 0, 0, 0)
+RichTextLabel/colors/selection_color = Color(0.1, 0.1, 1, 0.8)
+RichTextLabel/colors/table_border = Color(0, 0, 0, 0)
+RichTextLabel/colors/table_even_row_bg = Color(0, 0, 0, 0)
+RichTextLabel/colors/table_odd_row_bg = Color(0, 0, 0, 0)
+RichTextLabel/constants/line_separation = 0
+RichTextLabel/constants/outline_size = 0
+RichTextLabel/constants/paragraph_separation = 0
+RichTextLabel/constants/shadow_offset_x = 1
+RichTextLabel/constants/shadow_offset_y = 1
+RichTextLabel/constants/shadow_outline_size = 1
+RichTextLabel/constants/strikethrough_alpha = 50
+RichTextLabel/constants/table_h_separation = 3
+RichTextLabel/constants/table_v_separation = 3
+RichTextLabel/constants/text_highlight_h_padding = 3
+RichTextLabel/constants/text_highlight_v_padding = 3
+RichTextLabel/constants/underline_alpha = 50
+RichTextLabel/icons/horizontal_rule = SubResource("ImageTexture_4luo7")
+RichTextLabel/styles/focus = SubResource("StyleBoxFlat_11awm")
+RichTextLabel/styles/normal = SubResource("StyleBoxEmpty_ugfru")
 TabBar/colors/drop_mark_color = Color(1, 1, 1, 1)
 TabBar/colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
 TabBar/colors/font_hovered_color = Color(0.95, 0.95, 0.95, 1)
