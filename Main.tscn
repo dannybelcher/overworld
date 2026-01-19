@@ -1,16 +1,25 @@
-[gd_scene load_steps=11 format=4 uid="uid://6btlbjwqwq1e"]
+[gd_scene load_steps=16 format=4 uid="uid://6btlbjwqwq1e"]
 
 [ext_resource type="Script" uid="uid://r1ec0sa5g4oi" path="res://main.gd" id="1_0rl1p"]
 [ext_resource type="PackedScene" uid="uid://b3atv84x0m2ym" path="res://tilemap/navigation_layer.tscn" id="2_hri7i"]
 [ext_resource type="PackedScene" uid="uid://b2p5fwxw28cnw" path="res://ui/ui.tscn" id="3_hhcpw"]
 [ext_resource type="PackedScene" uid="uid://dmipe5aememju" path="res://tilemap/building_layer.tscn" id="4_yf3a2"]
 [ext_resource type="PackedScene" uid="uid://b40tdqtgs22q" path="res://tilemap/world tilemap/world_map.tscn" id="7_5vvyt"]
+[ext_resource type="PackedScene" uid="uid://dx2ibodqbxnj8" path="res://base_entities/NPC/character.tscn" id="10_20pc6"]
+[ext_resource type="Script" uid="uid://bikrwtrm3yqxf" path="res://resources/stats.gd" id="11_5vvyt"]
+[ext_resource type="Resource" uid="uid://dtbildc6b7inr" path="res://inventory/shop/inventories/human/general_store_spring_inventory.tres" id="11_c6i3y"]
+[ext_resource type="Resource" uid="uid://d0gkupequie61" path="res://inventory/shop/gemcutter_service.tres" id="12_c6i3y"]
 [ext_resource type="PackedScene" uid="uid://b64rv15do7pks" path="res://tilemap/interior/telescope.tscn" id="13_c6i3y"]
 [ext_resource type="PackedScene" uid="uid://b2768i681l2nr" path="res://ui/day_night_manager.tscn" id="18_kjvhd"]
 [ext_resource type="PackedScene" uid="uid://djo081qyi3b68" path="res://ui/weather.tscn" id="30_5mvff"]
 [ext_resource type="PackedScene" uid="uid://b8fidd43ye5if" path="res://base_entities/Player/Player.tscn" id="36_5mkgo"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5mkgo"]
+
+[sub_resource type="Resource" id="Resource_c6i3y"]
+script = ExtResource("11_5vvyt")
+name = "Joey"
+metadata/_custom_type_script = "uid://bikrwtrm3yqxf"
 
 [node name="Main" type="Node2D"]
 material = SubResource("ShaderMaterial_5mkgo")
@@ -58,3 +67,12 @@ y_sort_enabled = true
 position = Vector2(1024, -768)
 spawn_pos = NodePath("../../PlayerSpawn")
 skin_tone = 0
+
+[node name="Character" parent="." instance=ExtResource("10_20pc6")]
+position = Vector2(720, -744)
+is_merchant = true
+inventory = ExtResource("11_c6i3y")
+services = ExtResource("12_c6i3y")
+open_time = "5:00 AM"
+stats = SubResource("Resource_c6i3y")
+skin_tone = 5

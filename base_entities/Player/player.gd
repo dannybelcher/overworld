@@ -221,7 +221,6 @@ func use_item():
 		if currently_equipped:
 			equipped_item.texture = currently_equipped.sprite_sheet
 			equip_ammo()
-			current_slotted_item = get_slotted_item()
 			match currently_equipped.item_type:
 				Item.ItemType.WATERING_CAN:
 					playback.travel("WaterState")
@@ -425,7 +424,7 @@ func fire_projectile() -> void:
 	var proj_instance = projectile_scene.instantiate() as ProjectileObject
 	var proj: Projectile = projectile.duplicate()
 	proj.damage = current_ammo.damage
-	proj.element = current_slotted_item.element
+	proj.element = currently_equipped.element
 	proj.icon = current_ammo.texture
 
 	proj_instance.projectile = proj

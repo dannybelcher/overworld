@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="WeaponItem" load_steps=7 format=3 uid="uid://dy07tdlcqcviw"]
+[gd_resource type="Resource" script_class="WeaponItem" load_steps=8 format=3 uid="uid://dy07tdlcqcviw"]
 
 [ext_resource type="Script" uid="uid://dgjkfwcnkkdig" path="res://inventory/weapon_item.gd" id="1_i0dt0"]
 [ext_resource type="Texture2D" uid="uid://bwxkysenp7i8s" path="res://icons/swords.png" id="1_qapti"]
@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://vrixhbx5f6wr" path="res://assets/Base Character/Equipment/weapons/crossbows/bolts/crossbow_master_sheet.png" id="3_nvck6"]
 [ext_resource type="Resource" uid="uid://f8stjyua0om8" path="res://inventory/items/weapons/ammo/bolts/bronze.tres" id="4_ux1cr"]
 [ext_resource type="Resource" uid="uid://0kt4a86f0gvt" path="res://inventory/items/weapons/ammo/bolts/platinum.tres" id="5_3mhvj"]
+[ext_resource type="Resource" uid="uid://cx6lrkfowbhac" path="res://inventory/items/weapons/ammo/bolts/adamantite.tres" id="6_3mhvj"]
 
 [resource]
 script = ExtResource("1_i0dt0")
@@ -14,6 +15,6 @@ hitbox_size = Vector2i(500, 8)
 name = "Crossbow"
 icon = ExtResource("1_qapti")
 sprite_sheet = ExtResource("3_nvck6")
-slotable_ammo = Array[ExtResource("3_b5ewk")]([ExtResource("4_ux1cr"), ExtResource("5_3mhvj")])
+slotable_ammo = Array[ExtResource("3_b5ewk")]([ExtResource("4_ux1cr"), ExtResource("5_3mhvj"), ExtResource("6_3mhvj")])
 item_type = 0
 metadata/_custom_type_script = "uid://dgjkfwcnkkdig"
