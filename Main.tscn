@@ -57,3 +57,4 @@ y_sort_enabled = true
 [node name="Player" parent="YSort" node_paths=PackedStringArray("spawn_pos") instance=ExtResource("36_5mkgo")]
 position = Vector2(1024, -768)
 spawn_pos = NodePath("../../PlayerSpawn")
+skin_tone = 0

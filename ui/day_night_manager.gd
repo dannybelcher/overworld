@@ -1,8 +1,8 @@
 extends Control
 
 @onready var canvas_modulate: CanvasModulate = $CanvasModulate
-@onready var time_label: Label = $CanvasLayer/TimeLabel
-@onready var date_label: Label = $CanvasLayer/DateLabel
+@onready var time_label: Label = %TimeLabel
+@onready var date_label: Label = %DateLabel
 
 enum StartPhase { DAY, NIGHT, DAWN, DUSK }
 @export var start_phase: StartPhase = StartPhase.DAY
