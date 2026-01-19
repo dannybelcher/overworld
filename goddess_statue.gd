@@ -6,6 +6,16 @@ class_name GoddessStatue
 
 var is_summoned: bool = false
 var goddess_ref: Node2D
+var has_granted_favor: bool = false
+
+var favor: String:
+	set (value):
+		favor = value
+		grant_favor(value)
+		
+func _ready() -> void:
+	GameManager.day_changed.connect(on_day_changed)
+
 func interact():
 	DialogueManager.show_dialogue_balloon(load("res://dialogue/goddess_statue.dialogue"), str(is_summoned))
 
@@ -18,5 +28,14 @@ func summon():
 		is_summoned = true
 
 func dismiss():
-	goddess_ref.queue_free()
-	is_summoned = false
+	if is_summoned: 
+		goddess_ref.queue_free()
+		is_summoned = false
+
+func grant_favor(favor: String):
+	has_granted_favor = true
+	print(favor)
+
+func on_day_changed(new_day: int, new_day_of_week: int, new_week: int):
+	has_granted_favor = false
+	dismiss()

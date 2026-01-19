@@ -37,8 +37,69 @@ do RelationshipManager.current_npc.relationship_level += 10
 => END
 
 ~ favor
+if GameManager.get_tree().get_first_node_in_group("goddess_statue").has_granted_favor:
+	{{RelationshipManager.current_npc.name}}: Sorry, but I've already granted you one favor today.
 
+else:
+	if RelationshipManager.current_npc.relationship_level < 250:
+		do RelationshipManager.set_portrait()
+		{{RelationshipManager.current_npc.name}}: Alright then, but this better be worth my time.
+	elif RelationshipManager.current_npc.relationship_level < 1000:
+		do RelationshipManager.set_portrait()
+		{{RelationshipManager.current_npc.name}}: Go ahead, I'm listening.
+	elif RelationshipManager.current_npc.relationship_level < 1500:
+		do RelationshipManager.set_portrait()
+		{{RelationshipManager.current_npc.name}}: A favor? I think that can be arranged.
+	elif RelationshipManager.current_npc.relationship_level < 2000:
+		do RelationshipManager.set_portrait("happy")
+		{{RelationshipManager.current_npc.name}}: Sure! I'm all ears for you.
+	else:
+		do RelationshipManager.set_portrait("happy")
+		{{RelationshipManager.current_npc.name}}: Of course! Anything for my favorite villager.
+
+	do RelationshipManager.set_portrait()
+	if RelationshipManager.current_npc.relationship_level < 750:
+		- Blessed harvest
+			do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = "harvest"
+		- Blessed mining
+			do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = "mining"
+		- Blessed foraging
+			do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = "foraging"
+	elif RelationshipManager.current_npc.relationship_level < 1250:
+		- Blessed harvest
+			do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = "harvest"
+		- Blessed mining
+			do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = "mining"
+		- Blessed foraging
+			do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = "foraging"
+		- Blessed combat
+			do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = "combat"
+	elif RelationshipManager.current_npc.relationship_level < 1750:
+		- Blessed harvest
+			do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = "harvest"
+		- Blessed mining
+			do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = "mining"
+		- Blessed foraging
+			do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = "foraging"
+		- Blessed combat
+			do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = "combat"
+		- Blessed magic
+			do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = "magic"
+	else:
+		- Blessed harvest
+			do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = "harvest"
+		- Blessed mining
+			do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = "mining"
+		- Blessed foraging
+			do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = "foraging"
+		- Blessed combat
+			do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = "combat"
+		- Blessed magic
+			do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = "magic"
+		- Blessed crafting
+			do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = "crafting"
 => END
+
 ~ gift_love
 {{RelationshipManager.current_npc.name}}: I love this gift.
 	

@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=4 uid="uid://6btlbjwqwq1e"]
+[gd_scene load_steps=15 format=4 uid="uid://6btlbjwqwq1e"]
 
 [ext_resource type="Script" uid="uid://r1ec0sa5g4oi" path="res://main.gd" id="1_0rl1p"]
 [ext_resource type="PackedScene" uid="uid://b3atv84x0m2ym" path="res://tilemap/navigation_layer.tscn" id="2_hri7i"]
@@ -14,15 +14,12 @@
 [ext_resource type="PackedScene" uid="uid://djo081qyi3b68" path="res://ui/weather.tscn" id="30_5mvff"]
 [ext_resource type="PackedScene" uid="uid://b8fidd43ye5if" path="res://base_entities/Player/Player.tscn" id="36_5mkgo"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_5mkgo"]
-
 [sub_resource type="Resource" id="Resource_c6i3y"]
 script = ExtResource("11_5vvyt")
 name = "Joey"
 metadata/_custom_type_script = "uid://bikrwtrm3yqxf"
 
 [node name="Main" type="Node2D"]
-material = SubResource("ShaderMaterial_5mkgo")
 script = ExtResource("1_0rl1p")
 metadata/_edit_vertical_guides_ = [440.0, 3968.0]
 
