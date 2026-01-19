@@ -12,8 +12,6 @@ var inventory : Dictionary = {
 @onready var hotbar_bg: NinePatchRect = $UI/HotbarBG
 @onready var grid_bg: NinePatchRect = $UI/GridBG
 @onready var equipment_bg: NinePatchRect = $UI/EquipmentBG
-
-@onready var gold: Label = $UI/Gold
 @onready var cursor_icon: Control = $UI/CursorItemDisplay
 
 var cursor_item: Item = null
@@ -105,7 +103,7 @@ func remove_item(item: Item, amount: int = 1, quality: int = -1) -> void:
 func set_gold():
 	var player = get_tree().get_first_node_in_group("player")
 	if player is Player:
-		gold.text = "Gold: " + str(player.stats.gold)
+		get_tree().get_first_node_in_group("gold").text = "Gold: " + str(player.stats.gold)
 
 func add_gold(value: int):
 	var player = get_tree().get_first_node_in_group("player")
