@@ -339,7 +339,8 @@ func _unhandled_input(event: InputEvent):
 			emit_signal("toggle_crafting")
 		if event.is_action_pressed("toggle_inventory"):
 			if ShopSystem.mode != ShopSystem.MODE.ON and ContainerManager.mode != ContainerManager.MODE.ON:
-				Inventory.toggle()		
+				Inventory.toggle()
+
 func apply_pending_player_stats():
 	var player = get_tree().get_first_node_in_group("player")
 	

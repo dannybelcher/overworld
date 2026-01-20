@@ -63,12 +63,16 @@ func _show_layer_if_exists(tree_node: Node2D, layer_name: String, visible: bool 
 		layer.visible = visible
 
 func on_destroyed() -> void:
+	var player = get_tree().get_first_node_in_group("player") as Player
 	if object_type:
 		if is_stump:
+			player.stats.add_experience(Stats.Skill.WOODCUTTING, 1)
 			Inventory.add_item(object_type.item, object_type.amount)
 		elif is_sapling:
+			player.stats.add_experience(Stats.Skill.WOODCUTTING, 7)
 			Inventory.add_item(object_type.item, object_type.amount * 2)
 		else:
+			player.stats.add_experience(Stats.Skill.WOODCUTTING, 15)
 			Inventory.add_item(object_type.item, object_type.amount * 4)
 
 	if is_stump:
