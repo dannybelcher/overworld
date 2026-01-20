@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=40 format=3 uid="uid://bq615jp2u0rat"]
+[gd_resource type="Theme" load_steps=45 format=3 uid="uid://bq615jp2u0rat"]
 
 [ext_resource type="Texture2D" uid="uid://dj23rsysjb6so" path="res://assets/UI/UI/UI_Frames.png" id="1_hjn8r"]
 [ext_resource type="Texture2D" uid="uid://bmfven47dwys3" path="res://assets/UI/UI/UI_Buttons.png" id="1_ju8y4"]
@@ -219,6 +219,38 @@ texture_margin_right = 16.0
 texture_margin_bottom = 16.0
 region_rect = Rect2(964, 4, 40, 41)
 
+[sub_resource type="DPITexture" id="DPITexture_0b1to"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"8\" height=\"8\"><circle cx=\"4\" cy=\"4\" r=\"1.5\" fill=\"#b2b2b2\" fill-opacity=\".25\"/></svg>
+"
+
+[sub_resource type="DPITexture" id="DPITexture_ua0b5"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"8\" height=\"8\"><path fill=\"#b2b2b2\" fill-opacity=\".25\" d=\"M6 0v8h2V0zM1 0a1 1 0 0 0-.693 1.705L2.6 3.998.307 6.291A1 1 0 0 0 1.72 7.705l3-3a1 1 0 0 0 0-1.414l-3-3A1 1 0 0 0 1 0z\"/></svg>
+"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8h06t"]
+texture = ExtResource("1_hjn8r")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 8.0
+region_rect = Rect2(10, 10, 28, 31)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dsnok"]
+texture = ExtResource("1_hjn8r")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 8.0
+region_rect = Rect2(10, 10, 28, 31)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6p0uq"]
+texture = ExtResource("1_hjn8r")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 8.0
+region_rect = Rect2(10, 10, 28, 31)
+
 [resource]
 default_font = ExtResource("2_ju8y4")
 default_font_size = 16
@@ -330,3 +362,24 @@ TabContainer/styles/tab_hovered = SubResource("StyleBoxTexture_rdg51")
 TabContainer/styles/tab_selected = SubResource("StyleBoxTexture_xlsy6")
 TabContainer/styles/tab_unselected = SubResource("StyleBoxTexture_16piw")
 TabContainer/styles/tabbar_background = SubResource("StyleBoxTexture_rfksl")
+TextEdit/colors/background_color = Color(0, 0, 0, 0)
+TextEdit/colors/caret_background_color = Color(0, 0, 0, 1)
+TextEdit/colors/caret_color = Color(0.875, 0.875, 0.875, 1)
+TextEdit/colors/current_line_color = Color(0.25, 0.25, 0.26, 0.8)
+TextEdit/colors/font_color = Color(0.24705882, 0.15686275, 0.19607843, 1)
+TextEdit/colors/font_outline_color = Color(0, 0, 0, 1)
+TextEdit/colors/font_placeholder_color = Color(0.6439289, 0.46567047, 0.5414855, 1)
+TextEdit/colors/font_readonly_color = Color(0.875, 0.875, 0.875, 0.5)
+TextEdit/colors/font_selected_color = Color(0, 0, 0, 0)
+TextEdit/colors/search_result_border_color = Color(0.3, 0.3, 0.3, 0.4)
+TextEdit/colors/search_result_color = Color(0.3, 0.3, 0.3, 1)
+TextEdit/colors/selection_color = Color(0.5, 0.5, 0.5, 1)
+TextEdit/colors/word_highlighted_color = Color(0.5, 0.5, 0.5, 0.25)
+TextEdit/constants/caret_width = 1
+TextEdit/constants/line_spacing = 4
+TextEdit/constants/outline_size = 0
+TextEdit/icons/space = SubResource("DPITexture_0b1to")
+TextEdit/icons/tab = SubResource("DPITexture_ua0b5")
+TextEdit/styles/focus = SubResource("StyleBoxTexture_8h06t")
+TextEdit/styles/normal = SubResource("StyleBoxTexture_dsnok")
+TextEdit/styles/read_only = SubResource("StyleBoxTexture_6p0uq")

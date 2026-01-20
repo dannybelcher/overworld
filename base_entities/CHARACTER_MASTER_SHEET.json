@@ -112,7 +112,9 @@
 	"social_tags": {
 	},
 	"relationships": { "rivals": [], "family": [], "friends": [] },
-	"flags": {},
+	"flags": {
+		"gifts_given": 0
+	},
 	"schedule": {
 	}
   },

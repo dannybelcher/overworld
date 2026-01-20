@@ -40,12 +40,19 @@ func start_dialogue(npc_id: String) -> void:
 
 
 func set_npc_flag(npc_id: String, flag: String, value: bool) -> void:
-	if NPCManager.has(npc_id):
-		NPCManager[npc_id]["flags"][flag] = value
+	var npc_key = npc_id.to_lower()
+	if npc_key in NPCManager.npcs:
+		# Ensure flags dictionary exists
+		if not "flags" in NPCManager.npcs[npc_key]:
+			NPCManager.npcs[npc_key]["flags"] = {}
+		NPCManager.npcs[npc_key]["flags"][flag] = value
 
 func has_npc_flag(npc_id: String, flag: String) -> bool:
-	if NPCManager.has(npc_id):
-		return NPCManager[npc_id]["flags"].get(flag, false)
+	var npc_key = npc_id.to_lower()
+	if npc_key in NPCManager.npcs:
+		# Check if flags dictionary exists first
+		if "flags" in NPCManager.npcs[npc_key]:
+			return NPCManager.npcs[npc_key]["flags"].get(flag, false)
 	return false
 
 

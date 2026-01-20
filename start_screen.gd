@@ -56,7 +56,7 @@ func _ready():
 	for i in range(skin_buttons.size()):
 		skin_buttons[i].connect("pressed", Callable(self, "_on_skin_button_pressed").bind(i))
 	
-	text_edit.text = "Player"
+	text_edit.text = ""
 	option_button.select(0)
 	pronoun_options.select(0)
 	_update_skin_tone_buttons()

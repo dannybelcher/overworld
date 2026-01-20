@@ -1,7 +1,7 @@
 ~ introduction
 do RelationshipManager.set_portrait("happy")
 {{RelationshipManager.current_npc.name}}: Hi! Nice to meet you! I am the {{RelationshipManager.current_npc.name}}.
-do RelationshipManager.set_portrait("neutral")
+do RelationshipManager.set_portrait()
 {{RelationshipManager.current_npc.name}}: You can summon me any time by playing my tune.
 do RelationshipManager.current_npc.has_met = true
 do RelationshipManager.current_npc.daily_talked = true
@@ -9,6 +9,7 @@ do RelationshipManager.current_npc.daily_talked = true
 => END
 
 ~ main
+do RelationshipManager.set_portrait()
 {{RelationshipManager.current_npc.name}}: Was there a reason you summoned me today?
 - Chat
 	=> chat
@@ -33,10 +34,15 @@ do RelationshipManager.current_npc.relationship_level += 10
 
 
 ~ chat
-
+do RelationshipManager.set_portrait()
+if GameManager.season == GameManager.Season.SPRING:
+	{{RelationshipManager.current_npc.name}}: What a lovely spring we're having. I hope you're planting a big batch of crops.
+	do RelationshipManager.set_portrait("happy")
+	{{RelationshipManager.current_npc.name}}: Just remember I'll be watching.
 => END
 
 ~ favor
+do RelationshipManager.set_portrait()
 if GameManager.get_tree().get_first_node_in_group("goddess_statue").has_granted_favor:
 	{{RelationshipManager.current_npc.name}}: Sorry, but I've already granted you one favor today.
 

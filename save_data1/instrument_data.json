@@ -1,12 +1,3 @@
 {
-	"element_modifier": "",
-	"equipped_index": 0,
-	"songs": [
-		"res://instrument/songs/minor_elemental_blast_song.tres",
-		"res://instrument/songs/fireball_song.tres",
-		"res://instrument/songs/summon_farmer_song.tres",
-		"res://instrument/songs/move_song.tres"
-	],
-	"string_type": 0,
-	"wood_type": 4
+
 }

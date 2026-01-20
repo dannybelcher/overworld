@@ -1,5 +1,4 @@
 ~ false
-#The statue of the Harvest Goddess brings you peace as you look upon it.
 Would you like to summon the Harvest Goddess?
 - Yes
 	You play the tune to summon the goddess.
@@ -7,7 +6,6 @@ Would you like to summon the Harvest Goddess?
 - No
 => END
 ~ true
-#The statue of the Harvest Goddess stands strong amongst the trees.
 Would you like to dismiss the Harvest Goddess?
 - Yes
 	You bid farewell to the goddess.
