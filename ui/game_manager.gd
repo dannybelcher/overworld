@@ -137,6 +137,18 @@ const SKIN_TONES: Array[Color] = [
 	Color("#625c56")
 ]
 
+enum Favor {
+	COMBAT,
+	MAGIC,
+	FORAGING,
+	MINING,
+	FISHING,
+	CRAFTING,
+	FARMING,
+	WOODCUTTING
+}
+
+var active_favor: Favor
 
 var initialized := false
 	

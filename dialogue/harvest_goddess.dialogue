@@ -46,6 +46,9 @@ do RelationshipManager.set_portrait()
 if GameManager.get_tree().get_first_node_in_group("goddess_statue").has_granted_favor:
 	{{RelationshipManager.current_npc.name}}: Sorry, but I've already granted you one favor today.
 
+elif not RelationshipManager.current_npc.gifted_today:
+	{{RelationshipManager.current_npc.name}}: Sorry, but I can't give you a favor without an offering first.
+
 else:
 	if RelationshipManager.current_npc.relationship_level < 250:
 		do RelationshipManager.set_portrait()
@@ -64,46 +67,51 @@ else:
 		{{RelationshipManager.current_npc.name}}: Of course! Anything for my favorite villager.
 
 	do RelationshipManager.set_portrait()
-	if RelationshipManager.current_npc.relationship_level < 750:
-		- Blessed harvest
-			do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = "harvest"
-		- Blessed mining
+	
+	if RelationshipManager.current_npc.relationship_level < 1000:
+		{{RelationshipManager.current_npc.name}}: What favor would you like?
+		- Favor of farming
+			do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = "farming"
+		- Favor of mining
 			do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = "mining"
-		- Blessed foraging
-			do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = "foraging"
-	elif RelationshipManager.current_npc.relationship_level < 1250:
-		- Blessed harvest
-			do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = "harvest"
-		- Blessed mining
+		- Favor of woodcutting
+			do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = "woodcutting"
+		- Favor of fishing
+			do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = "fishing"
+			
+	elif RelationshipManager.current_npc.relationship_level < 1500:
+		{{RelationshipManager.current_npc.name}}: What favor would you like?
+		- Favor of farming
+			do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = "farming"
+		- Favor of mining
 			do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = "mining"
-		- Blessed foraging
+		- Favor of woodcutting
+			do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = "woodcutting"
+		- Favor of fishing
+			do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = "fishing"
+		- Favor of foraging
 			do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = "foraging"
-		- Blessed combat
-			do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = "combat"
-	elif RelationshipManager.current_npc.relationship_level < 1750:
-		- Blessed harvest
-			do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = "harvest"
-		- Blessed mining
-			do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = "mining"
-		- Blessed foraging
-			do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = "foraging"
-		- Blessed combat
-			do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = "combat"
-		- Blessed magic
-			do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = "magic"
-	else:
-		- Blessed harvest
-			do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = "harvest"
-		- Blessed mining
-			do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = "mining"
-		- Blessed foraging
-			do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = "foraging"
-		- Blessed combat
-			do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = "combat"
-		- Blessed magic
-			do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = "magic"
-		- Blessed crafting
+		- Favor of crafting
 			do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = "crafting"
+			
+	else:
+		{{RelationshipManager.current_npc.name}}: What favor would you like?
+		- Favor of farming
+			do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = "farming"
+		- Favor of mining
+			do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = "mining"
+		- Favor of woodcutting
+			do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = "woodcutting"
+		- Favor of fishing
+			do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = "fishing"
+		- Favor of foraging
+			do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = "foraging"
+		- Favor of crafting
+			do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = "crafting"
+		- Favor of combat
+			do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = "combat"
+		- Favor of magic
+			do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = "magic"
 => END
 
 ~ gift_love

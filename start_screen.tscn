@@ -292,16 +292,9 @@ grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_udyin")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="NewGameMenu"]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -72.5
-offset_top = -94.0
-offset_right = 72.5
-offset_bottom = 94.0
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
 grow_horizontal = 2
 grow_vertical = 2
 alignment = 1
@@ -310,25 +303,23 @@ alignment = 1
 layout_mode = 2
 
 [node name="Label" type="Label" parent="NewGameMenu/HBoxContainer/Labels"]
-custom_minimum_size = Vector2(0, 24)
 layout_mode = 2
 text = "Name"
 vertical_alignment = 1
 
 [node name="Label2" type="Label" parent="NewGameMenu/HBoxContainer/Labels"]
-custom_minimum_size = Vector2(0, 24)
 layout_mode = 2
 text = "Race"
 vertical_alignment = 1
 
 [node name="Label4" type="Label" parent="NewGameMenu/HBoxContainer/Labels"]
-custom_minimum_size = Vector2(0, 24)
+custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 text = "Pronouns"
 vertical_alignment = 1
 
 [node name="Label3" type="Label" parent="NewGameMenu/HBoxContainer/Labels"]
-custom_minimum_size = Vector2(0, 24)
+custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 text = "Skin tone"
 vertical_alignment = 1
@@ -338,7 +329,7 @@ layout_mode = 2
 alignment = 1
 
 [node name="TextEdit" type="TextEdit" parent="NewGameMenu/HBoxContainer/VBoxContainer"]
-custom_minimum_size = Vector2(0, 28)
+custom_minimum_size = Vector2(0, 24)
 layout_mode = 2
 placeholder_text = "Name"
 context_menu_enabled = false
@@ -352,7 +343,6 @@ middle_mouse_paste_enabled = false
 empty_selection_clipboard_enabled = false
 
 [node name="OptionButton" type="OptionButton" parent="NewGameMenu/HBoxContainer/VBoxContainer"]
-custom_minimum_size = Vector2(0, 24)
 layout_mode = 2
 item_count = 5
 popup/item_0/text = "Human"
@@ -367,7 +357,6 @@ popup/item_4/text = "Durn"
 popup/item_4/id = 4
 
 [node name="PronounOptions" type="OptionButton" parent="NewGameMenu/HBoxContainer/VBoxContainer"]
-custom_minimum_size = Vector2(0, 24)
 layout_mode = 2
 item_count = 3
 popup/item_0/text = "He/Him"
@@ -378,7 +367,7 @@ popup/item_2/text = "They/Them"
 popup/item_2/id = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="NewGameMenu/HBoxContainer/VBoxContainer"]
-custom_minimum_size = Vector2(0, 24)
+custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 
 [node name="ButtonSkin1" type="TextureButton" parent="NewGameMenu/HBoxContainer/VBoxContainer/HBoxContainer"]

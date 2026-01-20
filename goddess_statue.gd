@@ -33,8 +33,8 @@ func dismiss():
 		is_summoned = false
 
 func grant_favor(favor: String):
-	has_granted_favor = true
-	print(favor)
+	if !has_granted_favor:
+		has_granted_favor = true
 
 func on_day_changed(new_day: int, new_day_of_week: int, new_week: int):
 	has_granted_favor = false
