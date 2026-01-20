@@ -19,18 +19,3 @@ collision_mask = 18545
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 shape = SubResource("CircleShape2D_1w6v4")
-
-[node name="Control" type="Control" parent="."]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="CanvasLayer" type="CanvasLayer" parent="Control"]
-
-[node name="Label" type="Label" parent="Control/CanvasLayer"]
-offset_left = 416.0
-offset_top = 32.0
-offset_right = 632.0
-offset_bottom = 55.0
-horizontal_alignment = 2

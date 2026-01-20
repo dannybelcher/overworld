@@ -52,14 +52,14 @@ enum StatusEffect { HOT, COLD, POISON }
 @export_group("Skills & XP")
 var max_skill_level = 10
 enum Skill {
-	COMBAT,
-	MAGIC,
-	FORAGING,
+	FARMING,
+	WOODCUTTING,
 	MINING,
 	FISHING,
+	FORAGING,
 	CRAFTING,
-	FARMING,
-	WOODCUTTING
+	COMBAT,
+	MAGIC,
 }
 
 var levels := {
@@ -156,6 +156,8 @@ func get_xp_for_level(level: int) -> int:
 	return int(150 * pow(level, 1.7))
 
 func get_xp_modifier(skill: Skill) -> float:
+	if GameManager.active_favor == skill:
+		return race_xp_modifiers[race][skill] + 0.1
 	return race_xp_modifiers[race][skill]
 
 func add_experience(skill: Skill, amount: int) -> void:

@@ -8,7 +8,7 @@ var is_summoned: bool = false
 var goddess_ref: Node2D
 var has_granted_favor: bool = false
 
-var favor: String:
+var favor: int:
 	set (value):
 		favor = value
 		grant_favor(value)
@@ -32,9 +32,10 @@ func dismiss():
 		goddess_ref.queue_free()
 		is_summoned = false
 
-func grant_favor(favor: String):
+func grant_favor(favor: int):
 	if !has_granted_favor:
 		has_granted_favor = true
+		GameManager.active_favor = favor
 
 func on_day_changed(new_day: int, new_day_of_week: int, new_week: int):
 	has_granted_favor = false

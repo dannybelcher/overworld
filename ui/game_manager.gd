@@ -138,14 +138,14 @@ const SKIN_TONES: Array[Color] = [
 ]
 
 enum Favor {
-	COMBAT,
-	MAGIC,
-	FORAGING,
+	FARMING,
+	WOODCUTTING,
 	MINING,
 	FISHING,
+	FORAGING,
 	CRAFTING,
-	FARMING,
-	WOODCUTTING
+	COMBAT,
+	MAGIC,
 }
 
 var active_favor: Favor

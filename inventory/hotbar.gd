@@ -30,9 +30,7 @@ func _input(event):
 			if event.is_action_pressed("hotbar_left"):
 				index -= 1
 			if event.is_action_pressed("hotbar_right"):
-				index += 1
-			Inventory.add_item(load("res://inventory/items/wood/birch_log.tres"), 1)
- 
+				index += 1 
 func update():
 	for child in get_children():
 		child.selector.visible = false

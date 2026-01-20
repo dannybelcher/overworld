@@ -11,7 +11,6 @@ enum StringType { NYLON, BRONZE, SILVER, GOLD, PLATINUM }
 @export var songs: Array[Song] = []
 @export var equipped_index: int = 0
 
-@onready var label: Label = $Control/CanvasLayer/Label
 @onready var area_2d: Area2D = $Area2D
 @onready var collision_shape_2d: CollisionShape2D = $Area2D/CollisionShape2D
 const projectile_scene = preload("res://projectile/projectile.tscn")
@@ -163,10 +162,8 @@ func fire_projectile(song: Song) -> void:
 func update_label() -> void:
 	if equipped_index >= 0 and equipped_index < songs.size():
 		var s: Song = songs[equipped_index]
-		label.text = s.name
 		collision_shape_2d.shape.radius = s.radius
 	else:
-		label.text = "No Song"
 		collision_shape_2d.shape.radius = 0
 
 func set_elemental_modifier(em: ElementModifier):
