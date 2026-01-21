@@ -119,15 +119,18 @@ func play_song(song: Song) -> void:
 					var object = area.get_parent()
 					if object is DestructibleObject:
 						object.deal_damage(object.type, damage)
+						player.stats.add_experience(Stats.Skill.MAGIC, 3)
 					if object is Enemy and area is Hurtbox:
 						object.take_magic_damage(player.hitbox, damage, song.element)
-						player.stats.add_experience(Stats.Skill.MAGIC, damage)
+						player.stats.add_experience(Stats.Skill.MAGIC, song.resonance_cost)
 					if object is TorchTrigger and song.damage_factor > 0:
 						object.on_magic_damage(song.element)
-						
+						player.stats.add_experience(Stats.Skill.MAGIC, 3)
+
 			if player.stats.health < player.stats.max_health:
 				player.stats.add_health(song.heal_factor)
-					
+				player.stats.add_experience(Stats.Skill.MAGIC, song.resonance_cost)
+
 		Song.Type.UTILITY:
 			if song.damage_factor == 0 and song.heal_factor == 0:
 				for area in area_2d.get_overlapping_areas():
@@ -137,7 +140,7 @@ func play_song(song: Song) -> void:
 						
 		Song.Type.SUMMON:
 			summon(song.summon_scene)
-			player.stats.add_experience(Stats.Skill.MAGIC, 30)
+			player.stats.add_experience(Stats.Skill.MAGIC, song.resonance_cost)
 
 func fire_projectile(song: Song) -> void:
 	if not song.projectile or not projectile_scene:
