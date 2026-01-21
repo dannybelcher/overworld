@@ -79,13 +79,13 @@ else:
 	do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = 0
 	{{RelationshipManager.current_npc.name}}: May your fields be blessed with bounty.
 
-- Favor of mining
-	do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = 1
-	{{RelationshipManager.current_npc.name}}: May my hand guide you even in the deepest caves.
-
 - Favor of woodcutting
-	do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = 2
+	do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = 1
 	{{RelationshipManager.current_npc.name}}: May the limbs, branches, and stumps of the forest be plentiful.
+
+- Favor of mining
+	do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = 2
+	{{RelationshipManager.current_npc.name}}: May my hand guide you even in the deepest caves.
 
 - Favor of fishing
 	do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = 3

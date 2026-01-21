@@ -148,7 +148,7 @@ enum Favor {
 	MAGIC,
 }
 
-var active_favor: Favor
+var active_favor: Favor = -1
 
 var initialized := false
 	

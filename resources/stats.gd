@@ -74,14 +74,14 @@ var levels := {
 }
 
 var experience := {
-	Skill.COMBAT: 0,
-	Skill.MAGIC: 0,
-	Skill.FORAGING: 0,
-	Skill.MINING: 0,
-	Skill.FISHING: 0,
-	Skill.CRAFTING: 0,
-	Skill.FARMING: 0,
-	Skill.WOODCUTTING: 0
+	Skill.COMBAT: 0.0,
+	Skill.MAGIC: 0.0,
+	Skill.FORAGING: 0.0,
+	Skill.MINING: 0.0,
+	Skill.FISHING: 0.0,
+	Skill.CRAFTING: 0.0,
+	Skill.FARMING: 0.0,
+	Skill.WOODCUTTING: 0.0
 }
 
 var race_xp_modifiers := {
@@ -160,9 +160,9 @@ func get_xp_modifier(skill: Skill) -> float:
 		return race_xp_modifiers[race][skill] + 0.1
 	return race_xp_modifiers[race][skill]
 
-func add_experience(skill: Skill, amount: int) -> void:
+func add_experience(skill: Skill, amount: float) -> void:
 	var modifier = get_xp_modifier(skill)
-	var adjusted_xp = round(amount * modifier)
+	var adjusted_xp = amount * modifier
 	experience[skill] += adjusted_xp
 	check_level_up(skill)
 

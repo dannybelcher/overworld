@@ -19,7 +19,6 @@ func craft(recipe: CraftingRecipe) -> bool:
 		return false
 	
 	for item in recipe.ingredients.keys():
-		print(item)
 		Inventory.remove_item(item, recipe.ingredients[item])
 	
 	for item in recipe.results.keys():

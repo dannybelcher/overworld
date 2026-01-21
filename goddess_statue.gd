@@ -39,4 +39,5 @@ func grant_favor(favor: int):
 
 func on_day_changed(new_day: int, new_day_of_week: int, new_week: int):
 	has_granted_favor = false
+	GameManager.active_favor = -1
 	dismiss()

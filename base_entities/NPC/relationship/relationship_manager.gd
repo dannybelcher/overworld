@@ -111,7 +111,6 @@ func give_gift(item: Item, npc_id: String) -> bool:
 	return false
 
 func get_portrait_path(mood: String = "neutral"):
-	print("res://dialogue/portraits/" + current_npc["name"].to_lower() + "/" + mood + ".png")
 	return load("res://dialogue/portraits/" + current_npc["name"].to_lower() + "/" + mood + ".png")
 
 func set_portrait(mood: String = "neutral"):

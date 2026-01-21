@@ -19,7 +19,6 @@ extends Button
 			
 @export var price: int:
 	set(value):
-		print(value)
 		$Price.text = "$" + str(value)
 		
 func add_amount(value: int):

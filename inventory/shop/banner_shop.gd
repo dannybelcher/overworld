@@ -175,11 +175,6 @@ func _on_buy_button_pressed() -> void:
 	item.sub_item_type = banner.type
 
 	Inventory.add_item(item, 1)
-
-	print("Created banner item:",
-		"\n  primary =", item.primary_color,
-		"\n  secondary =", item.secondary_color,
-	)
 	#check inv for right items
 	#remove items
 	#add banner item
