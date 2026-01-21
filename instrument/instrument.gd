@@ -122,7 +122,7 @@ func play_song(song: Song) -> void:
 						player.stats.add_experience(Stats.Skill.MAGIC, 3)
 					if object is Enemy and area is Hurtbox:
 						object.take_magic_damage(player.hitbox, damage, song.element)
-						player.stats.add_experience(Stats.Skill.MAGIC, song.resonance_cost)
+						#player.stats.add_experience(Stats.Skill.MAGIC, song.resonance_cost)
 					if object is TorchTrigger and song.damage_factor > 0:
 						object.on_magic_damage(song.element)
 						player.stats.add_experience(Stats.Skill.MAGIC, 3)

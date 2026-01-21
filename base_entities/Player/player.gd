@@ -54,9 +54,6 @@ func entity_ready() -> void:
 	if instrument:
 		stats.set_damage(1 + instrument.string_type)
 		stats.set_resonance_build(1 + instrument.wood_type)
-		if instrument.element_modifier:
-			stats.set_type(instrument.element_modifier.element)
-			stats.set_elemental_buff((1 + instrument.element_modifier.tier))
 	if hitbox:
 		hitbox.hit_something.connect(on_hit_something)
 	

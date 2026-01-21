@@ -235,6 +235,7 @@ func end_minigame(success: bool):
 	if success:
 		var path = "res://inventory/items/fish/" + FishingManager.current_fish["name"].to_lower() + ".tres"
 		Inventory.add_item(load(path))
+		(get_tree().get_first_node_in_group("player") as Player).stats.add_experience(Stats.Skill.FISHING, 5 + (FishingManager.current_fish["difficulty"] * 19))
 	queue_free()
 	GameManager.set_is_paused(false)
 	
