@@ -137,18 +137,7 @@ const SKIN_TONES: Array[Color] = [
 	Color("#625c56")
 ]
 
-enum Favor {
-	FARMING,
-	WOODCUTTING,
-	MINING,
-	FISHING,
-	FORAGING,
-	CRAFTING,
-	COMBAT,
-	MAGIC,
-}
-
-var active_favor: Favor = -1
+var active_favor: Stats.Skill = -1
 
 var initialized := false
 	

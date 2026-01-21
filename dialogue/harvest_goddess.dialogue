@@ -77,7 +77,7 @@ else:
 	do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = -1
 - Favor of farming
 	do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = 0
-	{{RelationshipManager.current_npc.name}}: May your fields be blessed with bounty.
+	{{RelationshipManager.current_npc.name}}: May your fields be blessed with unsparing bounty.
 
 - Favor of woodcutting
 	do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = 1
@@ -85,27 +85,27 @@ else:
 
 - Favor of mining
 	do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = 2
-	{{RelationshipManager.current_npc.name}}: May my hand guide you even in the deepest caves.
+	{{RelationshipManager.current_npc.name}}: May even the most tenebrous caves offer you their earth.
 
 - Favor of fishing
 	do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = 3
-	{{RelationshipManager.current_npc.name}}: May the waters of this world offer you their fruits.
+	{{RelationshipManager.current_npc.name}}: May the waters of this world tender their fruits.
 
 - Favor of foraging [if RelationshipManager.current_npc.relationship_level >= 750]
 	do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = 4
-	{{RelationshipManager.current_npc.name}}: May your path be crossed by the bounties of nature.
+	{{RelationshipManager.current_npc.name}}: May your path be crossed by the prosperities of nature.
 
 - Favor of crafting [if RelationshipManager.current_npc.relationship_level >= 1000]
 	do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = 5
-	{{RelationshipManager.current_npc.name}}: May all of your creations be sturdy and strong.
+	{{RelationshipManager.current_npc.name}}: May all of your creations be sturdy and robust.
 
 - Favor of combat [if RelationshipManager.current_npc.relationship_level >= 1250]
 	do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = 6
-	{{RelationshipManager.current_npc.name}}: May your strikes be true and body shielded from harm.
+	{{RelationshipManager.current_npc.name}}: May your strikes be true and your body shielded from harm.
 
 - Favor of magic [if RelationshipManager.current_npc.relationship_level >= 1500]
 	do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = 7
-	{{RelationshipManager.current_npc.name}}: May the heart of the virtuoso flow through you.
+	{{RelationshipManager.current_npc.name}}: May the heart of the virtuoso flow through your notes.
 
 
 => END

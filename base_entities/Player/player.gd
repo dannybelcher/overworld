@@ -238,10 +238,8 @@ func use_item():
 					playback.travel("PickaxeState")
 					if use_item_raycast.is_colliding():
 						var target = use_item_raycast.get_collider()
-
 						if target and target.type == Item.ItemType.PICKAXE:
 							target.deal_damage(Item.ItemType.PICKAXE, 1 + currently_equipped.tier, 0.35)
-							stats.add_experience(Stats.Skill.MINING, 1)
 					return
 				Item.ItemType.AXE:
 					playback.travel("AxeState")

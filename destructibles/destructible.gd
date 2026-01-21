@@ -42,21 +42,17 @@ func deal_damage(
 	timer_length: float = 0.0
 ) -> void:
 
-	# 🚫 Ignore damage while timer is running
 	if not damage_timer.is_stopped():
 		return
 
-	# Apply damage immediately
 	if attack_type == type:
 		health -= amount
 		play_hit_scale_effect()
 
-	# Start cooldown
 	if timer_length > 0.0:
 		damage_timer.start(timer_length)
 
 func _on_damage_timer_timeout() -> void:
-	# Nothing needed — timer ending just re-enables damage
 	pass
 
 func play_hit_scale_effect():
@@ -65,4 +61,6 @@ func play_hit_scale_effect():
 	tween.tween_property(self, "scale", Vector2(1, 1), 0.1)
 
 func on_destroyed() -> void:
+	Inventory.add_item(object_type.item, object_type.amount)
+	(get_tree().get_first_node_in_group("player") as Player).stats.add_experience(object_type.skill, object_type.xp)
 	queue_free()

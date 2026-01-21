@@ -1,13 +1,19 @@
-[gd_scene load_steps=15 format=4 uid="uid://6btlbjwqwq1e"]
+[gd_scene load_steps=21 format=4 uid="uid://6btlbjwqwq1e"]
 
 [ext_resource type="Script" uid="uid://r1ec0sa5g4oi" path="res://main.gd" id="1_0rl1p"]
 [ext_resource type="PackedScene" uid="uid://b3atv84x0m2ym" path="res://tilemap/navigation_layer.tscn" id="2_hri7i"]
 [ext_resource type="PackedScene" uid="uid://b2p5fwxw28cnw" path="res://ui/ui.tscn" id="3_hhcpw"]
 [ext_resource type="PackedScene" uid="uid://dmipe5aememju" path="res://tilemap/building_layer.tscn" id="4_yf3a2"]
 [ext_resource type="PackedScene" uid="uid://b40tdqtgs22q" path="res://tilemap/world tilemap/world_map.tscn" id="7_5vvyt"]
+[ext_resource type="PackedScene" uid="uid://cgrn7hf2jeli4" path="res://tilemap/exterior/sprites/spawn_layer.tscn" id="8_kjvhd"]
+[ext_resource type="PackedScene" uid="uid://dsiiejt0410bq" path="res://destructibles/destructible.tscn" id="9_2gh4u"]
+[ext_resource type="Script" uid="uid://cnhsv28rd5ewj" path="res://destructibles/destructible_resource.gd" id="9_5tuhn"]
+[ext_resource type="Resource" uid="uid://ddtme6hk5nxfj" path="res://destructibles/resources/gems/diamond_destructible.tres" id="10_2gh4u"]
 [ext_resource type="PackedScene" uid="uid://dx2ibodqbxnj8" path="res://base_entities/NPC/character.tscn" id="10_20pc6"]
 [ext_resource type="Script" uid="uid://bikrwtrm3yqxf" path="res://resources/stats.gd" id="11_5vvyt"]
 [ext_resource type="Resource" uid="uid://dtbildc6b7inr" path="res://inventory/shop/inventories/human/general_store_spring_inventory.tres" id="11_c6i3y"]
+[ext_resource type="Resource" uid="uid://c23by7m77s6a2" path="res://destructibles/resources/ores/copper_destructible.tres" id="11_devvj"]
+[ext_resource type="Resource" uid="uid://dyvmpsdibhlg2" path="res://destructibles/resources/ores/titanium_destructible.tres" id="12_3b0ty"]
 [ext_resource type="Resource" uid="uid://d0gkupequie61" path="res://inventory/shop/gemcutter_service.tres" id="12_c6i3y"]
 [ext_resource type="PackedScene" uid="uid://b64rv15do7pks" path="res://tilemap/interior/telescope.tscn" id="13_c6i3y"]
 [ext_resource type="PackedScene" uid="uid://b2768i681l2nr" path="res://ui/day_night_manager.tscn" id="18_kjvhd"]
@@ -53,6 +59,14 @@ tile_map_data = PackedByteArray("AADO/xsAAAAIAAIAAADO/xwAAAAIAAIAAADO/x0AAAAIAAI
 navigation_source_id = 0
 navigation_atlas_coords = Vector2i(0, 0)
 collision_layer_to_check = 10
+
+[node name="SpawnLayer" parent="." instance=ExtResource("8_kjvhd")]
+tile_map_data = PackedByteArray("AAAgANL/AAAEAAEAAAAhANL/AAAEAAEAAAAiANL/AAAEAAEAAAAjANL/AAAEAAEAAAAkANL/AAAEAAEAAAAlANL/AAAEAAEAAAAmANL/AAAEAAEAAAAnANL/AAAEAAEAAAAoANP/AAAEAAEAAAApANP/AAAEAAEAAAAqANP/AAAEAAEAAAArANP/AAAEAAEAAAAsANP/AAAEAAEAAAAtANP/AAAEAAEAAAAtANT/AAAEAAEAAAAuANT/AAAEAAEAAAAuANX/AAAEAAEAAAAgANP/AAAEAAEAAAAgANT/AAAEAAEAAAAgANX/AAAEAAEAAAAgANb/AAAEAAEAAAAhANP/AAAEAAEAAAAhANT/AAAEAAEAAAAhANX/AAAEAAEAAAAhANb/AAAEAAEAAAAiANP/AAAEAAEAAAAiANT/AAAEAAEAAAAiANX/AAAEAAEAAAAiANb/AAAEAAEAAAAjANP/AAAEAAEAAAAjANT/AAAEAAEAAAAjANX/AAAEAAEAAAAjANb/AAAEAAEAAAAkANP/AAAEAAEAAAAkANT/AAAEAAEAAAAkANX/AAAEAAEAAAAkANb/AAAEAAEAAAAlANP/AAAEAAEAAAAlANT/AAAEAAEAAAAlANX/AAAEAAEAAAAlANb/AAAEAAEAAAAmANP/AAAEAAEAAAAmANT/AAAEAAEAAAAmANX/AAAEAAEAAAAmANb/AAAEAAEAAAAnANP/AAAEAAEAAAAnANT/AAAEAAEAAAAnANX/AAAEAAEAAAAnANb/AAAEAAEAAAAoANL/AAAEAAEAAAAoANT/AAAEAAEAAAAoANX/AAAEAAEAAAAoANb/AAAEAAEAAAApANL/AAAEAAEAAAApANT/AAAEAAEAAAApANX/AAAEAAEAAAApANb/AAAEAAEAAAAqANL/AAAEAAEAAAAqANT/AAAEAAEAAAAqANX/AAAEAAEAAAAqANb/AAAEAAEAAAArANL/AAAEAAEAAAArANT/AAAEAAEAAAArANX/AAAEAAEAAAArANb/AAAEAAEAAAAsANL/AAAEAAEAAAAsANT/AAAEAAEAAAAsANX/AAAEAAEAAAAsANb/AAAEAAEAAAAtANL/AAAEAAEAAAAtANX/AAAEAAEAAAAtANb/AAAEAAEAAAAuANL/AAAEAAEAAAAuANP/AAAEAAEAAAAuANb/AAAEAAEAAAAvANL/AAAEAAEAAAAvANP/AAAEAAEAAAAvANT/AAAEAAEAAAAvANX/AAAEAAEAAAAvANb/AAAEAAEAAAAvAM//AAAEAAEAAAAvAND/AAAEAAEAAAAvANH/AAAEAAEAAAAwAM//AAAEAAEAAAAwAND/AAAEAAEAAAAwANH/AAAEAAEAAAAxAM//AAAEAAEAAAAxAND/AAAEAAEAAAAxANH/AAAEAAEAAAAyAM//AAAEAAEAAAAyAND/AAAEAAEAAAAyANH/AAAEAAEAAAAzAM//AAAEAAEAAAAzAND/AAAEAAEAAAAzANH/AAAEAAEAAAA0AM//AAAEAAEAAAA0AND/AAAEAAEAAAA0ANH/AAAEAAEAAAA1AM//AAAEAAEAAAA1AND/AAAEAAEAAAA1ANH/AAAEAAEAAAA=")
+spawnables = Dictionary[PackedScene, int]({
+ExtResource("9_2gh4u"): 100
+})
+spawn_chance = 1.0
+rock_types = Array[ExtResource("9_5tuhn")]([ExtResource("10_2gh4u"), ExtResource("11_devvj"), ExtResource("12_3b0ty")])
 
 [node name="Telescope" parent="." instance=ExtResource("13_c6i3y")]
 position = Vector2(-792, 808)

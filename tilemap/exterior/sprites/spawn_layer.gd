@@ -50,7 +50,7 @@ func _spawn_instance(scene: PackedScene, world_pos: Vector2) -> void:
 	if instance is DestructibleObject and not (instance is TreeObject):
 		instance.object_type = rock_types.pick_random()
 
-	if instance is TreeObject:
+	elif instance is TreeObject:
 		instance.tree_type = tree_types.pick_random()
 		
 	instance.global_position = world_pos
@@ -72,7 +72,6 @@ func _remove_spawn_reference(instance: Node) -> void:
 func _pick_weighted_spawnable() -> PackedScene:
 	if spawnables.is_empty():
 		return null
-
 	var total_weight := 0
 	for weight in spawnables.values():
 		total_weight += weight

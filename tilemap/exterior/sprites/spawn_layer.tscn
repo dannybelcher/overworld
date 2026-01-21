@@ -1,10 +1,8 @@
-[gd_scene load_steps=9 format=3 uid="uid://cgrn7hf2jeli4"]
+[gd_scene load_steps=7 format=3 uid="uid://cgrn7hf2jeli4"]
 
 [ext_resource type="Texture2D" uid="uid://cf0c5mvl8nqee" path="res://assets/Topdown Tileset/Props/Tree.png" id="1_4qyno"]
 [ext_resource type="Texture2D" uid="uid://baorv85ujfspv" path="res://assets/Topdown Tileset/Props/Tree_2.png" id="2_cys1d"]
 [ext_resource type="Script" uid="uid://ds0ctk3lv3ptq" path="res://tilemap/exterior/sprites/spawn_layer.gd" id="3_f71es"]
-[ext_resource type="PackedScene" uid="uid://don3rcngadnav" path="res://destructibles/resources/tree.tscn" id="4_wungk"]
-[ext_resource type="PackedScene" uid="uid://dsiiejt0410bq" path="res://destructibles/destructible.tscn" id="5_6ixoj"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ft3g5"]
 texture = ExtResource("1_4qyno")
@@ -560,7 +558,3 @@ sources/2 = SubResource("TileSetAtlasSource_3e7gc")
 y_sort_enabled = true
 tile_set = SubResource("TileSet_3e7gc")
 script = ExtResource("3_f71es")
-spawnables = Dictionary[PackedScene, int]({
-ExtResource("4_wungk"): 50,
-ExtResource("5_6ixoj"): 50
-})
