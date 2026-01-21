@@ -22,7 +22,7 @@ var song_playing: bool = false
 var playing_song: Song = null
 var loop_timer: float = 0.0
 var cooldown_timers: Dictionary = {}
-var player: Node = null
+var player: Player = null
 
 var resonance_drain_timer: float = 0.0
 var SAVE_PATH = ""
@@ -34,7 +34,7 @@ func _ready() -> void:
 	GameManager.save_game.connect(_on_save_game)
 	update_label()
 
-	player = get_tree().get_first_node_in_group("player")
+	player = get_tree().get_first_node_in_group("player") as Player
 
 	for s in songs:
 		var t := Timer.new()
@@ -121,6 +121,7 @@ func play_song(song: Song) -> void:
 						object.deal_damage(object.type, damage)
 					if object is Enemy and area is Hurtbox:
 						object.take_magic_damage(player.hitbox, damage, song.element)
+						player.stats.add_experience(Stats.Skill.MAGIC, damage)
 					if object is TorchTrigger and song.damage_factor > 0:
 						object.on_magic_damage(song.element)
 						
@@ -136,6 +137,7 @@ func play_song(song: Song) -> void:
 						
 		Song.Type.SUMMON:
 			summon(song.summon_scene)
+			player.stats.add_experience(Stats.Skill.MAGIC, 30)
 
 func fire_projectile(song: Song) -> void:
 	if not song.projectile or not projectile_scene:
