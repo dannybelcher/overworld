@@ -24,8 +24,6 @@ metadata/_custom_type_script = "uid://bikrwtrm3yqxf"
 script = ExtResource("11_5vvyt")
 speed = 1
 is_enemy = true
-tier = 1
-level = 5.0
 metadata/_custom_type_script = "uid://bikrwtrm3yqxf"
 
 [node name="Main" type="Node2D"]
@@ -72,7 +70,6 @@ y_sort_enabled = true
 [node name="Player" parent="YSort" node_paths=PackedStringArray("spawn_pos") instance=ExtResource("36_5mkgo")]
 position = Vector2(1024, -768)
 spawn_pos = NodePath("../../PlayerSpawn")
-skin_tone = 0
 
 [node name="Character" parent="." instance=ExtResource("10_20pc6")]
 position = Vector2(720, -744)

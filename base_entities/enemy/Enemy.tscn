@@ -1,4 +1,4 @@
-[gd_scene load_steps=314 format=3 uid="uid://b4c4qctrvbtwc"]
+[gd_scene load_steps=315 format=3 uid="uid://b4c4qctrvbtwc"]
 
 [ext_resource type="Script" uid="uid://b3ia7vvyf65jh" path="res://base_entities/enemy/enemy.gd" id="1_fg2qn"]
 [ext_resource type="Script" uid="uid://bikrwtrm3yqxf" path="res://resources/stats.gd" id="2_bj60x"]
@@ -10057,6 +10057,8 @@ radius = 5.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_00piy"]
 radius = 5.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_elwou"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vrs3j"]
 size = Vector2(12, 12)
 
@@ -10197,7 +10199,7 @@ knockback_amount = 200.0
 metadata/_custom_type_script = "uid://k3u7ksqaxnfd"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
-disabled = true
+shape = SubResource("CircleShape2D_elwou")
 debug_color = Color(0.998638, 0, 0.1367, 0.42)
 
 [node name="Hurtbox" type="Area2D" parent="."]

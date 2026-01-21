@@ -30,3 +30,4 @@ var icon_texture: Texture2D:
 @export var locations: Array[String]
 @export var summon_scene: PackedScene
 @export var projectile: Projectile
+@export var element: GameManager.Element

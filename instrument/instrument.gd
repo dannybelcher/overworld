@@ -4,7 +4,7 @@ class_name Instrument
 enum WoodType { OAK, MAPLE, ROSEWOOD, MAHOGANY, EBONY }
 enum StringType { NYLON, BRONZE, SILVER, GOLD, PLATINUM }
 
-@export var element_modifier: ElementModifier: set = set_elemental_modifier
+#@export var element_modifier: ElementModifier: set = set_elemental_modifier
 @export var wood_type: WoodType
 @export var string_type: StringType
 
@@ -109,22 +109,20 @@ func play_song(song: Song) -> void:
 		return
 		
 	var damage = song.damage_factor + (string_type + 1)
-	var element_type = get_element()
 
 	match song.type:
 		Song.Type.COMBAT:
 			if song.projectile:
 				fire_projectile(song)
 			else:
-			# For melee, AoE or instant damage around the player
 				for area in area_2d.get_overlapping_areas():
 					var object = area.get_parent()
 					if object is DestructibleObject:
 						object.deal_damage(object.type, damage)
 					if object is Enemy and area is Hurtbox:
-						object.take_magic_damage(player.hitbox, damage, element_type)
-					if object is TorchTrigger and element_modifier and song.damage_factor > 0:
-						object.on_magic_damage(element_modifier.element)
+						object.take_magic_damage(player.hitbox, damage, song.element)
+					if object is TorchTrigger and song.damage_factor > 0:
+						object.on_magic_damage(song.element)
 						
 			if player.stats.health < player.stats.max_health:
 				player.stats.add_health(song.heal_factor)
@@ -166,26 +164,13 @@ func update_label() -> void:
 	else:
 		collision_shape_2d.shape.radius = 0
 
-func set_elemental_modifier(em: ElementModifier):
-	element_modifier = em
-
-func get_element() -> GameManager.Element:
-	if element_modifier != null:
-		return element_modifier.element 
-	else:
-		return GameManager.Element.NORMAL
-
 func save_instrument_data() -> void:
 	var data := {
 		"wood_type": int(wood_type),
 		"string_type": int(string_type),
 		"equipped_index": equipped_index,
-		"element_modifier": "",
 		"songs": []
 	}
-
-	if element_modifier and element_modifier.resource_path != "":
-		data["element_modifier"] = element_modifier.resource_path
 
 	for s in songs:
 		if s and s.resource_path != "":
@@ -217,12 +202,6 @@ func load_instrument_data() -> void:
 		string_type = result["string_type"]
 	if result.has("equipped_index"):
 		equipped_index = result["equipped_index"]
-
-	if result.has("element_modifier") and result["element_modifier"] != "":
-		var em_path = result["element_modifier"]
-		var em_res := ResourceLoader.load(em_path)
-		if em_res:
-			element_modifier = em_res
 
 	if result.has("songs") and result["songs"] is Array:
 		songs.clear()
