@@ -49,7 +49,6 @@ func handle_chase_state(delta: float) -> void:
 		var direction_vector: Vector2 = global_position.direction_to(player.global_position)
 		velocity = direction_vector * stats.speed * RUN_MULTIPLIER
 		update_blend_position(Vector2(direction_vector.x, -direction_vector.y))
-		sprite_2d.scale.x = sign(velocity.x)
 	else:
 		velocity = Vector2.ZERO
 	

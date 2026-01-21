@@ -151,6 +151,8 @@ func take_hit(other_hitbox: Hitbox) -> void:
 			playback.start("HitState")
 		else: 
 			velocity = other_hitbox.knockback_direction * attacker.stats.knockback / 2
+			if stats.is_enemy:
+				(get_tree().get_first_node_in_group("player") as Player).stats.add_experience(Stats.Skill.COMBAT, stats.max_health / 10)
 			on_no_health()
 		
 func take_magic_damage(knockback_direction: Vector2, knockback: int, damage: int, type: GameManager.Element):
