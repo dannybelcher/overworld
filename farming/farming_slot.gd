@@ -82,8 +82,11 @@ func harvest():
 			for i in 10:
 				var quality  = get_weighted_quality(get_tree().get_first_node_in_group("player"))
 				Inventory.add_item(seed_item.yield_item, seed_item.yield_amount, quality)
-
+				
 			seed_item.harvest_times -= 1
+			
+			(get_tree().get_first_node_in_group("player") as Player).stats.add_experience(Stats.Skill.FARMING, floor(16 * log(0.018 * seed_item.value + 1)))
+			
 			if seed_item.harvest_times <= 0:
 				clear_crop()
 				fertilize(0)
