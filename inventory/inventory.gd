@@ -23,6 +23,7 @@ var cursor_slotted_item: Item = null
 var cursor_source: Node = null
 
 var SAVE_FILE_PATH = ""
+@onready var pause_menu: Control = $UI/GridBG/PauseMenu
 
 signal inventory_changed
 
@@ -46,6 +47,7 @@ func initialize() -> void:
 	set_gold()
 	load_inventory()
 	hotbar.update()
+	pause_menu.initialize()
 
 func _on_global_gui_input(event: InputEvent):
 	if event is InputEventMouseMotion:

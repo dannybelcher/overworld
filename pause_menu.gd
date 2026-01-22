@@ -24,7 +24,8 @@ const STAR_ICON = preload("uid://6dexhg77ssa5")
 @onready var combat: HBoxContainer = $"TabContainer/Skills and Stats/Skills/Combat"
 @onready var magic: HBoxContainer = $"TabContainer/Skills and Stats/Skills/Magic"
 
-func _ready() -> void:
+func initialize() -> void:
+	print((get_tree().get_first_node_in_group("player") as Player).stats.levels)
 	var tab_bar := tab_container.get_tab_bar()
 	tab_bar.theme = null
 	
@@ -53,5 +54,5 @@ func _on_vol_drag_ended(value_changed: bool) -> void:
 	music_player.volume_db = db
 	
 func slider_to_db(slider_value: float) -> float:
-	var normalized := slider_value / 1200.0 # 0.0 → 1.0
+	var normalized := slider_value / 1200.0
 	return linear_to_db(normalized)
