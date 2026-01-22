@@ -38,14 +38,14 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("2_kecwh")
 tab_alignment = 1
-current_tab = 3
+current_tab = 0
 
 [node name="Goods" type="TabBar" parent="UI/TabContainer"]
-visible = false
 layout_mode = 2
 metadata/_tab_index = 0
 
 [node name="ScrollContainer" type="ScrollContainer" parent="UI/TabContainer/Goods"]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -92,5 +92,6 @@ visible = false
 layout_mode = 2
 
 [node name="Carpet" parent="UI/TabContainer" instance=ExtResource("3_jv31v")]
+visible = false
 layout_mode = 2
 metadata/_tab_index = 3

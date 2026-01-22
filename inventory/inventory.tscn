@@ -1,9 +1,10 @@
-[gd_scene load_steps=8 format=3 uid="uid://dxgroj1gepc06"]
+[gd_scene load_steps=9 format=3 uid="uid://dxgroj1gepc06"]
 
 [ext_resource type="Script" uid="uid://cchw08y5vhkyp" path="res://inventory/inventory.gd" id="1_mrqgh"]
 [ext_resource type="PackedScene" uid="uid://b7kyh1eyhhrcn" path="res://inventory/slot.tscn" id="1_pohso"]
 [ext_resource type="Texture2D" uid="uid://dj23rsysjb6so" path="res://assets/UI/UI/UI_Frames.png" id="2_wbsyq"]
 [ext_resource type="Script" uid="uid://cvu28fmgbxt1h" path="res://inventory/hotbar.gd" id="3_5tt2m"]
+[ext_resource type="PackedScene" uid="uid://cr55a5v7a312w" path="res://pause_menu.tscn" id="3_rsmrt"]
 [ext_resource type="Script" uid="uid://cvpn63sngn527" path="res://inventory/cursor_item_display.gd" id="4_lhcfm"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_lhcfm"]
@@ -50,6 +51,13 @@ patch_margin_left = 4
 patch_margin_top = 4
 patch_margin_right = 4
 patch_margin_bottom = 8
+
+[node name="PauseMenu" parent="UI/GridBG" instance=ExtResource("3_rsmrt")]
+layout_mode = 1
+offset_left = -174.0
+offset_top = -276.0
+offset_right = -174.0
+offset_bottom = -276.0
 
 [node name="EquipmentBG" type="NinePatchRect" parent="UI"]
 visible = false
