@@ -218,9 +218,9 @@ columns = 5
 
 [node name="Stats" type="VBoxContainer" parent="TabContainer/Skills and Stats"]
 layout_mode = 0
-offset_left = 168.0
+offset_left = 200.0
 offset_top = -49.0
-offset_right = 328.0
+offset_right = 384.0
 offset_bottom = 143.0
 
 [node name="Label" type="Label" parent="TabContainer/Skills and Stats/Stats"]
@@ -235,12 +235,28 @@ layout_mode = 2
 layout_mode = 2
 text = "Health"
 
+[node name="Spacer" type="Control" parent="TabContainer/Skills and Stats/Stats/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Health" type="Label" parent="TabContainer/Skills and Stats/Stats/HBoxContainer"]
+layout_mode = 2
+text = "100/100"
+
 [node name="HBoxContainer2" type="HBoxContainer" parent="TabContainer/Skills and Stats/Stats"]
 layout_mode = 2
 
 [node name="Label" type="Label" parent="TabContainer/Skills and Stats/Stats/HBoxContainer2"]
 layout_mode = 2
 text = "Resonance"
+
+[node name="Spacer" type="Control" parent="TabContainer/Skills and Stats/Stats/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Resonance" type="Label" parent="TabContainer/Skills and Stats/Stats/HBoxContainer2"]
+layout_mode = 2
+text = "100/100"
 
 [node name="HBoxContainer3" type="HBoxContainer" parent="TabContainer/Skills and Stats/Stats"]
 layout_mode = 2
@@ -249,12 +265,28 @@ layout_mode = 2
 layout_mode = 2
 text = "Stamina"
 
+[node name="Spacer" type="Control" parent="TabContainer/Skills and Stats/Stats/HBoxContainer3"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Stamina" type="Label" parent="TabContainer/Skills and Stats/Stats/HBoxContainer3"]
+layout_mode = 2
+text = "100/100"
+
 [node name="HBoxContainer4" type="HBoxContainer" parent="TabContainer/Skills and Stats/Stats"]
 layout_mode = 2
 
 [node name="Label" type="Label" parent="TabContainer/Skills and Stats/Stats/HBoxContainer4"]
 layout_mode = 2
 text = "Speed"
+
+[node name="Spacer" type="Control" parent="TabContainer/Skills and Stats/Stats/HBoxContainer4"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Speed" type="Label" parent="TabContainer/Skills and Stats/Stats/HBoxContainer4"]
+layout_mode = 2
+text = "100/100"
 
 [node name="HBoxContainer5" type="HBoxContainer" parent="TabContainer/Skills and Stats/Stats"]
 layout_mode = 2
@@ -263,52 +295,43 @@ layout_mode = 2
 layout_mode = 2
 text = "Defense"
 
-[node name="StatLevels" type="VBoxContainer" parent="TabContainer/Skills and Stats"]
-layout_mode = 0
-offset_left = 240.0
-offset_top = -49.0
-offset_right = 328.0
-offset_bottom = 143.0
-
-[node name="Label" type="Label" parent="TabContainer/Skills and Stats/StatLevels"]
+[node name="Spacer" type="Control" parent="TabContainer/Skills and Stats/Stats/HBoxContainer5"]
 layout_mode = 2
-text = "
-"
+size_flags_horizontal = 3
 
-[node name="HBoxContainer" type="HBoxContainer" parent="TabContainer/Skills and Stats/StatLevels"]
+[node name="Defense" type="Label" parent="TabContainer/Skills and Stats/Stats/HBoxContainer5"]
+layout_mode = 2
+text = "100/100"
+
+[node name="HBoxContainer6" type="HBoxContainer" parent="TabContainer/Skills and Stats/Stats"]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="TabContainer/Skills and Stats/StatLevels/HBoxContainer"]
+[node name="Label" type="Label" parent="TabContainer/Skills and Stats/Stats/HBoxContainer6"]
 layout_mode = 2
-text = "Health"
+text = "Current buffs"
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="TabContainer/Skills and Stats/StatLevels"]
+[node name="Spacer" type="Control" parent="TabContainer/Skills and Stats/Stats/HBoxContainer6"]
 layout_mode = 2
+size_flags_horizontal = 3
 
-[node name="Label" type="Label" parent="TabContainer/Skills and Stats/StatLevels/HBoxContainer2"]
+[node name="Buffs" type="Label" parent="TabContainer/Skills and Stats/Stats/HBoxContainer6"]
 layout_mode = 2
-text = "Resonance"
+text = "100/100"
 
-[node name="HBoxContainer3" type="HBoxContainer" parent="TabContainer/Skills and Stats/StatLevels"]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="TabContainer/Skills and Stats/StatLevels/HBoxContainer3"]
-layout_mode = 2
-text = "Stamina"
-
-[node name="HBoxContainer4" type="HBoxContainer" parent="TabContainer/Skills and Stats/StatLevels"]
+[node name="HBoxContainer7" type="HBoxContainer" parent="TabContainer/Skills and Stats/Stats"]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="TabContainer/Skills and Stats/StatLevels/HBoxContainer4"]
+[node name="Label" type="Label" parent="TabContainer/Skills and Stats/Stats/HBoxContainer7"]
 layout_mode = 2
-text = "Speed"
+text = "Current debuffs"
 
-[node name="HBoxContainer5" type="HBoxContainer" parent="TabContainer/Skills and Stats/StatLevels"]
+[node name="Spacer" type="Control" parent="TabContainer/Skills and Stats/Stats/HBoxContainer7"]
 layout_mode = 2
+size_flags_horizontal = 3
 
-[node name="Label" type="Label" parent="TabContainer/Skills and Stats/StatLevels/HBoxContainer5"]
+[node name="Debuffs" type="Label" parent="TabContainer/Skills and Stats/Stats/HBoxContainer7"]
 layout_mode = 2
-text = "Defense"
+text = "100/100"
 
 [node name="Journal" type="Control" parent="TabContainer"]
 visible = false

@@ -4,7 +4,7 @@ extends Resource
 signal no_health
 signal health_changed(new_health: int)
 signal resonance_changed(new_resonance: int)
-signal stamina_changed(new_resonance: int)
+signal stamina_changed(new_stamina: int)
 signal damage_changed(new_damage: int)
 signal skill_level_changed(skill: Skill, new_level: int)
 
@@ -235,7 +235,9 @@ func calculate_combat_stats() -> void:
 	speed += racial_bonus_speed
 
 	health = max_health
-
+	resonance = max_resonance
+	stamina = max_stamina
+	
 	for skill in Skill.values():
 		skill_level_changed.emit(skill, levels[skill])
 	

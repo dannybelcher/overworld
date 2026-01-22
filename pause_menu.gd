@@ -9,6 +9,7 @@ const START_SCREEN = preload("uid://cjofx7uarid47")
 const EMPTY_STAR_ICON = preload("uid://cddmy3smdoc55")
 const HALF_STAR_ICON = preload("uid://ce38mxmt5782y")
 const STAR_ICON = preload("uid://6dexhg77ssa5")
+
 @onready var load: Button = $TabContainer/SaveLoad/VBoxContainer/Load
 @onready var quit_title: Button = $TabContainer/SaveLoad/VBoxContainer/QuitTitle
 @onready var quit_desktop: Button = $TabContainer/SaveLoad/VBoxContainer/QuitDesktop
@@ -23,6 +24,14 @@ const STAR_ICON = preload("uid://6dexhg77ssa5")
 @onready var crafting: HBoxContainer = $"TabContainer/Skills and Stats/Skills/Crafting"
 @onready var combat: HBoxContainer = $"TabContainer/Skills and Stats/Skills/Combat"
 @onready var magic: HBoxContainer = $"TabContainer/Skills and Stats/Skills/Magic"
+@onready var health: Label = $"TabContainer/Skills and Stats/Stats/HBoxContainer/Health"
+@onready var resonance: Label = $"TabContainer/Skills and Stats/Stats/HBoxContainer2/Resonance"
+@onready var stamina: Label = $"TabContainer/Skills and Stats/Stats/HBoxContainer3/Stamina"
+@onready var speed: Label = $"TabContainer/Skills and Stats/Stats/HBoxContainer4/Speed"
+@onready var defense: Label = $"TabContainer/Skills and Stats/Stats/HBoxContainer5/Defense"
+@onready var buffs: Label = $"TabContainer/Skills and Stats/Stats/HBoxContainer6/Buffs"
+@onready var debuffs: Label = $"TabContainer/Skills and Stats/Stats/HBoxContainer7/Debuffs"
+
 
 var player: Player
 var skill_containers := {}
@@ -30,7 +39,9 @@ var skill_containers := {}
 func initialize() -> void:
 	player = (get_tree().get_first_node_in_group("player") as Player)
 	player.stats.skill_level_changed.connect(_update_skill_level)
-	
+	player.stats.health_changed.connect(_update_health)
+	player.stats.resonance_changed.connect(_update_resonance)
+	player.stats.stamina_changed.connect(_update_stamina)
 	var tab_bar := tab_container.get_tab_bar()
 	tab_bar.theme = null
 	
@@ -49,6 +60,10 @@ func initialize() -> void:
 	tab_container.set_tab_title(5, "")
 	
 	setup_skill_stars()
+	_update_health(player.stats.health)
+	_update_resonance(player.stats.resonance)
+	_update_stamina(player.stats.stamina)
+
 
 func setup_skill_stars() -> void:
 	skill_containers = {
@@ -81,8 +96,6 @@ func create_star_display(skill_hbox: HBoxContainer, skill: int) -> void:
 	for i in range(5):
 		var star = TextureRect.new()
 		star.texture = EMPTY_STAR_ICON
-		star.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		star.custom_minimum_size = Vector2(24, 24)
 		star.name = "Star" + str(i)
 		grid_container.add_child(star)
 	
@@ -135,3 +148,10 @@ func slider_to_db(slider_value: float) -> float:
 
 func _update_skill_level(skill: Stats.Skill, new_level: int):
 	update_skill_stars(skill)
+
+func _update_health(new_health: int):
+	health.text = str(player.stats.health) + "/" + str(player.stats.max_health)
+func _update_resonance(new_resonance: int):
+	resonance.text = str(player.stats.resonance) + "/" + str(player.stats.max_resonance)
+func _update_stamina(new_stamina: int):
+	stamina.text = str(player.stats.stamina) + "/" + str(player.stats.max_stamina)
