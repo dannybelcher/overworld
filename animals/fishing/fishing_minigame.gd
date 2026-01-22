@@ -95,7 +95,6 @@ func set_sweet_spot_size():
 		3:
 			sweet_zone.size.y = 32
 			sweet_zone.position.y = 44
-	pass
 	
 func place_marker():
 	var sweet_rect = sweet_zone.get_rect()
@@ -230,12 +229,29 @@ func _on_fish_move_timer_timeout():
 	
 	fish_timer.start(randf_range(fish_timer_min, fish_timer_max))
 
+func get_fishing_xp(fish_data: Dictionary) -> int:
+	var difficulty_xp = 5 + (fish_data["difficulty"] * 5)
+	
+	var rarity_mult = get_rarity_multiplier(fish_data["rarity"])
+	
+	return max(3, int(difficulty_xp * rarity_mult))
+
+func get_rarity_multiplier(rarity: String) -> float:
+	match rarity:
+		"junk": return 0.3
+		"common": return 1.0
+		"uncommon": return 1.3
+		"rare": return 1.6
+		_: return 1.0
+
 func end_minigame(success: bool):
 	var behavior_name = fish_behaviors[current_fish_behavior]["name"]
 	if success:
 		var path = "res://inventory/items/fish/" + FishingManager.current_fish["name"].to_lower() + ".tres"
 		Inventory.add_item(load(path))
-		(get_tree().get_first_node_in_group("player") as Player).stats.add_experience(Stats.Skill.FISHING, 5 + (FishingManager.current_fish["difficulty"] * 19))
+		
+		var fish_xp = get_fishing_xp(FishingManager.current_fish)
+		(get_tree().get_first_node_in_group("player") as Player).stats.add_experience(Stats.Skill.FISHING, fish_xp)
 	queue_free()
 	GameManager.set_is_paused(false)
 	
