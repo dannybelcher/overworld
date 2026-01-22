@@ -164,7 +164,6 @@ func add_experience(skill: Skill, amount: float) -> void:
 	var modifier = get_xp_modifier(skill)
 	var adjusted_xp = amount * modifier
 	experience[skill] += adjusted_xp
-	print(adjusted_xp, " ", skill)
 	check_level_up(skill)
 
 func check_level_up(skill: Skill) -> void:

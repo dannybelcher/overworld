@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://6dexhg77ssa5"
-path="res://.godot/imported/skill_icon.png-053b9e193bd2e4d5aaa9aa82cad7e4cc.ctex"
+uid="uid://cddmy3smdoc55"
+path="res://.godot/imported/empty_star_icon.png-418c2ad9252a9b578a9c3339705ca0ec.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/UI/UI/skill_icon.png"
-dest_files=["res://.godot/imported/skill_icon.png-053b9e193bd2e4d5aaa9aa82cad7e4cc.ctex"]
+source_file="res://assets/UI/UI/empty_star_icon.png"
+dest_files=["res://.godot/imported/empty_star_icon.png-418c2ad9252a9b578a9c3339705ca0ec.ctex"]
 
 [params]
 

@@ -78,7 +78,6 @@ func _unhandled_input(event: InputEvent) -> void:
 	if can_move:
 		if event.is_action_pressed("jump"):
 			stats.add_experience(Stats.Skill.FARMING, 10000)
-				
 			jump_just_pressed = true
 		
 		if event.is_action_pressed("run") or event.is_action_released("run"):
