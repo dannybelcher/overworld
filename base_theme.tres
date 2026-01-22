@@ -1,7 +1,8 @@
-[gd_resource type="Theme" load_steps=45 format=3 uid="uid://bq615jp2u0rat"]
+[gd_resource type="Theme" load_steps=49 format=3 uid="uid://bq615jp2u0rat"]
 
 [ext_resource type="Texture2D" uid="uid://dj23rsysjb6so" path="res://assets/UI/UI/UI_Frames.png" id="1_hjn8r"]
 [ext_resource type="Texture2D" uid="uid://bmfven47dwys3" path="res://assets/UI/UI/UI_Buttons.png" id="1_ju8y4"]
+[ext_resource type="Texture2D" uid="uid://cu127o1ui5tcy" path="res://assets/UI/UI/slider_icon.png" id="2_4luo7"]
 [ext_resource type="FontFile" uid="uid://drwjqx1mv6ba8" path="res://assets/m5x7.ttf" id="2_ju8y4"]
 [ext_resource type="Texture2D" uid="uid://3ddw4s0122dc" path="res://assets/UI/UI/UI_Sliders.png" id="3_11awm"]
 
@@ -44,6 +45,18 @@ texture_margin_top = 4.0
 texture_margin_right = 4.0
 texture_margin_bottom = 8.0
 region_rect = Rect2(65, 3, 30, 12)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1bwxx"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qe7yt"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cr712"]
+texture = ExtResource("3_11awm")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+region_rect = Rect2(97, 2, 30, 12)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_11awm"]
 content_margin_left = 4.0
@@ -276,6 +289,16 @@ Button/styles/focus = SubResource("StyleBoxTexture_4luo7")
 Button/styles/hover = SubResource("StyleBoxTexture_ugfru")
 Button/styles/normal = SubResource("StyleBoxTexture_qe7yt")
 Button/styles/pressed = SubResource("StyleBoxTexture_1bwxx")
+HSlider/constants/center_grabber = 0
+HSlider/constants/grabber_offset = 0
+HSlider/constants/tick_offset = 0
+HSlider/icons/grabber = ExtResource("2_4luo7")
+HSlider/icons/grabber_disabled = ExtResource("2_4luo7")
+HSlider/icons/grabber_highlight = ExtResource("2_4luo7")
+HSlider/icons/tick = ExtResource("2_4luo7")
+HSlider/styles/grabber_area = SubResource("StyleBoxEmpty_1bwxx")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxEmpty_qe7yt")
+HSlider/styles/slider = SubResource("StyleBoxTexture_cr712")
 Label/colors/font_color = Color(0.24705882, 0.15686275, 0.19607843, 1)
 Label/colors/font_outline_color = Color(0, 0, 0, 1)
 Label/colors/font_shadow_color = Color(0, 0, 0, 0)

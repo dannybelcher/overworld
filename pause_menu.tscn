@@ -68,9 +68,10 @@ theme_override_styles/tab_unselected = SubResource("StyleBoxTexture_nwcfo")
 theme_override_styles/tab_hovered = SubResource("StyleBoxTexture_p81d2")
 theme_override_styles/tab_selected = SubResource("StyleBoxTexture_05uyy")
 theme_override_styles/tab_focus = SubResource("StyleBoxTexture_2nc7s")
-current_tab = 0
+current_tab = 5
 
 [node name="Crafting" type="Control" parent="TabContainer"]
+visible = false
 layout_mode = 2
 metadata/_tab_index = 0
 
@@ -94,7 +95,82 @@ visible = false
 layout_mode = 2
 metadata/_tab_index = 4
 
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/SaveLoad"]
+layout_mode = 0
+offset_left = -40.0
+offset_top = -1.0
+offset_right = 96.0
+offset_bottom = 82.0
+alignment = 1
+
+[node name="Load" type="Button" parent="TabContainer/SaveLoad/VBoxContainer"]
+layout_mode = 2
+text = "Load Save"
+
+[node name="QuitTitle" type="Button" parent="TabContainer/SaveLoad/VBoxContainer"]
+layout_mode = 2
+text = "Quit to Title Screen"
+
+[node name="QuitDesktop" type="Button" parent="TabContainer/SaveLoad/VBoxContainer"]
+layout_mode = 2
+text = "Quit to Desktop"
+
 [node name="Settings" type="Control" parent="TabContainer"]
-visible = false
 layout_mode = 2
 metadata/_tab_index = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Settings"]
+layout_mode = 0
+offset_left = -48.0
+offset_top = -49.0
+offset_right = 104.0
+offset_bottom = 143.0
+
+[node name="Label" type="Label" parent="TabContainer/Settings/VBoxContainer"]
+layout_mode = 2
+text = "Volume
+"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TabContainer/Settings/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabContainer/Settings/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "Master Volume
+"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="TabContainer/Settings/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabContainer/Settings/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+text = "Music Volume
+"
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="TabContainer/Settings/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabContainer/Settings/VBoxContainer/HBoxContainer3"]
+layout_mode = 2
+text = "SFX Volume
+"
+
+[node name="HSlider" type="HSlider" parent="TabContainer/Settings"]
+layout_mode = 0
+offset_left = 32.0
+offset_top = -16.0
+offset_right = 104.0
+
+[node name="HSlider2" type="HSlider" parent="TabContainer/Settings"]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 17.0
+offset_right = 104.0
+offset_bottom = 33.0
+
+[node name="HSlider3" type="HSlider" parent="TabContainer/Settings"]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 50.0
+offset_right = 104.0
+offset_bottom = 66.0
