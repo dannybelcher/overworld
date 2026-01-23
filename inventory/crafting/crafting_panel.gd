@@ -13,9 +13,7 @@ func initialize() -> void:
 	_build_slots()
 
 func _build_slots() -> void:
-	print(9)
 	for recipe in CraftingManager.recipes:
-		print(recipe)
 		var slot: CraftingSlot = slot_scene.instantiate()
 		add_child(slot)
 		slots.append(slot)
@@ -39,13 +37,6 @@ func _update_slots() -> void:
 		for result_item in recipe.results.keys():
 			slot.button.icon = result_item.icon_texture
 			slot.button.text = "x" + str(recipe.results[result_item])
-
-		for ingredient_item in recipe.ingredients.keys():
-			#slot.ingredient_sprite.texture = ingredient_item.icon
-			#var have = Inventory.get_item_count(ingredient_item)
-			#var need = recipe.ingredients[ingredient_item]
-			#slot.ingredient_quantity.text = "%d/%d" % [have, need]
-			break  # only show first ingredient for now
 
 func _on_craft_button_pressed(slot: CraftingSlot) -> void:
 	var recipe: CraftingRecipe = slot.get_meta("recipe")

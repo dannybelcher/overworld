@@ -4,10 +4,6 @@
 [ext_resource type="PackedScene" uid="uid://0mlexpluyco1" path="res://inventory/crafting/crafting_slot.tscn" id="2_6wu0u"]
 
 [node name="CraftingPanel" type="GridContainer" groups=["crafting_panel"]]
-offset_left = 8.0
-offset_top = 8.0
-offset_right = 48.0
-offset_bottom = 48.0
 columns = 2
 script = ExtResource("1_keha7")
 slot_scene = ExtResource("2_6wu0u")

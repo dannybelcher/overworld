@@ -31,10 +31,10 @@
 			"neutral": []
 		},
 		"gifted_today": false,
-		"gifts_this_week": 0,
+		"gifts_this_week": 0.0,
 		"has_bouquet": false,
 		"has_met": false,
-		"hearts": 0,
+		"hearts": 0.0,
 		"is_marriageable": true,
 		"is_married": false,
 		"mood": {
@@ -87,10 +87,10 @@
 			"neutral": []
 		},
 		"gifted_today": false,
-		"gifts_this_week": 0,
+		"gifts_this_week": 0.0,
 		"has_bouquet": false,
 		"has_met": false,
-		"hearts": 0,
+		"hearts": 0.0,
 		"is_marriageable": true,
 		"is_married": false,
 		"mood": {
@@ -310,10 +310,10 @@
 			"neutral": []
 		},
 		"gifted_today": false,
-		"gifts_this_week": 0,
+		"gifts_this_week": 0.0,
 		"has_bouquet": false,
 		"has_met": false,
-		"hearts": 0,
+		"hearts": 0.0,
 		"is_marriageable": true,
 		"is_married": false,
 		"mood": {
@@ -507,10 +507,10 @@
 			"neutral": []
 		},
 		"gifted_today": false,
-		"gifts_this_week": 0,
+		"gifts_this_week": 0.0,
 		"has_bouquet": false,
 		"has_met": false,
-		"hearts": 0,
+		"hearts": 0.0,
 		"is_marriageable": true,
 		"is_married": false,
 		"mood": {
