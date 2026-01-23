@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://e5c4o0ijd78n"]
+
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_lbjry"]
+[ext_resource type="Texture2D" uid="uid://drgj21cfqi8cs" path="res://farming/Sprites/mushrooms/wild enoki.png" id="1_pft0t"]
+
+[resource]
+script = ExtResource("1_lbjry")
+name = "Wild Enoki"
+icon = ExtResource("1_pft0t")
+use_region = true
+region_pos = Vector2i(0, 0)
+metadata/_custom_type_script = "uid://uc5svyyewjf8"

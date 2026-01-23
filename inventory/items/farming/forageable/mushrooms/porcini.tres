@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://bxpi86rn4gafc"]
+
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_iay5l"]
+[ext_resource type="Texture2D" uid="uid://datmp68ijisem" path="res://farming/Sprites/mushrooms/porcini.png" id="1_ye2qf"]
+
+[resource]
+script = ExtResource("1_iay5l")
+name = "Porcini"
+icon = ExtResource("1_ye2qf")
+use_region = true
+region_pos = Vector2i(0, 0)
+metadata/_custom_type_script = "uid://uc5svyyewjf8"

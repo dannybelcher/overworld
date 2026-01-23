@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=4 uid="uid://6btlbjwqwq1e"]
+[gd_scene load_steps=17 format=4 uid="uid://6btlbjwqwq1e"]
 
 [ext_resource type="Script" uid="uid://r1ec0sa5g4oi" path="res://main.gd" id="1_0rl1p"]
 [ext_resource type="PackedScene" uid="uid://b3atv84x0m2ym" path="res://tilemap/navigation_layer.tscn" id="2_hri7i"]
@@ -10,9 +10,6 @@
 [ext_resource type="Resource" uid="uid://dtbildc6b7inr" path="res://inventory/shop/inventories/human/general_store_spring_inventory.tres" id="11_c6i3y"]
 [ext_resource type="Resource" uid="uid://d0gkupequie61" path="res://inventory/shop/gemcutter_service.tres" id="12_c6i3y"]
 [ext_resource type="PackedScene" uid="uid://b64rv15do7pks" path="res://tilemap/interior/telescope.tscn" id="13_c6i3y"]
-[ext_resource type="PackedScene" uid="uid://d28y4t3nuesjc" path="res://inventory/pickup.tscn" id="15_5tuhn"]
-[ext_resource type="Resource" uid="uid://d0lxkivgn3sbe" path="res://inventory/items/farming/forageable/basil.tres" id="15_sc1dx"]
-[ext_resource type="Resource" uid="uid://bys58p2onclsr" path="res://inventory/items/farming/forageable/raspberry.tres" id="18_3b0ty"]
 [ext_resource type="PackedScene" uid="uid://b2768i681l2nr" path="res://ui/day_night_manager.tscn" id="18_kjvhd"]
 [ext_resource type="PackedScene" uid="uid://b4c4qctrvbtwc" path="res://base_entities/enemy/Enemy.tscn" id="20_2gh4u"]
 [ext_resource type="PackedScene" uid="uid://djo081qyi3b68" path="res://ui/weather.tscn" id="30_5mvff"]
@@ -83,14 +80,6 @@ services = ExtResource("12_c6i3y")
 open_time = "5:00 AM"
 stats = SubResource("Resource_c6i3y")
 skin_tone = 5
-
-[node name="Pickup" parent="YSort" instance=ExtResource("15_5tuhn")]
-position = Vector2(-312, 40)
-item = ExtResource("15_sc1dx")
-
-[node name="Pickup2" parent="YSort" instance=ExtResource("15_5tuhn")]
-position = Vector2(-248, 40)
-item = ExtResource("18_3b0ty")
 
 [node name="Enemy" parent="YSort" instance=ExtResource("20_2gh4u")]
 position = Vector2(744, -768)

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://cpi2t2dbt7351"]
+
+[ext_resource type="Texture2D" uid="uid://byoonlpl48jb6" path="res://farming/Sprites/mushrooms/black trumpet.png" id="1_fj1nh"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_rgb0o"]
+
+[resource]
+script = ExtResource("1_rgb0o")
+name = "Black Trumpet"
+icon = ExtResource("1_fj1nh")
+use_region = true
+region_pos = Vector2i(0, 0)
+metadata/_custom_type_script = "uid://uc5svyyewjf8"

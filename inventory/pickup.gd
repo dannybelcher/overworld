@@ -5,8 +5,13 @@ class_name Pickup
 @onready var sprite_2d: Sprite2D = $Sprite2D
 
 func _ready() -> void:
-	sprite_2d.texture = item.icon_texture
-	
+	if item:
+		sprite_2d.texture = item.icon_texture
+
+func initialize():
+	if item:
+		sprite_2d.texture = item.icon_texture
+		
 func interact():
 	pickup()
 

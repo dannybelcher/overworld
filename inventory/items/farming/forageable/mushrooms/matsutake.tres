@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://btsxewgu41c6w"]
+
+[ext_resource type="Texture2D" uid="uid://bk6yhbyq2mc52" path="res://farming/Sprites/mushrooms/matsutake.png" id="1_701st"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_e38j2"]
+
+[resource]
+script = ExtResource("1_e38j2")
+name = "Matsutake"
+icon = ExtResource("1_701st")
+use_region = true
+region_pos = Vector2i(0, 0)
+metadata/_custom_type_script = "uid://uc5svyyewjf8"

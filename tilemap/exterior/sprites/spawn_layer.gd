@@ -7,6 +7,9 @@ class_name SpawnLayer
 @export var should_reset: bool = true
 @export var rock_types: Array[Destructible]
 @export var tree_types: Array[TreeObject.TreeType]
+@export var mushroom_types: Array[Item]
+@export var berry_types: Array[Item]
+@export var herb_types: Array[Item]
 
 var spawned: Array[Node] = []
 var spawned_positions: Array[Vector2] = []
@@ -52,6 +55,21 @@ func _spawn_instance(scene: PackedScene, world_pos: Vector2) -> void:
 
 	elif instance is TreeObject:
 		instance.tree_type = tree_types.pick_random()
+		
+	elif instance is Pickup:
+		var pickups: Array[Item] = []
+
+		if berry_types:
+			pickups.append_array(berry_types)
+		if mushroom_types:
+			pickups.append_array(mushroom_types)
+		if herb_types:
+			pickups.append_array(herb_types)
+
+		if pickups.is_empty():
+			return
+
+		instance.item = pickups.pick_random()
 		
 	instance.global_position = world_pos
 	add_child(instance)

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://b21e6fc5upxk4"]
+
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_2570r"]
+[ext_resource type="Texture2D" uid="uid://cl4d1174jnpci" path="res://farming/Sprites/mushrooms/wood ear.png" id="1_n26j8"]
+
+[resource]
+script = ExtResource("1_2570r")
+name = "Wood Ear"
+icon = ExtResource("1_n26j8")
+use_region = true
+region_pos = Vector2i(0, 0)
+metadata/_custom_type_script = "uid://uc5svyyewjf8"
