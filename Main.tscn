@@ -69,7 +69,7 @@ tile_map_data = PackedByteArray("AAA7AM3/AAADAAEAAAA7AM7/AAADAAEAAAA7AM//AAADAAE
 allowed_items = Array[int]([13, 15, 16])
 
 [node name="Player" parent="YSort" node_paths=PackedStringArray("spawn_pos") instance=ExtResource("36_5mkgo")]
-position = Vector2(1024, -768)
+position = Vector2(-264, 64)
 spawn_pos = NodePath("../../PlayerSpawn")
 
 [node name="Character" parent="YSort" instance=ExtResource("10_20pc6")]
