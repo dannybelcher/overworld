@@ -6,7 +6,6 @@ signal weather_changed(new_weather: int)
 signal week_changed(new_week: int)
 signal day_changed(new_day: int, new_day_of_week: int, new_week: int)
 signal save_game()
-signal toggle_crafting()
 
 enum Season { SPRING, SUMMER, FALL, WINTER }
 var season: int = Season.SPRING
@@ -324,8 +323,6 @@ func _unhandled_input(event: InputEvent):
 			try_switch_music_mode()
 		if event.is_action_pressed("save_game"):
 			save_to_json()
-		if event.is_action_pressed("toggle_crafting"):
-			emit_signal("toggle_crafting")
 		if event.is_action_pressed("toggle_inventory"):
 			if ShopSystem.mode != ShopSystem.MODE.ON and ContainerManager.mode != ContainerManager.MODE.ON:
 				Inventory.toggle()

@@ -14,13 +14,6 @@ func _ready() -> void:
 		CraftingManager.crafted.connect(_on_crafted)
 
 	_build_slots()
-	GameManager.toggle_crafting.connect(toggle)
-func toggle() -> void:
-	visible = not visible
-	if visible:
-		_update_slots()
-		
-	GameManager.set_is_paused(visible)
 
 func _build_slots() -> void:
 	for recipe in CraftingManager.recipes:
