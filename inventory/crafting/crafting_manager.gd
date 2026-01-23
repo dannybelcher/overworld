@@ -4,10 +4,10 @@ signal crafted(recipe: CraftingRecipe)
 
 @export var recipes: Array[CraftingRecipe]
 
-func _ready() -> void:
+func initialize() -> void:
 	recipes.append(preload("res://inventory/basic_container_recipe.tres"))
 	recipes.append(preload("res://inventory/furnace_recipe.tres"))
-	
+	get_tree().get_first_node_in_group("crafting_panel").initialize()
 func can_craft(recipe: CraftingRecipe) -> bool:
 	for item in recipe.ingredients.keys():
 		if not Inventory.has_item(item, recipe.ingredients[item]):

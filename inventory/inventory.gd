@@ -48,6 +48,7 @@ func initialize() -> void:
 	load_inventory()
 	hotbar.update()
 	pause_menu.initialize()
+	CraftingManager.initialize()
 
 func _on_global_gui_input(event: InputEvent):
 	if event is InputEventMouseMotion:

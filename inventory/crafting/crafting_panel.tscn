@@ -1,8 +1,11 @@
-[gd_scene load_steps=5 format=3 uid="uid://b0638j2op7g7b"]
+[gd_scene load_steps=8 format=3 uid="uid://b0638j2op7g7b"]
 
 [ext_resource type="Script" uid="uid://tmc5n22p0w1p" path="res://inventory/crafting/crafting_panel.gd" id="1_keha7"]
 [ext_resource type="PackedScene" uid="uid://0mlexpluyco1" path="res://inventory/crafting/crafting_slot.tscn" id="2_6wu0u"]
 [ext_resource type="Script" uid="uid://drqhr4pm0wfju" path="res://inventory/crafting/crafting_manager.gd" id="2_fk3g6"]
+[ext_resource type="Script" uid="uid://0qkwqe2w77ap" path="res://inventory/crafting/crafting_recipe.gd" id="4_u2hox"]
+[ext_resource type="Resource" uid="uid://bryqu33mvh45l" path="res://inventory/furnace_recipe.tres" id="5_r1bo2"]
+[ext_resource type="Resource" uid="uid://bapp4auqu8ejs" path="res://inventory/basic_container_recipe.tres" id="6_icrrp"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vdp3s"]
 bg_color = Color(0.850071, 0.548365, 0.420147, 1)
@@ -46,3 +49,4 @@ offset_right = 40.0
 offset_bottom = 40.0
 mouse_filter = 2
 script = ExtResource("2_fk3g6")
+recipes = Array[ExtResource("4_u2hox")]([ExtResource("5_r1bo2"), ExtResource("6_icrrp")])

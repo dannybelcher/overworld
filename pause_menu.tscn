@@ -1,7 +1,8 @@
-[gd_scene load_steps=9 format=3 uid="uid://cr55a5v7a312w"]
+[gd_scene load_steps=10 format=3 uid="uid://cr55a5v7a312w"]
 
 [ext_resource type="Texture2D" uid="uid://c1cgbh4gvhsau" path="res://assets/UI/UI/Book_UI.png" id="1_hdmo1"]
 [ext_resource type="Script" uid="uid://cemrk0x26tmkp" path="res://pause_menu.gd" id="1_nwcfo"]
+[ext_resource type="PackedScene" uid="uid://b0638j2op7g7b" path="res://inventory/crafting/crafting_panel.tscn" id="3_05uyy"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hdmo1"]
 texture = ExtResource("1_hdmo1")
@@ -68,12 +69,18 @@ theme_override_styles/tab_unselected = SubResource("StyleBoxTexture_nwcfo")
 theme_override_styles/tab_hovered = SubResource("StyleBoxTexture_p81d2")
 theme_override_styles/tab_selected = SubResource("StyleBoxTexture_05uyy")
 theme_override_styles/tab_focus = SubResource("StyleBoxTexture_2nc7s")
-current_tab = 2
+current_tab = 0
 
 [node name="Crafting" type="Control" parent="TabContainer"]
-visible = false
 layout_mode = 2
 metadata/_tab_index = 0
+
+[node name="CraftingPanel" parent="TabContainer/Crafting" instance=ExtResource("3_05uyy")]
+layout_mode = 0
+offset_left = -40.0
+offset_top = -25.0
+offset_right = -40.0
+offset_bottom = -25.0
 
 [node name="Relationships" type="Control" parent="TabContainer"]
 visible = false
@@ -81,6 +88,7 @@ layout_mode = 2
 metadata/_tab_index = 1
 
 [node name="Skills and Stats" type="Control" parent="TabContainer"]
+visible = false
 layout_mode = 2
 metadata/_tab_index = 2
 

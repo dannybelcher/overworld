@@ -6,9 +6,7 @@ class_name CraftingPanel
 
 var slots: Array[CraftingSlot] = []
 
-func _ready() -> void:
-	visible = false
-
+func initialize() -> void:
 	Inventory.inventory_changed.connect(_on_inventory_changed)
 	if CraftingManager:
 		CraftingManager.crafted.connect(_on_crafted)
@@ -16,7 +14,9 @@ func _ready() -> void:
 	_build_slots()
 
 func _build_slots() -> void:
+	print(9)
 	for recipe in CraftingManager.recipes:
+		print(recipe)
 		var slot: CraftingSlot = slot_scene.instantiate()
 		recipe_list.add_child(slot)
 		slots.append(slot)
