@@ -1,0 +1,22 @@
+extends Node2D
+class_name Pickup
+
+@export var item: Item
+@onready var sprite_2d: Sprite2D = $Sprite2D
+
+func _ready() -> void:
+	sprite_2d.texture = item.icon_texture
+	
+func interact():
+	pickup()
+
+func pickup() -> bool:
+	var player = get_tree().get_first_node_in_group("player")
+	if not player.holding_pickup:
+		if item:
+			Inventory.add_item(item, 1)
+		else:
+			return false
+		queue_free()
+		return true
+	return false

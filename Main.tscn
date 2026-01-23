@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=4 uid="uid://6btlbjwqwq1e"]
+[gd_scene load_steps=22 format=4 uid="uid://6btlbjwqwq1e"]
 
 [ext_resource type="Script" uid="uid://r1ec0sa5g4oi" path="res://main.gd" id="1_0rl1p"]
 [ext_resource type="PackedScene" uid="uid://b3atv84x0m2ym" path="res://tilemap/navigation_layer.tscn" id="2_hri7i"]
@@ -10,7 +10,12 @@
 [ext_resource type="Resource" uid="uid://dtbildc6b7inr" path="res://inventory/shop/inventories/human/general_store_spring_inventory.tres" id="11_c6i3y"]
 [ext_resource type="Resource" uid="uid://d0gkupequie61" path="res://inventory/shop/gemcutter_service.tres" id="12_c6i3y"]
 [ext_resource type="PackedScene" uid="uid://b64rv15do7pks" path="res://tilemap/interior/telescope.tscn" id="13_c6i3y"]
+[ext_resource type="PackedScene" uid="uid://d28y4t3nuesjc" path="res://inventory/pickup.tscn" id="15_5tuhn"]
+[ext_resource type="Resource" uid="uid://kr4e3hovlwvd" path="res://inventory/items/farming/forageable/blackberry.tres" id="16_2gh4u"]
+[ext_resource type="Resource" uid="uid://rvpneawi8kyo" path="res://inventory/items/farming/forageable/blueberry.tres" id="17_devvj"]
+[ext_resource type="Resource" uid="uid://bys58p2onclsr" path="res://inventory/items/farming/forageable/raspberry.tres" id="18_3b0ty"]
 [ext_resource type="PackedScene" uid="uid://b2768i681l2nr" path="res://ui/day_night_manager.tscn" id="18_kjvhd"]
+[ext_resource type="Resource" uid="uid://c2cbglm360jh2" path="res://inventory/items/farming/forageable/winterberry.tres" id="19_bg4s2"]
 [ext_resource type="PackedScene" uid="uid://b4c4qctrvbtwc" path="res://base_entities/enemy/Enemy.tscn" id="20_2gh4u"]
 [ext_resource type="PackedScene" uid="uid://djo081qyi3b68" path="res://ui/weather.tscn" id="30_5mvff"]
 [ext_resource type="PackedScene" uid="uid://b8fidd43ye5if" path="res://base_entities/Player/Player.tscn" id="36_5mkgo"]
@@ -85,3 +90,19 @@ skin_tone = 5
 position = Vector2(744, -768)
 stats = SubResource("Resource_2gh4u")
 skin_tone = 5
+
+[node name="Pickup" parent="." instance=ExtResource("15_5tuhn")]
+position = Vector2(-312, 32)
+item = ExtResource("16_2gh4u")
+
+[node name="Pickup2" parent="." instance=ExtResource("15_5tuhn")]
+position = Vector2(-352, 56)
+item = ExtResource("17_devvj")
+
+[node name="Pickup3" parent="." instance=ExtResource("15_5tuhn")]
+position = Vector2(-376, 24)
+item = ExtResource("18_3b0ty")
+
+[node name="Pickup4" parent="." instance=ExtResource("15_5tuhn")]
+position = Vector2(-264, 24)
+item = ExtResource("19_bg4s2")

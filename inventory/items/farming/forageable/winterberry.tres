@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://c2cbglm360jh2"]
+
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_6l6ho"]
+[ext_resource type="Texture2D" uid="uid://mh1lrh0wuoid" path="res://farming/Sprites/berries/winterberry.png" id="1_7a5ca"]
+
+[resource]
+script = ExtResource("1_6l6ho")
+name = "Winterberry"
+icon = ExtResource("1_7a5ca")
+use_region = true
+region_pos = Vector2i(0, 0)
+metadata/_custom_type_script = "uid://uc5svyyewjf8"
