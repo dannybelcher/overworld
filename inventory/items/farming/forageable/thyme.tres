@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://bxpfbghe61rqm"]
+
+[ext_resource type="Texture2D" uid="uid://csk51nw3poqd" path="res://farming/Sprites/herbs/thyme.png" id="1_ytifw"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="2_q7s4p"]
+
+[resource]
+script = ExtResource("2_q7s4p")
+name = "Thyme"
+icon = ExtResource("1_ytifw")
+use_region = true
+region_pos = Vector2i(0, 16)
+metadata/_custom_type_script = "uid://uc5svyyewjf8"

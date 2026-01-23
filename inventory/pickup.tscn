@@ -13,3 +13,5 @@ script = ExtResource("1_o7wao")
 shape = SubResource("CircleShape2D_lpka3")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
+centered = false
+region_rect = Rect2(0, 16, 16, 16)

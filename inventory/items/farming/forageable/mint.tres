@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://j4k0mgv2wi1a"]
+
+[ext_resource type="Texture2D" uid="uid://bfwfr2awfv481" path="res://farming/Sprites/herbs/mint.png" id="1_43pmf"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="2_gnms7"]
+
+[resource]
+script = ExtResource("2_gnms7")
+name = "Mint"
+icon = ExtResource("1_43pmf")
+use_region = true
+region_pos = Vector2i(0, 16)
+metadata/_custom_type_script = "uid://uc5svyyewjf8"

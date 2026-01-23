@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://d3jed6nrbcfrk"]
+
+[ext_resource type="Texture2D" uid="uid://cbivtaho47obf" path="res://farming/Sprites/herbs/chamomile.png" id="1_7o6e5"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="2_11v2v"]
+
+[resource]
+script = ExtResource("2_11v2v")
+name = "Chamomile"
+icon = ExtResource("1_7o6e5")
+use_region = true
+region_pos = Vector2i(0, 16)
+metadata/_custom_type_script = "uid://uc5svyyewjf8"

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://crq0v6ns328ta"]
+
+[ext_resource type="Texture2D" uid="uid://gnsdlyuo3jb0" path="res://farming/Sprites/herbs/sage.png" id="1_6vrl3"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="2_0e5kq"]
+
+[resource]
+script = ExtResource("2_0e5kq")
+name = "Sage"
+icon = ExtResource("1_6vrl3")
+use_region = true
+region_pos = Vector2i(0, 16)
+metadata/_custom_type_script = "uid://uc5svyyewjf8"
