@@ -1,8 +1,7 @@
-extends Control
+extends GridContainer
 class_name CraftingPanel
 
 @export var slot_scene: PackedScene
-@onready var recipe_list: GridContainer = $VBoxContainer
 
 var slots: Array[CraftingSlot] = []
 
@@ -18,7 +17,7 @@ func _build_slots() -> void:
 	for recipe in CraftingManager.recipes:
 		print(recipe)
 		var slot: CraftingSlot = slot_scene.instantiate()
-		recipe_list.add_child(slot)
+		add_child(slot)
 		slots.append(slot)
 
 		slot.button.pressed.connect(func():
