@@ -20,6 +20,7 @@ func pickup() -> bool:
 	if not player.holding_pickup:
 		if item:
 			Inventory.add_item(item, 1)
+			player.stats.add_experience(Stats.Skill.FORAGING, 15)
 		else:
 			return false
 		queue_free()
