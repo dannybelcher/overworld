@@ -144,7 +144,7 @@ func handle_jump_state(delta: float) -> void:
 func handle_death() -> void:
 	can_move = false
 	can_interact = false
-	remove_from_group("player")
+	sleep_no_bed()
 
 func on_hit_something() -> void:
 	if GameManager.music_mode == GameManager.MusicMode.MAJOR:
@@ -380,13 +380,17 @@ func sleep_no_bed():
 
 	await fade_rect.fade_in(2)
 	stats.set_stamina(stats.max_stamina * .25)
+	stats.set_health(stats.max_health)
+	stats.set_resonance(stats.max_resonance)
 	time_controller.time = time_controller.dawn_start
 	time_controller.clock_time = time_controller.time * time_controller.cycle_length
 	time_controller.update_clock_display(true)
 	time_controller._advance_day()
-
+	playback.travel("MoveState")
+	collision_shape_2d.disabled = false
 	GameManager.is_paused = false
-	
+	can_move = true
+	can_interact = true
 	global_position = spawn_pos.global_position
 	fade_rect.fade_out(2)
 

@@ -113,7 +113,7 @@ texture_margin_right = 8.0
 texture_margin_bottom = 8.0
 region_rect = Rect2(161, 2, 30, 12)
 
-[sub_resource type="Image" id="Image_11awm"]
+[sub_resource type="Image" id="Image_4luo7"]
 data = {
 "data": PackedByteArray(255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255),
 "format": "RGBA8",
@@ -123,7 +123,7 @@ data = {
 }
 
 [sub_resource type="ImageTexture" id="ImageTexture_4luo7"]
-image = SubResource("Image_11awm")
+image = SubResource("Image_4luo7")
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ugfru"]
 content_margin_left = 0.0

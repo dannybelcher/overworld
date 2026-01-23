@@ -139,8 +139,9 @@ func _on_quit_desktop_pressed() -> void:
 func _on_vol_drag_ended(value_changed: bool) -> void:
 	var music_player := get_tree().get_first_node_in_group("music_manager") as AudioStreamPlayer
 	
-	var db := slider_to_db(music_vol.value)
-	music_player.volume_db = db
+	if music_player:
+		var db := slider_to_db(music_vol.value)
+		music_player.volume_db = db
 	
 func slider_to_db(slider_value: float) -> float:
 	var normalized := slider_value / 1200.0
