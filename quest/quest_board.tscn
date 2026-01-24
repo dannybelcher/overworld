@@ -1,0 +1,73 @@
+[gd_scene load_steps=10 format=3 uid="uid://ddb7vsrmqbglj"]
+
+[ext_resource type="Texture2D" uid="uid://dqxrnfyhf20re" path="res://assets/Fantasy Interior/Props/quest board.png" id="1_7ixw4"]
+[ext_resource type="Script" uid="uid://cchb2xaslb781" path="res://quest/quest_board.gd" id="1_jofs8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jofs8"]
+atlas = ExtResource("1_7ixw4")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bs78p"]
+atlas = ExtResource("1_7ixw4")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3jye4"]
+atlas = ExtResource("1_7ixw4")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_spt3h"]
+atlas = ExtResource("1_7ixw4")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8mtvx"]
+atlas = ExtResource("1_7ixw4")
+region = Rect2(96, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8kubu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jofs8")
+}],
+"loop": false,
+"name": &"empty",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bs78p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3jye4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_spt3h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8mtvx")
+}],
+"loop": false,
+"name": &"full",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jofs8"]
+
+[node name="QuestBoard" type="StaticBody2D"]
+collision_layer = 769
+script = ExtResource("1_jofs8")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_8kubu")
+animation = &"full"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_jofs8")
+
+[node name="BoardUI" type="CanvasLayer" parent="."]
+
+[node name="TabContainer" type="TabContainer" parent="BoardUI"]
+offset_left = 152.0
+offset_top = 32.0
+offset_right = 480.0
+offset_bottom = 304.0
