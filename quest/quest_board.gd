@@ -2,10 +2,10 @@ extends StaticBody2D
 
 @export var quests: Array[Quest]
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
-@onready var tab_container: TabContainer = $BoardUI/TabContainer
+@onready var panel: Panel = $BoardUI/TabContainer
 
 func _ready() -> void:
-	tab_container.visible = false
+	panel.visible = false
 	var new_quest = Quest.new()
 	new_quest.description = ""
 	
@@ -23,5 +23,5 @@ func _process(delta: float) -> void:
 		animated_sprite_2d.play("empty")
 
 func interact():
-	tab_container.visible = !tab_container.visible
+	panel.visible = !panel.visible
 	pass

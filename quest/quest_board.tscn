@@ -1,7 +1,8 @@
-[gd_scene load_steps=10 format=3 uid="uid://ddb7vsrmqbglj"]
+[gd_scene load_steps=13 format=3 uid="uid://ddb7vsrmqbglj"]
 
 [ext_resource type="Texture2D" uid="uid://dqxrnfyhf20re" path="res://assets/Fantasy Interior/Props/quest board.png" id="1_7ixw4"]
 [ext_resource type="Script" uid="uid://cchb2xaslb781" path="res://quest/quest_board.gd" id="1_jofs8"]
+[ext_resource type="Texture2D" uid="uid://dj23rsysjb6so" path="res://assets/UI/UI/UI_Frames.png" id="3_bs78p"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jofs8"]
 atlas = ExtResource("1_7ixw4")
@@ -53,6 +54,22 @@ animations = [{
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jofs8"]
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3jye4"]
+texture = ExtResource("3_bs78p")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+region_rect = Rect2(964, 4, 40, 41)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bs78p"]
+texture = ExtResource("3_bs78p")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+region_rect = Rect2(1116, 107, 24, 26)
+
 [node name="QuestBoard" type="StaticBody2D"]
 collision_layer = 769
 script = ExtResource("1_jofs8")
@@ -66,8 +83,80 @@ shape = SubResource("RectangleShape2D_jofs8")
 
 [node name="BoardUI" type="CanvasLayer" parent="."]
 
-[node name="TabContainer" type="TabContainer" parent="BoardUI"]
+[node name="TabContainer" type="Panel" parent="BoardUI"]
 offset_left = 152.0
 offset_top = 32.0
 offset_right = 480.0
 offset_bottom = 304.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_3jye4")
+
+[node name="Panel" type="Panel" parent="BoardUI/TabContainer"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 32.0
+offset_right = 152.0
+offset_bottom = 136.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_bs78p")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="BoardUI/TabContainer/Panel"]
+layout_mode = 0
+offset_left = 8.0
+offset_right = 104.0
+offset_bottom = 96.0
+
+[node name="Label" type="Label" parent="BoardUI/TabContainer/Panel/VBoxContainer"]
+layout_mode = 2
+text = "Title"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="BoardUI/TabContainer/Panel/VBoxContainer"]
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "This is a description. This is a description. This is a description. This is a description. This is a description"
+autowrap_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="BoardUI/TabContainer/Panel/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label3" type="Label" parent="BoardUI/TabContainer/Panel/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "Time"
+
+[node name="Control" type="Control" parent="BoardUI/TabContainer/Panel/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label4" type="Label" parent="BoardUI/TabContainer/Panel/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "Reward"
+
+[node name="Control" type="Control" parent="BoardUI/TabContainer/Panel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Button" type="Button" parent="BoardUI/TabContainer/Panel/VBoxContainer"]
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 8
+text = "Accept"
+
+[node name="Panel2" type="Panel" parent="BoardUI/TabContainer"]
+layout_mode = 0
+offset_left = 184.0
+offset_top = 64.0
+offset_right = 296.0
+offset_bottom = 168.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_bs78p")
+
+[node name="Panel3" type="Panel" parent="BoardUI/TabContainer"]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 144.0
+offset_right = 176.0
+offset_bottom = 248.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_bs78p")
