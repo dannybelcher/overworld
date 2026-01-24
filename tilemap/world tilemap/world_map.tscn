@@ -113,7 +113,7 @@ tile_map_data = PackedByteArray("AAAkACwAAAAFAAEAAAAkAC0AAAAFAAEAAAAkAC4AAAAFAAE
 spawnables = Dictionary[PackedScene, int]({
 ExtResource("11_mmnbd"): 100
 })
-spawn_chance = 0.005
+spawn_chance = 1.0
 mushroom_types = Array[ExtResource("12_af5yy")]([ExtResource("13_30teo"), ExtResource("14_wuyrk"), ExtResource("15_5jlj7"), ExtResource("16_noa7g"), ExtResource("17_l6nf2"), ExtResource("18_bsxxd"), ExtResource("19_f6vdg"), ExtResource("20_aekll"), ExtResource("21_to8sd"), ExtResource("22_4ebnh"), ExtResource("23_0xtvg"), ExtResource("24_4rh1q")])
 berry_types = Array[ExtResource("12_af5yy")]([ExtResource("25_mhcop"), ExtResource("26_lte7g"), ExtResource("27_tljrg"), ExtResource("28_8ed8m")])
 herb_types = Array[ExtResource("12_af5yy")]([ExtResource("29_45u06"), ExtResource("30_5sx7a"), ExtResource("31_tsh5c"), ExtResource("32_4egfa"), ExtResource("33_86ne2"), ExtResource("34_11a2x")])
