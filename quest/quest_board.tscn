@@ -146,7 +146,7 @@ text = "Reward"
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Button" type="Button" parent="BoardUI/TabContainer/Panel/VBoxContainer"]
+[node name="Accept1" type="Button" parent="BoardUI/TabContainer/Panel/VBoxContainer"]
 custom_minimum_size = Vector2(48, 0)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -210,7 +210,7 @@ text = "Reward"
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Button" type="Button" parent="BoardUI/TabContainer/Panel2/VBoxContainer"]
+[node name="Accept2" type="Button" parent="BoardUI/TabContainer/Panel2/VBoxContainer"]
 custom_minimum_size = Vector2(48, 0)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -274,10 +274,14 @@ text = "Reward"
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Button" type="Button" parent="BoardUI/TabContainer/Panel3/VBoxContainer"]
+[node name="Accept3" type="Button" parent="BoardUI/TabContainer/Panel3/VBoxContainer"]
 custom_minimum_size = Vector2(48, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_font_sizes/font_size = 8
 text = "Accept"
+
+[connection signal="pressed" from="BoardUI/TabContainer/Panel/VBoxContainer/Accept1" to="." method="_on_accept_pressed" binds= [0]]
+[connection signal="pressed" from="BoardUI/TabContainer/Panel2/VBoxContainer/Accept2" to="." method="_on_accept_pressed" binds= [1]]
+[connection signal="pressed" from="BoardUI/TabContainer/Panel3/VBoxContainer/Accept3" to="." method="_on_accept_pressed" binds= [2]]
