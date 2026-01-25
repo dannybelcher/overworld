@@ -1,6 +1,8 @@
 class_name BaseEntity
 extends CharacterBody2D
 
+signal enemy_killed(enemy_name: String)
+
 @export var stats: Stats
 @export var RUN_MULTIPLIER: float = 1.5
 @export var FRICTION: float = 500.0
@@ -224,10 +226,10 @@ func blink_red_flash(times: int = 3, duration: float = 0.1) -> void:
 			#sprite.modulate = original_colors[sprite]
 		#await get_tree().create_timer(duration).timeout
 
-
 func on_no_health() -> void:
 	playback.travel("DeathState")
 	collision_shape_2d.disabled = true
+	enemy_killed.emit(stats.name)
 	handle_death()
 
 func handle_death() -> void:

@@ -33,15 +33,27 @@ func interact() -> void:
 	panel.visible = !panel.visible
 
 func setup_quest_board() -> void:
-	quests[0] = create_quest("Test description", 100, "Tester")
-	quests[1] = create_quest("Test description 2", 225, "Tester 2")
-	quests[2] = create_quest("Test description 3", 445, "Tester 3")
+	quests[0] = create_quest("Test description", 100, "Tester", 
+	{
+		preload("uid://4j5pcjiogb45"): 10, 
+		preload("uid://dg3e7kd33a733"): 10,
+		preload("uid://y3j03h85o4mn"): 10
+	})
+	quests[1] = create_quest("Test description 2", 225, "Tester 2", {preload("uid://d0lxkivgn3sbe"): 5}, {"Goblin": 10})
+	quests[2] = create_quest("Test description 3", 445, "Tester 3", {preload("uid://4j5pcjiogb45"): 10})
 
-func create_quest(desc: String, reward: int, giver: String) -> Quest:
+func create_quest(desc: String, reward: int, giver: String, required_items: Dictionary[Item, int] = {}, required_enemies: Dictionary[String, int] = {}) -> Quest:
 	var q := Quest.new()
 	q.description = desc
 	q.reward_gold = reward
 	q.giver = giver
+	
+	if required_enemies != {}:
+		q.required_enemies = required_enemies
+	if required_items != {}:
+		q.required_items = required_items
+		
+	q.title = titles.pick_random()
 	return q
 
 func refresh_board() -> void:
@@ -55,7 +67,7 @@ func populate_panel(panel: Panel, quest: Quest) -> void:
 	panel.visible = true
 
 	var content = panel.get_child(0)
-	content.get_child(0).text = titles.pick_random()
+	content.get_child(0).text = quest.title
 	content.get_child(1).text = quest.description
 	content.get_child(2).text = "- " + quest.giver
 	content.get_child(3).get_child(2).text = str(quest.reward_gold) + "G"

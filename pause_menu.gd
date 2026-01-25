@@ -160,12 +160,47 @@ func _update_resonance(new_resonance: int):
 func _update_stamina(new_stamina: int):
 	stamina.text = str(player.stats.stamina) + "/" + str(player.stats.max_stamina)
 
-func on_quest_update(quests: Array[Quest]):
+func on_quest_update(quests: Array[Quest]) -> void:
 	for child in quest_box.get_children():
 		child.queue_free()
-		
+
 	for quest in quests:
-		var quest_entry = Label.new()
-		
-		quest_entry.text = quest.giver
-		quest_box.add_child(quest_entry)
+		var v_box := VBoxContainer.new()
+
+		var quest_giver := Label.new()
+		quest_giver.text = quest.giver
+
+		var quest_task := Label.new()
+		quest_task.text = ""
+
+		if quest.required_items.size() > 0:
+			quest_task.text += "Bring:\n"
+			for item in quest.required_items:
+				var needed := quest.required_items[item]
+				var current = quest.collected_items.get(item, 0)
+				quest_task.text += "- %s %d / %d\n" % [
+					item.name,
+					current,
+					needed
+				]
+
+		# Enemies
+		if quest.required_enemies.size() > 0:
+			quest_task.text += "Defeat:\n"
+			for enemy_name in quest.required_enemies:
+				var needed := quest.required_enemies[enemy_name]
+				var current = quest.killed_enemies.get(enemy_name, 0)
+				quest_task.text += "- %s %d / %d\n" % [
+					enemy_name,
+					current,
+					needed
+				]
+
+		var quest_reward := Label.new()
+		quest_reward.text = "Reward: %dG\n\n" % quest.reward_gold
+
+		v_box.add_child(quest_giver)
+		v_box.add_child(quest_task)
+		v_box.add_child(quest_reward)
+
+		quest_box.add_child(v_box)

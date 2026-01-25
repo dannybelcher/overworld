@@ -386,7 +386,11 @@ layout_mode = 2
 text = "Quests
 "
 
-[node name="QuestBox" type="VBoxContainer" parent="TabContainer/Journal/VBoxContainer"]
+[node name="ScrollContainer" type="ScrollContainer" parent="TabContainer/Journal/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="QuestBox" type="VBoxContainer" parent="TabContainer/Journal/VBoxContainer/ScrollContainer"]
 unique_name_in_owner = true
 layout_mode = 2
 

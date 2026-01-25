@@ -157,11 +157,13 @@ func add_item(item: Item, amount: int = 1, quality: int = -1) -> bool:
 				slot.amount = amount
 				slot.quality = quality
 				emit_signal("inventory_changed")
+				QuestManager.register_item_added(item)
 				return true
 		
 		return false
 	
 	emit_signal("inventory_changed")
+	QuestManager.register_item_added(item)
 	return true
 
 func use_stackable_item():

@@ -69,7 +69,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	super._unhandled_input(event)
 	
 	if event.is_action_pressed("toggle_light"):
-		point_light_2d.visible = !point_light_2d.visible
+		enemy_killed.emit("Goblin")
+		QuestManager.register_enemy_kill("Goblin")
 	if event.is_action_pressed("use_item"):
 		use_item()
 	if event.is_action_pressed("do_action"):
