@@ -1,6 +1,5 @@
 extends StaticBody2D
 
-# Each index = a physical slot on the board
 @export var quests: Array[Quest] = []
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
@@ -30,20 +29,18 @@ func _ready() -> void:
 	refresh_board()
 	update_sprite()
 
-
 func interact() -> void:
 	panel.visible = !panel.visible
 
 func setup_quest_board() -> void:
 	quests[0] = create_quest("Test description", 100, "Tester")
 	quests[1] = create_quest("Test description 2", 225, "Tester 2")
-	# quests[2] intentionally left empty
-
+	quests[2] = create_quest("Test description 3", 445, "Tester 3")
 
 func create_quest(desc: String, reward: int, giver: String) -> Quest:
 	var q := Quest.new()
 	q.description = desc
-	q.reward = reward
+	q.reward_gold = reward
 	q.giver = giver
 	return q
 
@@ -54,7 +51,6 @@ func refresh_board() -> void:
 		else:
 			populate_panel(panels[i], quests[i])
 
-
 func populate_panel(panel: Panel, quest: Quest) -> void:
 	panel.visible = true
 
@@ -62,7 +58,7 @@ func populate_panel(panel: Panel, quest: Quest) -> void:
 	content.get_child(0).text = titles.pick_random()
 	content.get_child(1).text = quest.description
 	content.get_child(2).text = "- " + quest.giver
-	content.get_child(3).get_child(2).text = str(quest.reward) + "G"
+	content.get_child(3).get_child(2).text = str(quest.reward_gold) + "G"
 
 func _on_accept_pressed(panel_num: int) -> void:
 	if panel_num < 0 or panel_num >= quests.size():
@@ -72,9 +68,8 @@ func _on_accept_pressed(panel_num: int) -> void:
 	if quest == null:
 		return
 
-	print("Added quest: %s from %s (%dG)"
-		% [quest.description, quest.giver, quest.reward])
-
+	QuestManager.add_quest(quest)
+	
 	quests[panel_num] = null
 	panels[panel_num].visible = false
 

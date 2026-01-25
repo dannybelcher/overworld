@@ -34,6 +34,7 @@ ContainerManager="*res://container/container_manager.tscn"
 BuildingManager="*res://tilemap/building_manager.gd"
 UpgradeManager="*res://processor/upgrade_manager.tscn"
 SummonManager="*res://base_entities/SummonManager.gd"
+QuestManager="*res://quest/quest_manager.gd"
 
 [display]
 

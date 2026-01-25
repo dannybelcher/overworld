@@ -31,6 +31,7 @@ const STAR_ICON = preload("uid://6dexhg77ssa5")
 @onready var defense: Label = $"TabContainer/Skills and Stats/Stats/HBoxContainer5/Defense"
 @onready var buffs: Label = $"TabContainer/Skills and Stats/Stats/HBoxContainer6/Buffs"
 @onready var debuffs: Label = $"TabContainer/Skills and Stats/Stats/HBoxContainer7/Debuffs"
+@onready var quest_box: VBoxContainer = %QuestBox
 
 
 var player: Player
@@ -58,6 +59,8 @@ func initialize() -> void:
 	tab_container.set_tab_title(3, "")
 	tab_container.set_tab_title(4, "")
 	tab_container.set_tab_title(5, "")
+	
+	QuestManager.update_quests.connect(on_quest_update)
 	
 	setup_skill_stars()
 	_update_health(player.stats.health)
@@ -156,3 +159,13 @@ func _update_resonance(new_resonance: int):
 	resonance.text = str(player.stats.resonance) + "/" + str(player.stats.max_resonance)
 func _update_stamina(new_stamina: int):
 	stamina.text = str(player.stats.stamina) + "/" + str(player.stats.max_stamina)
+
+func on_quest_update(quests: Array[Quest]):
+	for child in quest_box.get_children():
+		child.queue_free()
+		
+	for quest in quests:
+		var quest_entry = Label.new()
+		
+		quest_entry.text = quest.giver
+		quest_box.add_child(quest_entry)
