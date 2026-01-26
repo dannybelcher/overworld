@@ -39,7 +39,7 @@ func setup_quest_board() -> void:
 		preload("uid://dg3e7kd33a733"): 10,
 		preload("uid://y3j03h85o4mn"): 10
 	})
-	quests[1] = create_quest("Test description 2", 225, "Joey", {}, {"Goblin": 10})
+	quests[1] = create_quest("Test description 2", 225, "Joey", {preload("uid://d0lxkivgn3sbe"): 3}, {"Goblin": 10})
 	quests[2] = create_quest("Test description 3", 445, "Tester 3", {preload("uid://4j5pcjiogb45"): 10})
 
 func create_quest(desc: String, reward: int, giver: String, required_items: Dictionary[Item, int] = {}, required_enemies: Dictionary[String, int] = {}) -> Quest:
@@ -52,7 +52,11 @@ func create_quest(desc: String, reward: int, giver: String, required_items: Dict
 		q.required_enemies = required_enemies
 	if required_items != {}:
 		q.required_items = required_items
-		
+	
+	q.reward_items = {
+		load("res://inventory/items/mining/gems/diamond_uncut.tres"): 4,
+		preload("uid://drrg3yr81q70k"): 1,
+	}
 	q.title = titles.pick_random()
 	return q
 

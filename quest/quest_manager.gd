@@ -90,4 +90,13 @@ func has_completed_quest_for_npc(npc_id: String) -> bool:
 
 func turn_in_active_quest():
 	Inventory.add_gold(active_quest.reward_gold)
+	
+	for item in active_quest.required_items:
+		Inventory.remove_item(item, active_quest.required_items[item])
+		
+	for item in active_quest.reward_items:
+		Inventory.add_item(item, active_quest.reward_items[item])
+		
 	active_quests.remove_at(active_quests.find(active_quest))
+	active_quest = null
+	update_quests.emit(active_quests)
