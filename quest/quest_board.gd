@@ -5,31 +5,20 @@ extends StaticBody2D
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var panel: Panel = $BoardUI/TabContainer
 
-@onready var panels: Array[PanelContainer] = [
+@onready var panels: Array[Panel] = [
 	$BoardUI/TabContainer/Panel,
 	$BoardUI/TabContainer/Panel2,
 	$BoardUI/TabContainer/Panel3
 ]
 
-var titles = {
-	"neutral":[
-		"Help needed",
-		"Help wanted",
-		"Help requested",
-		"Seeking help",
-		"Seeking support",
-		"Assistance required",
-		"Assistance requested",
-		"Request for aid",
-		"Request posted",
-		"Notice",
-		"Public request",
-		"Open request",
-		"Job available",
-		"Work available",
-		"Task available",
-	]
-}
+var titles := [
+	"Help needed",
+	"Help wanted",
+	"Support needed",
+	"Support wanted",
+	"Seeking help",
+	"Seeking support",
+]
 
 func _ready() -> void:
 	panel.visible = false
@@ -42,7 +31,7 @@ func _ready() -> void:
 
 func interact() -> void:
 	panel.visible = !panel.visible
-	get_tree().get_first_node_in_group("player").can_move = !panel.visible
+
 func setup_quest_board() -> void:
 	quests[0] = create_quest("Test description", 100, "Tester", 
 	{
@@ -50,7 +39,7 @@ func setup_quest_board() -> void:
 		preload("uid://dg3e7kd33a733"): 10,
 		preload("uid://y3j03h85o4mn"): 10
 	})
-	quests[1] = create_quest("To anyone reading this, I would be extremely thankful if someone could bring me 5 things of basil and get rid of the goblins that have been terrorizing the mines behind my house.", 225, "Tester 2", {preload("uid://d0lxkivgn3sbe"): 5}, {"Goblin": 10})
+	quests[1] = create_quest("Test description 2", 225, "Tester 2", {preload("uid://d0lxkivgn3sbe"): 5}, {"Goblin": 10})
 	quests[2] = create_quest("Test description 3", 445, "Tester 3", {preload("uid://4j5pcjiogb45"): 10})
 
 func create_quest(desc: String, reward: int, giver: String, required_items: Dictionary[Item, int] = {}, required_enemies: Dictionary[String, int] = {}) -> Quest:
@@ -64,7 +53,7 @@ func create_quest(desc: String, reward: int, giver: String, required_items: Dict
 	if required_items != {}:
 		q.required_items = required_items
 		
-	q.title = titles["neutral"].pick_random()
+	q.title = titles.pick_random()
 	return q
 
 func refresh_board() -> void:
@@ -74,7 +63,7 @@ func refresh_board() -> void:
 		else:
 			populate_panel(panels[i], quests[i])
 
-func populate_panel(panel: PanelContainer, quest: Quest) -> void:
+func populate_panel(panel: Panel, quest: Quest) -> void:
 	panel.visible = true
 
 	var content = panel.get_child(0)
