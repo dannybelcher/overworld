@@ -73,8 +73,7 @@ position = Vector2(-264, 64)
 spawn_pos = NodePath("../../PlayerSpawn")
 
 [node name="Character" parent="YSort" instance=ExtResource("10_20pc6")]
-position = Vector2(720, -744)
-is_merchant = true
+position = Vector2(-320, 88)
 inventory = ExtResource("11_c6i3y")
 services = ExtResource("12_c6i3y")
 open_time = "5:00 AM"

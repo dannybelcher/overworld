@@ -3,6 +3,7 @@ extends Node
 signal update_quests(quests: Array[Quest])
 
 @export var active_quests: Array[Quest] = []
+var active_quest: Quest
 
 func _ready() -> void:
 	if Inventory.has_signal("inventory_changed"):
@@ -62,17 +63,31 @@ func _update_enemy_progress(quest: Quest, enemy_name: String) -> void:
 
 	check_quest_complete(quest)
 
-func check_quest_complete(quest: Quest) -> void:
+func check_quest_complete(quest: Quest) -> bool:
 	for enemy_name in quest.required_enemies:
 		var needed := quest.required_enemies[enemy_name]
 		var current = quest.killed_enemies.get(enemy_name, 0)
 		if current < needed:
-			return
+			return false
 
 	for item in quest.required_items:
 		var needed := quest.required_items[item]
 		var current = quest.collected_items.get(item, 0)
 		if current < needed:
-			return
+			return false
 
 	print("QUEST COMPLETED:", quest.title)
+	return true
+func get_completed_quest_for_npc(npc: String) -> Quest:
+	for quest in active_quests:
+		if quest.giver == npc and check_quest_complete(quest):
+			active_quest = quest
+			return quest
+	return null
+
+func has_completed_quest_for_npc(npc_id: String) -> bool:
+	return get_completed_quest_for_npc(npc_id) != null
+
+func turn_in_active_quest():
+	Inventory.add_gold(active_quest.reward_gold)
+	active_quests.remove_at(active_quests.find(active_quest))

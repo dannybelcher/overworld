@@ -31,6 +31,8 @@ func start_dialogue(npc_id: String) -> void:
 
 	if not current_npc.has_met:
 		start_title = "introduction"
+	elif QuestManager.has_completed_quest_for_npc(current_npc.name):
+		start_title = "quest"
 	elif not current_npc.daily_talked:
 		start_title = "daily_greeting"
 	else:
