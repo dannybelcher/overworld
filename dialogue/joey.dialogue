@@ -51,6 +51,8 @@ Would you like to turn in your quest?
 - Yes
 	{{RelationshipManager.current_npc.name}}: Thank you for completing my quest.
 	do QuestManager.turn_in_active_quest()
+	do RelationshipManager.current_npc.relationship_level += 75
+
 - No
 	if RelationshipManager.current_npc.daily_talked:
 		=> main

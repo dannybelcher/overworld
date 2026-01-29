@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=4 uid="uid://6btlbjwqwq1e"]
+[gd_scene load_steps=18 format=4 uid="uid://6btlbjwqwq1e"]
 
 [ext_resource type="Script" uid="uid://r1ec0sa5g4oi" path="res://main.gd" id="1_0rl1p"]
 [ext_resource type="PackedScene" uid="uid://b3atv84x0m2ym" path="res://tilemap/navigation_layer.tscn" id="2_hri7i"]
@@ -10,6 +10,7 @@
 [ext_resource type="Resource" uid="uid://dtbildc6b7inr" path="res://inventory/shop/inventories/human/general_store_spring_inventory.tres" id="11_c6i3y"]
 [ext_resource type="Resource" uid="uid://d0gkupequie61" path="res://inventory/shop/gemcutter_service.tres" id="12_c6i3y"]
 [ext_resource type="PackedScene" uid="uid://b64rv15do7pks" path="res://tilemap/interior/telescope.tscn" id="13_c6i3y"]
+[ext_resource type="PackedScene" uid="uid://cijppwxq5hkso" path="res://base_entities/NPC/npcs/randel.tscn" id="15_j4qnp"]
 [ext_resource type="PackedScene" uid="uid://b2768i681l2nr" path="res://ui/day_night_manager.tscn" id="18_kjvhd"]
 [ext_resource type="PackedScene" uid="uid://b4c4qctrvbtwc" path="res://base_entities/enemy/Enemy.tscn" id="20_2gh4u"]
 [ext_resource type="PackedScene" uid="uid://djo081qyi3b68" path="res://ui/weather.tscn" id="30_5mvff"]
@@ -84,3 +85,6 @@ skin_tone = 5
 position = Vector2(744, -768)
 stats = SubResource("Resource_2gh4u")
 skin_tone = 5
+
+[node name="Randel" parent="." instance=ExtResource("15_j4qnp")]
+position = Vector2(-360, 32)

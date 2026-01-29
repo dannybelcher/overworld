@@ -243,5 +243,95 @@
 		{ "time": "7:00 PM", "marker": "marker_4", "direction": 3, "area": "overworld" }
 	  ]
 	}
-  }
+  },
+  "randel": {
+	"name": "Randel",
+	"birthday": { "day": 13, "season": 1 },
+	"has_met": false,
+	"daily_talked": false,
+	"gifted_today": false,
+	"gifts_this_week": 0,
+	"dialogue_resource": "res://dialogue/randel.dialogue",
+	"events": {
+	  "event_1": { "has_seen": false, "event_dialogue": "event_1" },
+	  "event_2": { "has_seen": false, "event_dialogue": "event_2" },
+	  "event_3": { "has_seen": false, "event_dialogue": "event_3" }
+	},
+	"gift_preferences": { "loves": [], "likes": [], "neutral": [], "dislikes": [], "hates": [] },
+	"hearts": 0,
+	"relationship_level": 0,
+	"is_marriageable": true,
+	"is_married": false,
+	"has_bouquet": false,
+	"mood": { "current": "neutral", "length": 0 },
+	"social_tags": {
+	  "factions": ["musicians_guild", "adventurers_guild", "necromancers_guild", "seafarers_guild", "scholars_guild"],
+	  "roles": ["villager", "merchant", "knight", "traveler", "clergy"],
+	  "status": ["commoner", "noble", "elder", "leader", "guildmaster"]
+	},
+	"relationships": { "rivals": [], "family": [], "friends": [] },
+	"flags": {},
+	"schedule": {
+	  "rain": [
+		{ "time": "9:00 AM", "marker": "marker_2", "direction": 0, "area": "overworld" },
+		{ "time": "2:00 PM", "marker": "marker_3", "direction": 1, "area": "shop_1" },
+		{ "time": "7:00 PM", "marker": "marker_4", "direction": 3, "area": "overworld" }
+	  ],
+	  "Mon": [
+		{ "time": "6:00 AM", "marker": "marker_1", "direction": 0, "area": "overworld" },
+		{ "time": "12:00 PM", "marker": "marker_2", "direction": 1, "area": "shop_1" },
+		{ "time": "6:00 PM", "marker": "marker_4", "direction": 3, "area": "overworld" }
+	  ],
+	  "Tue": [
+		{ "time": "7:00 AM", "marker": "marker_1", "direction": 0, "area": "overworld" },
+		{ "time": "1:00 PM", "marker": "marker_3", "direction": 2, "area": "shop_1" },
+		{ "time": "7:00 PM", "marker": "marker_4", "direction": 3, "area": "overworld" }
+	  ],
+	  "Wed": [
+		{ "time": "8:00 AM", "marker": "marker_2", "direction": 1, "area": "overworld" },
+		{ "time": "2:00 PM", "marker": "marker_1", "direction": 0, "area": "shop_1" },
+		{ "time": "6:30 PM", "marker": "marker_4", "direction": 3, "area": "overworld" }
+	  ],
+	  "Thu": [
+		{ "time": "9:00 AM", "marker": "marker_1", "direction": 0, "area": "overworld" },
+		{ "time": "3:00 PM", "marker": "marker_2", "direction": 2, "area": "shop_1" },
+		{ "time": "8:00 PM", "marker": "marker_4", "direction": 3, "area": "overworld" }
+	  ],
+	  "Fri": [
+		{ "time": "6:30 AM", "marker": "marker_1", "direction": 0, "area": "overworld" },
+		{ "time": "5:00 PM", "marker": "marker_3", "direction": 1, "area": "shop_1" },
+		{ "time": "9:00 PM", "marker": "marker_4", "direction": 3, "area": "overworld" }
+	  ],
+	  "Sat": [
+		{ "time": "8:00 AM", "marker": "marker_2", "direction": 0, "area": "overworld" },
+		{ "time": "2:00 PM", "marker": "marker_3", "direction": 2, "area": "shop_1" },
+		{ "time": "7:00 PM", "marker": "marker_4", "direction": 3, "area": "overworld" }
+	  ],
+	  "Sun": [
+		{ "time": "10:00 AM", "marker": "marker_3", "direction": 1, "area": "overworld" },
+		{ "time": "1:00 PM", "marker": "marker_2", "direction": 0, "area": "shop_1" },
+		{ "time": "6:00 PM", "marker": "marker_4", "direction": 3, "area": "overworld" }
+	  ],
+	  "winter": [
+		{ "time": "9:00 AM", "marker": "marker_1", "direction": 0, "area": "overworld" },
+		{ "time": "2:00 PM", "marker": "marker_2", "direction": 1, "area": "shop_1" },
+		{ "time": "6:00 PM", "marker": "marker_4", "direction": 3, "area": "overworld" }
+	  ],
+	  "spring": [
+		{ "time": "6:00 AM", "marker": "marker_1", "direction": 0, "area": "overworld" },
+		{ "time": "12:00 PM", "marker": "marker_2", "direction": 2, "area": "shop_1" },
+		{ "time": "6:30 PM", "marker": "marker_4", "direction": 3, "area": "overworld" }
+	  ],
+	  "summer": [
+		{ "time": "5:30 AM", "marker": "marker_1", "direction": 0, "area": "overworld" },
+		{ "time": "11:30 AM", "marker": "marker_3", "direction": 1, "area": "shop_1" },
+		{ "time": "7:00 PM", "marker": "marker_4", "direction": 3, "area": "overworld" }
+	  ],
+	  "fall": [
+		{ "time": "7:00 AM", "marker": "marker_1", "direction": 0, "area": "overworld" },
+		{ "time": "1:00 PM", "marker": "marker_2", "direction": 0, "area": "shop_1" },
+		{ "time": "6:30 PM", "marker": "marker_4", "direction": 3, "area": "overworld" }
+	  ]
+	}
+  },
 }
