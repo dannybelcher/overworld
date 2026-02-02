@@ -13,3 +13,10 @@ func _ready() -> void:
 	
 func _process(delta: float) -> void:
 	pass
+
+func interact():
+	pass
+	#open up menu
+	#show recipes available
+	#click to make
+	#craft using crafting manager

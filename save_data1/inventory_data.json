@@ -9,9 +9,9 @@
 			"quality": -1.0
 		},
 		{
-			"amount": 99.0,
+			"amount": 1.0,
 			"index": 1.0,
-			"item_resource_path": "res://inventory/items/farming/forageable/sap.tres",
+			"item_resource_path": "res://inventory/items/farming/pickaxe.tres",
 			"quality": -1.0
 		},
 		{

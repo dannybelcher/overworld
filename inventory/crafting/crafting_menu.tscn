@@ -1,0 +1,94 @@
+[gd_scene load_steps=9 format=3 uid="uid://bt1k47ppf3umy"]
+
+[ext_resource type="Texture2D" uid="uid://c1cgbh4gvhsau" path="res://assets/UI/UI/Book_UI.png" id="1_j1nyt"]
+[ext_resource type="PackedScene" uid="uid://b0638j2op7g7b" path="res://inventory/crafting/crafting_panel.tscn" id="2_5uhd2"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0kyu1"]
+texture = ExtResource("1_j1nyt")
+texture_margin_left = 64.0
+texture_margin_top = 64.0
+texture_margin_right = 64.0
+texture_margin_bottom = 64.0
+region_rect = Rect2(8, 6, 224, 133)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nndt3"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4cvjw"]
+texture = ExtResource("1_j1nyt")
+texture_margin_left = 4.0
+texture_margin_top = 8.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+region_rect = Rect2(590, 26, 20, 18)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xx56x"]
+texture = ExtResource("1_j1nyt")
+texture_margin_left = 4.0
+texture_margin_top = 8.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+region_rect = Rect2(623, 28, 20, 21)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_c64h4"]
+texture = ExtResource("1_j1nyt")
+texture_margin_left = 4.0
+texture_margin_top = 8.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+region_rect = Rect2(623, 76, 20, 21)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hu2fm"]
+texture = ExtResource("1_j1nyt")
+texture_margin_left = 4.0
+texture_margin_top = 8.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+region_rect = Rect2(623, 76, 20, 21)
+
+[node name="CraftingMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TabContainer" type="TabContainer" parent="."]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 44.0
+offset_right = 528.0
+offset_bottom = 270.0
+theme_override_constants/tab_separation = 2
+theme_override_constants/icon_separation = 0
+theme_override_styles/panel = SubResource("StyleBoxTexture_0kyu1")
+theme_override_styles/tabbar_background = SubResource("StyleBoxEmpty_nndt3")
+theme_override_styles/tab_unselected = SubResource("StyleBoxTexture_4cvjw")
+theme_override_styles/tab_hovered = SubResource("StyleBoxTexture_xx56x")
+theme_override_styles/tab_selected = SubResource("StyleBoxTexture_c64h4")
+theme_override_styles/tab_focus = SubResource("StyleBoxTexture_hu2fm")
+current_tab = 0
+tabs_visible = false
+
+[node name="Crafting and Alchemy" type="Control" parent="TabContainer"]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="ScrollContainer" type="ScrollContainer" parent="TabContainer/Crafting and Alchemy"]
+layout_mode = 0
+offset_left = -48.0
+offset_top = -49.0
+offset_right = 134.0
+offset_bottom = 151.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Crafting and Alchemy/ScrollContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabContainer/Crafting and Alchemy/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+text = "Crafting
+"
+
+[node name="CraftingPanel" parent="TabContainer/Crafting and Alchemy/ScrollContainer/VBoxContainer" instance=ExtResource("2_5uhd2")]
+layout_mode = 2
+columns = 4

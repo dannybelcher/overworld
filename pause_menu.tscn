@@ -69,10 +69,9 @@ theme_override_styles/tab_unselected = SubResource("StyleBoxTexture_nwcfo")
 theme_override_styles/tab_hovered = SubResource("StyleBoxTexture_p81d2")
 theme_override_styles/tab_selected = SubResource("StyleBoxTexture_05uyy")
 theme_override_styles/tab_focus = SubResource("StyleBoxTexture_2nc7s")
-current_tab = 3
+current_tab = 0
 
 [node name="Crafting and Alchemy" type="Control" parent="TabContainer"]
-visible = false
 layout_mode = 2
 metadata/_tab_index = 0
 
@@ -371,6 +370,7 @@ layout_mode = 2
 text = "100/100"
 
 [node name="Journal" type="Control" parent="TabContainer"]
+visible = false
 layout_mode = 2
 metadata/_tab_index = 3
 

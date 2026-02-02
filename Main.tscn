@@ -11,7 +11,7 @@
 [ext_resource type="Resource" uid="uid://d0gkupequie61" path="res://inventory/shop/gemcutter_service.tres" id="12_c6i3y"]
 [ext_resource type="PackedScene" uid="uid://b64rv15do7pks" path="res://tilemap/interior/telescope.tscn" id="13_c6i3y"]
 [ext_resource type="PackedScene" uid="uid://cijppwxq5hkso" path="res://base_entities/NPC/npcs/randel.tscn" id="15_j4qnp"]
-[ext_resource type="Texture2D" uid="uid://5y4wmodnmr5x" path="res://assets/Fantasy Interior/Props/cauldron.png" id="16_fpfj3"]
+[ext_resource type="PackedScene" uid="uid://bef1f4so0ud8g" path="res://inventory/crafting/crafting_table.tscn" id="16_fpfj3"]
 [ext_resource type="PackedScene" uid="uid://b2768i681l2nr" path="res://ui/day_night_manager.tscn" id="18_kjvhd"]
 [ext_resource type="PackedScene" uid="uid://b4c4qctrvbtwc" path="res://base_entities/enemy/Enemy.tscn" id="20_2gh4u"]
 [ext_resource type="PackedScene" uid="uid://djo081qyi3b68" path="res://ui/weather.tscn" id="30_5mvff"]
@@ -43,7 +43,6 @@ offset_bottom = 40.0
 [node name="WeatherUI" parent="UI" instance=ExtResource("30_5mvff")]
 
 [node name="DayNightManager" parent="UI" instance=ExtResource("18_kjvhd")]
-visible = false
 layout_mode = 0
 mouse_filter = 2
 start_phase = 2
@@ -90,6 +89,5 @@ skin_tone = 5
 [node name="Randel" parent="." instance=ExtResource("15_j4qnp")]
 position = Vector2(-360, 32)
 
-[node name="Cauldron" type="Sprite2D" parent="."]
-position = Vector2(-272, 96)
-texture = ExtResource("16_fpfj3")
+[node name="CraftingTable" parent="." instance=ExtResource("16_fpfj3")]
+position = Vector2(-256, 96)

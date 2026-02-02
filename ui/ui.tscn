@@ -1,6 +1,7 @@
-[gd_scene load_steps=3 format=3 uid="uid://b2p5fwxw28cnw"]
+[gd_scene load_steps=4 format=3 uid="uid://b2p5fwxw28cnw"]
 
 [ext_resource type="PackedScene" uid="uid://bb8rlu24m723b" path="res://ui/StatUI.tscn" id="1_m6e0p"]
+[ext_resource type="PackedScene" uid="uid://bt1k47ppf3umy" path="res://inventory/crafting/crafting_menu.tscn" id="3_vkava"]
 [ext_resource type="Script" uid="uid://cgv14b55ofpb0" path="res://ui/fade_rect.gd" id="3_wl5ax"]
 
 [node name="UI" type="CanvasLayer" groups=["ui"]]
@@ -17,3 +18,5 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 0)
 script = ExtResource("3_wl5ax")
+
+[node name="CraftingMenu" parent="." instance=ExtResource("3_vkava")]
