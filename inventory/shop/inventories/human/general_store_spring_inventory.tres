@@ -1,20 +1,24 @@
-[gd_resource type="Resource" script_class="CharacterInventory" load_steps=8 format=3 uid="uid://dtbildc6b7inr"]
+[gd_resource type="Resource" script_class="CharacterInventory" load_steps=10 format=3 uid="uid://dtbildc6b7inr"]
 
 [ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_kmbip"]
-[ext_resource type="Resource" uid="uid://c7a4s852lpiyv" path="res://inventory/items/weapons/sword2.tres" id="2_5yvgq"]
 [ext_resource type="Script" uid="uid://d0d26ubldyk4y" path="res://inventory/shop/character_inventory.gd" id="2_dgnsl"]
-[ext_resource type="Resource" uid="uid://byh8xw3vn7r1u" path="res://inventory/items/weapons/spear1.tres" id="3_yr81a"]
-[ext_resource type="Resource" uid="uid://cw2748ew3pjeb" path="res://inventory/items/weapons/hammer.tres" id="4_hu0lt"]
-[ext_resource type="Resource" uid="uid://dy07tdlcqcviw" path="res://inventory/items/weapons/crossbow.tres" id="5_tvck3"]
-[ext_resource type="Resource" uid="uid://cx6lrkfowbhac" path="res://inventory/items/weapons/ammo/bolts/adamantite.tres" id="6_yr81a"]
+[ext_resource type="Resource" uid="uid://bsnfsdi4lcb5" path="res://inventory/items/farming/seeds/wheat.tres" id="2_tvck3"]
+[ext_resource type="Resource" uid="uid://c6p1j0xntq3hy" path="res://inventory/items/farming/crops/carrot.tres" id="3_xq315"]
+[ext_resource type="Resource" uid="uid://drero8tfodwll" path="res://inventory/items/farming/crops/onion.tres" id="4_qg3wf"]
+[ext_resource type="Resource" uid="uid://dao11d3ms3fp0" path="res://inventory/items/farming/crops/potato.tres" id="5_1efuq"]
+[ext_resource type="Resource" uid="uid://bq14i2bco3rcb" path="res://inventory/items/farming/crops/tulip.tres" id="6_ltnij"]
+[ext_resource type="Resource" uid="uid://ej27dwbmt62g" path="res://inventory/items/farming/crops/daffodil.tres" id="7_gapkq"]
+[ext_resource type="Resource" uid="uid://woe8j36r3fkm" path="res://inventory/items/farming/crops/daisy.tres" id="8_7fqxv"]
 
 [resource]
 script = ExtResource("2_dgnsl")
 inventory = Dictionary[ExtResource("1_kmbip"), int]({
-ExtResource("2_5yvgq"): 1,
-ExtResource("3_yr81a"): 1,
-ExtResource("4_hu0lt"): 1,
-ExtResource("5_tvck3"): 1,
-ExtResource("6_yr81a"): 88
+ExtResource("2_tvck3"): 99,
+ExtResource("3_xq315"): 99,
+ExtResource("4_qg3wf"): 99,
+ExtResource("5_1efuq"): 99,
+ExtResource("6_ltnij"): 99,
+ExtResource("7_gapkq"): 99,
+ExtResource("8_7fqxv"): 99
 })
 metadata/_custom_type_script = "uid://d0d26ubldyk4y"

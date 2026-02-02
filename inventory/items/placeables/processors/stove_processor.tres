@@ -1,7 +1,8 @@
-[gd_resource type="Resource" script_class="PlaceableItem" load_steps=3 format=3 uid="uid://cnky286dps057"]
+[gd_resource type="Resource" script_class="PlaceableItem" load_steps=4 format=3 uid="uid://cnky286dps057"]
 
 [ext_resource type="Texture2D" uid="uid://bm1eqrvcb4mvv" path="res://assets/Fantasy Interior/Props/Animated/stove_animated.png" id="1_gyujh"]
 [ext_resource type="Script" uid="uid://dims768q6qlt" path="res://inventory/placeable_item.gd" id="2_7513q"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="3_ad4ng"]
 
 [resource]
 script = ExtResource("2_7513q")
@@ -9,19 +10,13 @@ type = 1
 name = "Stove"
 description = "Simple stove"
 icon = ExtResource("1_gyujh")
-actions = Array[String](["Use", "Drop", "Inspect"])
-stackable = false
-max_stack_size = 64
-rarity = 0
-item_type = 15
-value = 1
 use_region = true
 region_pos = Vector2i(0, 0)
 region_size = Vector2i(48, 48)
-placement_size = Vector2(2, 2)
-giftable = true
-collision_size = Vector2(16, 16)
-collision_offset = Vector2(0, 0)
+stackable = false
+max_stack_size = 64
+item_type = 15
 effect_type = 3
 effect_value = 20
+placement_size = Vector2(2, 2)
 metadata/_custom_type_script = "uid://uc5svyyewjf8"

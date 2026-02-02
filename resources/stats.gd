@@ -227,7 +227,8 @@ func calculate_combat_stats() -> void:
 		return
 	
 	max_health = 50 + (10 * levels[Skill.COMBAT])
-	max_resonance = 100 + (10 * levels[Skill.MAGIC])
+	max_resonance = 50 + (10 * levels[Skill.MAGIC])
+	max_stamina = 50 + (10 * levels[Skill.FARMING])
 	speed = 50 + (2 * levels[Skill.FORAGING])
 
 	max_health += racial_bonus_health
