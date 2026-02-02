@@ -58,7 +58,7 @@ func has_item(item: Item, amount: int = 1) -> bool:
 	return get_item_count(item) >= amount
 
 func toggle():
-	if initialized:
+	if initialized and !get_tree().get_first_node_in_group("crafting_menu").visible:
 		Inventory.grid.visible = !Inventory.grid.visible
 		grid_bg.visible = !grid_bg.visible
 		hotbar_bg.visible = !hotbar_bg.visible

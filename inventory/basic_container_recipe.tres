@@ -7,6 +7,7 @@
 
 [resource]
 script = ExtResource("7_de5hp")
+type = 1
 name = "Basic Chest"
 ingredients = Dictionary[ExtResource("2_66yws"), int]({
 ExtResource("2_0hq71"): 4

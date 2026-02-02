@@ -8,10 +8,6 @@
 [resource]
 script = ExtResource("3_nkwxi")
 name = "Furnace"
-description = ""
-use_region = false
-region_pos = Vector2i(16, 16)
-region_size = Vector2i(16, 16)
 ingredients = Dictionary[ExtResource("1_hecwq"), int]({
 ExtResource("2_cfp1b"): 4
 })

@@ -1,6 +1,9 @@
 extends Resource
 class_name CraftingRecipe
 
+enum Type { CRAFTING, ALCHEMY, COOKING }
+
+@export var type: Type
 @export var name: String
 @export var description: String
 @export var icon: Texture2D

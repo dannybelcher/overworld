@@ -1,8 +1,7 @@
-[gd_scene load_steps=10 format=3 uid="uid://cr55a5v7a312w"]
+[gd_scene load_steps=9 format=3 uid="uid://cr55a5v7a312w"]
 
 [ext_resource type="Texture2D" uid="uid://c1cgbh4gvhsau" path="res://assets/UI/UI/Book_UI.png" id="1_hdmo1"]
 [ext_resource type="Script" uid="uid://cemrk0x26tmkp" path="res://pause_menu.gd" id="1_nwcfo"]
-[ext_resource type="PackedScene" uid="uid://b0638j2op7g7b" path="res://inventory/crafting/crafting_panel.tscn" id="3_05uyy"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hdmo1"]
 texture = ExtResource("1_hdmo1")
@@ -90,10 +89,6 @@ layout_mode = 2
 text = "Crafting
 "
 
-[node name="CraftingPanel" parent="TabContainer/Crafting and Alchemy/ScrollContainer/VBoxContainer" instance=ExtResource("3_05uyy")]
-layout_mode = 2
-columns = 4
-
 [node name="VBoxContainer2" type="VBoxContainer" parent="TabContainer/Crafting and Alchemy"]
 layout_mode = 0
 offset_left = 200.0
@@ -105,10 +100,6 @@ offset_bottom = 151.0
 layout_mode = 2
 text = "Alchemy
 "
-
-[node name="CraftingPanel" parent="TabContainer/Crafting and Alchemy/VBoxContainer2" instance=ExtResource("3_05uyy")]
-layout_mode = 2
-columns = 3
 
 [node name="Relationships" type="Control" parent="TabContainer"]
 visible = false

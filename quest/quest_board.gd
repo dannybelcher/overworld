@@ -31,6 +31,8 @@ func _ready() -> void:
 
 func interact() -> void:
 	panel.visible = !panel.visible
+	GameManager.set_is_paused(panel.visible)
+
 
 func setup_quest_board() -> void:
 	quests[0] = create_quest("Test description", 100, "Tester", 
