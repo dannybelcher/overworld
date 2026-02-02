@@ -53,7 +53,6 @@ enabled=PackedStringArray("res://addons/dialogue_manager/plugin.cfg")
 player=""
 Instrument=""
 inventory=""
-crafting_panel=""
 crafting_manager=""
 hotbar=""
 farming_layer=""
@@ -83,6 +82,8 @@ goddess_statue=""
 portrait=""
 gold=""
 music_manager=""
+crafting_menu=""
+crafting_panel=""
 
 [gui]
 

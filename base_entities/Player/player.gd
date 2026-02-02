@@ -63,9 +63,6 @@ func setup_stats():
 	GameManager.apply_pending_player_stats()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if GameManager.is_paused:
-		return
-		
 	super._unhandled_input(event)
 	
 	if event.is_action_pressed("toggle_light"):
@@ -77,7 +74,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("do_action"):
 		do_action()
 	
-	if can_move:
+	if can_move and not GameManager.is_paused:
 		if event.is_action_pressed("jump"):
 			stats.add_experience(Stats.Skill.FARMING, 10000)
 			jump_just_pressed = true

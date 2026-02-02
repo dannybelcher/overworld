@@ -78,6 +78,7 @@ size = Vector2(16, 16)
 size = Vector2(16, 16)
 
 [node name="CraftingTable" type="StaticBody2D"]
+collision_layer = 257
 script = ExtResource("1_m6q84")
 type = 1
 

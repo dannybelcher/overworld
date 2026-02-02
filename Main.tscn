@@ -43,6 +43,7 @@ offset_bottom = 40.0
 [node name="WeatherUI" parent="UI" instance=ExtResource("30_5mvff")]
 
 [node name="DayNightManager" parent="UI" instance=ExtResource("18_kjvhd")]
+visible = false
 layout_mode = 0
 mouse_filter = 2
 start_phase = 2

@@ -15,8 +15,9 @@ func _process(delta: float) -> void:
 	pass
 
 func interact():
-	pass
-	#open up menu
+	var c_m = get_tree().get_first_node_in_group("crafting_menu")
+	c_m.visible = !c_m.visible
+	GameManager.set_is_paused(c_m.visible)
 	#show recipes available
 	#click to make
 	#craft using crafting manager
