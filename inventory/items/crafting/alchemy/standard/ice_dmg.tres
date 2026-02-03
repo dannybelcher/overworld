@@ -4,4 +4,5 @@
 
 [resource]
 script = ExtResource("1_mao0i")
+name = "Essense of ice"
 metadata/_custom_type_script = "uid://uc5svyyewjf8"

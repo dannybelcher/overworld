@@ -4,4 +4,6 @@
 
 [resource]
 script = ExtResource("1_uqwsh")
+name = "Speed potion"
+description = "Basic potion of attack. Increase base attack level"
 metadata/_custom_type_script = "uid://uc5svyyewjf8"

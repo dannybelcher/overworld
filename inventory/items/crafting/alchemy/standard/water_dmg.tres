@@ -4,4 +4,5 @@
 
 [resource]
 script = ExtResource("1_64qo4")
+name = "Essence of water"
 metadata/_custom_type_script = "uid://uc5svyyewjf8"

@@ -5,4 +5,5 @@
 [resource]
 script = ExtResource("1_cvpux")
 name = "Potion of farming"
+description = "Basic potion of combat. Increases xp gain and proficiency with related tools."
 metadata/_custom_type_script = "uid://uc5svyyewjf8"

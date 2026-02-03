@@ -4,4 +4,6 @@
 
 [resource]
 script = ExtResource("1_8bygj")
+name = "Potion of mining"
+description = "Basic potion of combat. Increases xp gain and proficiency with related tools."
 metadata/_custom_type_script = "uid://uc5svyyewjf8"
