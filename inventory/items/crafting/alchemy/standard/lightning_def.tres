@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="Item" load_steps=2 format=3 uid="uid://ba44f2gxakp3h"]
+
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_ldv44"]
+
+[resource]
+script = ExtResource("1_ldv44")
+name = "Elixir of fire"
+metadata/_custom_type_script = "uid://uc5svyyewjf8"

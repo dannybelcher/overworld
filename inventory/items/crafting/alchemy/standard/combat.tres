@@ -4,4 +4,5 @@
 
 [resource]
 script = ExtResource("1_3q7dl")
+name = "Potion of combat"
 metadata/_custom_type_script = "uid://uc5svyyewjf8"
