@@ -5,8 +5,8 @@
 
 [resource]
 script = ExtResource("2_33cf3")
-name = "Armor polish of fire"
-description = "Armor polish infused with the essence of heat and flames. Add it to armor to increase protection to fire-based attacks."
+name = "Major armor polish of fire"
+description = "Major armor polish infused with the essence of heat and flames. Add it to armor to increase protection to fire-based attacks."
 icon = ExtResource("1_xwu4t")
 use_region = true
 region_pos = Vector2i(336, 0)

@@ -5,8 +5,8 @@
 
 [resource]
 script = ExtResource("2_b038b")
-name = "Armor polish of water"
-description = "Armor polish infused with the essence of the oceans, rivers, and lakes. Add it to armor to increase protection to water-based attacks."
+name = "Major armor polish of water"
+description = "Major armor polish infused with the essence of the oceans, rivers, and lakes. Add it to armor to increase protection to water-based attacks."
 icon = ExtResource("1_1vuhx")
 use_region = true
 region_pos = Vector2i(320, 0)

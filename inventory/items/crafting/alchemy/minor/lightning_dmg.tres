@@ -5,8 +5,8 @@
 
 [resource]
 script = ExtResource("2_e35v2")
-name = "Weapon oil of lightning"
-description = "Weapon oil infused with the power of lightning. Apply it to a weapon to deal lightning-based attacks."
+name = "Minor weapon oil of lightning"
+description = "Minor weapon oil infused with the power of lightning. Apply it to a weapon to deal lightning-based attacks."
 icon = ExtResource("1_elfoy")
 use_region = true
 region_pos = Vector2i(304, 32)

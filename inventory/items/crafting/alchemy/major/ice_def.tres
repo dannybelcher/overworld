@@ -5,8 +5,8 @@
 
 [resource]
 script = ExtResource("2_qwjk1")
-name = "Armor polish of ice"
-description = "Armor polish infused with the essence of frost and snow. Add it to armor to increase protection to ice."
+name = "Major armor polish of ice"
+description = "Major armor polish infused with the essence of frost and snow. Add it to armor to increase protection to ice."
 icon = ExtResource("1_kib5m")
 use_region = true
 region_pos = Vector2i(352, 0)

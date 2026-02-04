@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("2_hy17d")
-name = "Weapon oil of ice"
+name = "Minor weapon oil of ice"
 icon = ExtResource("1_edvjf")
 use_region = true
 region_pos = Vector2i(272, 32)

@@ -5,8 +5,8 @@
 
 [resource]
 script = ExtResource("2_aeb6x")
-name = "Armor polish of nature"
-description = "Armor polish infused with the essence of the earth. Add it to armor to increase protection to nature-based attacks."
+name = "Minor armor polish of nature"
+description = "Minor armor polish infused with the essence of the earth. Add it to armor to increase protection to nature-based attacks."
 icon = ExtResource("1_6yuje")
 use_region = true
 region_pos = Vector2i(368, 32)

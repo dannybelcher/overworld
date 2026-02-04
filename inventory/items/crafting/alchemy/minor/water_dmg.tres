@@ -5,8 +5,8 @@
 
 [resource]
 script = ExtResource("2_goaqq")
-name = "Weapon oil of water"
-description = "Weapon oil infused with the power of water. Apply it to a weapon to deal water-based attacks."
+name = "Minor weapon oil of water"
+description = "Minor weapon oil infused with the power of water. Apply it to a weapon to deal water-based attacks."
 icon = ExtResource("1_idfjv")
 use_region = true
 region_pos = Vector2i(240, 32)

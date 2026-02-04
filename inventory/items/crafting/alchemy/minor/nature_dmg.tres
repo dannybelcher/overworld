@@ -5,8 +5,8 @@
 
 [resource]
 script = ExtResource("2_drqjx")
-name = "Weapon oil of nature"
-description = "Weapon oil infused with the power of nature. Apply it to a weapon to deal nature-based attacks."
+name = "Minor weapon oil of nature"
+description = "Minor weapon oil infused with the power of nature. Apply it to a weapon to deal nature-based attacks."
 icon = ExtResource("1_5ojk8")
 use_region = true
 region_pos = Vector2i(288, 32)
