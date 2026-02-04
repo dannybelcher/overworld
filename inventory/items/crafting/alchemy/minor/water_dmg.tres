@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://d2ttca5w5jqla"]
+
+[ext_resource type="Texture2D" uid="uid://obhs4oaj2ocf" path="res://assets/Fantasy Interior/potions.png" id="1_idfjv"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="2_goaqq"]
+
+[resource]
+script = ExtResource("2_goaqq")
+name = "Weapon oil of water"
+description = "Weapon oil infused with the power of water. Apply it to a weapon to deal water-based attacks."
+icon = ExtResource("1_idfjv")
+use_region = true
+region_pos = Vector2i(240, 32)
+stackable = false
+metadata/_custom_type_script = "uid://uc5svyyewjf8"

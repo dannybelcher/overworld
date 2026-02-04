@@ -1,7 +1,14 @@
-[gd_resource type="Resource" script_class="Item" load_steps=2 format=3 uid="uid://bmnoqhgx7ehwv"]
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://bmnoqhgx7ehwv"]
 
-[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_8yak1"]
+[ext_resource type="Texture2D" uid="uid://obhs4oaj2ocf" path="res://assets/Fantasy Interior/potions.png" id="1_tk1rk"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="2_0st5m"]
 
 [resource]
-script = ExtResource("1_8yak1")
+script = ExtResource("2_0st5m")
+name = "Major potion of shielding"
+description = "Major potion of shielding. Increases base defense level for a short duration."
+icon = ExtResource("1_tk1rk")
+use_region = true
+region_pos = Vector2i(192, 0)
+stackable = false
 metadata/_custom_type_script = "uid://uc5svyyewjf8"

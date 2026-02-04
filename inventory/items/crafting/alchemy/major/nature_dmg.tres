@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://br6c5ywfatdrl"]
+
+[ext_resource type="Texture2D" uid="uid://obhs4oaj2ocf" path="res://assets/Fantasy Interior/potions.png" id="1_niftr"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="2_pxm3w"]
+
+[resource]
+script = ExtResource("2_pxm3w")
+name = "Weapon oil of nature"
+description = "Weapon oil infused with the power of nature. Apply it to a weapon to deal nature-based attacks."
+icon = ExtResource("1_niftr")
+use_region = true
+region_pos = Vector2i(288, 0)
+stackable = false
+metadata/_custom_type_script = "uid://uc5svyyewjf8"

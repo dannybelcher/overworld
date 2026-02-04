@@ -1,7 +1,14 @@
-[gd_resource type="Resource" script_class="Item" load_steps=2 format=3 uid="uid://jijx5nhy74la"]
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://jijx5nhy74la"]
 
-[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_6gsue"]
+[ext_resource type="Texture2D" uid="uid://obhs4oaj2ocf" path="res://assets/Fantasy Interior/potions.png" id="1_tsf4g"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="2_i4mfe"]
 
 [resource]
-script = ExtResource("1_6gsue")
+script = ExtResource("2_i4mfe")
+name = "Weapon oil of fire"
+description = "Weapon oil infused with the power of fire. Apply it to a weapon to deal fire-based attacks."
+icon = ExtResource("1_tsf4g")
+use_region = true
+region_pos = Vector2i(256, 32)
+stackable = false
 metadata/_custom_type_script = "uid://uc5svyyewjf8"

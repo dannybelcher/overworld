@@ -1,7 +1,14 @@
-[gd_resource type="Resource" script_class="Item" load_steps=2 format=3 uid="uid://c2g161yf7t2ji"]
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://c2g161yf7t2ji"]
 
-[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_n6m83"]
+[ext_resource type="Texture2D" uid="uid://obhs4oaj2ocf" path="res://assets/Fantasy Interior/potions.png" id="1_8cxk0"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="2_jr17w"]
 
 [resource]
-script = ExtResource("1_n6m83")
+script = ExtResource("2_jr17w")
+name = "Minor potion of arcana"
+description = "Minor potion of arcana. Increases base resonance level for a short duration."
+icon = ExtResource("1_8cxk0")
+use_region = true
+region_pos = Vector2i(176, 32)
+stackable = false
 metadata/_custom_type_script = "uid://uc5svyyewjf8"

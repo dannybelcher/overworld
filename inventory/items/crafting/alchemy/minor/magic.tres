@@ -1,7 +1,14 @@
-[gd_resource type="Resource" script_class="Item" load_steps=2 format=3 uid="uid://binnxe3qgm5k"]
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://binnxe3qgm5k"]
 
-[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_hcg57"]
+[ext_resource type="Texture2D" uid="uid://obhs4oaj2ocf" path="res://assets/Fantasy Interior/potions.png" id="1_x3s2m"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="2_jsdut"]
 
 [resource]
-script = ExtResource("1_hcg57")
+script = ExtResource("2_jsdut")
+name = "Minor potion of magic"
+description = "Minor potion of magic. Increases xp gain and proficiency with related tools for a short duration."
+icon = ExtResource("1_x3s2m")
+use_region = true
+region_pos = Vector2i(112, 32)
+stackable = false
 metadata/_custom_type_script = "uid://uc5svyyewjf8"

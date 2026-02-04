@@ -1,7 +1,14 @@
-[gd_resource type="Resource" script_class="Item" load_steps=2 format=3 uid="uid://dbumx0h0kdif2"]
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://dbumx0h0kdif2"]
 
-[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_2di4b"]
+[ext_resource type="Texture2D" uid="uid://obhs4oaj2ocf" path="res://assets/Fantasy Interior/potions.png" id="1_elfoy"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="2_e35v2"]
 
 [resource]
-script = ExtResource("1_2di4b")
+script = ExtResource("2_e35v2")
+name = "Weapon oil of lightning"
+description = "Weapon oil infused with the power of lightning. Apply it to a weapon to deal lightning-based attacks."
+icon = ExtResource("1_elfoy")
+use_region = true
+region_pos = Vector2i(304, 32)
+stackable = false
 metadata/_custom_type_script = "uid://uc5svyyewjf8"

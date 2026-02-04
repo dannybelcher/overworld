@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://crtfo6yv5afyv"]
+
+[ext_resource type="Texture2D" uid="uid://obhs4oaj2ocf" path="res://assets/Fantasy Interior/potions.png" id="1_ssig2"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="2_miwir"]
+
+[resource]
+script = ExtResource("2_miwir")
+name = "Armor polish of fire"
+description = "Armor polish infused with the essence of heat and flames. Add it to armor to increase protection to fire-based attacks."
+icon = ExtResource("1_ssig2")
+use_region = true
+region_pos = Vector2i(336, 32)
+stackable = false
+metadata/_custom_type_script = "uid://uc5svyyewjf8"

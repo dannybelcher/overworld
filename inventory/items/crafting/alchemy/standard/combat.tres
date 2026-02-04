@@ -1,9 +1,13 @@
-[gd_resource type="Resource" script_class="Item" load_steps=2 format=3 uid="uid://qqxu4r0n1btm"]
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://qqxu4r0n1btm"]
 
 [ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_3q7dl"]
+[ext_resource type="Texture2D" uid="uid://obhs4oaj2ocf" path="res://assets/Fantasy Interior/potions.png" id="1_v2u3p"]
 
 [resource]
 script = ExtResource("1_3q7dl")
 name = "Potion of combat"
-description = "Basic potion of combat. Increases xp gain and proficiency with related tools."
+description = "Basic potion of combat. Increases xp gain and proficiency with related tools for a short duration."
+icon = ExtResource("1_v2u3p")
+use_region = true
+stackable = false
 metadata/_custom_type_script = "uid://uc5svyyewjf8"

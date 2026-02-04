@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://ieefipd17ych"]
+
+[ext_resource type="Texture2D" uid="uid://obhs4oaj2ocf" path="res://assets/Fantasy Interior/potions.png" id="1_obvjn"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="2_7fmxp"]
+
+[resource]
+script = ExtResource("2_7fmxp")
+name = "Armor polish of lightning"
+description = "Armor polish infused with the essence of sparks. Add it to armor to increase protection to lightning-based attacks."
+icon = ExtResource("1_obvjn")
+use_region = true
+region_pos = Vector2i(384, 32)
+stackable = false
+metadata/_custom_type_script = "uid://uc5svyyewjf8"

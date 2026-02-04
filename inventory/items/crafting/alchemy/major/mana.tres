@@ -1,7 +1,14 @@
-[gd_resource type="Resource" script_class="Item" load_steps=2 format=3 uid="uid://fhknbvo44odc"]
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://fhknbvo44odc"]
 
-[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_cd4hj"]
+[ext_resource type="Texture2D" uid="uid://obhs4oaj2ocf" path="res://assets/Fantasy Interior/potions.png" id="1_qp41d"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="2_s48ch"]
 
 [resource]
-script = ExtResource("1_cd4hj")
+script = ExtResource("2_s48ch")
+name = "Major potion of arcana"
+description = "Major potion of arcana. Increases base resonance level for a short duration."
+icon = ExtResource("1_qp41d")
+use_region = true
+region_pos = Vector2i(176, 0)
+stackable = false
 metadata/_custom_type_script = "uid://uc5svyyewjf8"

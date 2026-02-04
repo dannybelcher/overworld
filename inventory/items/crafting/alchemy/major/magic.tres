@@ -1,7 +1,14 @@
-[gd_resource type="Resource" script_class="Item" load_steps=2 format=3 uid="uid://b736ixd4flf1j"]
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://b736ixd4flf1j"]
 
-[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_iai8d"]
+[ext_resource type="Texture2D" uid="uid://obhs4oaj2ocf" path="res://assets/Fantasy Interior/potions.png" id="1_nyyyd"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="2_ol3fm"]
 
 [resource]
-script = ExtResource("1_iai8d")
+script = ExtResource("2_ol3fm")
+name = "Major potion of magic"
+description = "Major potion of magic. Increases xp gain and proficiency with related tools for a short duration."
+icon = ExtResource("1_nyyyd")
+use_region = true
+region_pos = Vector2i(112, 0)
+stackable = false
 metadata/_custom_type_script = "uid://uc5svyyewjf8"

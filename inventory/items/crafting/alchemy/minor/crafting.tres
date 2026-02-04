@@ -1,7 +1,14 @@
-[gd_resource type="Resource" script_class="Item" load_steps=2 format=3 uid="uid://onhjkylx8xlt"]
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://onhjkylx8xlt"]
 
-[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_dai5h"]
+[ext_resource type="Texture2D" uid="uid://obhs4oaj2ocf" path="res://assets/Fantasy Interior/potions.png" id="1_ho5ac"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="2_1y1jc"]
 
 [resource]
-script = ExtResource("1_dai5h")
+script = ExtResource("2_1y1jc")
+name = "Minor potion of crafting"
+description = "Minor potion of crafting. Increases xp gain and proficiency with related tools for a short duration."
+icon = ExtResource("1_ho5ac")
+use_region = true
+region_pos = Vector2i(32, 32)
+stackable = false
 metadata/_custom_type_script = "uid://uc5svyyewjf8"

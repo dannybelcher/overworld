@@ -1,8 +1,14 @@
-[gd_resource type="Resource" script_class="Item" load_steps=2 format=3 uid="uid://ni4d3kmt1mwk"]
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://ni4d3kmt1mwk"]
 
+[ext_resource type="Texture2D" uid="uid://obhs4oaj2ocf" path="res://assets/Fantasy Interior/potions.png" id="1_mt4ya"]
 [ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_stib1"]
 
 [resource]
 script = ExtResource("1_stib1")
 name = "Armor polish of ice"
+description = "Armor polish infused with the essence of frost and snow. Add it to armor to increase protection to ice."
+icon = ExtResource("1_mt4ya")
+use_region = true
+region_pos = Vector2i(352, 16)
+stackable = false
 metadata/_custom_type_script = "uid://uc5svyyewjf8"

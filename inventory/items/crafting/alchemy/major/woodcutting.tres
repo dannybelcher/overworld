@@ -1,7 +1,14 @@
-[gd_resource type="Resource" script_class="Item" load_steps=2 format=3 uid="uid://buhytoi6dhb5c"]
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://buhytoi6dhb5c"]
 
-[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_3ljxp"]
+[ext_resource type="Texture2D" uid="uid://obhs4oaj2ocf" path="res://assets/Fantasy Interior/potions.png" id="1_p7ukn"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="2_1mym5"]
 
 [resource]
-script = ExtResource("1_3ljxp")
+script = ExtResource("2_1mym5")
+name = "Major potion of woodcutting"
+description = "Major potion of woodcutting. Increases xp gain and proficiency with related tools for a short duration."
+icon = ExtResource("1_p7ukn")
+use_region = true
+region_pos = Vector2i(64, 0)
+stackable = false
 metadata/_custom_type_script = "uid://uc5svyyewjf8"

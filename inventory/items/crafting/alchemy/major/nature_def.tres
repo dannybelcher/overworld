@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://cpp8rax3tkg3k"]
+
+[ext_resource type="Texture2D" uid="uid://obhs4oaj2ocf" path="res://assets/Fantasy Interior/potions.png" id="1_0h42s"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="2_1rdw6"]
+
+[resource]
+script = ExtResource("2_1rdw6")
+name = "Armor polish of nature"
+description = "Armor polish infused with the essence of the earth. Add it to armor to increase protection to nature-based attacks."
+icon = ExtResource("1_0h42s")
+use_region = true
+region_pos = Vector2i(368, 0)
+stackable = false
+metadata/_custom_type_script = "uid://uc5svyyewjf8"

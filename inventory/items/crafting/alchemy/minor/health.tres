@@ -1,7 +1,14 @@
-[gd_resource type="Resource" script_class="Item" load_steps=2 format=3 uid="uid://dosdgggsked80"]
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://dosdgggsked80"]
 
-[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_gut1k"]
+[ext_resource type="Texture2D" uid="uid://obhs4oaj2ocf" path="res://assets/Fantasy Interior/potions.png" id="1_o6il7"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="2_ckn4c"]
 
 [resource]
-script = ExtResource("1_gut1k")
+script = ExtResource("2_ckn4c")
+name = "Minor potion of vitality"
+description = "Minor potion of vitality. Increases base health level"
+icon = ExtResource("1_o6il7")
+use_region = true
+region_pos = Vector2i(144, 32)
+stackable = false
 metadata/_custom_type_script = "uid://uc5svyyewjf8"

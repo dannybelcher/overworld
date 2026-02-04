@@ -1,7 +1,13 @@
-[gd_resource type="Resource" script_class="Item" load_steps=2 format=3 uid="uid://deuqt34cl5nc1"]
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://deuqt34cl5nc1"]
 
-[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_jryii"]
+[ext_resource type="Texture2D" uid="uid://obhs4oaj2ocf" path="res://assets/Fantasy Interior/potions.png" id="1_ocg65"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="2_s0o5n"]
 
 [resource]
-script = ExtResource("1_jryii")
+script = ExtResource("2_s0o5n")
+name = "Major potion of combat"
+description = "Major potion of combat. Increases xp gain and proficiency with related tools for a short duration."
+icon = ExtResource("1_ocg65")
+use_region = true
+stackable = false
 metadata/_custom_type_script = "uid://uc5svyyewjf8"

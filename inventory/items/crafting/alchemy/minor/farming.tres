@@ -1,7 +1,14 @@
-[gd_resource type="Resource" script_class="Item" load_steps=2 format=3 uid="uid://dtmh7c0pxsxs1"]
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://dtmh7c0pxsxs1"]
 
-[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_uh1kj"]
+[ext_resource type="Texture2D" uid="uid://obhs4oaj2ocf" path="res://assets/Fantasy Interior/potions.png" id="1_qldn2"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="2_anena"]
 
 [resource]
-script = ExtResource("1_uh1kj")
+script = ExtResource("2_anena")
+name = "Minor potion of farming"
+description = "Minor potion of farming. Increases xp gain and proficiency with related tools for a short duration."
+icon = ExtResource("1_qldn2")
+use_region = true
+region_pos = Vector2i(96, 32)
+stackable = false
 metadata/_custom_type_script = "uid://uc5svyyewjf8"

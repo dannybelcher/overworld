@@ -1,7 +1,14 @@
-[gd_resource type="Resource" script_class="Item" load_steps=2 format=3 uid="uid://cxlsi43es2kqp"]
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://cxlsi43es2kqp"]
 
-[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_ulgcp"]
+[ext_resource type="Texture2D" uid="uid://obhs4oaj2ocf" path="res://assets/Fantasy Interior/potions.png" id="1_movm1"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="2_ocd3v"]
 
 [resource]
-script = ExtResource("1_ulgcp")
+script = ExtResource("2_ocd3v")
+name = "Major potion of mining"
+description = "Major potion of mining. Increases xp gain and proficiency with related tools for a short duration."
+icon = ExtResource("1_movm1")
+use_region = true
+region_pos = Vector2i(128, 0)
+stackable = false
 metadata/_custom_type_script = "uid://uc5svyyewjf8"

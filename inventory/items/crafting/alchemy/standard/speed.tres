@@ -1,9 +1,14 @@
-[gd_resource type="Resource" script_class="Item" load_steps=2 format=3 uid="uid://cibl3jsvji7cq"]
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://cibl3jsvji7cq"]
 
+[ext_resource type="Texture2D" uid="uid://obhs4oaj2ocf" path="res://assets/Fantasy Interior/potions.png" id="1_ixdiq"]
 [ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_uqwsh"]
 
 [resource]
 script = ExtResource("1_uqwsh")
 name = "Potion of quickness"
-description = "Basic potion of attack. Increase base attack level"
+description = "Basic potion of quickness. Increases base speed level for a short duration."
+icon = ExtResource("1_ixdiq")
+use_region = true
+region_pos = Vector2i(224, 16)
+stackable = false
 metadata/_custom_type_script = "uid://uc5svyyewjf8"

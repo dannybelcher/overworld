@@ -1,9 +1,14 @@
-[gd_resource type="Resource" script_class="Item" load_steps=2 format=3 uid="uid://cq7jlmoj7xusy"]
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://cq7jlmoj7xusy"]
 
+[ext_resource type="Texture2D" uid="uid://obhs4oaj2ocf" path="res://assets/Fantasy Interior/potions.png" id="1_1b7m2"]
 [ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_g2ayg"]
 
 [resource]
 script = ExtResource("1_g2ayg")
 name = "Potion of vitality"
-description = "Basic potion of attack. Increase base attack level"
+description = "Basic potion of vitality. Increases base health level"
+icon = ExtResource("1_1b7m2")
+use_region = true
+region_pos = Vector2i(144, 16)
+stackable = false
 metadata/_custom_type_script = "uid://uc5svyyewjf8"

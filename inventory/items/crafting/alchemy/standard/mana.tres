@@ -1,9 +1,14 @@
-[gd_resource type="Resource" script_class="Item" load_steps=2 format=3 uid="uid://dlkvdqc1oieqj"]
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://dlkvdqc1oieqj"]
 
+[ext_resource type="Texture2D" uid="uid://obhs4oaj2ocf" path="res://assets/Fantasy Interior/potions.png" id="1_3mqry"]
 [ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_4grc1"]
 
 [resource]
 script = ExtResource("1_4grc1")
 name = "Potion of arcana"
-description = "Basic potion of attack. Increase base attack level"
+description = "Basic potion of arcana. Increases base resonance level for a short duration."
+icon = ExtResource("1_3mqry")
+use_region = true
+region_pos = Vector2i(176, 16)
+stackable = false
 metadata/_custom_type_script = "uid://uc5svyyewjf8"

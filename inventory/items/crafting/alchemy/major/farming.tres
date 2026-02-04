@@ -1,7 +1,14 @@
-[gd_resource type="Resource" script_class="Item" load_steps=2 format=3 uid="uid://be401mj51mgwf"]
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://be401mj51mgwf"]
 
-[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_1ffja"]
+[ext_resource type="Texture2D" uid="uid://obhs4oaj2ocf" path="res://assets/Fantasy Interior/potions.png" id="1_q00gp"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="2_cjstw"]
 
 [resource]
-script = ExtResource("1_1ffja")
+script = ExtResource("2_cjstw")
+name = "Major potion of farming"
+description = "Major potion of farming. Increases xp gain and proficiency with related tools for a short duration."
+icon = ExtResource("1_q00gp")
+use_region = true
+region_pos = Vector2i(96, 0)
+stackable = false
 metadata/_custom_type_script = "uid://uc5svyyewjf8"
