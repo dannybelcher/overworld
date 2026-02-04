@@ -4,6 +4,6 @@
 
 [resource]
 script = ExtResource("1_g2ayg")
-name = "Health potion"
+name = "Potion of vitality"
 description = "Basic potion of attack. Increase base attack level"
 metadata/_custom_type_script = "uid://uc5svyyewjf8"
