@@ -9,6 +9,6 @@ name = "Major potion of friendship"
 description = "Major potion of friendship. Increases relationship points gained for a short duration."
 icon = ExtResource("1_dygu6")
 use_region = true
-region_pos = Vector2i(0, 0)
+region_pos = Vector2i(0, 16)
 stackable = false
 metadata/_custom_type_script = "uid://uc5svyyewjf8"
