@@ -94,6 +94,7 @@ func toggle():
 		Inventory.equipment.visible = !Inventory.equipment.visible
 		GameManager.set_is_paused(Inventory.grid.visible)
 		add_item(load(potions.pick_random()),1)
+		
 func get_item_count(item: Item) -> int:
 	var count := 0
 	for slot in hotbar.get_children():

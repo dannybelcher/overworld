@@ -160,9 +160,15 @@ func save_to_json():
 			"max_health": player.stats.max_health,
 			"health": player.stats.health,
 			"resonance": player.stats.resonance,
+			"max_resonance": player.stats.max_resonance,
+			"stamina": player.stats.stamina,
+			"max_stamina": player.stats.max_stamina,
+			"souls": player.stats.souls,
+			"max_souls": player.stats.max_souls,
 			"race": int(player.stats.race),
 			"levels": player.stats.levels,
-			"experience": player.stats.experience
+			"experience": player.stats.experience,
+			
 		}
 
 	var save_data = {
@@ -324,39 +330,57 @@ func _unhandled_input(event: InputEvent):
 		if event.is_action_pressed("save_game"):
 			save_to_json()
 		if event.is_action_pressed("toggle_inventory"):
+			var player = get_tree().get_first_node_in_group("player")
+			player.stats.add_souls(10)
 			if ShopSystem.mode != ShopSystem.MODE.ON and ContainerManager.mode != ContainerManager.MODE.ON:
 				Inventory.toggle()
 
 func apply_pending_player_stats():
 	var player = get_tree().get_first_node_in_group("player")
-	
 	if not player or not player.stats:
 		return
-	
-	if pending_player_stats != null:
-		var pstats = pending_player_stats	
-		player.stats.max_health = pstats.get("max_health", player.stats.max_health)
-		player.stats.health = pstats.get("health", player.stats.max_health)
-		player.stats.resonance = pstats.get("resonance", 0.0)
-		player.stats.race = player_race
 
-		var saved_levels = pstats.get("levels", {})
-		var saved_experience = pstats.get("experience", {})
+	player.stats.race = player_race
 
-		for k in saved_levels.keys():
-			var key_int = int(k)
-			if player.stats.levels.has(key_int):
-				player.stats.levels[key_int] = int(saved_levels[k])
-
-		for k in saved_experience.keys():
-			var key_int = int(k)
-			if player.stats.experience.has(key_int):
-				player.stats.experience[key_int] = saved_experience[k]
-
-		player.stats.calculate_combat_stats()
-		pending_player_stats = null
-	else:
-		player.stats.race = player_race
+	if pending_player_stats == null:
 		player.stats.max_health = 100
 		player.stats.health = 100
+		player.stats.max_resonance = 100
 		player.stats.resonance = 100
+		player.stats.max_stamina = 100
+		player.stats.stamina = 100
+		player.stats.max_souls = 100
+		player.stats.souls = 0
+		player.stats.calculate_combat_stats()
+		return
+
+	var pstats = pending_player_stats
+
+	player.stats.max_health = int(pstats.get("max_health", player.stats.max_health))
+	player.stats.max_resonance = int(pstats.get("max_resonance", player.stats.max_resonance))
+
+	var saved_max_stamina = pstats.get("max_stamina", player.stats.max_stamina)
+	player.stats.max_stamina = int(saved_max_stamina)
+
+	player.stats.max_souls = int(pstats.get("max_souls", player.stats.max_souls))
+
+	player.stats.health = clampi(int(pstats.get("health", player.stats.health)), 0, player.stats.max_health)
+	player.stats.resonance = clampi(int(pstats.get("resonance", player.stats.resonance)), 0, player.stats.max_resonance)
+	player.stats.stamina = clampi(int(pstats.get("stamina", player.stats.stamina)), 0, player.stats.max_stamina)
+	player.stats.souls = clampi(int(pstats.get("souls", player.stats.souls)), 0, player.stats.max_souls)
+
+	var saved_levels = pstats.get("levels", {})
+	var saved_experience = pstats.get("experience", {})
+
+	for k in saved_levels.keys():
+		var key_int = int(k)
+		if player.stats.levels.has(key_int):
+			player.stats.levels[key_int] = int(saved_levels[k])
+
+	for k in saved_experience.keys():
+		var key_int = int(k)
+		if player.stats.experience.has(key_int):
+			player.stats.experience[key_int] = saved_experience[k]
+
+	player.stats.calculate_combat_stats()
+	pending_player_stats = null

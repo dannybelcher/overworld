@@ -5,6 +5,7 @@ signal no_health
 signal health_changed(new_health: int)
 signal resonance_changed(new_resonance: int)
 signal stamina_changed(new_stamina: int)
+signal souls_changed(new_souls: int)
 signal damage_changed(new_damage: int)
 signal skill_level_changed(skill: Skill, new_level: int)
 
@@ -15,6 +16,9 @@ signal skill_level_changed(skill: Skill, new_level: int)
 
 @export var max_stamina: int = 100
 @export var stamina: int = 100
+
+@export var max_souls: int = 100
+@export var souls: int = 0: set = set_souls
 
 @export var min_resonance: int = 0
 @export var max_resonance: int = 100
@@ -118,6 +122,13 @@ func set_resonance(value: float) -> void:
 	if old_resonance != resonance:
 		resonance_changed.emit(resonance)
 
+func set_souls(value: int) -> void:
+	var old_souls = souls
+	souls = clamp(value, 0, max_souls)
+	print(souls)
+	if old_souls != souls:
+		souls_changed.emit(souls)
+		
 func set_resonance_build(value: int) -> void:
 	resonance_build = value
 
@@ -250,3 +261,6 @@ func add_resonance(i: float) -> void:
 
 func add_stamina(i: float) -> void:
 	set_stamina(stamina + i)
+
+func add_souls(i: int) -> void:
+	set_souls(souls + i)
