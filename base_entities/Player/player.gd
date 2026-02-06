@@ -219,15 +219,19 @@ func use_item():
 			match currently_equipped.item_type:
 				Item.ItemType.WATERING_CAN:
 					playback.travel("WaterState")
-					get_tree().get_first_node_in_group("farming_layer").water_seed()
+					if get_tree().get_first_node_in_group("farming_layer").water_seed():
+						stats.add_resonance(1)
 					return
 				Item.ItemType.HOE:
 					playback.travel("HoeState")
-					get_tree().get_first_node_in_group("farming_layer").timer.start()
+					if get_tree().get_first_node_in_group("farming_layer").place_farm_slot():
+						stats.add_resonance(1)
+					return
 				Item.ItemType.SEED:
 					if get_tree().get_first_node_in_group("farming_layer").plant_specific_seed(currently_equipped as SeedItem):
 						Inventory.use_stackable_item()
 						playback.travel("PlantState")
+						stats.add_resonance(1)
 						return
 				Item.ItemType.PICKAXE:
 					playback.travel("PickaxeState")
@@ -235,6 +239,7 @@ func use_item():
 						var target = use_item_raycast.get_collider()
 						if target and target.type == Item.ItemType.PICKAXE:
 							target.deal_damage(Item.ItemType.PICKAXE, 1 + currently_equipped.tier, 0.35)
+							stats.add_resonance(1)
 					return
 				Item.ItemType.AXE:
 					playback.travel("AxeState")
@@ -242,6 +247,7 @@ func use_item():
 						var target = use_item_raycast.get_collider()
 						if target and target.type == Item.ItemType.AXE:
 							target.deal_damage(Item.ItemType.AXE, 1 + currently_equipped.tier, 0.35)
+							stats.add_resonance(1)
 					return
 				Item.ItemType.WEAPON:
 					stats.set_damage(currently_equipped.damage)
@@ -380,7 +386,7 @@ func sleep_no_bed():
 	await fade_rect.fade_in(2)
 	stats.set_stamina(stats.max_stamina * .25)
 	stats.set_health(stats.max_health)
-	stats.set_resonance(stats.max_resonance)
+	stats.set_resonance(stats.resonance)
 	time_controller.time = time_controller.dawn_start
 	time_controller.clock_time = time_controller.time * time_controller.cycle_length
 	time_controller.update_clock_display(true)

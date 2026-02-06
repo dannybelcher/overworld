@@ -76,6 +76,10 @@ func setup_mana_bars() -> void:
 	health_bar.min_value = 0
 	health_bar.max_value = player_stats.max_health
 	health_bar.value = player_stats.health
+	
+	stamina_bar.min_value = 0
+	stamina_bar.max_value = player_stats.max_stamina
+	stamina_bar.value = player_stats.stamina
 
 func update_display(_value = null) -> void:
 	if not player_stats:

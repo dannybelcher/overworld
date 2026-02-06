@@ -247,9 +247,10 @@ func calculate_combat_stats() -> void:
 	speed += racial_bonus_speed
 
 	health = max_health
-	resonance = max_resonance
+	resonance = max_resonance *.25
 	stamina = max_stamina
-	
+	print(stamina)
+	print(max_stamina)
 	for skill in Skill.values():
 		skill_level_changed.emit(skill, levels[skill])
 	

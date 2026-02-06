@@ -285,12 +285,13 @@ func plant_specific_seed(seed_item: SeedItem) -> bool:
 	slot.set_seed(seed_item)
 	return true
 
-func water_seed() -> void:
+func water_seed() -> bool:
 	if farm_slots.has(cell_pos):
 		var slot = farm_slots[cell_pos]
 		if slot.has_method("water"):
 			slot.water()
-
+			return true
+	return false
 func harvest_seed() -> void:
 	if farm_slots.has(cell_pos):
 		var slot = farm_slots[cell_pos]
