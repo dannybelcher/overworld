@@ -47,6 +47,7 @@ enum Race { HUMAN, ELF, FROSTKIN, MER, DURN }
 @export var race: Race
 enum StatusEffect { HOT, COLD, POISON }
 @export var current_status_effects: Array[StatusEffect] = []
+
 @export var resistances: Array[GameManager.Element]
 @export var weakness: GameManager.Element
 @export var type: GameManager.Element: set = set_type
@@ -179,6 +180,7 @@ func add_experience(skill: Skill, amount: float) -> void:
 
 func check_level_up(skill: Skill) -> void:
 	var current_level = levels[skill]
+	var prev_level = current_level
 	var xp_needed = get_xp_for_level(current_level)
 	while experience[skill] >= xp_needed:
 		experience[skill] -= xp_needed
@@ -188,7 +190,10 @@ func check_level_up(skill: Skill) -> void:
 
 	if levels[skill] >= max_skill_level:
 		levels[skill] = max_skill_level
-
+	
+	if prev_level != current_level:
+		build_resonance(15)
+		
 	calculate_combat_stats()
 
 func get_xp_to_next_level(skill: Skill) -> int:
@@ -265,3 +270,6 @@ func add_stamina(i: float) -> void:
 
 func add_souls(i: int) -> void:
 	set_souls(souls + i)
+
+func build_resonance(i: float):
+	add_resonance(i * resonance_build)

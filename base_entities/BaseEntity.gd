@@ -143,10 +143,8 @@ func take_hit(other_hitbox: Hitbox) -> void:
 						damage_to_deal - (stats.defense_bonus + stats.racial_bonus_defense))
 		blink_red_flash(3, 0.1)
 
-		if GameManager.music_mode == GameManager.MusicMode.MAJOR:
-			stats.add_resonance(stats.resonance_build)
-		else:
-			stats.add_resonance(stats.resonance_build * 2)
+		if damage_to_deal > 0:
+			stats.build_resonance(1)
 		
 		if stats.health > 0:
 			velocity = other_hitbox.knockback_direction * attacker.stats.knockback

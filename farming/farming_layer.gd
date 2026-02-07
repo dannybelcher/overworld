@@ -290,6 +290,8 @@ func water_seed() -> bool:
 		var slot = farm_slots[cell_pos]
 		if slot.has_method("water"):
 			slot.water()
+		
+		if slot.seed_item != null:
 			return true
 	return false
 func harvest_seed() -> void:

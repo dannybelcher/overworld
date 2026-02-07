@@ -84,17 +84,41 @@ enum ItemType {
 # ==================================================
 enum EffectType {
 	NONE,
-	HEAL,
-	DAMAGE,
+	ATTACK, 
+	COMBAT,
+	CRAFTING,
+	DEFENSE,
+	FARMING,
+	FIRE_DEF,
+	FIRE_DMG,
+	FISHING,
+	FORAGING,
+	MAX_HEALTH,
+	HEALTH,
+	ICE_DEF,
+	ICE_DMG,
+	LIGHTNING_DEF,
+	LIGHTNING_DMG,
+	MAGIC,
+	MAX_RESONANCE,
+	RESONANCE_BUILD,
 	RESONANCE,
-	BUFF_DAMAGE,
-	BUFF_SPEED,
+	MINING,
+	NATURE_DEF,
+	NATURE_DMG,
+	RELATIONSHIP,
+	MAX_SPEED,
+	MAX_STAMINA,
+	STAMINA,
+	WATER_DEF,
+	WATER_DMG,
+	WODDCUTTING
 }
 
 @export_group("Effects")
 @export var effect_type: EffectType = EffectType.NONE
 @export var effect_value: int = 0
-# @export var effect_duration: float = 0.0
+@export var effect_duration: float = 0.0
 
 # ==================================================
 # WORLD / PLACEMENT

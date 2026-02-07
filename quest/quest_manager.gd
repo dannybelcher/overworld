@@ -4,10 +4,12 @@ signal update_quests(quests: Array[Quest])
 
 @export var active_quests: Array[Quest] = []
 var active_quest: Quest
+var stats: Stats
 
 func _ready() -> void:
 	if Inventory.has_signal("inventory_changed"):
 		Inventory.inventory_changed.connect(_on_inventory_changed)
+	stats = (get_tree().get_first_node_in_group("player") as Player).stats
 
 func add_quest(quest: Quest) -> void:
 	if active_quests.has(quest):
@@ -78,6 +80,7 @@ func check_quest_complete(quest: Quest) -> bool:
 
 	print("QUEST COMPLETED:", quest.title)
 	return true
+	
 func get_completed_quest_for_npc(npc: String) -> Quest:
 	for quest in active_quests:
 		if quest.giver == npc and check_quest_complete(quest):
@@ -100,3 +103,4 @@ func turn_in_active_quest():
 	active_quests.remove_at(active_quests.find(active_quest))
 	active_quest = null
 	update_quests.emit(active_quests)
+	stats.build_resonance(7.5)

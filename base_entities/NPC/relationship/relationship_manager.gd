@@ -59,6 +59,8 @@ func has_npc_flag(npc_id: String, flag: String) -> bool:
 
 
 func give_gift(item: Item, npc_id: String) -> bool:
+	var stats = (get_tree().get_first_node_in_group("player") as Player).stats
+
 	if not item.giftable:
 		return false
 		
@@ -76,12 +78,15 @@ func give_gift(item: Item, npc_id: String) -> bool:
 	if item.name in prefs.loves:
 		start_title = "gift_love"
 		gift_pref_bonus = 50
+		stats.build_resonance(7.5)
 	elif item.name in prefs.likes:
 		start_title = "gift_like"
 		gift_pref_bonus = 25
+		stats.build_resonance(5)
 	elif item.name in prefs.neutral:
 		start_title = "gift_neutral"
 		gift_pref_bonus = 10
+		stats.build_resonance(2)
 	elif item.name in prefs.dislikes:
 		start_title = "gift_dislike"
 		gift_pref_bonus = -10

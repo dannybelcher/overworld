@@ -54,8 +54,6 @@ func entity_ready() -> void:
 	if instrument:
 		stats.set_damage(1 + instrument.string_type)
 		stats.set_resonance_build(1 + instrument.wood_type)
-	if hitbox:
-		hitbox.hit_something.connect(on_hit_something)
 	
 	stats.calculate_combat_stats()
 func setup_stats():
@@ -145,12 +143,6 @@ func handle_death() -> void:
 	can_interact = false
 	sleep_no_bed()
 
-func on_hit_something() -> void:
-	if GameManager.music_mode == GameManager.MusicMode.MAJOR:
-		stats.add_resonance(stats.resonance_build * 2)
-	else:
-		stats.add_resonance(stats.resonance_build)
-
 func on_music_mode_changed(music_mode: int) -> void:
 	match music_mode:
 		GameManager.MusicMode.MAJOR:
@@ -219,19 +211,17 @@ func use_item():
 			match currently_equipped.item_type:
 				Item.ItemType.WATERING_CAN:
 					playback.travel("WaterState")
-					if get_tree().get_first_node_in_group("farming_layer").water_seed():
-						stats.add_resonance(1)
+					get_tree().get_first_node_in_group("farming_layer").water_seed()
 					return
 				Item.ItemType.HOE:
 					playback.travel("HoeState")
-					if get_tree().get_first_node_in_group("farming_layer").place_farm_slot():
-						stats.add_resonance(1)
+					get_tree().get_first_node_in_group("farming_layer").place_farm_slot()
 					return
 				Item.ItemType.SEED:
 					if get_tree().get_first_node_in_group("farming_layer").plant_specific_seed(currently_equipped as SeedItem):
 						Inventory.use_stackable_item()
 						playback.travel("PlantState")
-						stats.add_resonance(1)
+						stats.build_resonance(1)
 						return
 				Item.ItemType.PICKAXE:
 					playback.travel("PickaxeState")
@@ -239,7 +229,6 @@ func use_item():
 						var target = use_item_raycast.get_collider()
 						if target and target.type == Item.ItemType.PICKAXE:
 							target.deal_damage(Item.ItemType.PICKAXE, 1 + currently_equipped.tier, 0.35)
-							stats.add_resonance(1)
 					return
 				Item.ItemType.AXE:
 					playback.travel("AxeState")
@@ -247,7 +236,6 @@ func use_item():
 						var target = use_item_raycast.get_collider()
 						if target and target.type == Item.ItemType.AXE:
 							target.deal_damage(Item.ItemType.AXE, 1 + currently_equipped.tier, 0.35)
-							stats.add_resonance(1)
 					return
 				Item.ItemType.WEAPON:
 					stats.set_damage(currently_equipped.damage)

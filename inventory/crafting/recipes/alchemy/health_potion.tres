@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_0mq1q"]
 [ext_resource type="Resource" uid="uid://d0lxkivgn3sbe" path="res://inventory/items/farming/forageable/herbs/basil.tres" id="2_4cnsp"]
 [ext_resource type="Script" uid="uid://0qkwqe2w77ap" path="res://inventory/crafting/crafting_recipe.gd" id="2_jaaba"]
-[ext_resource type="Resource" uid="uid://y3j03h85o4mn" path="res://inventory/items/wood/maple_log.tres" id="3_yhxvc"]
+[ext_resource type="Resource" uid="uid://cq7jlmoj7xusy" path="res://inventory/items/crafting/alchemy/standard/health.tres" id="3_4cnsp"]
 
 [resource]
 script = ExtResource("2_jaaba")
@@ -13,6 +13,6 @@ ingredients = Dictionary[ExtResource("1_0mq1q"), int]({
 ExtResource("2_4cnsp"): 1
 })
 results = Dictionary[ExtResource("1_0mq1q"), int]({
-ExtResource("3_yhxvc"): 1
+ExtResource("3_4cnsp"): 1
 })
 metadata/_custom_type_script = "uid://0qkwqe2w77ap"
