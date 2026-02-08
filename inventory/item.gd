@@ -112,13 +112,13 @@ enum EffectType {
 	STAMINA,
 	WATER_DEF,
 	WATER_DMG,
-	WODDCUTTING
+	WOODCUTTING
 }
 
 @export_group("Effects")
-@export var effect_type: EffectType = EffectType.NONE
-@export var effect_value: int = 0
-@export var effect_duration: float = 0.0
+@export var effect_types: Array[EffectType] = [EffectType.NONE]
+@export var effect_amounts: Array[float] = [0.0]
+@export var effect_durations: Array[float] = [0.0]
 
 # ==================================================
 # WORLD / PLACEMENT

@@ -254,7 +254,10 @@ func use_item():
 							cast_fishing_line()
 					return
 				Item.ItemType.CONSUMABLE:
+					apply_consumable_effects(currently_equipped)
 					Inventory.use_stackable_item()
+					return
+
 		if interact_raycast.is_colliding() and not holding_pickup:
 			var target = interact_raycast.get_collider()
 			if can_interact:
@@ -451,3 +454,101 @@ func get_slotted_item() -> Item:
 		return Inventory.hotbar.get_current().slotted_item
 	else:
 		return null
+
+func apply_consumable_effects(item: Item) -> void:
+	if item == null:
+		return
+
+	# Expecting the consumable resource to expose these:
+	# - effect_types: Array[Item.EffectType]
+	# Optional (recommended):
+	# - effect_amounts: Array[float]  (same length as effect_types)
+	# - effect_durations: Array[float] (same length as effect_types) for buffs
+	var types: Array = item.effect_types if item.has_variable("effect_types") else []
+	if types.is_empty():
+		return
+
+	for i in types.size():
+		var effect_type: Item.EffectType = types[i]
+
+		var amount := 0.0
+		if item.has_variable("effect_amounts") and i < item.effect_amounts.size():
+			amount = float(item.effect_amounts[i])
+
+		var duration := 0.0
+		if item.has_variable("effect_durations") and i < item.effect_durations.size():
+			duration = float(item.effect_durations[i])
+
+		_apply_effect(effect_type, amount, duration)
+
+
+func _apply_effect(effect_type: Item.EffectType, amount: float, duration: float) -> void:
+	match effect_type:
+		Item.EffectType.NONE:
+			pass
+			
+		Item.EffectType.HEALTH:
+			pass
+		Item.EffectType.STAMINA:
+			pass
+		Item.EffectType.RESONANCE:
+			pass
+		Item.EffectType.RESONANCE_BUILD:
+			pass
+		Item.EffectType.MAX_HEALTH:
+			pass
+		Item.EffectType.MAX_STAMINA:
+			pass
+		Item.EffectType.MAX_RESONANCE:
+			pass
+		Item.EffectType.MAX_SPEED:
+			pass
+		Item.EffectType.ATTACK:
+			pass
+		Item.EffectType.DEFENSE:
+			pass
+
+		Item.EffectType.FIRE_DMG:
+			pass
+		Item.EffectType.ICE_DMG:
+			pass
+		Item.EffectType.LIGHTNING_DMG:
+			pass
+		Item.EffectType.NATURE_DMG:
+			pass
+		Item.EffectType.WATER_DMG:
+			pass
+			
+		Item.EffectType.FIRE_DEF:
+			pass
+		Item.EffectType.ICE_DEF:
+			pass
+		Item.EffectType.LIGHTNING_DEF:
+			pass
+		Item.EffectType.NATURE_DEF:
+			pass
+		Item.EffectType.WATER_DEF:
+			pass
+
+
+		Item.EffectType.MAGIC:
+			pass
+		Item.EffectType.COMBAT:
+			pass
+		Item.EffectType.FARMING:
+			pass
+		Item.EffectType.FISHING:
+			pass
+		Item.EffectType.MINING:
+			pass
+		Item.EffectType.FORAGING:
+			pass
+		Item.EffectType.WOODCUTTING:
+			pass
+		Item.EffectType.CRAFTING:
+			pass
+		Item.EffectType.RELATIONSHIP:
+			pass
+
+		_:
+			push_warning("Unhandled Item.EffectType: %s" % [str(effect_type)])
