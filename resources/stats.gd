@@ -8,6 +8,7 @@ signal stamina_changed(new_stamina: int)
 signal souls_changed(new_souls: int)
 signal damage_changed(new_damage: int)
 signal skill_level_changed(skill: Skill, new_level: int)
+signal effect_expired(effect_type: Item.EffectType)
 
 @export_group("Basic Stats")
 @export var name: String = ""
@@ -47,6 +48,7 @@ enum Race { HUMAN, ELF, FROSTKIN, MER, DURN }
 @export var race: Race
 enum StatusEffect { HOT, COLD, POISON }
 @export var current_status_effects: Array[StatusEffect] = []
+var active_effects: Array[Dictionary] = []
 
 @export var resistances: Array[GameManager.Element]
 @export var weakness: GameManager.Element
@@ -273,3 +275,80 @@ func add_souls(i: int) -> void:
 
 func build_resonance(i: float):
 	add_resonance(i * resonance_build)
+
+func add_effect(effect_type: Item.EffectType, amount: float, duration: float) -> void:
+	print(3)
+	var existing_effect = _find_active_effect(effect_type)
+	
+	if existing_effect:
+		existing_effect.amount += amount  # Stack the amounts
+		existing_effect.duration = max(existing_effect.duration, duration)  # Take longer duration
+	else:
+		var new_effect = {
+			"type": effect_type,
+			"amount": amount,
+			"duration": duration,
+			"time_remaining": duration
+		}
+		active_effects.append(new_effect)
+		_apply_effect_modifier(effect_type, amount, true)
+
+func _find_active_effect(effect_type: Item.EffectType) -> Dictionary:
+	for effect in active_effects:
+		if effect.type == effect_type:
+			return effect
+	return {}
+
+func _apply_effect_modifier(effect_type: Item.EffectType, amount: float, is_adding: bool) -> void:
+	var modifier = amount if is_adding else -amount
+	match effect_type:
+		Item.EffectType.HEALTH:
+			add_health(int(modifier))
+		Item.EffectType.STAMINA:
+			add_stamina(modifier)
+		Item.EffectType.RESONANCE:
+			add_resonance(modifier)
+		Item.EffectType.RESONANCE_BUILD:
+			resonance_build += int(modifier)
+		Item.EffectType.MAX_HEALTH:
+			max_health += int(modifier)
+			health_changed.emit(health)
+		Item.EffectType.MAX_STAMINA:
+			max_stamina += int(modifier)
+		Item.EffectType.MAX_RESONANCE:
+			max_resonance += int(modifier)
+		Item.EffectType.MAX_SPEED:
+			speed += int(modifier)
+		Item.EffectType.ATTACK:
+			attack += int(modifier)
+		Item.EffectType.DEFENSE:
+			defense += int(modifier)
+
+func update_effects(delta_time: float) -> void:
+	var effects_to_remove: Array[int] = []
+	
+	for i in range(active_effects.size() - 1, -1, -1):
+		var effect = active_effects[i]
+		effect.time_remaining -= delta_time
+		
+		if effect.time_remaining <= 0:
+			_apply_effect_modifier(effect.type, effect.amount, false)
+			effect_expired.emit(effect.type)
+			active_effects.remove_at(i)
+
+func get_active_effects() -> Array[Dictionary]:
+	return active_effects.duplicate()
+
+func remove_effect(effect_type: Item.EffectType) -> bool:
+	for i in range(active_effects.size()):
+		if active_effects[i].type == effect_type:
+			_apply_effect_modifier(effect_type, active_effects[i].amount, false)
+			active_effects.remove_at(i)
+			effect_expired.emit(effect_type)
+			return true
+	return false
+
+func clear_all_effects() -> void:
+	for effect in active_effects:
+		_apply_effect_modifier(effect.type, effect.amount, false)
+	active_effects.clear()

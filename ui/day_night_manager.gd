@@ -99,6 +99,10 @@ func _process(delta: float) -> void:
 	if GameManager.is_paused:
 		return
 
+	var player = get_tree().get_first_node_in_group("player")
+	if player and player.stats:
+		player.stats.update_effects(delta)
+		
 	if not stop_time:
 		time += delta / cycle_length
 

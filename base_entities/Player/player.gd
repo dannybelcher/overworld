@@ -459,7 +459,7 @@ func apply_consumable_effects(item: Item) -> bool:
 	if item == null:
 		return false
 		
-	var types: Array = item.effect_types if item.has_variable("effect_types") else []
+	var types: Array = item.effect_types
 	if types.is_empty():
 		return false
 
@@ -467,85 +467,96 @@ func apply_consumable_effects(item: Item) -> bool:
 		var effect_type: Item.EffectType = types[i]
 
 		var amount := 0.0
-		if item.has_variable("effect_amounts") and i < item.effect_amounts.size():
+		if i < item.effect_amounts.size():
 			amount = float(item.effect_amounts[i])
 
 		var duration := 0.0
-		if item.has_variable("effect_durations") and i < item.effect_durations.size():
+		if i < item.effect_durations.size():
 			duration = float(item.effect_durations[i])
 
 		return _apply_effect(effect_type, amount, duration)
 	return false
 
 func _apply_effect(effect_type: Item.EffectType, amount: float, duration: float) -> bool:
+	if duration > 0:
+		stats.add_effect(effect_type, amount, duration)
+		return true
+	
 	match effect_type:
 		Item.EffectType.NONE:
-			pass
+			return false
 			
 		Item.EffectType.HEALTH:
-			pass
+			stats.add_health(int(amount))
 		Item.EffectType.STAMINA:
-			pass
+			stats.add_stamina(amount)
 		Item.EffectType.RESONANCE:
-			pass
+			stats.add_resonance(amount)
 		Item.EffectType.RESONANCE_BUILD:
-			pass
+			stats.resonance_build += int(amount)
 		Item.EffectType.MAX_HEALTH:
-			pass
+			stats.max_health += int(amount)
+			stats.health = min(stats.health, stats.max_health)
 		Item.EffectType.MAX_STAMINA:
-			pass
+			stats.max_stamina += int(amount)
+			stats.stamina = min(stats.stamina, stats.max_stamina)
 		Item.EffectType.MAX_RESONANCE:
-			pass
+			stats.max_resonance += int(amount)
+			stats.resonance = min(stats.resonance, stats.max_resonance)
 		Item.EffectType.MAX_SPEED:
-			pass
+			stats.speed += int(amount)
 		Item.EffectType.ATTACK:
-			pass
+			stats.attack += int(amount)
 		Item.EffectType.DEFENSE:
-			pass
+			stats.defense += int(amount)
 
 		Item.EffectType.FIRE_DMG:
-			pass
+			stats.elemental_buff += int(amount) if stats.type == GameManager.Element.FIRE else 0
 		Item.EffectType.ICE_DMG:
-			pass
+			stats.elemental_buff += int(amount) if stats.type == GameManager.Element.ICE else 0
 		Item.EffectType.LIGHTNING_DMG:
-			pass
+			stats.elemental_buff += int(amount) if stats.type == GameManager.Element.LIGHTNING else 0
 		Item.EffectType.NATURE_DMG:
-			pass
+			stats.elemental_buff += int(amount) if stats.type == GameManager.Element.NATURE else 0
 		Item.EffectType.WATER_DMG:
-			pass
+			stats.elemental_buff += int(amount) if stats.type == GameManager.Element.WATER else 0
 			
 		Item.EffectType.FIRE_DEF:
-			pass
+			if not stats.resistances.has(GameManager.Element.FIRE):
+				stats.add_resistance(GameManager.Element.FIRE)
 		Item.EffectType.ICE_DEF:
-			pass
+			if not stats.resistances.has(GameManager.Element.ICE):
+				stats.add_resistance(GameManager.Element.ICE)
 		Item.EffectType.LIGHTNING_DEF:
-			pass
+			if not stats.resistances.has(GameManager.Element.LIGHTNING):
+				stats.add_resistance(GameManager.Element.LIGHTNING)
 		Item.EffectType.NATURE_DEF:
-			pass
+			if not stats.resistances.has(GameManager.Element.NATURE):
+				stats.add_resistance(GameManager.Element.NATURE)
 		Item.EffectType.WATER_DEF:
-			pass
-
+			if not stats.resistances.has(GameManager.Element.WATER):
+				stats.add_resistance(GameManager.Element.WATER)
 
 		Item.EffectType.MAGIC:
-			pass
+			stats.add_experience(Stats.Skill.MAGIC, amount)
 		Item.EffectType.COMBAT:
-			pass
+			stats.add_experience(Stats.Skill.COMBAT, amount)
 		Item.EffectType.FARMING:
-			pass
+			stats.add_experience(Stats.Skill.FARMING, amount)
 		Item.EffectType.FISHING:
-			pass
+			stats.add_experience(Stats.Skill.FISHING, amount)
 		Item.EffectType.MINING:
-			pass
+			stats.add_experience(Stats.Skill.MINING, amount)
 		Item.EffectType.FORAGING:
-			pass
+			stats.add_experience(Stats.Skill.FORAGING, amount)
 		Item.EffectType.WOODCUTTING:
-			pass
+			stats.add_experience(Stats.Skill.WOODCUTTING, amount)
 		Item.EffectType.CRAFTING:
-			pass
+			stats.add_experience(Stats.Skill.CRAFTING, amount)
 		Item.EffectType.RELATIONSHIP:
 			pass
-
 		_:
 			push_warning("Unhandled Item.EffectType: %s" % [str(effect_type)])
 			return false
+			
 	return true

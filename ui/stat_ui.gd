@@ -84,6 +84,8 @@ func setup_mana_bars() -> void:
 func update_display(_value = null) -> void:
 	if not player_stats:
 		return
+	
+	setup_mana_bars()
 
 	health_bar.value = player_stats.health
 	mana_bar.value = player_stats.resonance
