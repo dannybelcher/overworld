@@ -1,5 +1,40 @@
 {
+	"day": 22,
+	"music_mode": 0,
 	"player_name": "ttsrstre",
 	"player_race": 0,
-	"player_skin_tone": "f5d6c6ff"
+	"player_skin_tone": "f5d6c6ff",
+	"player_stats": {
+		"experience": {
+			"0": 1843.0,
+			"1": 0.0,
+			"2": 0.0,
+			"3": 0.0,
+			"4": 0.0,
+			"5": 0.0,
+			"6": 0.0,
+			"7": 0.0
+		},
+		"health": -30,
+		"levels": {
+			"0": 7,
+			"1": 0,
+			"2": 0,
+			"3": 0,
+			"4": 0,
+			"5": 0,
+			"6": 0,
+			"7": 0
+		},
+		"max_health": -30,
+		"max_resonance": 50,
+		"max_souls": 100,
+		"max_stamina": 120,
+		"race": 0,
+		"resonance": 12.5,
+		"souls": 60,
+		"stamina": 30
+	},
+	"season": 1,
+	"weather": 0
 }

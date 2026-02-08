@@ -12,7 +12,11 @@ signal effect_expired(effect_type: Item.EffectType)
 
 @export_group("Basic Stats")
 @export var name: String = ""
-@export var max_health: int = 3
+@export var max_health: int = 3: 
+	set(value):
+		max_health = value
+		health_changed.emit(health)
+
 @export var health: int = 3: set = set_health
 
 @export var max_stamina: int = 100
@@ -281,8 +285,8 @@ func add_effect(effect_type: Item.EffectType, amount: float, duration: float) ->
 	var existing_effect = _find_active_effect(effect_type)
 	
 	if existing_effect:
-		existing_effect.amount += amount  # Stack the amounts
-		existing_effect.duration = max(existing_effect.duration, duration)  # Take longer duration
+		existing_effect.amount += amount
+		existing_effect.duration = max(existing_effect.duration, duration)
 	else:
 		var new_effect = {
 			"type": effect_type,
@@ -312,11 +316,16 @@ func _apply_effect_modifier(effect_type: Item.EffectType, amount: float, is_addi
 			resonance_build += int(modifier)
 		Item.EffectType.MAX_HEALTH:
 			max_health += int(modifier)
-			health_changed.emit(health)
+			if not is_adding:
+				add_health(0)
 		Item.EffectType.MAX_STAMINA:
 			max_stamina += int(modifier)
+			if not is_adding:
+				add_stamina(0)
 		Item.EffectType.MAX_RESONANCE:
 			max_resonance += int(modifier)
+			if not is_adding:
+				add_resonance(0)
 		Item.EffectType.MAX_SPEED:
 			speed += int(modifier)
 		Item.EffectType.ATTACK:
@@ -330,7 +339,8 @@ func update_effects(delta_time: float) -> void:
 	for i in range(active_effects.size() - 1, -1, -1):
 		var effect = active_effects[i]
 		effect.time_remaining -= delta_time
-		
+		print(effect.time_remaining)
+
 		if effect.time_remaining <= 0:
 			_apply_effect_modifier(effect.type, effect.amount, false)
 			effect_expired.emit(effect.type)

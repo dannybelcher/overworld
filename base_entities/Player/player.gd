@@ -67,6 +67,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		enemy_killed.emit("Goblin")
 		QuestManager.register_enemy_kill("Goblin")
 		Inventory.remove_item(preload("res://inventory/items/farming/forageable/herbs/basil.tres"), 1)
+		stats.add_health(20)
 	if event.is_action_pressed("use_item"):
 		use_item()
 	if event.is_action_pressed("do_action"):
