@@ -8,7 +8,7 @@ extends BaseEntity
 @onready var interact_raycast: RayCast2D = $InteractRaycast
 @onready var use_item_raycast: RayCast2D = $UseItemRaycast
 @onready var sprites: Node2D = $Sprites
-@onready var equipped_item: Sprite2D = $Sprites/EquippedItem
+@onready var equipped_item_sprite: Sprite2D = $Sprites/EquippedItem
 
 @export var spawn_pos: Marker2D
 
@@ -206,7 +206,7 @@ func use_item():
 	
 	if can_move:
 		if currently_equipped:
-			equipped_item.texture = currently_equipped.sprite_sheet
+			equipped_item_sprite.texture = currently_equipped.sprite_sheet
 			equip_ammo()
 			match currently_equipped.item_type:
 				Item.ItemType.WATERING_CAN:
@@ -253,7 +253,8 @@ func use_item():
 						if target.is_in_group("fishable_water"):
 							cast_fishing_line()
 					return
-				
+				Item.ItemType.CONSUMABLE:
+					Inventory.use_stackable_item()
 		if interact_raycast.is_colliding() and not holding_pickup:
 			var target = interact_raycast.get_collider()
 			if can_interact:

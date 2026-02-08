@@ -10,4 +10,5 @@ description = "Minor potion of combat. Increases xp gain and proficiency with re
 icon = ExtResource("1_4pnrb")
 use_region = true
 stackable = false
+item_type = 2
 metadata/_custom_type_script = "uid://uc5svyyewjf8"

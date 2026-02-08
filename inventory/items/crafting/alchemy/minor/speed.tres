@@ -11,4 +11,5 @@ icon = ExtResource("1_eo7c3")
 use_region = true
 region_pos = Vector2i(224, 32)
 stackable = false
+item_type = 2
 metadata/_custom_type_script = "uid://uc5svyyewjf8"

@@ -5,7 +5,7 @@
 		{
 			"amount": 1.0,
 			"index": 0.0,
-			"item_resource_path": "res://inventory/items/farming/hoe.tres",
+			"item_resource_path": "res://inventory/items/crafting/alchemy/standard/health.tres",
 			"quality": -1.0
 		},
 		{
