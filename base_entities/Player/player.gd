@@ -254,8 +254,8 @@ func use_item():
 							cast_fishing_line()
 					return
 				Item.ItemType.CONSUMABLE:
-					apply_consumable_effects(currently_equipped)
-					Inventory.use_stackable_item()
+					if apply_consumable_effects(currently_equipped):
+						Inventory.use_stackable_item()
 					return
 
 		if interact_raycast.is_colliding() and not holding_pickup:
@@ -455,18 +455,13 @@ func get_slotted_item() -> Item:
 	else:
 		return null
 
-func apply_consumable_effects(item: Item) -> void:
+func apply_consumable_effects(item: Item) -> bool:
 	if item == null:
-		return
-
-	# Expecting the consumable resource to expose these:
-	# - effect_types: Array[Item.EffectType]
-	# Optional (recommended):
-	# - effect_amounts: Array[float]  (same length as effect_types)
-	# - effect_durations: Array[float] (same length as effect_types) for buffs
+		return false
+		
 	var types: Array = item.effect_types if item.has_variable("effect_types") else []
 	if types.is_empty():
-		return
+		return false
 
 	for i in types.size():
 		var effect_type: Item.EffectType = types[i]
@@ -479,10 +474,10 @@ func apply_consumable_effects(item: Item) -> void:
 		if item.has_variable("effect_durations") and i < item.effect_durations.size():
 			duration = float(item.effect_durations[i])
 
-		_apply_effect(effect_type, amount, duration)
+		return _apply_effect(effect_type, amount, duration)
+	return false
 
-
-func _apply_effect(effect_type: Item.EffectType, amount: float, duration: float) -> void:
+func _apply_effect(effect_type: Item.EffectType, amount: float, duration: float) -> bool:
 	match effect_type:
 		Item.EffectType.NONE:
 			pass
@@ -552,3 +547,5 @@ func _apply_effect(effect_type: Item.EffectType, amount: float, duration: float)
 
 		_:
 			push_warning("Unhandled Item.EffectType: %s" % [str(effect_type)])
+			return false
+	return true
