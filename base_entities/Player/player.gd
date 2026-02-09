@@ -480,8 +480,7 @@ func apply_consumable_effects(item: Item) -> bool:
 
 func _apply_effect(effect_type: Item.EffectType, amount: float, duration: float) -> bool:
 	if duration > 0:
-		stats.add_effect(effect_type, amount, duration)
-		return true
+		return stats.add_effect(effect_type, amount, duration)
 	
 	match effect_type:
 		Item.EffectType.NONE:

@@ -29,34 +29,6 @@ signal inventory_changed
 
 var initialized := false
 
-var potions = ["res://inventory/items/crafting/alchemy/standard/attack.tres", "res://inventory/items/crafting/alchemy/standard/combat.tres", "res://inventory/items/crafting/alchemy/standard/crafting.tres", "res://inventory/items/crafting/alchemy/standard/defense.tres", "res://inventory/items/crafting/alchemy/standard/farming.tres", "res://inventory/items/crafting/alchemy/standard/fire_def.tres", "res://inventory/items/crafting/alchemy/standard/fire_dmg.tres", "res://inventory/items/crafting/alchemy/standard/fishing.tres", "res://inventory/items/crafting/alchemy/standard/foraging.tres", "res://inventory/items/crafting/alchemy/standard/health.tres", "res://inventory/items/crafting/alchemy/standard/ice_def.tres", "res://inventory/items/crafting/alchemy/standard/ice_dmg.tres", "res://inventory/items/crafting/alchemy/standard/lightning_def.tres", "res://inventory/items/crafting/alchemy/standard/lightning_dmg.tres", "res://inventory/items/crafting/alchemy/standard/magic.tres", "res://inventory/items/crafting/alchemy/standard/mana.tres", "res://inventory/items/crafting/alchemy/standard/mining.tres", "res://inventory/items/crafting/alchemy/standard/nature_def.tres", "res://inventory/items/crafting/alchemy/standard/nature_dmg.tres", "res://inventory/items/crafting/alchemy/standard/relationship.tres", "res://inventory/items/crafting/alchemy/standard/speed.tres", "res://inventory/items/crafting/alchemy/standard/stamina.tres", "res://inventory/items/crafting/alchemy/standard/water_def.tres", "res://inventory/items/crafting/alchemy/standard/water_dmg.tres", "res://inventory/items/crafting/alchemy/standard/woodcutting.tres","res://inventory/items/crafting/alchemy/major/attack.tres", "res://inventory/items/crafting/alchemy/major/combat.tres", "res://inventory/items/crafting/alchemy/major/crafting.tres", "res://inventory/items/crafting/alchemy/major/defense.tres", "res://inventory/items/crafting/alchemy/major/farming.tres", "res://inventory/items/crafting/alchemy/major/fire_def.tres", "res://inventory/items/crafting/alchemy/major/fire_dmg.tres", "res://inventory/items/crafting/alchemy/major/fishing.tres", "res://inventory/items/crafting/alchemy/major/foraging.tres", "res://inventory/items/crafting/alchemy/major/health.tres", "res://inventory/items/crafting/alchemy/major/ice_def.tres", "res://inventory/items/crafting/alchemy/major/ice_dmg.tres", "res://inventory/items/crafting/alchemy/major/lightning_def.tres", "res://inventory/items/crafting/alchemy/major/lightning_dmg.tres", "res://inventory/items/crafting/alchemy/major/magic.tres", "res://inventory/items/crafting/alchemy/major/mana.tres", "res://inventory/items/crafting/alchemy/major/mining.tres", "res://inventory/items/crafting/alchemy/major/nature_def.tres", "res://inventory/items/crafting/alchemy/major/nature_dmg.tres", "res://inventory/items/crafting/alchemy/major/relationship.tres", "res://inventory/items/crafting/alchemy/major/speed.tres", "res://inventory/items/crafting/alchemy/major/stamina.tres", "res://inventory/items/crafting/alchemy/major/water_def.tres", "res://inventory/items/crafting/alchemy/major/water_dmg.tres", "res://inventory/items/crafting/alchemy/major/woodcutting.tres",
-	"res://inventory/items/crafting/alchemy/minor/attack.tres"
-	,"res://inventory/items/crafting/alchemy/minor/combat.tres"
-	,"res://inventory/items/crafting/alchemy/minor/crafting.tres"
-	,"res://inventory/items/crafting/alchemy/minor/defense.tres"
-	,"res://inventory/items/crafting/alchemy/minor/farming.tres"
-	,"res://inventory/items/crafting/alchemy/minor/fire_def.tres"
-	,"res://inventory/items/crafting/alchemy/minor/fire_dmg.tres"
-	,"res://inventory/items/crafting/alchemy/minor/fishing.tres"
-	,"res://inventory/items/crafting/alchemy/minor/foraging.tres"
-	,"res://inventory/items/crafting/alchemy/minor/health.tres"
-	,"res://inventory/items/crafting/alchemy/minor/ice_def.tres"
-	,"res://inventory/items/crafting/alchemy/minor/ice_dmg.tres"
-	,"res://inventory/items/crafting/alchemy/minor/lightning_def.tres"
-	,"res://inventory/items/crafting/alchemy/minor/lightning_dmg.tres"
-	,"res://inventory/items/crafting/alchemy/minor/magic.tres"
-	,"res://inventory/items/crafting/alchemy/minor/mana.tres"
-	,"res://inventory/items/crafting/alchemy/minor/mining.tres"
-	,"res://inventory/items/crafting/alchemy/minor/nature_def.tres"
-	,"res://inventory/items/crafting/alchemy/minor/nature_dmg.tres"
-	,"res://inventory/items/crafting/alchemy/minor/relationship.tres"
-	,"res://inventory/items/crafting/alchemy/minor/speed.tres"
-	,"res://inventory/items/crafting/alchemy/minor/stamina.tres"
-	,"res://inventory/items/crafting/alchemy/minor/water_def.tres"
-	,"res://inventory/items/crafting/alchemy/minor/water_dmg.tres"
-	,"res://inventory/items/crafting/alchemy/minor/woodcutting.tres"
-	
-]
 func _ready() -> void:
 	ui.visible = false
 	
@@ -93,7 +65,6 @@ func toggle():
 		equipment_bg.visible = !equipment_bg.visible
 		Inventory.equipment.visible = !Inventory.equipment.visible
 		GameManager.set_is_paused(Inventory.grid.visible)
-		add_item(load(potions.pick_random()),1)
 		
 func get_item_count(item: Item) -> int:
 	var count := 0

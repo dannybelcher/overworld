@@ -54,8 +54,6 @@ func _update_enemy_progress(quest: Quest, enemy_name: String) -> void:
 	current = min(current + 1, needed)
 	quest.killed_enemies[enemy_name] = current
 
-	print("Quest update:", quest.title, "-", enemy_name, current, "/", needed)
-
 	update_quests.emit(active_quests)
 
 	if current >= needed:

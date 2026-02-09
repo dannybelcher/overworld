@@ -25,7 +25,11 @@ func craft(recipe: CraftingRecipe) -> bool:
 		Inventory.remove_item(item, recipe.ingredients[item])
 	
 	for item in recipe.results.keys():
-		Inventory.add_item(item, recipe.results[item])
+		var crafted_item: Item = item.duplicate()
+
+		if recipe.type == CraftingRecipe.Type.ALCHEMY:
+			crafted_item.effect_durations = [randf() * 10]
+		Inventory.add_item(crafted_item, recipe.results[item])
 	
 	crafted.emit(recipe)
 	return true

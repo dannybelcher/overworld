@@ -14,5 +14,5 @@ stackable = false
 item_type = 2
 effect_types = Array[int]([10])
 effect_amounts = Array[float]([100.0])
-effect_durations = Array[float]([10.0])
+effect_durations = Array[float]([100.0])
 metadata/_custom_type_script = "uid://uc5svyyewjf8"

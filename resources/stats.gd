@@ -132,7 +132,6 @@ func set_resonance(value: float) -> void:
 func set_souls(value: int) -> void:
 	var old_souls = souls
 	souls = clamp(value, 0, max_souls)
-	print(souls)
 	if old_souls != souls:
 		souls_changed.emit(souls)
 		
@@ -260,8 +259,6 @@ func calculate_combat_stats() -> void:
 	health = max_health
 	resonance = max_resonance *.25
 	stamina = max_stamina
-	print(stamina)
-	print(max_stamina)
 	for skill in Skill.values():
 		skill_level_changed.emit(skill, levels[skill])
 	
@@ -280,13 +277,12 @@ func add_souls(i: int) -> void:
 func build_resonance(i: float):
 	add_resonance(i * resonance_build)
 
-func add_effect(effect_type: Item.EffectType, amount: float, duration: float) -> void:
-	print(3)
+func add_effect(effect_type: Item.EffectType, amount: float, duration: float) -> bool:
 	var existing_effect = _find_active_effect(effect_type)
 	
 	if existing_effect:
-		existing_effect.amount += amount
-		existing_effect.duration = max(existing_effect.duration, duration)
+		print("cannot stack effects")
+		return false
 	else:
 		var new_effect = {
 			"type": effect_type,
@@ -296,7 +292,8 @@ func add_effect(effect_type: Item.EffectType, amount: float, duration: float) ->
 		}
 		active_effects.append(new_effect)
 		_apply_effect_modifier(effect_type, amount, true)
-
+		return true
+		
 func _find_active_effect(effect_type: Item.EffectType) -> Dictionary:
 	for effect in active_effects:
 		if effect.type == effect_type:
@@ -339,7 +336,6 @@ func update_effects(delta_time: float) -> void:
 	for i in range(active_effects.size() - 1, -1, -1):
 		var effect = active_effects[i]
 		effect.time_remaining -= delta_time
-		print(effect.time_remaining)
 
 		if effect.time_remaining <= 0:
 			_apply_effect_modifier(effect.type, effect.amount, false)
