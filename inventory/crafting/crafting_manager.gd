@@ -4,6 +4,13 @@ signal crafted(recipe: CraftingRecipe)
 
 @export var recipes: Array[CraftingRecipe]
 
+var alchemy_xp = [
+	10,
+	15,
+	25,
+	40
+]
+
 func initialize() -> void:
 	recipes.append(preload("res://inventory/basic_container_recipe.tres"))
 	recipes.append(preload("res://inventory/furnace_recipe.tres"))
@@ -26,7 +33,7 @@ func craft(recipe: CraftingRecipe) -> bool:
 	
 	for item in recipe.results.keys():
 		var crafted_item: Item = item.duplicate()
-
+		get_tree().get_first_node_in_group("player").stats.add_experience(Stats.Skill.CRAFTING, alchemy_xp[item.tier])
 		if recipe.type == CraftingRecipe.Type.ALCHEMY:
 			var durations: Array[float] = []
 			

@@ -12,6 +12,9 @@ use_region = true
 region_pos = Vector2i(96, 16)
 stackable = false
 item_type = 2
+tier = 1
+tier = 1
+
 effect_types = Array[int]([5])
 
 metadata/_custom_type_script = "uid://uc5svyyewjf8"
