@@ -164,6 +164,53 @@ func add_item(item: Item, amount: int = 1, quality: int = -1) -> bool:
 	emit_signal("inventory_changed")
 	return true
 
+func remove_item_by_quality(item: Item, amount: int = 1, lower_quality_first: bool = true) -> int:
+	var to_remove := amount
+	if to_remove <= 0 or item == null:
+		return 0
+
+	var candidates: Array = []
+	for slot in hotbar.get_children() + grid.get_children():
+		if slot.item == item:
+			candidates.append(slot)
+
+	if candidates.is_empty():
+		return 0
+
+	candidates.sort_custom(func(a, b):
+		var qa = a.quality
+		var qb = b.quality
+
+		if qa == -1: qa = -999999
+		if qb == -1: qb = -999999
+
+		if qa != qb:
+			return qa < qb if lower_quality_first else qa > qb
+
+		return a.amount < b.amount
+	)
+
+	var quality_sum := 0
+
+	for slot in candidates:
+		if to_remove <= 0:
+			break
+
+		var remove_now = min(slot.amount, to_remove)
+		
+		var contribution_per_item = slot.quality + 1
+		quality_sum += contribution_per_item * remove_now
+
+		slot.amount -= remove_now
+		to_remove -= remove_now
+
+		if slot.amount <= 0:
+			slot.item = null
+			slot.quality = -1
+
+	emit_signal("inventory_changed")
+	return quality_sum
+
 func use_stackable_item():
 	hotbar.update()
 	hotbar.use_current()

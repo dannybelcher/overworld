@@ -25,26 +25,35 @@ func can_craft(recipe: CraftingRecipe) -> bool:
 	return true
 
 func craft(recipe: CraftingRecipe) -> bool:
+	var total_quality := 0
+
 	if not can_craft(recipe):
 		return false
-	
-	for item in recipe.ingredients.keys():
-		Inventory.remove_item(item, recipe.ingredients[item])
+
+	for ingredient in recipe.ingredients.keys():
+		var amt := recipe.ingredients[ingredient]
+		total_quality += Inventory.remove_item_by_quality(ingredient, amt, false)
+
+	print("Quality", total_quality)
 	
 	for item in recipe.results.keys():
 		var crafted_item: Item = item.duplicate()
 		get_tree().get_first_node_in_group("player").stats.add_experience(Stats.Skill.CRAFTING, alchemy_xp[item.tier])
 		if recipe.type == CraftingRecipe.Type.ALCHEMY:
 			var durations: Array[float] = []
-			
+			var amounts: Array[float] = []
 			if item.effect_durations.size():
 				for dur in item.effect_durations:
 			
 					if dur > 0:
-						durations.append((randi() % 9) + 1)
+						durations.append(dur + (total_quality * 3))#3 is alchemy bonus based on level and favor from goddess and star alignment
 					else:
 						durations.append(0)
 			
+			if item.effect_amounts.size():
+				for am in item.effect_amounts:
+					amounts.append(am + (total_quality * 3))
+				
 			crafted_item.effect_durations = durations
 			
 		Inventory.add_item(crafted_item, recipe.results[item])

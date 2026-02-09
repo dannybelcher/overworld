@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CraftingRecipe" load_steps=5 format=3 uid="uid://w7ktkpvkrxb8"]
+
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_oyo4e"]
+[ext_resource type="Resource" uid="uid://d0lxkivgn3sbe" path="res://inventory/items/farming/forageable/herbs/basil.tres" id="2_mrqlg"]
+[ext_resource type="Resource" uid="uid://cq7jlmoj7xusy" path="res://inventory/items/crafting/alchemy/standard/max_health.tres" id="3_qid3g"]
+[ext_resource type="Script" uid="uid://0qkwqe2w77ap" path="res://inventory/crafting/crafting_recipe.gd" id="4_xkf6t"]
+
+[resource]
+script = ExtResource("4_xkf6t")
+type = 1
+name = "Health potions"
+ingredients = Dictionary[ExtResource("1_oyo4e"), int]({
+ExtResource("2_mrqlg"): 1
+})
+results = Dictionary[ExtResource("1_oyo4e"), int]({
+ExtResource("3_qid3g"): 1
+})
+metadata/_custom_type_script = "uid://0qkwqe2w77ap"

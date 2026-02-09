@@ -13,10 +13,7 @@ region_pos = Vector2i(144, 16)
 stackable = false
 item_type = 2
 tier = 1
-tier = 1
-
-tier = 1
-effect_types = Array[int]([11])
-effect_amounts = Array[float]([20.0])
-effect_durations = Array[float]([])
+effect_types = Array[int]([10])
+effect_amounts = Array[float]([35.0])
+effect_durations = Array[float]([300.0])
 metadata/_custom_type_script = "uid://uc5svyyewjf8"

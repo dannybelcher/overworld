@@ -10,7 +10,7 @@ script = ExtResource("4_1qt5v")
 type = 1
 name = "Health potions"
 ingredients = Dictionary[ExtResource("1_c83oy"), int]({
-ExtResource("2_s84hq"): 1
+ExtResource("2_s84hq"): 2
 })
 results = Dictionary[ExtResource("1_c83oy"), int]({
 ExtResource("3_2kiup"): 1

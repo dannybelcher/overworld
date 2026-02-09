@@ -73,6 +73,12 @@ enum Skill {
 	MAGIC,
 }
 
+#Heart:   FARMING, FISHING
+#Body:    WOODCUTTING, MINING
+#Soul:    MAGIC, COMBAT
+#Mind:    CRAFTING, FORAGING
+
+
 var levels := {
 	Skill.COMBAT: 1,
 	Skill.MAGIC: 1,
@@ -284,12 +290,14 @@ func add_effect(effect_type: Item.EffectType, amount: float, duration: float) ->
 		print("cannot stack effects")
 		return false
 	else:
+		
 		var new_effect = {
 			"type": effect_type,
 			"amount": amount,
 			"duration": duration,
 			"time_remaining": duration
 		}
+		print(new_effect)
 		active_effects.append(new_effect)
 		_apply_effect_modifier(effect_type, amount, true)
 		return true

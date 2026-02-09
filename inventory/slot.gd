@@ -111,14 +111,41 @@ func _update_slotted_item_display():
 		$SlottedItemIcon.visible = false
 
 func _on_mouse_entered():
-	if item != null:
-		tooltip_label.visible = true
-		var tooltip_text = item.name
-		if loaded_ammo != null and loaded_ammo_amount > 0:
-			tooltip_text += "\nAmmo: " + loaded_ammo.name + " x" + str(loaded_ammo_amount)
-		if slotted_item != null:
-			tooltip_text += "\nSlotted: " + slotted_item.name
-		tooltip_label.get_child(0).get_child(0).get_child(0).text = tooltip_text
+	if item == null:
+		return
+
+	tooltip_label.visible = true
+	var tooltip_text := item.name
+
+	if item.item_type == Item.ItemType.CONSUMABLE:
+
+		for i in item.effect_types.size():
+			var type: Item.EffectType = item.effect_types[i]
+
+			var amount := 0.0
+			if i < item.effect_amounts.size():
+				amount = item.effect_amounts[i]
+
+			var duration := 0.0
+			if i < item.effect_durations.size():
+				duration = item.effect_durations[i]
+
+			tooltip_text += "\n%s: +%s (%ss)" % [
+				_effect_type_to_string(type),
+				str(amount),
+				str(duration)
+			]
+
+	if loaded_ammo != null and loaded_ammo_amount > 0:
+		tooltip_text += "\nAmmo: %s x%s" % [
+			loaded_ammo.name,
+			str(loaded_ammo_amount)
+		]
+
+	if slotted_item != null:
+		tooltip_text += "\nSlotted: %s" % slotted_item.name
+
+	tooltip_label.get_child(0).get_child(0).get_child(0).text = tooltip_text
 
 func _on_mouse_exited():
 	tooltip_label.visible = false
@@ -397,3 +424,36 @@ func _on_gui_input(event):
 					amount = 0
 	elif event is InputEventMouseButton and event.is_pressed():
 		_handle_click(event)
+
+func _effect_type_to_string(type: Item.EffectType) -> String:
+	match type:
+		Item.EffectType.ATTACK: return "Attack"
+		Item.EffectType.COMBAT: return "Combat"
+		Item.EffectType.CRAFTING: return "Crafting"
+		Item.EffectType.DEFENSE: return "Defense"
+		Item.EffectType.FARMING: return "Farming"
+		Item.EffectType.FIRE_DEF: return "Fire Defense"
+		Item.EffectType.FIRE_DMG: return "Fire Damage"
+		Item.EffectType.FISHING: return "Fishing"
+		Item.EffectType.FORAGING: return "Foraging"
+		Item.EffectType.MAX_HEALTH: return "Max Health"
+		Item.EffectType.HEALTH: return "Health"
+		Item.EffectType.ICE_DEF: return "Ice Defense"
+		Item.EffectType.ICE_DMG: return "Ice Damage"
+		Item.EffectType.LIGHTNING_DEF: return "Lightning Defense"
+		Item.EffectType.LIGHTNING_DMG: return "Lightning Damage"
+		Item.EffectType.MAGIC: return "Magic"
+		Item.EffectType.MAX_RESONANCE: return "Max Resonance"
+		Item.EffectType.RESONANCE_BUILD: return "Resonance Build"
+		Item.EffectType.RESONANCE: return "Resonance"
+		Item.EffectType.MINING: return "Mining"
+		Item.EffectType.NATURE_DEF: return "Nature Defense"
+		Item.EffectType.NATURE_DMG: return "Nature Damage"
+		Item.EffectType.RELATIONSHIP: return "Relationship"
+		Item.EffectType.MAX_SPEED: return "Speed"
+		Item.EffectType.MAX_STAMINA: return "Max Stamina"
+		Item.EffectType.STAMINA: return "Stamina"
+		Item.EffectType.WATER_DEF: return "Water Defense"
+		Item.EffectType.WATER_DMG: return "Water Damage"
+		Item.EffectType.WOODCUTTING: return "Woodcutting"
+		_: return "Unknown"
