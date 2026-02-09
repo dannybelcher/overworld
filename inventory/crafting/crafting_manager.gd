@@ -28,7 +28,18 @@ func craft(recipe: CraftingRecipe) -> bool:
 		var crafted_item: Item = item.duplicate()
 
 		if recipe.type == CraftingRecipe.Type.ALCHEMY:
-			crafted_item.effect_durations = [randf() * 10]
+			var durations: Array[float] = []
+			
+			if item.effect_durations.size():
+				for dur in item.effect_durations:
+			
+					if dur > 0:
+						durations.append((randi() % 9) + 1)
+					else:
+						durations.append(0)
+			
+			crafted_item.effect_durations = durations
+			
 		Inventory.add_item(crafted_item, recipe.results[item])
 	
 	crafted.emit(recipe)

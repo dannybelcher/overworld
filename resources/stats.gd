@@ -74,14 +74,14 @@ enum Skill {
 }
 
 var levels := {
-	Skill.COMBAT: 0,
-	Skill.MAGIC: 0,
-	Skill.FORAGING: 0,
-	Skill.MINING: 0,
-	Skill.FISHING: 0,
-	Skill.CRAFTING: 0,
-	Skill.FARMING: 0,
-	Skill.WOODCUTTING: 0
+	Skill.COMBAT: 1,
+	Skill.MAGIC: 1,
+	Skill.FORAGING: 1,
+	Skill.MINING: 1,
+	Skill.FISHING: 1,
+	Skill.CRAFTING: 1,
+	Skill.FARMING: 1,
+	Skill.WOODCUTTING: 1
 }
 
 var experience := {

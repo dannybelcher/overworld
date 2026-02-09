@@ -26,12 +26,6 @@
 			"index": 3.0,
 			"item_resource_path": "res://inventory/items/farming/axe.tres",
 			"quality": -1.0
-		},
-		{
-			"amount": 1.0,
-			"index": 4.0,
-			"item_resource_path": "res://inventory/items/crafting/alchemy/major/crafting.tres",
-			"quality": -1.0
 		}
 	]
 }

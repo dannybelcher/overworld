@@ -67,7 +67,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		enemy_killed.emit("Goblin")
 		QuestManager.register_enemy_kill("Goblin")
 		Inventory.remove_item(preload("res://inventory/items/farming/forageable/herbs/basil.tres"), 1)
-		stats.add_health(20)
+		stats.add_health(-20)
 	if event.is_action_pressed("use_item"):
 		use_item()
 	if event.is_action_pressed("do_action"):
@@ -75,7 +75,6 @@ func _unhandled_input(event: InputEvent) -> void:
 	
 	if can_move and not GameManager.is_paused:
 		if event.is_action_pressed("jump"):
-			stats.add_experience(Stats.Skill.FARMING, 10000)
 			jump_just_pressed = true
 		
 		if event.is_action_pressed("run") or event.is_action_released("run"):
