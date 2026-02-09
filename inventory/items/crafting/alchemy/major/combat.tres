@@ -11,4 +11,5 @@ icon = ExtResource("1_ocg65")
 use_region = true
 stackable = false
 item_type = 2
+effect_types = Array[int]([2])
 metadata/_custom_type_script = "uid://uc5svyyewjf8"
