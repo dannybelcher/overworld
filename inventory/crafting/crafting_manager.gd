@@ -35,8 +35,6 @@ func craft(recipe: CraftingRecipe) -> bool:
 	for ingredient in recipe.ingredients.keys():
 		var amt := recipe.ingredients[ingredient]
 		total_quality += Inventory.remove_item_by_quality(ingredient, amt, false)
-
-	print("Quality", total_quality)
 	
 	for item in recipe.results.keys():
 		var crafted_item: Item = item.duplicate()
@@ -44,17 +42,25 @@ func craft(recipe: CraftingRecipe) -> bool:
 		if recipe.type == CraftingRecipe.Type.ALCHEMY:
 			var durations: Array[float] = []
 			var amounts: Array[float] = []
+			
+			var bonus = 0
+			if GameManager.active_favor == Stats.Skill.CRAFTING:
+				bonus += 5
+			if GameManager.star_phase == GameManager.StarPhase.NEUTRAL:
+				bonus += 5
+			bonus = (randi_range(0 + bonus, 10 + bonus) * .01)
+			
 			if item.effect_durations.size():
 				for dur in item.effect_durations:
-			
+					
 					if dur > 0:
-						durations.append(dur + ((total_quality + stats.levels[Stats.Skill.CRAFTING]) * (1 + randi_range(0,4))))#3 is alchemy bonus based on level and favor from goddess
+						durations.append(dur + ((total_quality + stats.levels[Stats.Skill.CRAFTING]) * (1 + bonus)))
 					else:
 						durations.append(0)
 			
 			if item.effect_amounts.size():
 				for am in item.effect_amounts:
-					amounts.append(am + (total_quality * 3))
+					amounts.append(am + ((total_quality + stats.levels[Stats.Skill.CRAFTING]) * (1 + bonus)))
 				
 			crafted_item.effect_durations = durations
 			crafted_item.effect_amounts = amounts

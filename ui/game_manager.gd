@@ -23,8 +23,8 @@ var weather: Weather = Weather.SUN
 enum MoonPhase { NEW, WAXING, FULL, WANING }
 var moon_phase: MoonPhase = MoonPhase.NEW
 
-enum StarPhase { NONE, WATER, FIRE, ICE, NATURE, LIGHTNING }
-var star_phase: StarPhase = StarPhase.NONE
+enum StarPhase { NEUTRAL, WATER, FIRE, ICE, NATURE, LIGHTNING }
+var star_phase: StarPhase = StarPhase.NEUTRAL
 
 var season_precip_chance := {
 	Season.SPRING: 0.15,
