@@ -15,7 +15,8 @@ func initialize() -> void:
 	recipes.append(preload("res://inventory/basic_container_recipe.tres"))
 	recipes.append(preload("res://inventory/furnace_recipe.tres"))
 	recipes.append(preload("uid://bpv7ccdmd8gqg"))
-	
+	recipes.append(preload("uid://tu8mc7tlf5u6"))
+	recipes.append(preload("uid://w7ktkpvkrxb8"))
 	get_tree().get_first_node_in_group("crafting_panel").initialize()
 		
 func can_craft(recipe: CraftingRecipe) -> bool:
@@ -25,6 +26,7 @@ func can_craft(recipe: CraftingRecipe) -> bool:
 	return true
 
 func craft(recipe: CraftingRecipe) -> bool:
+	var stats = get_tree().get_first_node_in_group("player").stats
 	var total_quality := 0
 
 	if not can_craft(recipe):
@@ -38,7 +40,7 @@ func craft(recipe: CraftingRecipe) -> bool:
 	
 	for item in recipe.results.keys():
 		var crafted_item: Item = item.duplicate()
-		get_tree().get_first_node_in_group("player").stats.add_experience(Stats.Skill.CRAFTING, alchemy_xp[item.tier])
+		stats.add_experience(Stats.Skill.CRAFTING, alchemy_xp[item.tier])
 		if recipe.type == CraftingRecipe.Type.ALCHEMY:
 			var durations: Array[float] = []
 			var amounts: Array[float] = []
@@ -46,7 +48,7 @@ func craft(recipe: CraftingRecipe) -> bool:
 				for dur in item.effect_durations:
 			
 					if dur > 0:
-						durations.append(dur + (total_quality * 3))#3 is alchemy bonus based on level and favor from goddess and star alignment
+						durations.append(dur + ((total_quality + stats.levels[Stats.Skill.CRAFTING]) * (1 + randi_range(0,4))))#3 is alchemy bonus based on level and favor from goddess
 					else:
 						durations.append(0)
 			
@@ -55,6 +57,7 @@ func craft(recipe: CraftingRecipe) -> bool:
 					amounts.append(am + (total_quality * 3))
 				
 			crafted_item.effect_durations = durations
+			crafted_item.effect_amounts = amounts
 			
 		Inventory.add_item(crafted_item, recipe.results[item])
 	
