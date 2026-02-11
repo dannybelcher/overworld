@@ -1,40 +1,5 @@
 {
-	"day": 19,
-	"music_mode": 0,
-	"player_name": "teryukrterw",
-	"player_race": 2,
-	"player_skin_tone": "b5e3f6ff",
-	"player_stats": {
-		"experience": {
-			"0": 0.0,
-			"1": 0.0,
-			"2": 0.0,
-			"3": 0.0,
-			"4": 48.0,
-			"5": 0.0,
-			"6": 0.0,
-			"7": 0.0
-		},
-		"health": 50,
-		"levels": {
-			"0": 10,
-			"1": 10,
-			"2": 10,
-			"3": 10,
-			"4": 10,
-			"5": 10,
-			"6": 10,
-			"7": 10
-		},
-		"max_health": 50,
-		"max_resonance": 50,
-		"max_souls": 100,
-		"max_stamina": 50,
-		"race": 2,
-		"resonance": 12.5,
-		"souls": 0,
-		"stamina": 12
-	},
-	"season": 0,
-	"weather": 0
+	"player_name": "gdghfdgfh",
+	"player_race": 0,
+	"player_skin_tone": "f5d6c6ff"
 }

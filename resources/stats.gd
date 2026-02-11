@@ -9,6 +9,7 @@ signal souls_changed(new_souls: int)
 signal damage_changed(new_damage: int)
 signal skill_level_changed(skill: Skill, new_level: int)
 signal effect_expired(effect_type: Item.EffectType)
+signal effect_added(effect_type: Item.EffectType, icon: Texture2D, duration: float)
 
 @export_group("Basic Stats")
 @export var name: String = ""
@@ -19,14 +20,20 @@ signal effect_expired(effect_type: Item.EffectType)
 
 @export var health: int = 3: set = set_health
 
-@export var max_stamina: int = 100
+@export var max_stamina: int = 100: 
+	set(value):
+		max_stamina = value
+		stamina_changed.emit(stamina)
 @export var stamina: int = 100
 
 @export var max_souls: int = 100
 @export var souls: int = 0: set = set_souls
 
 @export var min_resonance: int = 0
-@export var max_resonance: int = 100
+@export var max_resonance: int = 100: 
+	set(value):
+		max_resonance = value
+		resonance_changed.emit(resonance)
 @export var resonance: float = 0.0: set = set_resonance
 @export var resonance_build: int = 1: set = set_resonance_build
 @export var mode_switch_cost: int = 15
@@ -283,23 +290,23 @@ func add_souls(i: int) -> void:
 func build_resonance(i: float):
 	add_resonance(i * resonance_build)
 
-func add_effect(effect_type: Item.EffectType, amount: float, duration: float) -> bool:
+func add_effect(effect_type: Item.EffectType, amount: float, duration: float, icon: Texture2D = null) -> bool:
 	var existing_effect = _find_active_effect(effect_type)
 	
 	if existing_effect:
 		print("cannot stack effects")
 		return false
 	else:
-		
 		var new_effect = {
 			"type": effect_type,
 			"amount": amount,
 			"duration": duration,
-			"time_remaining": duration
+			"time_remaining": duration,
+			"icon": icon
 		}
-		print(new_effect)
 		active_effects.append(new_effect)
 		_apply_effect_modifier(effect_type, amount, true)
+		effect_added.emit(effect_type, icon, duration)
 		return true
 		
 func _find_active_effect(effect_type: Item.EffectType) -> Dictionary:

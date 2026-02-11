@@ -479,7 +479,8 @@ func apply_consumable_effects(item: Item) -> bool:
 
 func _apply_effect(effect_type: Item.EffectType, amount: float, duration: float) -> bool:
 	if duration > 0:
-		return stats.add_effect(effect_type, amount, duration)
+		var icon: Texture2D = currently_equipped.icon_texture if currently_equipped else null
+		return stats.add_effect(effect_type, amount, duration, icon)
 	
 	match effect_type:
 		Item.EffectType.NONE:

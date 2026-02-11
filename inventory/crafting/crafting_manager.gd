@@ -10,13 +10,21 @@ var alchemy_xp = [
 	25,
 	40
 ]
-
+var recipe_list = [
+	"res://inventory/crafting/recipes/alchemy/major_max_health_potion.tres",
+	"res://inventory/crafting/recipes/alchemy/major_max_mana_potion.tres",
+	"res://inventory/crafting/recipes/alchemy/minor_max_health_potion.tres",
+	"res://inventory/crafting/recipes/alchemy/minor_max_mana_potion.tres",
+	"res://inventory/crafting/recipes/alchemy/standard_max_health_potion.tres",
+	"res://inventory/crafting/recipes/alchemy/standard_max_mana_potion.tres",
+	"res://inventory/crafting/recipes/alchemy/major_max_stamina_potion.tres", 
+	"res://inventory/crafting/recipes/alchemy/minor_max_stamina_potion.tres", 
+	"res://inventory/crafting/recipes/alchemy/standard_max_stamina_potion.tres"
+]
 func initialize() -> void:
-	recipes.append(preload("res://inventory/basic_container_recipe.tres"))
-	recipes.append(preload("res://inventory/furnace_recipe.tres"))
-	recipes.append(preload("uid://bpv7ccdmd8gqg"))
-	recipes.append(preload("uid://tu8mc7tlf5u6"))
-	recipes.append(preload("uid://w7ktkpvkrxb8"))
+	for r in recipe_list:
+		recipes.append(load(r))
+		
 	get_tree().get_first_node_in_group("crafting_panel").initialize()
 		
 func can_craft(recipe: CraftingRecipe) -> bool:
@@ -54,13 +62,13 @@ func craft(recipe: CraftingRecipe) -> bool:
 				for dur in item.effect_durations:
 					
 					if dur > 0:
-						durations.append(dur + ((total_quality + stats.levels[Stats.Skill.CRAFTING]) * (1 + bonus)))
+						durations.append(round(dur + ((total_quality + stats.levels[Stats.Skill.CRAFTING]) * (1 + bonus))))
 					else:
 						durations.append(0)
 			
 			if item.effect_amounts.size():
 				for am in item.effect_amounts:
-					amounts.append(am + ((total_quality + stats.levels[Stats.Skill.CRAFTING]) * (1 + bonus)))
+					amounts.append(round(am + ((total_quality + stats.levels[Stats.Skill.CRAFTING]) * (1 + bonus))))
 				
 			crafted_item.effect_durations = durations
 			crafted_item.effect_amounts = amounts

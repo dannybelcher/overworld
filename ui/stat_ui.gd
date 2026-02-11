@@ -4,10 +4,12 @@ extends Control
 @onready var mana_bar: ProgressBar = %ManaBar
 @onready var stamina_bar: ProgressBar = %StaminaBar
 @onready var h_box_container: HBoxContainer = %HBoxContainer
-@onready var grid_container: GridContainer = $GridContainer
+@onready var grid_container: HBoxContainer = $GridContainer
 
 var skill_labels := {}
 var player_stats: Stats
+
+var active_effect_icons: Dictionary = {}
 
 func _ready() -> void:
 	await get_tree().process_frame
@@ -21,6 +23,8 @@ func _ready() -> void:
 		player_stats.resonance_changed.connect(update_display)
 		player_stats.stamina_changed.connect(update_display)
 		player_stats.skill_level_changed.connect(update_skill_display)
+		player_stats.effect_added.connect(_on_effect_added)  
+		player_stats.effect_expired.connect(_on_effect_expired)
 
 		setup_mana_bars()
 		update_display()
@@ -29,6 +33,54 @@ func _ready() -> void:
 	else:
 		show_placeholder()
 
+func _process(delta: float) -> void:
+	if not player_stats:
+		return
+	for effect_type in active_effect_icons.keys():
+		var icon_node = active_effect_icons[effect_type]
+		if not is_instance_valid(icon_node):
+			continue
+		var effect = player_stats._find_active_effect(effect_type)
+		if effect.is_empty():
+			continue
+		var progress: float = effect.time_remaining / effect.duration
+		var ring = icon_node.get_node_or_null("Ring")
+		if ring:
+			ring.progress = progress
+
+
+func _on_effect_added(effect_type: Item.EffectType, icon: Texture2D, duration: float) -> void:
+	if active_effect_icons.has(effect_type):
+		return
+		
+	var container = _create_effect_icon(effect_type, icon, duration)
+	grid_container.add_child(container)
+	active_effect_icons[effect_type] = container
+
+func _on_effect_expired(effect_type: Item.EffectType) -> void:
+	if active_effect_icons.has(effect_type):
+		var node = active_effect_icons[effect_type]
+		if is_instance_valid(node):
+			node.queue_free()
+		active_effect_icons.erase(effect_type)
+
+func _create_effect_icon(effect_type: Item.EffectType, icon: Texture2D, duration: float) -> Control:
+	var root = Control.new()
+	root.custom_minimum_size = Vector2(20, 20)
+	root.name = "Effect_%d" % effect_type
+	var sprite = TextureRect.new()
+	sprite.name = "Icon"
+	if icon:
+		sprite.texture = icon
+	root.add_child(sprite)
+
+	var ring = EffectTimerRing.new()
+	ring.name = "Ring"
+	ring.progress = 1.0
+	root.add_child(ring)
+
+	return root
+	
 func cache_skill_labels() -> void:
 	pass
 	for child in h_box_container.get_children():
