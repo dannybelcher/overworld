@@ -506,7 +506,7 @@ func _apply_effect(effect_type: Item.EffectType, amount: float, duration: float)
 		Item.EffectType.MAX_SPEED:
 			stats.speed += int(amount)
 		Item.EffectType.ATTACK:
-			stats.attack += int(amount)
+			stats.damage += int(amount)
 		Item.EffectType.DEFENSE:
 			stats.defense += int(amount)
 

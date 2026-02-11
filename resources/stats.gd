@@ -44,7 +44,6 @@ signal effect_added(effect_type: Item.EffectType, icon: Texture2D, duration: flo
 @export var speed: int = 30
 @export var defense_bonus: int = 0
 @export var defense: int = 0
-@export var attack: int = 0
 
 var racial_bonus_health: int = 0
 var racial_bonus_resonance: int = 0
@@ -176,10 +175,9 @@ func set_tier(value: int) -> void:
 func apply_enemy_stats():
 	var tier_multiplier = 1.0 + tier * 0.25
 	max_health = int(20 * level * tier_multiplier)
-	attack = int(5 * level * tier_multiplier)
+	damage = int(5 * level * tier_multiplier)
 	defense = int(1  * level * tier_multiplier)
 	speed = 30 + int(level * 0.5)
-	damage = attack
 	health = max_health
 
 func get_xp_for_level(level: int) -> int:
@@ -341,7 +339,7 @@ func _apply_effect_modifier(effect_type: Item.EffectType, amount: float, is_addi
 		Item.EffectType.MAX_SPEED:
 			speed += int(modifier)
 		Item.EffectType.ATTACK:
-			attack += int(modifier)
+			damage += int(modifier)
 		Item.EffectType.DEFENSE:
 			defense += int(modifier)
 

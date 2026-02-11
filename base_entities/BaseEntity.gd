@@ -133,7 +133,6 @@ func take_hit(other_hitbox: Hitbox) -> void:
 		
 	if stats.health > 0:
 		var damage_to_deal: float = attacker.stats.damage + \
-									attacker.stats.attack + \
 									attacker.stats.racial_bonus_damage + \
 									attacker.stats.levels[Stats.Skill.COMBAT]
 
@@ -144,7 +143,7 @@ func take_hit(other_hitbox: Hitbox) -> void:
 		blink_red_flash(3, 0.1)
 
 		if damage_to_deal > 0:
-			stats.build_resonance(1)
+			stats.build_resonance(2)
 		
 		if stats.health > 0:
 			velocity = other_hitbox.knockback_direction * attacker.stats.knockback
@@ -170,10 +169,8 @@ func take_magic_damage(knockback_direction: Vector2, knockback: int, damage: int
 		stats.health -= clamped_damage
 		blink_red_flash(3, 0.1)
 
-		if GameManager.music_mode == GameManager.MusicMode.MAJOR:
-			stats.add_resonance(stats.resonance_build)
-		else:
-			stats.add_resonance(stats.resonance_build * 2)
+		if damage_to_deal > 0:
+			stats.build_resonance(2)
 		
 		if stats.health > 0:
 			velocity = knockback_direction * knockback

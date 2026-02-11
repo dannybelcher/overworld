@@ -7,7 +7,10 @@ var progress: float = 1.0:
 		queue_redraw()
 
 @export var ring_bg_color: Color = Color(0, 0, 0, 0.4)
-@export var ring_width: float = 3.0
+@export var ring_width: float = 1.0
+
+func _ready() -> void:
+	set_custom_minimum_size(Vector2(16,16))
 	
 func _get_gradient_color(t: float) -> Color:
 	if t > 0.5:
@@ -16,6 +19,7 @@ func _get_gradient_color(t: float) -> Color:
 	else:
 		var f = t * 2.0
 		return Color(1.0, f, 0.0, 0.9)
+		
 func _draw() -> void:
 	var center = size / 2.0
 	var radius = min(size.x, size.y) / 2.0 - ring_width

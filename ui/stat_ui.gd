@@ -66,7 +66,7 @@ func _on_effect_expired(effect_type: Item.EffectType) -> void:
 
 func _create_effect_icon(effect_type: Item.EffectType, icon: Texture2D, duration: float) -> Control:
 	var root = Control.new()
-	root.custom_minimum_size = Vector2(20, 20)
+	root.custom_minimum_size = Vector2(16, 16)
 	root.name = "Effect_%d" % effect_type
 	var sprite = TextureRect.new()
 	sprite.name = "Icon"
