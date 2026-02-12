@@ -1,13 +1,11 @@
-[gd_scene load_steps=4 format=3 uid="uid://bt8pp385coog6"]
+[gd_scene load_steps=3 format=3 uid="uid://bt8pp385coog6"]
 
-[ext_resource type="Script" uid="uid://5u6c0kwr3xae" path="res://inventory/shop/carpet_shop.gd" id="1_q5ntg"]
 [ext_resource type="PackedScene" uid="uid://jot0oicfupvr" path="res://inventory/shop/carpet_design.tscn" id="2_q5ntg"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_jv31v"]
 font_size = 8
 
 [node name="Carpet" type="TabBar"]
-script = ExtResource("1_q5ntg")
 metadata/_tab_index = 2
 
 [node name="Carpet" parent="." instance=ExtResource("2_q5ntg")]

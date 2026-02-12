@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=4 uid="uid://6btlbjwqwq1e"]
+[gd_scene load_steps=20 format=4 uid="uid://6btlbjwqwq1e"]
 
 [ext_resource type="Script" uid="uid://r1ec0sa5g4oi" path="res://main.gd" id="1_0rl1p"]
 [ext_resource type="PackedScene" uid="uid://b3atv84x0m2ym" path="res://tilemap/navigation_layer.tscn" id="2_hri7i"]
@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://b64rv15do7pks" path="res://tilemap/interior/telescope.tscn" id="13_c6i3y"]
 [ext_resource type="PackedScene" uid="uid://cijppwxq5hkso" path="res://base_entities/NPC/npcs/randel.tscn" id="15_j4qnp"]
 [ext_resource type="PackedScene" uid="uid://bef1f4so0ud8g" path="res://inventory/crafting/crafting_table.tscn" id="16_fpfj3"]
+[ext_resource type="PackedScene" uid="uid://cgyq51txl1llf" path="res://tilemap/house_layer.tscn" id="17_sc1dx"]
 [ext_resource type="PackedScene" uid="uid://b2768i681l2nr" path="res://ui/day_night_manager.tscn" id="18_kjvhd"]
 [ext_resource type="PackedScene" uid="uid://b4c4qctrvbtwc" path="res://base_entities/enemy/Enemy.tscn" id="20_2gh4u"]
 [ext_resource type="PackedScene" uid="uid://djo081qyi3b68" path="res://ui/weather.tscn" id="30_5mvff"]
@@ -92,3 +93,6 @@ position = Vector2(-360, 32)
 
 [node name="CraftingTable" parent="." instance=ExtResource("16_fpfj3")]
 position = Vector2(-256, 96)
+
+[node name="House" parent="." instance=ExtResource("17_sc1dx")]
+position = Vector2(-984, 880)
