@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="Destructible" load_steps=3 format=3 uid="uid://fynnmfiu38yo"]
 
 [ext_resource type="Script" uid="uid://cnhsv28rd5ewj" path="res://destructibles/destructible_resource.gd" id="1_0obum"]
-[ext_resource type="Resource" uid="uid://4j5pcjiogb45" path="res://inventory/items/wood/pine_log.tres" id="1_cs1px"]
+[ext_resource type="Resource" uid="uid://4j5pcjiogb45" path="res://inventory/items/wood/wood_log.tres" id="1_cs1px"]
 
 [resource]
 script = ExtResource("1_0obum")
