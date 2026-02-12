@@ -313,6 +313,12 @@ func _find_active_effect(effect_type: Item.EffectType) -> Dictionary:
 			return effect
 	return {}
 
+func has_effect(effect_type: Item.EffectType) -> bool:
+	for effect in active_effects:
+		if effect.type == effect_type:
+			return true
+	return false
+	
 func _apply_effect_modifier(effect_type: Item.EffectType, amount: float, is_adding: bool) -> void:
 	var modifier = amount if is_adding else -amount
 	match effect_type:

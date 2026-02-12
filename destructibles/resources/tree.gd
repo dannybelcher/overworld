@@ -63,8 +63,15 @@ func _show_layer_if_exists(tree_node: Node2D, layer_name: String, visible: bool 
 		layer.visible = visible
 
 func on_destroyed() -> void:
+	var bonus = 0
 	var player = get_tree().get_first_node_in_group("player") as Player
 	
+		
+	if GameManager.active_favor == Stats.Skill.WOODCUTTING:
+		bonus += 2
+	if player.stats.has_effect(Item.EffectType.WOODCUTTING):
+		bonus += 1
+
 	if object_type:
 		var wood_amount := 0
 		var exp_amount := 0
@@ -82,7 +89,7 @@ func on_destroyed() -> void:
 			wood_amount = randi_range(5, 10)
 		
 		player.stats.add_experience(Stats.Skill.WOODCUTTING, exp_amount)
-		Inventory.add_item(object_type.item, wood_amount)
+		Inventory.add_item(object_type.item, wood_amount + bonus)
 		
 		
 		var hardwood_chance := get_hardwood_chance(player)
@@ -95,7 +102,7 @@ func on_destroyed() -> void:
 			elif not is_stump:
 				hardwood_amount = randi_range(2, 4)
 			
-			Inventory.add_item(load("uid://y3j03h85o4mn"), hardwood_amount)
+			Inventory.add_item(load("uid://y3j03h85o4mn"), hardwood_amount + bonus)
 
 	if is_stump:
 		queue_free()
