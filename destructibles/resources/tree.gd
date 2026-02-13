@@ -91,7 +91,6 @@ func on_destroyed() -> void:
 		player.stats.add_experience(Stats.Skill.WOODCUTTING, exp_amount)
 		Inventory.add_item(object_type.item, wood_amount + bonus)
 		
-		
 		var hardwood_chance := get_hardwood_chance(player)
 		
 		if randf() <= hardwood_chance:

@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("2_fa0e7")
-name = "Hardwood"
+name = "Maple log"
 value = 5
 icon = ExtResource("1_v12jg")
 use_region = true

@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="Destructible" load_steps=3 format=3 uid="uid://cpidf4rfi1226"]
 
-[ext_resource type="Resource" uid="uid://4j5pcjiogb45" path="res://inventory/items/wood/wood_log.tres" id="1_b2rtv"]
+[ext_resource type="Resource" uid="uid://y3j03h85o4mn" path="res://inventory/items/wood/hardwood_log.tres" id="1_b2rtv"]
 [ext_resource type="Script" uid="uid://cnhsv28rd5ewj" path="res://destructibles/destructible_resource.gd" id="2_27oue"]
 
 [resource]
