@@ -6,8 +6,8 @@ extends Node2D
 var active_rooms: Array = []
 var room_structure_config: Dictionary = {}
 
+# when second floor is added, shift kitchen appliances over by that number of tilesand then open up stairs. On second floor, have decorative door over the wall so nothing can be placed there, gets removed when third floor is added
 func _ready():
-	# Configuration: when a room is ACTIVE, what structures should be on/off
 	room_structure_config = {
 		base: {
 			base: {
@@ -23,7 +23,10 @@ func _ready():
 				"LeftWall2": true
 			},
 			kitchen: {
-				"Structure": true
+				"LeftWall": true,
+				"LeftWall2": false,
+				"RightWall": false,
+				"RightWall2": true
 			}
 		},
 		bedroom_1: {
@@ -32,43 +35,39 @@ func _ready():
 				"RightWall2": true
 			},
 			bedroom_1: {
-				"Structure": true
+				"LeftWall": false,
+				"LeftWall2": true,
+				"RightWall": true,
+				"RightWall2": false
 			}
 		}
 	}
-	
-	# Start with base room
 	activate_room(base)
 
 func activate_room(room: Node2D):
 	if room in active_rooms:
-		return  # Already active
+		return
 	
 	active_rooms.append(room)
 	room.visible = true
 	
-	# Apply all structure configurations from all active rooms
 	apply_all_room_configs()
 
 func deactivate_room(room: Node2D):
 	if room == base:
-		return  # Can't remove base
-	
+		return
 	if room not in active_rooms:
-		return  # Already inactive
+		return
 	
 	active_rooms.erase(room)
 	room.visible = false
 	set_structures_active(room, false)
 	
-	# Reapply structure configurations from remaining active rooms
 	apply_all_room_configs()
 
 func apply_all_room_configs():
-	# Reset all structures first to get a clean slate
 	reset_all_structures()
 	
-	# Apply configurations from all active rooms in order
 	for room in active_rooms:
 		if room_structure_config.has(room):
 			var config = room_structure_config[room]
@@ -79,7 +78,6 @@ func apply_all_room_configs():
 					set_structure_active(parent_node, structure_name, should_activate)
 
 func reset_all_structures():
-	# Get default state from base room config
 	if room_structure_config.has(base):
 		var config = room_structure_config[base]
 		for parent_node in config.keys():
@@ -114,7 +112,6 @@ func set_structure_active_recursive(node: Node, active: bool):
 	for child in node.get_children():
 		set_structure_active_recursive(child, active)
 
-# Toggle kitchen on/off
 func _on_button_pressed() -> void:
 	if kitchen in active_rooms:
 		deactivate_room(kitchen)
