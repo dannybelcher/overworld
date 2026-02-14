@@ -7,7 +7,7 @@
 script = ExtResource("1_fgw6v")
 
 [node name="Up" parent="." instance=ExtResource("1_pyxm6")]
-tile_map_data = PackedByteArray("AAD/////GQAnACEAAAD//wAAGQAnACIAAAD//wEAGQAnACMAAAAAAP//GQAoACEAAAAAAAAAGQAoACIAAAAAAAEAGQAoACMAAAA=")
+tile_map_data = PackedByteArray("AAD/////GQAnACEAAAD//wAAAAAnACIAAAD//wEAAAAnACMAAAAAAP//GQAoACEAAAAAAAAAAAAoACIAAAAAAAEAAAAoACMAAAA=")
 
 [node name="Down" parent="." instance=ExtResource("1_pyxm6")]
 tile_map_data = PackedByteArray("AAD/////GQApACEAAAD//wAAGQApACIAAAD//wEAGQApACMAAAAAAP//GQAqACEAAAAAAAAAGQAqACIAAAAAAAEAGQAqACMAAAA=")
