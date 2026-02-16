@@ -1,7 +1,8 @@
-[gd_scene load_steps=5 format=3 uid="uid://bdyo0t8sqerhk"]
+[gd_scene load_steps=7 format=3 uid="uid://bdyo0t8sqerhk"]
 
 [ext_resource type="Texture2D" uid="uid://b41w600kw7rqe" path="res://assets/Fantasy Interior/Structure/Beam 1.png" id="1_8x6lk"]
 [ext_resource type="Script" uid="uid://cbaj56vuseulv" path="res://tilemap/interior/interior_structure_layer.gd" id="2_j5gl5"]
+[ext_resource type="Texture2D" uid="uid://cnei0dp1i6ywi" path="res://assets/Fantasy Interior/Structure/Beam 5.png" id="2_lv4gj"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lv4gj"]
 texture = ExtResource("1_8x6lk")
@@ -123,6 +124,25 @@ texture = ExtResource("1_8x6lk")
 4:2/0/terrains_peering_bit/top_right_corner = 0
 5:2/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_eqigp"]
+texture = ExtResource("2_lv4gj")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+
 [sub_resource type="TileSet" id="TileSet_msgp6"]
 physics_layer_0/collision_layer = 1
 physics_layer_1/collision_layer = 512
@@ -131,6 +151,7 @@ terrain_set_0/mode = 0
 terrain_set_0/terrain_0/name = "Beam"
 terrain_set_0/terrain_0/color = Color(0.5, 0.34375, 0.25, 1)
 sources/0 = SubResource("TileSetAtlasSource_lv4gj")
+sources/1 = SubResource("TileSetAtlasSource_eqigp")
 
 [node name="Structure" type="TileMapLayer"]
 tile_set = SubResource("TileSet_msgp6")

@@ -48,10 +48,10 @@ func activate_room(room: Node2D):
 	if room in active_rooms:
 		return
 	
-	active_rooms.append(room)
-	room.visible = true
-	
-	apply_all_room_configs()
+	#active_rooms.append(room)
+	#room.visible = true
+	#
+	#apply_all_room_configs()
 
 func deactivate_room(room: Node2D):
 	if room == base:
