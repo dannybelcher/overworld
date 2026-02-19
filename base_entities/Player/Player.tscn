@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://k3u7ksqaxnfd" path="res://base_entities/damage_boxes/hitbox.gd" id="3_ep33s"]
 [ext_resource type="Texture2D" uid="uid://b8cqdx56l6fhd" path="res://assets/Base Character/hand_secondary_master_sheet.png" id="4_61iqv"]
 [ext_resource type="Texture2D" uid="uid://4jkenui4sr68" path="res://assets/Base Character/skin_master_sheet.png" id="4_yrx1h"]
-[ext_resource type="Texture2D" uid="uid://ch1pm42r3ht6g" path="res://assets/Base Character/Equipment/clothing/tunics/tunic_1/tunic_purple_master_sheet.png" id="5_61iqv"]
+[ext_resource type="Texture2D" uid="uid://cu7wk65anfrmo" path="res://assets/Base Character/Equipment/clothing/tunics/tunic_4/_tunic_4_master_sheet.png" id="5_61iqv"]
 [ext_resource type="Script" uid="uid://cmmcmnjiu8y6l" path="res://base_entities/damage_boxes/hurtbox.gd" id="5_dagc5"]
 [ext_resource type="Texture2D" uid="uid://peflha0qf4xa" path="res://assets/Base Character/hand_primary_no_outline_master_sheet.png" id="6_yrx1h"]
 [ext_resource type="Texture2D" uid="uid://b7tn6y3n8ghw0" path="res://assets/Base Character/Equipment/weapons/crossbows/bolts/gold_bolt_master_sheet.png" id="7_61iqv"]
@@ -10080,39 +10080,46 @@ self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("4_61iqv")
 hframes = 24
 vframes = 22
+frame = 173
 
 [node name="Skin" type="Sprite2D" parent="Sprites"]
 self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("4_yrx1h")
 hframes = 24
 vframes = 22
+frame = 173
 
 [node name="Outfit" type="Sprite2D" parent="Sprites"]
 texture = ExtResource("5_61iqv")
 hframes = 24
 vframes = 22
+frame = 173
 
 [node name="Hand1" type="Sprite2D" parent="Sprites"]
 self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("6_yrx1h")
 hframes = 24
 vframes = 22
+frame = 173
 
 [node name="Head" type="Sprite2D" parent="Sprites"]
 visible = false
 texture = ExtResource("4_yrx1h")
 hframes = 24
 vframes = 22
+frame = 173
 
 [node name="Boots" type="Sprite2D" parent="Sprites"]
 visible = false
 texture = ExtResource("4_yrx1h")
 hframes = 24
 vframes = 22
+frame = 173
 
 [node name="EquippedItem" type="Sprite2D" parent="Sprites"]
 hframes = 24
 vframes = 22
+frame = 173
 
 [node name="Ammo" type="Sprite2D" parent="Sprites"]
 texture = ExtResource("7_61iqv")
@@ -10165,10 +10172,12 @@ parameters/StateMachine/WandState/blend_position = Vector2(0, 0)
 parameters/StateMachine/WaterState/blend_position = Vector2(0, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
 position = Vector2(-1, 0)
 shape = SubResource("CircleShape2D_wuw43")
 
 [node name="Hitbox" type="Area2D" parent="."]
+visible = false
 collision_layer = 16
 collision_mask = 16
 script = ExtResource("3_ep33s")
@@ -10179,6 +10188,7 @@ shape = SubResource("RectangleShape2D_ao65e")
 disabled = true
 
 [node name="Hurtbox" type="Area2D" parent="."]
+visible = false
 position = Vector2(-2, -1)
 collision_layer = 8
 collision_mask = 1160
@@ -10207,9 +10217,11 @@ texture = ExtResource("9_ry8fs")
 texture_scale = 1.25
 
 [node name="InteractRaycast" type="RayCast2D" parent="."]
+visible = false
 target_position = Vector2(48, 0)
 collision_mask = 50464
 
 [node name="UseItemRaycast" type="RayCast2D" parent="."]
+visible = false
 target_position = Vector2(16, 0)
 collision_mask = 10240
