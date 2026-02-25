@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cb6hstjv23p2w"
-path="res://.godot/imported/_armor_1_master_sheet.png-8335a68033b0b9cf23adefdf2ed1c0f1.ctex"
+path="res://.godot/imported/_armor_1_master_sheet.png-b5a32d252eb32b5dbeb6cd157f4b23a6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Base Character/Equipment/clothing/armor/_armor_1_master_sheet.png"
-dest_files=["res://.godot/imported/_armor_1_master_sheet.png-8335a68033b0b9cf23adefdf2ed1c0f1.ctex"]
+source_file="res://assets/Base Character/Equipment/clothing/armor/armor_1/_armor_1_master_sheet.png"
+dest_files=["res://.godot/imported/_armor_1_master_sheet.png-b5a32d252eb32b5dbeb6cd157f4b23a6.ctex"]
 
 [params]
 
