@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://b3atv84x0m2ym" path="res://tilemap/navigation_layer.tscn" id="2_hri7i"]
 [ext_resource type="PackedScene" uid="uid://b2p5fwxw28cnw" path="res://ui/ui.tscn" id="3_hhcpw"]
 [ext_resource type="PackedScene" uid="uid://dmipe5aememju" path="res://tilemap/building_layer.tscn" id="4_yf3a2"]
+[ext_resource type="PackedScene" uid="uid://b40tdqtgs22q" path="res://tilemap/world tilemap/world_map.tscn" id="6_fpfj3"]
 [ext_resource type="PackedScene" uid="uid://dx2ibodqbxnj8" path="res://base_entities/NPC/character.tscn" id="10_20pc6"]
 [ext_resource type="Script" uid="uid://bikrwtrm3yqxf" path="res://resources/stats.gd" id="11_5vvyt"]
 [ext_resource type="Resource" uid="uid://dtbildc6b7inr" path="res://inventory/shop/inventories/human/general_store_spring_inventory.tres" id="11_c6i3y"]
@@ -11,7 +12,6 @@
 [ext_resource type="PackedScene" uid="uid://b64rv15do7pks" path="res://tilemap/interior/telescope.tscn" id="13_c6i3y"]
 [ext_resource type="PackedScene" uid="uid://cijppwxq5hkso" path="res://base_entities/NPC/npcs/randel.tscn" id="15_j4qnp"]
 [ext_resource type="PackedScene" uid="uid://bef1f4so0ud8g" path="res://inventory/crafting/crafting_table.tscn" id="16_fpfj3"]
-[ext_resource type="PackedScene" uid="uid://cgyq51txl1llf" path="res://tilemap/house_layer.tscn" id="17_sc1dx"]
 [ext_resource type="PackedScene" uid="uid://b2768i681l2nr" path="res://ui/day_night_manager.tscn" id="18_kjvhd"]
 [ext_resource type="PackedScene" uid="uid://b4c4qctrvbtwc" path="res://base_entities/enemy/Enemy.tscn" id="20_2gh4u"]
 [ext_resource type="PackedScene" uid="uid://djo081qyi3b68" path="res://ui/weather.tscn" id="30_5mvff"]
@@ -55,8 +55,7 @@ navigation_source_id = 0
 navigation_atlas_coords = Vector2i(0, 0)
 collision_layer_to_check = 10
 
-[node name="House" parent="." instance=ExtResource("17_sc1dx")]
-position = Vector2(-424, -40)
+[node name="WorldMap" parent="." instance=ExtResource("6_fpfj3")]
 
 [node name="PlayerSpawn" type="Marker2D" parent="."]
 position = Vector2(-816, 776)
