@@ -11,9 +11,8 @@
 [ext_resource type="Script" uid="uid://k3u7ksqaxnfd" path="res://base_entities/damage_boxes/hitbox.gd" id="12_xbd5l"]
 [ext_resource type="Script" uid="uid://cmmcmnjiu8y6l" path="res://base_entities/damage_boxes/hurtbox.gd" id="13_ynwum"]
 
-[sub_resource type="Resource" id="Resource_3stjw"]
+[sub_resource type="Resource" id="Resource_elwou"]
 script = ExtResource("2_bj60x")
-is_enemy = true
 metadata/_custom_type_script = "uid://bikrwtrm3yqxf"
 
 [sub_resource type="Animation" id="Animation_yp6y1"]
@@ -10067,8 +10066,10 @@ collision_layer = 4
 collision_mask = 3
 motion_mode = 1
 script = ExtResource("1_fg2qn")
-stats = SubResource("Resource_3stjw")
-OUTLINE_COLOR = Color(1, 0, 0, 1)
+wander_radius = 64.0
+wander_interval_range = Vector2(0, 1)
+idle_duration_range = Vector2(0, 0.5)
+stats = SubResource("Resource_elwou")
 
 [node name="Sprites" type="Node2D" parent="."]
 
@@ -10077,39 +10078,46 @@ self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("3_elwou")
 hframes = 24
 vframes = 22
+frame = 2
 
 [node name="Skin" type="Sprite2D" parent="Sprites"]
 self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("4_bj60x")
 hframes = 24
 vframes = 22
+frame = 2
 
 [node name="Outfit" type="Sprite2D" parent="Sprites"]
 texture = ExtResource("5_3stjw")
 hframes = 24
 vframes = 22
+frame = 2
 
 [node name="Hand1" type="Sprite2D" parent="Sprites"]
 self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("6_6lk8a")
 hframes = 24
 vframes = 22
+frame = 2
 
 [node name="Head" type="Sprite2D" parent="Sprites"]
 visible = false
 texture = ExtResource("4_bj60x")
 hframes = 24
 vframes = 22
+frame = 2
 
 [node name="Boots" type="Sprite2D" parent="Sprites"]
 visible = false
 texture = ExtResource("4_bj60x")
 hframes = 24
 vframes = 22
+frame = 2
 
 [node name="EquippedItem" type="Sprite2D" parent="Sprites"]
 hframes = 24
 vframes = 22
+frame = 2
 
 [node name="Ammo" type="Sprite2D" parent="Sprites"]
 texture = ExtResource("7_3kp8i")

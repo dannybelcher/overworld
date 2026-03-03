@@ -121,7 +121,7 @@ func apply_friction(delta: float) -> void:
 	move_and_slide()
 
 func handle_health_check() -> void:
-	if stats.health <= 0:
+	if stats and stats.health <= 0:
 		on_no_health()
 
 func take_hit(other_hitbox: Hitbox) -> void:
