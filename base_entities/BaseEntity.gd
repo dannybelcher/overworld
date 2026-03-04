@@ -25,6 +25,7 @@ var can_move: bool = true
 var initialized := false
 
 func initialize() -> void:
+	print(name)
 	if initialized:
 		return
 	initialized = true

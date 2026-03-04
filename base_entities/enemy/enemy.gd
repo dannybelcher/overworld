@@ -1,7 +1,7 @@
 class_name Enemy
 extends BaseEntity
 
-@export var max_range: float = 64
+@export var max_range: float = 128
 @export var min_range: float = 8
 @export var attack_interval: float = 1.5
 @export var wander_radius: float = 80.0
@@ -42,18 +42,19 @@ func _physics_process(delta: float) -> void:
 		_is_walking = false
 		var distance = global_position.distance_to(player.global_position)
 
-		if distance > min_range and not _is_attacking:
-			handle_chase_state(delta)
-		else:
-			velocity = Vector2.ZERO
-			move_and_slide()
-
 		if distance <= max_range:
+			_is_idling = false
+			_is_walking = false
 			_attack_timer -= delta
 			if _attack_timer <= 0.0:
 				_attack_timer = attack_interval
 				start_attack()
-		return
+			if distance > min_range and not _is_attacking:
+				handle_chase_state(delta)
+			else:
+				velocity = Vector2.ZERO
+				move_and_slide()
+			return
 
 	# No player in sight — wander
 	if _is_idling:

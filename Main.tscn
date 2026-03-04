@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://b64rv15do7pks" path="res://tilemap/interior/telescope.tscn" id="13_c6i3y"]
 [ext_resource type="PackedScene" uid="uid://cijppwxq5hkso" path="res://base_entities/NPC/npcs/randel.tscn" id="15_j4qnp"]
 [ext_resource type="PackedScene" uid="uid://bef1f4so0ud8g" path="res://inventory/crafting/crafting_table.tscn" id="16_fpfj3"]
+[ext_resource type="PackedScene" uid="uid://cm6xrcai3x5w" path="res://test.tscn" id="17_sc1dx"]
 [ext_resource type="PackedScene" uid="uid://b2768i681l2nr" path="res://ui/day_night_manager.tscn" id="18_kjvhd"]
 [ext_resource type="PackedScene" uid="uid://b4c4qctrvbtwc" path="res://base_entities/enemy/Enemy.tscn" id="20_2gh4u"]
 [ext_resource type="PackedScene" uid="uid://djo081qyi3b68" path="res://ui/weather.tscn" id="30_5mvff"]
@@ -20,12 +21,6 @@
 [sub_resource type="Resource" id="Resource_c6i3y"]
 script = ExtResource("11_5vvyt")
 name = "Joey"
-metadata/_custom_type_script = "uid://bikrwtrm3yqxf"
-
-[sub_resource type="Resource" id="Resource_2gh4u"]
-script = ExtResource("11_5vvyt")
-speed = 1
-is_enemy = true
 metadata/_custom_type_script = "uid://bikrwtrm3yqxf"
 
 [node name="Main" type="Node2D"]
@@ -57,6 +52,9 @@ collision_layer_to_check = 10
 
 [node name="WorldMap" parent="." instance=ExtResource("6_fpfj3")]
 
+[node name="Test" parent="." instance=ExtResource("17_sc1dx")]
+position = Vector2(-1272, -1600)
+
 [node name="PlayerSpawn" type="Marker2D" parent="."]
 position = Vector2(-816, 776)
 
@@ -71,7 +69,7 @@ tile_map_data = PackedByteArray("AAA7AM3/AAADAAEAAAA7AM7/AAADAAEAAAA7AM//AAADAAE
 allowed_items = Array[int]([13, 15, 16])
 
 [node name="Player" parent="YSort" node_paths=PackedStringArray("spawn_pos") instance=ExtResource("36_5mkgo")]
-position = Vector2(-256, 48)
+position = Vector2(-840, -544)
 spawn_pos = NodePath("../../PlayerSpawn")
 
 [node name="Character" parent="YSort" instance=ExtResource("10_20pc6")]
@@ -84,8 +82,6 @@ skin_tone = 5
 
 [node name="Enemy" parent="YSort" instance=ExtResource("20_2gh4u")]
 position = Vector2(744, -768)
-stats = SubResource("Resource_2gh4u")
-skin_tone = 5
 
 [node name="Randel" parent="YSort" instance=ExtResource("15_j4qnp")]
 position = Vector2(-360, 32)
