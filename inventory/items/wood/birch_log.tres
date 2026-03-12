@@ -6,22 +6,9 @@
 [resource]
 script = ExtResource("2_g8brm")
 name = "Birch log"
-description = ""
-icon = ExtResource("1_0g8sp")
-actions = Array[String](["Use", "Drop", "Inspect"])
-stackable = true
-max_stack_size = 64
-tier = 0
-quality = -1
-item_type = 11
 value = 5
+icon = ExtResource("1_0g8sp")
 use_region = true
 region_pos = Vector2i(0, 32)
-region_size = Vector2i(16, 16)
-placement_size = Vector2(1, 1)
-giftable = true
-collision_size = Vector2(16, 16)
-collision_offset = Vector2(0, 0)
-effect_type = 0
-effect_value = 0
+max_stack_size = 64
 metadata/_custom_type_script = "uid://uc5svyyewjf8"

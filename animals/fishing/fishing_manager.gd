@@ -31,7 +31,7 @@ func load_fish_data():
 	
 	if error == OK:
 		fish_data = json.data
-		print("Fish data loaded successfully!")
+		#print("Fish data loaded successfully!")
 	else:
 		push_error("Failed to parse fish data JSON")
 

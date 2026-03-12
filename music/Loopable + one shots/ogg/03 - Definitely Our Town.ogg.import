@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cb8s5013l8615"
+path="res://.godot/imported/03 - Definitely Our Town.ogg-cd23e766a320e84c96c3180f530d36c0.oggvorbisstr"
+
+[deps]
+
+source_file="res://music/Loopable + one shots/ogg/03 - Definitely Our Town.ogg"
+dest_files=["res://.godot/imported/03 - Definitely Our Town.ogg-cd23e766a320e84c96c3180f530d36c0.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

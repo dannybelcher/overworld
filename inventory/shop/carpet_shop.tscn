@@ -1,0 +1,115 @@
+[gd_scene load_steps=3 format=3 uid="uid://bt8pp385coog6"]
+
+[ext_resource type="PackedScene" uid="uid://jot0oicfupvr" path="res://inventory/shop/carpet_design.tscn" id="2_q5ntg"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_jv31v"]
+font_size = 8
+
+[node name="Carpet" type="TabBar"]
+metadata/_tab_index = 2
+
+[node name="Carpet" parent="." instance=ExtResource("2_q5ntg")]
+position = Vector2(58, 59)
+
+[node name="BuyButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 124.0
+offset_right = 106.0
+offset_bottom = 144.0
+theme_override_font_sizes/font_size = 8
+text = "Confirm and buy"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="."]
+layout_mode = 0
+offset_left = 123.0
+offset_top = 23.0
+offset_right = 267.0
+offset_bottom = 199.0
+horizontal_scroll_mode = 0
+
+[node name="ShopInventory" type="VBoxContainer" parent="ScrollContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ScrollContainer/ShopInventory"]
+layout_mode = 2
+text = "Type"
+label_settings = SubResource("LabelSettings_jv31v")
+
+[node name="Type" type="HBoxContainer" parent="ScrollContainer/ShopInventory"]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="ScrollContainer/ShopInventory/Type"]
+layout_mode = 2
+
+[node name="Button2" type="Button" parent="ScrollContainer/ShopInventory/Type"]
+layout_mode = 2
+
+[node name="Button3" type="Button" parent="ScrollContainer/ShopInventory/Type"]
+layout_mode = 2
+
+[node name="Label3" type="Label" parent="ScrollContainer/ShopInventory"]
+layout_mode = 2
+text = "
+Length"
+label_settings = SubResource("LabelSettings_jv31v")
+
+[node name="Length" type="HBoxContainer" parent="ScrollContainer/ShopInventory"]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="ScrollContainer/ShopInventory/Length"]
+layout_mode = 2
+
+[node name="Button2" type="Button" parent="ScrollContainer/ShopInventory/Length"]
+layout_mode = 2
+
+[node name="Button3" type="Button" parent="ScrollContainer/ShopInventory/Length"]
+layout_mode = 2
+
+[node name="Button4" type="Button" parent="ScrollContainer/ShopInventory/Length"]
+layout_mode = 2
+
+[node name="Button5" type="Button" parent="ScrollContainer/ShopInventory/Length"]
+layout_mode = 2
+
+[node name="Button6" type="Button" parent="ScrollContainer/ShopInventory/Length"]
+layout_mode = 2
+
+[node name="Label4" type="Label" parent="ScrollContainer/ShopInventory"]
+layout_mode = 2
+text = "
+Width"
+label_settings = SubResource("LabelSettings_jv31v")
+
+[node name="Width" type="HBoxContainer" parent="ScrollContainer/ShopInventory"]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="ScrollContainer/ShopInventory/Width"]
+layout_mode = 2
+
+[node name="Button2" type="Button" parent="ScrollContainer/ShopInventory/Width"]
+layout_mode = 2
+
+[node name="Button3" type="Button" parent="ScrollContainer/ShopInventory/Width"]
+layout_mode = 2
+
+[node name="Button4" type="Button" parent="ScrollContainer/ShopInventory/Width"]
+layout_mode = 2
+
+[node name="Button5" type="Button" parent="ScrollContainer/ShopInventory/Width"]
+layout_mode = 2
+
+[node name="Button6" type="Button" parent="ScrollContainer/ShopInventory/Width"]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="ScrollContainer/ShopInventory"]
+layout_mode = 2
+text = "
+Carpet Color"
+label_settings = SubResource("LabelSettings_jv31v")
+
+[node name="PrimaryColor" type="GridContainer" parent="ScrollContainer/ShopInventory"]
+layout_mode = 2
+columns = 4
+
+[connection signal="pressed" from="BuyButton" to="." method="_on_buy_button_pressed"]

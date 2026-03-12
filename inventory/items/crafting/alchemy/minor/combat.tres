@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://bjnvnent2gxej"]
+
+[ext_resource type="Texture2D" uid="uid://obhs4oaj2ocf" path="res://assets/Fantasy Interior/potions.png" id="1_4pnrb"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="2_nnq6d"]
+
+[resource]
+script = ExtResource("2_nnq6d")
+name = "Minor potion of combat"
+description = "Minor potion of combat. Increases xp gain and proficiency with related tools for a short duration."
+icon = ExtResource("1_4pnrb")
+use_region = true
+stackable = false
+item_type = 2
+effect_types = Array[int]([2])
+
+metadata/_custom_type_script = "uid://uc5svyyewjf8"

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Ammo" load_steps=5 format=3 uid="uid://dhop8abmo8a1a"]
+
+[ext_resource type="Texture2D" uid="uid://bnrp4g2x411s7" path="res://icons/bronze_arrow.png" id="1_e11ai"]
+[ext_resource type="Script" uid="uid://dej4omapo7vej" path="res://inventory/ammo_item.gd" id="2_md8x3"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="3_cewro"]
+[ext_resource type="Texture2D" uid="uid://bm6a82a4xkrdd" path="res://assets/Base Character/Equipment/weapons/bows/arrows/bronze_arrow_master_sheet.png" id="4_4l5ud"]
+
+[resource]
+script = ExtResource("2_md8x3")
+equipment_set = 2
+name = "Steel arrow"
+icon = ExtResource("1_e11ai")
+sprite_sheet = ExtResource("4_4l5ud")
+item_type = 0
+metadata/_custom_type_script = "uid://dej4omapo7vej"

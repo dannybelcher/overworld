@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://dbumx0h0kdif2"]
+
+[ext_resource type="Texture2D" uid="uid://obhs4oaj2ocf" path="res://assets/Fantasy Interior/potions.png" id="1_elfoy"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="2_e35v2"]
+
+[resource]
+script = ExtResource("2_e35v2")
+name = "Minor weapon oil of lightning"
+description = "Minor weapon oil infused with the power of lightning. Apply it to a weapon to deal lightning-based attacks."
+icon = ExtResource("1_elfoy")
+use_region = true
+region_pos = Vector2i(304, 32)
+stackable = false
+item_type = 2
+effect_types = Array[int]([15])
+
+metadata/_custom_type_script = "uid://uc5svyyewjf8"

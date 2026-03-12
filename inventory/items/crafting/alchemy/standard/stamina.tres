@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://uujk831vt374"]
+
+[ext_resource type="Texture2D" uid="uid://obhs4oaj2ocf" path="res://assets/Fantasy Interior/potions.png" id="1_g0hgt"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_j5xiu"]
+
+[resource]
+script = ExtResource("1_j5xiu")
+name = "Potion of endurance"
+description = "Basic potion of attack. Increases base attack level"
+icon = ExtResource("1_g0hgt")
+use_region = true
+region_pos = Vector2i(208, 16)
+stackable = false
+item_type = 2
+tier = 1
+effect_types = Array[int]([25])
+effect_amounts = Array[float]([35.0])
+effect_durations = Array[float]([300.0])
+metadata/_custom_type_script = "uid://uc5svyyewjf8"

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://bnhi2jxrshfb7"]
+
+[ext_resource type="Texture2D" uid="uid://obhs4oaj2ocf" path="res://assets/Fantasy Interior/potions.png" id="1_6cinr"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_8bygj"]
+
+[resource]
+script = ExtResource("1_8bygj")
+name = "Potion of mining"
+description = "Basic potion of mining. Increases xp gain and proficiency with related tools for a short duration."
+icon = ExtResource("1_6cinr")
+use_region = true
+region_pos = Vector2i(128, 16)
+stackable = false
+item_type = 2
+tier = 1
+tier = 1
+
+effect_types = Array[int]([20])
+
+metadata/_custom_type_script = "uid://uc5svyyewjf8"

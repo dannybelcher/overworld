@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WeaponItem" load_steps=5 format=3 uid="uid://decuftlvnppuc"]
+
+[ext_resource type="Texture2D" uid="uid://btx62wpelhyju" path="res://icons/swords-export.png" id="1_lyfij"]
+[ext_resource type="Script" uid="uid://dgjkfwcnkkdig" path="res://inventory/weapon_item.gd" id="2_2wpm5"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="3_a5vc5"]
+[ext_resource type="Texture2D" uid="uid://b8364rg2yklcq" path="res://assets/Base Character/Equipment/weapons/swords/cosmic_sword_master_sheet.png" id="4_a5vc5"]
+
+[resource]
+script = ExtResource("2_2wpm5")
+equipment_set = 8
+hitbox_size = Vector2i(12, 8)
+name = "Sword1"
+icon = ExtResource("1_lyfij")
+sprite_sheet = ExtResource("4_a5vc5")
+item_type = 0
+metadata/_custom_type_script = "uid://dgjkfwcnkkdig"

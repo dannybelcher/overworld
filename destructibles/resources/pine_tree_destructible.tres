@@ -1,16 +1,12 @@
 [gd_resource type="Resource" script_class="Destructible" load_steps=3 format=3 uid="uid://fynnmfiu38yo"]
 
 [ext_resource type="Script" uid="uid://cnhsv28rd5ewj" path="res://destructibles/destructible_resource.gd" id="1_0obum"]
-[ext_resource type="Resource" uid="uid://4j5pcjiogb45" path="res://inventory/items/wood/pine_log.tres" id="1_cs1px"]
+[ext_resource type="Resource" uid="uid://4j5pcjiogb45" path="res://inventory/items/wood/wood_log.tres" id="1_cs1px"]
 
 [resource]
 script = ExtResource("1_0obum")
 title = "Tree"
 item = ExtResource("1_cs1px")
-health = 5.0
-amount = 1
 type = 10
-use_region = false
-rock_type = 0
-region_size = Vector2i(16, 16)
+skill = 1
 metadata/_custom_type_script = "uid://cnhsv28rd5ewj"

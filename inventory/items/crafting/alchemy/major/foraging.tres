@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://c8r3i3teavyjw"]
+
+[ext_resource type="Texture2D" uid="uid://obhs4oaj2ocf" path="res://assets/Fantasy Interior/potions.png" id="1_4xygq"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="2_pfn0y"]
+
+[resource]
+script = ExtResource("2_pfn0y")
+name = "Major potion of foraging"
+description = "Major potion of foraging. Increases xp gain and proficiency with related tools for a short duration."
+icon = ExtResource("1_4xygq")
+use_region = true
+region_pos = Vector2i(48, 0)
+stackable = false
+item_type = 2
+tier = 2
+effect_types = Array[int]([9])
+metadata/_custom_type_script = "uid://uc5svyyewjf8"

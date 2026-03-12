@@ -1,0 +1,479 @@
+[gd_scene load_steps=9 format=3 uid="uid://cr55a5v7a312w"]
+
+[ext_resource type="Texture2D" uid="uid://c1cgbh4gvhsau" path="res://assets/UI/UI/Book_UI.png" id="1_hdmo1"]
+[ext_resource type="Script" uid="uid://cemrk0x26tmkp" path="res://pause_menu.gd" id="1_nwcfo"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hdmo1"]
+texture = ExtResource("1_hdmo1")
+texture_margin_left = 64.0
+texture_margin_top = 64.0
+texture_margin_right = 64.0
+texture_margin_bottom = 64.0
+region_rect = Rect2(8, 6, 224, 133)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hdmo1"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nwcfo"]
+texture = ExtResource("1_hdmo1")
+texture_margin_left = 4.0
+texture_margin_top = 8.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+region_rect = Rect2(590, 26, 20, 18)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_p81d2"]
+texture = ExtResource("1_hdmo1")
+texture_margin_left = 4.0
+texture_margin_top = 8.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+region_rect = Rect2(623, 28, 20, 21)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_05uyy"]
+texture = ExtResource("1_hdmo1")
+texture_margin_left = 4.0
+texture_margin_top = 8.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+region_rect = Rect2(623, 76, 20, 21)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2nc7s"]
+texture = ExtResource("1_hdmo1")
+texture_margin_left = 4.0
+texture_margin_top = 8.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+region_rect = Rect2(623, 76, 20, 21)
+
+[node name="PauseMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_nwcfo")
+
+[node name="TabContainer" type="TabContainer" parent="."]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 16.0
+offset_right = 528.0
+offset_bottom = 270.0
+theme_override_constants/tab_separation = 2
+theme_override_constants/icon_separation = 0
+theme_override_styles/panel = SubResource("StyleBoxTexture_hdmo1")
+theme_override_styles/tabbar_background = SubResource("StyleBoxEmpty_hdmo1")
+theme_override_styles/tab_unselected = SubResource("StyleBoxTexture_nwcfo")
+theme_override_styles/tab_hovered = SubResource("StyleBoxTexture_p81d2")
+theme_override_styles/tab_selected = SubResource("StyleBoxTexture_05uyy")
+theme_override_styles/tab_focus = SubResource("StyleBoxTexture_2nc7s")
+current_tab = 0
+
+[node name="Crafting and Alchemy" type="Control" parent="TabContainer"]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="ScrollContainer" type="ScrollContainer" parent="TabContainer/Crafting and Alchemy"]
+layout_mode = 0
+offset_left = -48.0
+offset_top = -49.0
+offset_right = 134.0
+offset_bottom = 151.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Crafting and Alchemy/ScrollContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabContainer/Crafting and Alchemy/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+text = "Crafting
+"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="TabContainer/Crafting and Alchemy"]
+layout_mode = 0
+offset_left = 200.0
+offset_top = -49.0
+offset_right = 384.0
+offset_bottom = 151.0
+
+[node name="Label" type="Label" parent="TabContainer/Crafting and Alchemy/VBoxContainer2"]
+layout_mode = 2
+text = "Alchemy
+"
+
+[node name="Relationships" type="Control" parent="TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="Skills and Stats" type="Control" parent="TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="Skills" type="VBoxContainer" parent="TabContainer/Skills and Stats"]
+layout_mode = 0
+offset_left = -48.0
+offset_top = -49.0
+offset_right = 136.0
+offset_bottom = 140.0
+
+[node name="Label" type="Label" parent="TabContainer/Skills and Stats/Skills"]
+layout_mode = 2
+text = "Skill Levels
+"
+
+[node name="Farming" type="HBoxContainer" parent="TabContainer/Skills and Stats/Skills"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabContainer/Skills and Stats/Skills/Farming"]
+layout_mode = 2
+text = "Farming"
+
+[node name="Spacer" type="Control" parent="TabContainer/Skills and Stats/Skills/Farming"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="GridContainer" type="GridContainer" parent="TabContainer/Skills and Stats/Skills/Farming"]
+layout_mode = 2
+columns = 5
+
+[node name="Woodcutting" type="HBoxContainer" parent="TabContainer/Skills and Stats/Skills"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabContainer/Skills and Stats/Skills/Woodcutting"]
+layout_mode = 2
+text = "Woodcutting"
+
+[node name="Spacer" type="Control" parent="TabContainer/Skills and Stats/Skills/Woodcutting"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="GridContainer" type="GridContainer" parent="TabContainer/Skills and Stats/Skills/Woodcutting"]
+layout_mode = 2
+columns = 5
+
+[node name="Mining" type="HBoxContainer" parent="TabContainer/Skills and Stats/Skills"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabContainer/Skills and Stats/Skills/Mining"]
+layout_mode = 2
+text = "Mining"
+
+[node name="Spacer" type="Control" parent="TabContainer/Skills and Stats/Skills/Mining"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="GridContainer" type="GridContainer" parent="TabContainer/Skills and Stats/Skills/Mining"]
+layout_mode = 2
+columns = 5
+
+[node name="Fishing" type="HBoxContainer" parent="TabContainer/Skills and Stats/Skills"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabContainer/Skills and Stats/Skills/Fishing"]
+layout_mode = 2
+text = "Fishing"
+
+[node name="Spacer" type="Control" parent="TabContainer/Skills and Stats/Skills/Fishing"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="GridContainer" type="GridContainer" parent="TabContainer/Skills and Stats/Skills/Fishing"]
+layout_mode = 2
+columns = 5
+
+[node name="Foraging" type="HBoxContainer" parent="TabContainer/Skills and Stats/Skills"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabContainer/Skills and Stats/Skills/Foraging"]
+layout_mode = 2
+text = "Foraging"
+
+[node name="Spacer" type="Control" parent="TabContainer/Skills and Stats/Skills/Foraging"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="GridContainer" type="GridContainer" parent="TabContainer/Skills and Stats/Skills/Foraging"]
+layout_mode = 2
+columns = 5
+
+[node name="Crafting" type="HBoxContainer" parent="TabContainer/Skills and Stats/Skills"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabContainer/Skills and Stats/Skills/Crafting"]
+layout_mode = 2
+text = "Crafting"
+
+[node name="Spacer" type="Control" parent="TabContainer/Skills and Stats/Skills/Crafting"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="GridContainer" type="GridContainer" parent="TabContainer/Skills and Stats/Skills/Crafting"]
+layout_mode = 2
+columns = 5
+
+[node name="Combat" type="HBoxContainer" parent="TabContainer/Skills and Stats/Skills"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabContainer/Skills and Stats/Skills/Combat"]
+layout_mode = 2
+text = "Combat"
+
+[node name="Spacer" type="Control" parent="TabContainer/Skills and Stats/Skills/Combat"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="GridContainer" type="GridContainer" parent="TabContainer/Skills and Stats/Skills/Combat"]
+layout_mode = 2
+columns = 5
+
+[node name="Magic" type="HBoxContainer" parent="TabContainer/Skills and Stats/Skills"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabContainer/Skills and Stats/Skills/Magic"]
+layout_mode = 2
+text = "Magic"
+
+[node name="Spacer" type="Control" parent="TabContainer/Skills and Stats/Skills/Magic"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="GridContainer" type="GridContainer" parent="TabContainer/Skills and Stats/Skills/Magic"]
+layout_mode = 2
+columns = 5
+
+[node name="Stats" type="VBoxContainer" parent="TabContainer/Skills and Stats"]
+layout_mode = 0
+offset_left = 200.0
+offset_top = -49.0
+offset_right = 384.0
+offset_bottom = 143.0
+
+[node name="Label" type="Label" parent="TabContainer/Skills and Stats/Stats"]
+layout_mode = 2
+text = "Stats
+"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TabContainer/Skills and Stats/Stats"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabContainer/Skills and Stats/Stats/HBoxContainer"]
+layout_mode = 2
+text = "Health"
+
+[node name="Spacer" type="Control" parent="TabContainer/Skills and Stats/Stats/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Health" type="Label" parent="TabContainer/Skills and Stats/Stats/HBoxContainer"]
+layout_mode = 2
+text = "100/100"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="TabContainer/Skills and Stats/Stats"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabContainer/Skills and Stats/Stats/HBoxContainer2"]
+layout_mode = 2
+text = "Resonance"
+
+[node name="Spacer" type="Control" parent="TabContainer/Skills and Stats/Stats/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Resonance" type="Label" parent="TabContainer/Skills and Stats/Stats/HBoxContainer2"]
+layout_mode = 2
+text = "100/100"
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="TabContainer/Skills and Stats/Stats"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabContainer/Skills and Stats/Stats/HBoxContainer3"]
+layout_mode = 2
+text = "Stamina"
+
+[node name="Spacer" type="Control" parent="TabContainer/Skills and Stats/Stats/HBoxContainer3"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Stamina" type="Label" parent="TabContainer/Skills and Stats/Stats/HBoxContainer3"]
+layout_mode = 2
+text = "100/100"
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="TabContainer/Skills and Stats/Stats"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabContainer/Skills and Stats/Stats/HBoxContainer4"]
+layout_mode = 2
+text = "Speed"
+
+[node name="Spacer" type="Control" parent="TabContainer/Skills and Stats/Stats/HBoxContainer4"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Speed" type="Label" parent="TabContainer/Skills and Stats/Stats/HBoxContainer4"]
+layout_mode = 2
+text = "100/100"
+
+[node name="HBoxContainer5" type="HBoxContainer" parent="TabContainer/Skills and Stats/Stats"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabContainer/Skills and Stats/Stats/HBoxContainer5"]
+layout_mode = 2
+text = "Defense"
+
+[node name="Spacer" type="Control" parent="TabContainer/Skills and Stats/Stats/HBoxContainer5"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Defense" type="Label" parent="TabContainer/Skills and Stats/Stats/HBoxContainer5"]
+layout_mode = 2
+text = "100/100"
+
+[node name="HBoxContainer6" type="HBoxContainer" parent="TabContainer/Skills and Stats/Stats"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabContainer/Skills and Stats/Stats/HBoxContainer6"]
+layout_mode = 2
+text = "Current buffs"
+
+[node name="Spacer" type="Control" parent="TabContainer/Skills and Stats/Stats/HBoxContainer6"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Buffs" type="Label" parent="TabContainer/Skills and Stats/Stats/HBoxContainer6"]
+layout_mode = 2
+text = "100/100"
+
+[node name="HBoxContainer7" type="HBoxContainer" parent="TabContainer/Skills and Stats/Stats"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabContainer/Skills and Stats/Stats/HBoxContainer7"]
+layout_mode = 2
+text = "Current debuffs"
+
+[node name="Spacer" type="Control" parent="TabContainer/Skills and Stats/Stats/HBoxContainer7"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Debuffs" type="Label" parent="TabContainer/Skills and Stats/Stats/HBoxContainer7"]
+layout_mode = 2
+text = "100/100"
+
+[node name="Journal" type="Control" parent="TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Journal"]
+layout_mode = 0
+offset_left = -48.0
+offset_top = -49.0
+offset_right = 136.0
+offset_bottom = 151.0
+
+[node name="Label" type="Label" parent="TabContainer/Journal/VBoxContainer"]
+layout_mode = 2
+text = "Quests
+"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="TabContainer/Journal/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="QuestBox" type="VBoxContainer" parent="TabContainer/Journal/VBoxContainer/ScrollContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="SaveLoad" type="Control" parent="TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/SaveLoad"]
+layout_mode = 0
+offset_left = -40.0
+offset_top = -1.0
+offset_right = 96.0
+offset_bottom = 82.0
+alignment = 1
+
+[node name="Load" type="Button" parent="TabContainer/SaveLoad/VBoxContainer"]
+layout_mode = 2
+text = "Load Save"
+
+[node name="QuitTitle" type="Button" parent="TabContainer/SaveLoad/VBoxContainer"]
+layout_mode = 2
+text = "Quit to Title Screen"
+
+[node name="QuitDesktop" type="Button" parent="TabContainer/SaveLoad/VBoxContainer"]
+layout_mode = 2
+text = "Quit to Desktop"
+
+[node name="Settings" type="Control" parent="TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Settings"]
+layout_mode = 0
+offset_left = -48.0
+offset_top = -49.0
+offset_right = 104.0
+offset_bottom = 143.0
+
+[node name="Label" type="Label" parent="TabContainer/Settings/VBoxContainer"]
+layout_mode = 2
+text = "Volume
+"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TabContainer/Settings/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabContainer/Settings/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "Master Volume
+"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="TabContainer/Settings/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabContainer/Settings/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+text = "Music Volume
+"
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="TabContainer/Settings/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabContainer/Settings/VBoxContainer/HBoxContainer3"]
+layout_mode = 2
+text = "SFX Volume
+"
+
+[node name="MasterVol" type="HSlider" parent="TabContainer/Settings"]
+layout_mode = 0
+offset_left = 32.0
+offset_top = -16.0
+offset_right = 104.0
+
+[node name="MusicVol" type="HSlider" parent="TabContainer/Settings"]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 17.0
+offset_right = 104.0
+offset_bottom = 33.0
+max_value = 1200.0
+
+[node name="SFXVol" type="HSlider" parent="TabContainer/Settings"]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 50.0
+offset_right = 104.0
+offset_bottom = 66.0
+
+[connection signal="pressed" from="TabContainer/SaveLoad/VBoxContainer/QuitTitle" to="." method="_on_quit_title_pressed"]
+[connection signal="pressed" from="TabContainer/SaveLoad/VBoxContainer/QuitDesktop" to="." method="_on_quit_desktop_pressed"]
+[connection signal="drag_ended" from="TabContainer/Settings/MasterVol" to="." method="_on_vol_drag_ended"]
+[connection signal="drag_ended" from="TabContainer/Settings/MusicVol" to="." method="_on_vol_drag_ended"]
+[connection signal="drag_ended" from="TabContainer/Settings/SFXVol" to="." method="_on_vol_drag_ended"]

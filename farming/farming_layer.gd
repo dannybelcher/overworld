@@ -11,6 +11,10 @@ class_name PlacementLayerFarming
 @export var farming_slot: PackedScene
 @export var can_farm: bool = true
 
+@export var spawn_layer: SpawnLayer
+
+@onready var timer: Timer = $HoeTimer
+
 enum Fertilizer {
 	NONE,
 	BASIC,
@@ -281,12 +285,15 @@ func plant_specific_seed(seed_item: SeedItem) -> bool:
 	slot.set_seed(seed_item)
 	return true
 
-func water_seed() -> void:
+func water_seed() -> bool:
 	if farm_slots.has(cell_pos):
 		var slot = farm_slots[cell_pos]
 		if slot.has_method("water"):
 			slot.water()
-
+		
+		if slot.seed_item != null:
+			return true
+	return false
 func harvest_seed() -> void:
 	if farm_slots.has(cell_pos):
 		var slot = farm_slots[cell_pos]
@@ -329,8 +336,12 @@ func _on_save_game():
 	save_data()
 
 func save_data() -> bool:
-	var save_dict = {"farm_slots": {}, "placed_objects": {}}
-
+	var save_dict = {
+		"farm_slots": {},
+		"placed_objects": {},
+		"spawn_layer": spawn_layer.get_save_data() if spawn_layer else []
+	}
+	
 	for pos in farm_slots.keys():
 		var slot = farm_slots[pos]
 		if is_instance_valid(slot):
@@ -385,6 +396,9 @@ func load_data() -> bool:
 			obj.queue_free()
 	placed_objects.clear()
 
+	if data.has("spawn_layer") and spawn_layer:
+		spawn_layer.load_save_data(data.spawn_layer)
+		
 	if data.has("farm_slots"):
 		for pos_str in data.farm_slots.keys():
 			var pos = str_to_var(pos_str)
@@ -431,3 +445,7 @@ func load_data() -> bool:
 				_remove_object_references(instance)
 			)
 	return true
+
+
+func _on_hoe_timer_timeout() -> void:
+	place_farm_slot()

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://c50d54146hf3p"
+path="res://.godot/imported/16 - The Calm Before The Storm.ogg-62143da188e589d23f5c0ef5251e0313.oggvorbisstr"
+
+[deps]
+
+source_file="res://music/Loopable + one shots/ogg/16 - The Calm Before The Storm.ogg"
+dest_files=["res://.godot/imported/16 - The Calm Before The Storm.ogg-62143da188e589d23f5c0ef5251e0313.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

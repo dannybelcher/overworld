@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://c1rh5pj55b1xi"]
+
+[ext_resource type="Texture2D" uid="uid://obhs4oaj2ocf" path="res://assets/Fantasy Interior/potions.png" id="1_7rkqa"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="2_vnk2c"]
+
+[resource]
+script = ExtResource("2_vnk2c")
+name = "Major potion of vitality"
+description = "Major potion of vitality. Increases base health level"
+icon = ExtResource("1_7rkqa")
+use_region = true
+region_pos = Vector2i(144, 0)
+stackable = false
+item_type = 2
+tier = 2
+effect_types = Array[int]([10])
+effect_amounts = Array[float]([50.0])
+effect_durations = Array[float]([480.0])
+metadata/_custom_type_script = "uid://uc5svyyewjf8"

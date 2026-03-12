@@ -1,5 +1,7 @@
 extends Node
 
+signal changed_area(new_area: String)
+
 var player: Node2D = null
 var camera: Camera2D = null
 var current_area: Node2D = null
@@ -10,28 +12,26 @@ var last_bounds_area: Node2D = null
 const PADDING_X := 0
 const PADDING_Y := 0
 
-const BEACH_TILEMAP_LAYERS = preload("res://tilemap/layers/BeachTilemapLayers.tscn")
-const CLIFF_TILEMAP_LAYERS = preload("res://tilemap/layers/CliffTilemapLayers.tscn")
-const FARM_TILEMAP_LAYERS = preload("res://tilemap/layers/FarmTilemapLayers.tscn")
-const FOREST_TILEMAP_1_LAYERS = preload("res://tilemap/layers/ForestTilemap1Layers.tscn")
-const FOREST_TILEMAP_2_LAYERS = preload("res://tilemap/layers/ForestTilemap2Layers.tscn")
-const FOREST_TILEMAP_3_LAYERS = preload("res://tilemap/layers/ForestTilemap3Layers.tscn")
-const FOREST_TILEMAP_4_LAYERS = preload("res://tilemap/layers/ForestTilemap4Layers.tscn")
-const FOREST_TILEMAP_5_LAYERS = preload("res://tilemap/layers/ForestTilemap5Layers.tscn")
-const TOWN_TILEMAP_LAYERS = preload("res://tilemap/layers/TownTilemapLayers.tscn")
-const TOWN_TILEMAP_2_LAYERS = preload("res://tilemap/layers/TownTilemap2Layers.tscn")
+const BEACH_LAYERS = preload("uid://b41uq7mwdty6i")
+const CLIFF_LAYERS = preload("uid://clhtskoss4h1a")
+const CLIFF_PATH_LAYERS = preload("uid://cnnd0ro3qyyw2")
+const DARK_FOREST_LAYERS = preload("uid://04kccnvyjgk7")
+const FARM_LAYERS = preload("uid://cojhfc4sv1fju")
+const FOREST_LAYERS = preload("uid://ck0wgafvwhx0u")
+const GUILD_LAYERS = preload("uid://cjcti5dj6rddu")
+const TOWN_LAYERS = preload("uid://duo8jcir4mftv")
+const TOWN_PATH_LAYERS = preload("uid://do85fkkugtf0a")
 
 var AREA_LAYERS: Dictionary = {
-	"BeachTilemap": BEACH_TILEMAP_LAYERS,
-	"CliffTilemap": CLIFF_TILEMAP_LAYERS,
-	"FarmTilemap": FARM_TILEMAP_LAYERS,
-	"ForestTilemap1": FOREST_TILEMAP_1_LAYERS,
-	"ForestTilemap2": FOREST_TILEMAP_2_LAYERS,
-	"ForestTilemap3": FOREST_TILEMAP_3_LAYERS,
-	"ForestTilemap4": FOREST_TILEMAP_4_LAYERS,
-	"ForestTilemap5": FOREST_TILEMAP_5_LAYERS,
-	"TownTilemap": TOWN_TILEMAP_LAYERS,
-	"TownTilemap2": TOWN_TILEMAP_2_LAYERS,
+	"Beach": BEACH_LAYERS,
+	"Cliffs": CLIFF_LAYERS,
+	"CliffPath": CLIFF_PATH_LAYERS,
+	"Farm": FARM_LAYERS,
+	"Forest": FOREST_LAYERS,
+	"DarkForest": DARK_FOREST_LAYERS,
+	"TownPath": TOWN_PATH_LAYERS,
+	"Town": TOWN_LAYERS,
+	"Guild": GUILD_LAYERS
 }
 
 var initialized := false
@@ -55,7 +55,6 @@ func initialize() -> void:
 		area.visible = false
 
 	if player:
-		print("***************")
 		var start_area = get_area_under_player()
 		if start_area:
 			set_active_area(start_area)
@@ -70,6 +69,9 @@ func _process(delta: float) -> void:
 
 	var new_area = get_area_under_player()
 	if new_area and new_area != current_area:
+		var statue = get_tree().get_first_node_in_group("goddess_statue")
+		if statue and statue.is_summoned:
+			statue.dismiss()
 		set_active_area(new_area)
 	elif new_area and new_area != last_bounds_area:
 		update_camera_bounds(new_area)
@@ -84,6 +86,7 @@ func get_area_under_player() -> Node2D:
 				var local_pos = child.to_local(pos)
 				var cell = child.local_to_map(local_pos)
 				if child.get_cell_source_id(cell) != -1:
+					emit_signal("changed_area", area.name)
 					return area
 	return null
 
@@ -115,7 +118,6 @@ func get_area_rect(area: Node2D) -> Rect2:
 
 func set_active_area(area: Node2D) -> void:
 	for node in get_tree().get_nodes_in_group("tilemap_area"):
-		pass
 		node.visible = (node == area)
 
 	for layer in get_tree().get_nodes_in_group("layers"):
@@ -137,6 +139,7 @@ func set_active_area(area: Node2D) -> void:
 func update_camera_bounds(area: Node2D) -> void:
 	if not camera:
 		return
+
 	var rect = get_area_rect(area)
 	var viewport_size = get_viewport().get_visible_rect().size
 	rect.position.x -= PADDING_X

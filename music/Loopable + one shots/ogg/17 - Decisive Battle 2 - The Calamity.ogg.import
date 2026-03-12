@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://8e7102p8tvex"
+path="res://.godot/imported/17 - Decisive Battle 2 - The Calamity.ogg-2efad107fa80dcce6234a5012fe81138.oggvorbisstr"
+
+[deps]
+
+source_file="res://music/Loopable + one shots/ogg/17 - Decisive Battle 2 - The Calamity.ogg"
+dest_files=["res://.godot/imported/17 - Decisive Battle 2 - The Calamity.ogg-2efad107fa80dcce6234a5012fe81138.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

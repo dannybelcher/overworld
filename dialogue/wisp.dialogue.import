@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://cs4nyyemxsaxm"
+path="res://.godot/imported/wisp.dialogue-f1c34397f855ef218d6eeb1d465c6193.tres"
+
+[deps]
+
+source_file="res://dialogue/wisp.dialogue"
+dest_files=["res://.godot/imported/wisp.dialogue-f1c34397f855ef218d6eeb1d465c6193.tres"]
+
+[params]
+
+defaults=true

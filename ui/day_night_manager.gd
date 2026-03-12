@@ -1,8 +1,8 @@
 extends Control
 
 @onready var canvas_modulate: CanvasModulate = $CanvasModulate
-@onready var time_label: Label = $CanvasLayer/TimeLabel
-@onready var date_label: Label = $CanvasLayer/DateLabel
+@onready var time_label: Label = %TimeLabel
+@onready var date_label: Label = %DateLabel
 
 enum StartPhase { DAY, NIGHT, DAWN, DUSK }
 @export var start_phase: StartPhase = StartPhase.DAY
@@ -16,15 +16,15 @@ var str_time: String = ""
 var last_displayed_minutes: int = -1
 var day_tracked: int = 0
 
-var day_color     = Color(1.0, 1.0, 1.0)
-var night_color   = Color(0.05, 0.05, 0.15)
-var dawn_orange   = Color(1.0, 0.75, 0.5)
-var dusk_orange   = Color(1.0, 0.55, 0.25)
+var day_color   = Color(1.0, 1.0, 1.0)
+var dawn_orange = Color(1.0, 0.65, 0.5)
+var dusk_orange = Color(1.0, 0.55, 0.5)
+var night_color = Color(0.45, 0.45, 0.05)
 
-var dawn_start  = 0.208
-var day_start   = 0.333
-var dusk_start  = 0.708
-var night_start = 0.833
+var dawn_start  = 0.25
+var day_start   = 0.375
+var dusk_start  = 0.75
+var night_start = 0.875
 
 var triggered_sleep: bool = false
 
@@ -99,6 +99,10 @@ func _process(delta: float) -> void:
 	if GameManager.is_paused:
 		return
 
+	var player = get_tree().get_first_node_in_group("player")
+	if player and player.stats:
+		player.stats.update_effects(delta)
+		
 	if not stop_time:
 		time += delta / cycle_length
 

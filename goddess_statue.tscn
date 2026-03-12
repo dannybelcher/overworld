@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3 uid="uid://ce73s1y7u22c0"]
+
+[ext_resource type="Texture2D" uid="uid://cacrrryn8cml1" path="res://assets/Fantasy Interior/Props/statue.png" id="1_bgt5h"]
+[ext_resource type="Script" uid="uid://c70v0j4weh7e1" path="res://goddess_statue.gd" id="1_o10l2"]
+[ext_resource type="PackedScene" uid="uid://dbmjdxr5dyoor" path="res://base_entities/NPC/npcs/harvest_goddess.tscn" id="2_7a24x"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bgt5h"]
+size = Vector2(10, 8)
+
+[node name="GoddessStatue" type="StaticBody2D" groups=["goddess_statue"]]
+collision_layer = 257
+script = ExtResource("1_o10l2")
+goddess_npc = ExtResource("2_7a24x")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("1_bgt5h")
+hframes = 9
+vframes = 2
+frame = 7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 2.5)
+shape = SubResource("RectangleShape2D_bgt5h")

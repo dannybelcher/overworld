@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bb0oir220jjtn"
+path="res://.godot/imported/19 - Where The Winds Roam.mp3-8b914e096176440280782b1cc99c6bd8.mp3str"
+
+[deps]
+
+source_file="res://music/mp3/19 - Where The Winds Roam.mp3"
+dest_files=["res://.godot/imported/19 - Where The Winds Roam.mp3-8b914e096176440280782b1cc99c6bd8.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

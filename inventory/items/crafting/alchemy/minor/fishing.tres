@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://cf7f1cuwh73if"]
+
+[ext_resource type="Texture2D" uid="uid://obhs4oaj2ocf" path="res://assets/Fantasy Interior/potions.png" id="1_uhpkr"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="2_erge4"]
+
+[resource]
+script = ExtResource("2_erge4")
+name = "Minor potion of fishing"
+description = "Minor potion of fishing. Increases xp gain and proficiency with related tools for a short duration."
+icon = ExtResource("1_uhpkr")
+use_region = true
+region_pos = Vector2i(80, 32)
+stackable = false
+item_type = 2
+effect_types = Array[int]([8])
+
+metadata/_custom_type_script = "uid://uc5svyyewjf8"

@@ -1,6 +1,5 @@
 {
-	"element_modifier": "",
-	"equipped_index": 2,
+	"equipped_index": 0,
 	"songs": [
 		"res://instrument/songs/minor_elemental_blast_song.tres",
 		"res://instrument/songs/fireball_song.tres",

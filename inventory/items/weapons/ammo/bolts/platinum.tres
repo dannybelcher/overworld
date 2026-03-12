@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Ammo" load_steps=4 format=3 uid="uid://0kt4a86f0gvt"]
+
+[ext_resource type="Script" uid="uid://dej4omapo7vej" path="res://inventory/ammo_item.gd" id="1_wyn4e"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="2_k602r"]
+[ext_resource type="Texture2D" uid="uid://cljf8yu5wyi03" path="res://assets/Base Character/Equipment/weapons/crossbows/bolts/platinum_bolt_master_sheet.png" id="3_o172o"]
+
+[resource]
+script = ExtResource("1_wyn4e")
+is_bolt = true
+equipment_set = 4
+name = "Platinum bolt"
+sprite_sheet = ExtResource("3_o172o")
+metadata/_custom_type_script = "uid://dej4omapo7vej"

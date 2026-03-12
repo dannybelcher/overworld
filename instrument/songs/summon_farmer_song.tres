@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="Song" load_steps=3 format=3 uid="uid://do71cwajnl4yl"]
 
-[ext_resource type="Script" uid="uid://dampma8yygjmo" path="res://song.gd" id="1_l1r80"]
+[ext_resource type="Script" uid="uid://dampma8yygjmo" path="res://instrument/song.gd" id="1_l1r80"]
 [ext_resource type="PackedScene" uid="uid://bmqsdbl1kmqjb" path="res://base_entities/FarmerSummon.tscn" id="2_kko0v"]
 
 [resource]

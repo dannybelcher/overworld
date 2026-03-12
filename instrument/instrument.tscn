@@ -1,7 +1,7 @@
 [gd_scene load_steps=8 format=3 uid="uid://dqvher5kimyl1"]
 
 [ext_resource type="Script" uid="uid://bimbj6yy5646x" path="res://instrument/instrument.gd" id="1_81u6h"]
-[ext_resource type="Script" uid="uid://dampma8yygjmo" path="res://song.gd" id="2_qmw2g"]
+[ext_resource type="Script" uid="uid://dampma8yygjmo" path="res://instrument/song.gd" id="2_qmw2g"]
 [ext_resource type="Resource" uid="uid://do71cwajnl4yl" path="res://instrument/songs/summon_farmer_song.tres" id="4_qkh5i"]
 [ext_resource type="Resource" uid="uid://djx8q48e4opjb" path="res://instrument/songs/move_song.tres" id="5_k873s"]
 [ext_resource type="Resource" uid="uid://dt46r20adbpst" path="res://instrument/songs/fireball_song.tres" id="6_qkh5i"]
@@ -19,18 +19,3 @@ collision_mask = 18545
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 shape = SubResource("CircleShape2D_1w6v4")
-
-[node name="Control" type="Control" parent="."]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="CanvasLayer" type="CanvasLayer" parent="Control"]
-
-[node name="Label" type="Label" parent="Control/CanvasLayer"]
-offset_left = 416.0
-offset_top = 32.0
-offset_right = 632.0
-offset_bottom = 55.0
-horizontal_alignment = 2

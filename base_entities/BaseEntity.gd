@@ -1,14 +1,13 @@
 class_name BaseEntity
 extends CharacterBody2D
 
+signal enemy_killed(enemy_name: String)
+
 @export var stats: Stats
 @export var RUN_MULTIPLIER: float = 1.5
 @export var FRICTION: float = 500.0
 @export var OUTLINE_COLOR: Color
-@export var glove_sprites: Array[Node]
-@export var armor_sprites: Array[Node]
-@export var boots_sprites: Array[Node]
-@export var skin_tone: Color
+@export var skin_tone: GameManager.SkinTone
 
 @onready var sprite_2d: Sprite2D = $Sprite2D
 @onready var animation_tree: AnimationTree = $AnimationTree
@@ -26,6 +25,7 @@ var can_move: bool = true
 var initialized := false
 
 func initialize() -> void:
+	print(name)
 	if initialized:
 		return
 	initialized = true
@@ -33,9 +33,9 @@ func initialize() -> void:
 	setup_stats()
 	setup_connections()
 	entity_ready()
-	find_armor_sprites()
-	find_boots_sprites()
-	find_gloves_sprites()
+	#find_armor_sprites()
+	#find_boots_sprites()
+	#find_gloves_sprites()
 	setup_material()
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -56,16 +56,13 @@ func _physics_process(delta: float) -> void:
 	handle_state_machine(delta)
 
 func setup_material() -> void:
+	var color = GameManager.SKIN_TONES[skin_tone]
 	if name == "Player":
-		skin_tone = GameManager.player_skin_tone
-	if sprite_2d:
-		sprite_2d.self_modulate = skin_tone
-		for sprite in glove_sprites:
-			sprite.self_modulate = skin_tone
-		for sprite in armor_sprites:
-			sprite.self_modulate = skin_tone
-		for sprite in boots_sprites:
-			sprite.self_modulate = skin_tone
+		color = GameManager.player_skin_tone
+
+	$Sprites/Hand2.self_modulate = color
+	$Sprites/Skin.self_modulate = color
+	$Sprites/Hand1.self_modulate = color
 
 func setup_stats() -> void:
 	stats = stats.duplicate()
@@ -86,7 +83,7 @@ func entity_ready() -> void:
 func handle_state_machine(delta: float) -> void:
 	var state = playback.get_current_node()
 	match state:
-		"IdleState", "MoveState":
+		"IdleState", "MoveState", "SwimState":
 			handle_idle_move_state(delta)
 		"ChaseState":
 			handle_chase_state(delta)
@@ -98,6 +95,7 @@ func handle_state_machine(delta: float) -> void:
 			handle_jump_state(delta)
 		"HitState":
 			handle_hit_state(delta)
+			
 
 func handle_idle_move_state(delta: float) -> void:
 	apply_friction(delta)
@@ -124,7 +122,7 @@ func apply_friction(delta: float) -> void:
 	move_and_slide()
 
 func handle_health_check() -> void:
-	if stats.health <= 0:
+	if stats and stats.health <= 0:
 		on_no_health()
 
 func take_hit(other_hitbox: Hitbox) -> void:
@@ -136,7 +134,6 @@ func take_hit(other_hitbox: Hitbox) -> void:
 		
 	if stats.health > 0:
 		var damage_to_deal: float = attacker.stats.damage + \
-									attacker.stats.attack + \
 									attacker.stats.racial_bonus_damage + \
 									attacker.stats.levels[Stats.Skill.COMBAT]
 
@@ -146,18 +143,18 @@ func take_hit(other_hitbox: Hitbox) -> void:
 						damage_to_deal - (stats.defense_bonus + stats.racial_bonus_defense))
 		blink_red_flash(3, 0.1)
 
-		if GameManager.music_mode == GameManager.MusicMode.MAJOR:
-			stats.add_resonance(stats.resonance_build)
-		else:
-			stats.add_resonance(stats.resonance_build * 2)
+		if damage_to_deal > 0:
+			stats.build_resonance(2)
 		
 		if stats.health > 0:
 			velocity = other_hitbox.knockback_direction * attacker.stats.knockback
 			playback.start("HitState")
 		else: 
 			velocity = other_hitbox.knockback_direction * attacker.stats.knockback / 2
+			if stats.is_enemy:
+				(get_tree().get_first_node_in_group("player") as Player).stats.add_experience(Stats.Skill.COMBAT, stats.max_health / 10)
 			on_no_health()
-			
+		
 func take_magic_damage(knockback_direction: Vector2, knockback: int, damage: int, type: GameManager.Element):
 	if stats.health > 0:
 		var damage_to_deal: float = get_magic_damage(damage, type)
@@ -171,13 +168,10 @@ func take_magic_damage(knockback_direction: Vector2, knockback: int, damage: int
 		)
 
 		stats.health -= clamped_damage
-
 		blink_red_flash(3, 0.1)
 
-		if GameManager.music_mode == GameManager.MusicMode.MAJOR:
-			stats.add_resonance(stats.resonance_build)
-		else:
-			stats.add_resonance(stats.resonance_build * 2)
+		if damage_to_deal > 0:
+			stats.build_resonance(2)
 		
 		if stats.health > 0:
 			velocity = knockback_direction * knockback
@@ -228,10 +222,10 @@ func blink_red_flash(times: int = 3, duration: float = 0.1) -> void:
 			#sprite.modulate = original_colors[sprite]
 		#await get_tree().create_timer(duration).timeout
 
-
 func on_no_health() -> void:
 	playback.travel("DeathState")
 	collision_shape_2d.disabled = true
+	enemy_killed.emit(stats.name)
 	handle_death()
 
 func handle_death() -> void:
@@ -242,53 +236,46 @@ func get_player() -> Player:
 
 func update_blend_position(direction_vector: Vector2) -> void:
 	pass
-
-func find_gloves_sprites():
-	glove_sprites = find_children("GlovesSprite", "", true, false)
-
-func find_armor_sprites():
-	armor_sprites = find_children("ArmorSprite", "", true, false)
-
-func find_boots_sprites():
-	boots_sprites = find_children("BootsSprite", "", true, false)
-
+	
 func equip(item: Equipment):
 	match item.item_type:
-		#Item.ItemType.HAT:
-			#hat_sprite.visible = true
+		Item.ItemType.HAT:
+			pass
 		Item.ItemType.ARMOR:
-			for sprite in armor_sprites:
-				sprite.self_modulate = item.color
+			pass
 		Item.ItemType.GLOVES:
-			for sprite in glove_sprites:
-				sprite.self_modulate = item.color
+			pass
 		Item.ItemType.BOOTS:
-			for sprite in boots_sprites:
-				sprite.self_modulate = item.color
-			stats.add_resistance(GameManager.Element.FIRE)
+			pass
 		Item.ItemType.INSTRUMENT:
 			get_tree().get_first_node_in_group("instrument").is_equipped = true
-		#Item.ItemType.RING:
-			#pass	
+		Item.ItemType.RING:
+			pass
 	stats.defense_bonus += item.defense_effect
 	
 func unequip(item: Equipment):
 	match item.item_type:
-		#Item.ItemType.HAT:
-			#hat_sprite.visible = false
+		Item.ItemType.HAT:
+			pass
 		Item.ItemType.ARMOR:
-			for sprite in armor_sprites:
-				sprite.self_modulate = skin_tone
+			pass
 		Item.ItemType.GLOVES:
-			for sprite in glove_sprites:
-				sprite.self_modulate = skin_tone
+			pass
 		Item.ItemType.BOOTS:
-			for sprite in boots_sprites:
-				sprite.self_modulate = skin_tone
-			stats.remove_resistance(GameManager.Element.FIRE)
-
+			pass
+		Item.ItemType.INSTRUMENT:
+			get_tree().get_first_node_in_group("instrument").is_equipped = true
+		Item.ItemType.RING:
+			pass
 		Item.ItemType.INSTRUMENT:
 			get_tree().get_first_node_in_group("instrument").is_equipped = false
-		#Item.ItemType.RING:
-			#pass	
 	stats.defense_bonus -= item.defense_effect
+
+func flip_sprites(flip: bool, sprites) -> void:
+	for sprite in sprites.get_children():
+		if sprite is Sprite2D:
+			sprite.scale.x = -1 if flip else 1
+		elif sprite is Node2D:
+			for child in sprite.get_children():
+				if child is Sprite2D:
+					child.scale.x = -1 if flip else 1

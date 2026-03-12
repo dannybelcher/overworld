@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="WeaponItem" load_steps=8 format=3 uid="uid://rnmqdlte5f8k"]
+
+[ext_resource type="Texture2D" uid="uid://cates1e0s3gme" path="res://icons/string.png" id="1_nvck6"]
+[ext_resource type="Script" uid="uid://dgjkfwcnkkdig" path="res://inventory/weapon_item.gd" id="2_e5bmf"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="3_doa6q"]
+[ext_resource type="Texture2D" uid="uid://befqlyr6qoaqp" path="res://assets/Base Character/Equipment/weapons/bows/birch_bow_master_sheet.png" id="3_nvck6"]
+[ext_resource type="Resource" uid="uid://dqfycc66m8v2c" path="res://inventory/items/weapons/ammo/arrows/bronze.tres" id="4_d3jd2"]
+[ext_resource type="Resource" uid="uid://cbu1eu0nemj04" path="res://inventory/items/weapons/ammo/arrows/platinum.tres" id="5_pqteg"]
+[ext_resource type="Resource" uid="uid://c81iog66neoai" path="res://inventory/items/mining/gems/aquamarine.tres" id="6_d3jd2"]
+
+[resource]
+script = ExtResource("2_e5bmf")
+weapon_class = 2
+hitbox_size = Vector2i(12, 8)
+name = "Bow"
+icon = ExtResource("1_nvck6")
+sprite_sheet = ExtResource("3_nvck6")
+stackable = false
+slotable_ammo = Array[ExtResource("3_doa6q")]([ExtResource("4_d3jd2"), ExtResource("5_pqteg")])
+slotable_items = Array[ExtResource("3_doa6q")]([ExtResource("6_d3jd2")])
+item_type = 0
+metadata/_custom_type_script = "uid://dgjkfwcnkkdig"

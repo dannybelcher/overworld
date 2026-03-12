@@ -6,7 +6,6 @@ signal weather_changed(new_weather: int)
 signal week_changed(new_week: int)
 signal day_changed(new_day: int, new_day_of_week: int, new_week: int)
 signal save_game()
-signal toggle_crafting()
 
 enum Season { SPRING, SUMMER, FALL, WINTER }
 var season: int = Season.SPRING
@@ -19,7 +18,13 @@ var time: String = ""
 var float_time: float = 0
 
 enum Weather { SUN, RAIN, SNOW, WIND, STORM, BLIZZARD }
-var weather: int = Weather.SUN
+var weather: Weather = Weather.SUN
+
+enum MoonPhase { NEW, WAXING, FULL, WANING }
+var moon_phase: MoonPhase = MoonPhase.NEW
+
+enum StarPhase { NEUTRAL, WATER, FIRE, ICE, NATURE, LIGHTNING }
+var star_phase: StarPhase = StarPhase.NEUTRAL
 
 var season_precip_chance := {
 	Season.SPRING: 0.15,
@@ -72,6 +77,67 @@ var save_number = 0
 var save_path = ""
 var pending_player_stats = null
 
+enum SkinTone {
+	HUMAN_TONE_1,
+	HUMAN_TONE_2,
+	HUMAN_TONE_3,
+	HUMAN_TONE_4,
+
+	ELF_TONE_1,
+	ELF_TONE_2,
+	ELF_TONE_3,
+	ELF_TONE_4,
+
+	FROSTKIN_TONE_1,
+	FROSTKIN_TONE_2,
+	FROSTKIN_TONE_3,
+	FROSTKIN_TONE_4,
+
+	MER_TONE_1,
+	MER_TONE_2,
+	MER_TONE_3,
+	MER_TONE_4,
+
+	DURN_TONE_1,
+	DURN_TONE_2,
+	DURN_TONE_3,
+	DURN_TONE_4
+}
+
+const SKIN_TONES: Array[Color] = [
+	# Human
+	Color("#f5d6c6"),
+	Color("#d2a679"),
+	Color("#8d5524"),
+	Color("#5c4033"),
+
+	# ELF
+	Color("#f8b79f"),
+	Color("#f4947a"),
+	Color("#f17256"),
+	Color("#d95a3f"),
+
+	# FROSTKIN
+	Color("#b5e3f6"),
+	Color("#89c3f9"),
+	Color("#6a8ee8"),
+	Color("#7b7ed9"),
+
+	# MER
+	Color("#d5e7a0"),
+	Color("#9ed9a0"),
+	Color("#6cc4a0"),
+	Color("#3ba58c"),
+
+	# DURN
+	Color("#b0a89d"),
+	Color("#8f867d"),
+	Color("#6f675f"),
+	Color("#625c56")
+]
+
+var active_favor: Stats.Skill = -1
+
 var initialized := false
 	
 func initialize() -> void:
@@ -94,9 +160,15 @@ func save_to_json():
 			"max_health": player.stats.max_health,
 			"health": player.stats.health,
 			"resonance": player.stats.resonance,
+			"max_resonance": player.stats.max_resonance,
+			"stamina": player.stats.stamina,
+			"max_stamina": player.stats.max_stamina,
+			"souls": player.stats.souls,
+			"max_souls": player.stats.max_souls,
 			"race": int(player.stats.race),
 			"levels": player.stats.levels,
-			"experience": player.stats.experience
+			"experience": player.stats.experience,
+			
 		}
 
 	var save_data = {
@@ -257,42 +329,58 @@ func _unhandled_input(event: InputEvent):
 			try_switch_music_mode()
 		if event.is_action_pressed("save_game"):
 			save_to_json()
-		if event.is_action_pressed("toggle_crafting"):
-			emit_signal("toggle_crafting")
 		if event.is_action_pressed("toggle_inventory"):
+			var player = get_tree().get_first_node_in_group("player")
+			player.stats.add_souls(10)
 			if ShopSystem.mode != ShopSystem.MODE.ON and ContainerManager.mode != ContainerManager.MODE.ON:
 				Inventory.toggle()
-		
+
 func apply_pending_player_stats():
 	var player = get_tree().get_first_node_in_group("player")
-	
 	if not player or not player.stats:
 		return
-	
-	if pending_player_stats != null:
-		var pstats = pending_player_stats	
-		player.stats.max_health = pstats.get("max_health", player.stats.max_health)
-		player.stats.health = pstats.get("health", player.stats.max_health)
-		player.stats.resonance = pstats.get("resonance", 0.0)
-		player.stats.race = player_race
 
-		var saved_levels = pstats.get("levels", {})
-		var saved_experience = pstats.get("experience", {})
+	player.stats.race = player_race
 
-		for k in saved_levels.keys():
-			var key_int = int(k)
-			if player.stats.levels.has(key_int):
-				player.stats.levels[key_int] = int(saved_levels[k])
-
-		for k in saved_experience.keys():
-			var key_int = int(k)
-			if player.stats.experience.has(key_int):
-				player.stats.experience[key_int] = saved_experience[k]
-
-		player.stats.calculate_combat_stats()
-		pending_player_stats = null
-	else:
-		player.stats.race = player_race
+	if pending_player_stats == null:
 		player.stats.max_health = 100
 		player.stats.health = 100
+		player.stats.max_resonance = 100
 		player.stats.resonance = 100
+		player.stats.max_stamina = 100
+		player.stats.stamina = 100
+		player.stats.max_souls = 100
+		player.stats.souls = 0
+		player.stats.calculate_combat_stats()
+		return
+
+	var pstats = pending_player_stats
+
+	player.stats.max_health = int(pstats.get("max_health", player.stats.max_health))
+	player.stats.max_resonance = int(pstats.get("max_resonance", player.stats.max_resonance))
+
+	var saved_max_stamina = pstats.get("max_stamina", player.stats.max_stamina)
+	player.stats.max_stamina = int(saved_max_stamina)
+
+	player.stats.max_souls = int(pstats.get("max_souls", player.stats.max_souls))
+
+	player.stats.health = clampi(int(pstats.get("health", player.stats.health)), 0, player.stats.max_health)
+	player.stats.resonance = clampi(int(pstats.get("resonance", player.stats.resonance)), 0, player.stats.max_resonance)
+	player.stats.stamina = clampi(int(pstats.get("stamina", player.stats.stamina)), 0, player.stats.max_stamina)
+	player.stats.souls = clampi(int(pstats.get("souls", player.stats.souls)), 0, player.stats.max_souls)
+
+	var saved_levels = pstats.get("levels", {})
+	var saved_experience = pstats.get("experience", {})
+
+	for k in saved_levels.keys():
+		var key_int = int(k)
+		if player.stats.levels.has(key_int):
+			player.stats.levels[key_int] = int(saved_levels[k])
+
+	for k in saved_experience.keys():
+		var key_int = int(k)
+		if player.stats.experience.has(key_int):
+			player.stats.experience[key_int] = saved_experience[k]
+
+	player.stats.calculate_combat_stats()
+	pending_player_stats = null

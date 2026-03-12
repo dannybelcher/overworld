@@ -1241,6 +1241,9 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_04kl7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3wc75")
 }],
 "loop": true,
 "name": &"pumpkin",
@@ -1532,7 +1535,7 @@ frame = 1
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(0, -8)
 sprite_frames = SubResource("SpriteFrames_5pf1a")
-animation = &"asparagus"
+animation = &"pumpkin"
 
 [node name="SeedSprite" type="Sprite2D" parent="."]
 

@@ -1,0 +1,46 @@
+[gd_scene load_steps=4 format=3 uid="uid://cijppwxq5hkso"]
+
+[ext_resource type="PackedScene" uid="uid://dx2ibodqbxnj8" path="res://base_entities/NPC/character.tscn" id="1_b0xlp"]
+[ext_resource type="Script" uid="uid://bikrwtrm3yqxf" path="res://resources/stats.gd" id="2_cnmi1"]
+
+[sub_resource type="Resource" id="Resource_5nbcn"]
+script = ExtResource("2_cnmi1")
+name = "randel"
+metadata/_custom_type_script = "uid://bikrwtrm3yqxf"
+
+[node name="Randel" instance=ExtResource("1_b0xlp")]
+stats = SubResource("Resource_5nbcn")
+skin_tone = 1
+
+[node name="Hand2" parent="Sprites" index="0"]
+self_modulate = Color(0.96645135, 0.7562643, 0.60113484, 1)
+frame = 0
+
+[node name="Skin" parent="Sprites" index="1"]
+self_modulate = Color(0.9647059, 0.75686276, 0.6, 1)
+frame = 0
+
+[node name="Outfit" parent="Sprites" index="2"]
+frame = 0
+
+[node name="Hand1" parent="Sprites" index="3"]
+self_modulate = Color(0.9647059, 0.75686276, 0.6, 1)
+frame = 0
+
+[node name="Head" parent="Sprites" index="4"]
+frame = 0
+
+[node name="Boots" parent="Sprites" index="5"]
+frame = 0
+
+[node name="EquippedItem" parent="Sprites" index="6"]
+frame = 0
+
+[node name="RayCast2D" parent="." index="4"]
+visible = false
+
+[node name="CollisionShape2D" parent="." index="5"]
+visible = false
+
+[node name="InteractArea" parent="." index="6"]
+visible = false

@@ -21,11 +21,16 @@ func sleep_until_morning() -> void:
 	
 	if time_controller.time >= 0.0 and time_controller.time <= 1.0/24.0:
 		player.stats.set_stamina(player.stats.max_stamina * .75)
+		player.stats.set_resonance(player.stats.resonance + (player.stats.max_resonance * .175))
+
 	elif time_controller.time > 1.0/24.0 and time_controller.time <= 2.0/24.0:
 		player.stats.set_stamina(player.stats.max_stamina * .5)
+		player.stats.set_resonance(player.stats.resonance + (player.stats.max_resonance * .10))
+
 	else:
 		player.stats.set_stamina(player.stats.max_stamina)
-		
+		player.stats.set_resonance(player.stats.resonance + (player.stats.max_resonance * .25))
+
 	time_controller.time = time_controller.dawn_start
 	time_controller.clock_time = time_controller.time * time_controller.cycle_length
 	time_controller.update_clock_display(true)

@@ -1,0 +1,23 @@
+~ start
+You observe the skies.
+=> check
+~ check
+What would you like to check?
+- Weather => weather
+- Moon phase => moon
+- Star phase => stars
+- Exit Telescope => END!
+
+~ weather
+The weather for tomorrow is {{GameManager.weather}}.
+=> check
+
+~ moon
+The moon is in phase {{GameManager.moon_phase}}.
+=> check
+
+~ stars
+The stars are in phase {{GameManager.star_phase}}.
+=> check
+
+=> END

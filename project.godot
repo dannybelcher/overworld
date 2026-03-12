@@ -34,6 +34,7 @@ ContainerManager="*res://container/container_manager.tscn"
 BuildingManager="*res://tilemap/building_manager.gd"
 UpgradeManager="*res://processor/upgrade_manager.tscn"
 SummonManager="*res://base_entities/SummonManager.gd"
+QuestManager="*res://quest/quest_manager.gd"
 
 [display]
 
@@ -42,6 +43,7 @@ window/size/viewport_height=360
 window/size/window_width_override=1280
 window/size/window_height_override=720
 window/stretch/mode="canvas_items"
+window/stretch/scale_mode="integer"
 
 [editor_plugins]
 
@@ -52,7 +54,6 @@ enabled=PackedStringArray("res://addons/dialogue_manager/plugin.cfg")
 player=""
 Instrument=""
 inventory=""
-crafting_panel=""
 crafting_manager=""
 hotbar=""
 farming_layer=""
@@ -77,6 +78,18 @@ time=""
 fade=""
 default_bed=""
 bed=""
+fishing_minigame=""
+goddess_statue=""
+portrait=""
+gold=""
+music_manager=""
+crafting_menu=""
+crafting_panel=""
+
+[gui]
+
+theme/custom="uid://bq615jp2u0rat"
+theme/custom_font="uid://drwjqx1mv6ba8"
 
 [input]
 
@@ -201,7 +214,7 @@ play_song={
 
 [internationalization]
 
-locale/translations_pot_files=PackedStringArray("res://dialogue/nathan.dialogue", "res://dialogue/joey.dialogue", "res://base_entities/NPC/relationship/template.dialogue", "res://zombie.dialogue", "res://untitled.dialogue", "res://construct.dialogue", "res://dryad.dialogue", "res://wisp.dialogue")
+locale/translations_pot_files=PackedStringArray("res://dialogue/nathan.dialogue", "res://dialogue/joey.dialogue", "res://base_entities/NPC/relationship/template.dialogue", "res://dialogue/construct.dialogue", "res://dialogue/dryad.dialogue", "res://dialogue/telescope.dialogue", "res://dialogue/wisp.dialogue", "res://dialogue/zombie.dialogue", "res://dialogue/signs.dialogue", "res://dialogue/goddess_statue.dialogue", "res://dialogue/harvest_goddess.dialogue", "res://dialogue/randel.dialogue", "res://dialogue/template.dialogue")
 
 [layer_names]
 
@@ -232,7 +245,7 @@ locale/translations_pot_files=PackedStringArray("res://dialogue/nathan.dialogue"
 
 textures/canvas_textures/default_texture_filter=0
 textures/default_filters/texture_mipmap_bias=-2.0
-environment/defaults/default_clear_color=Color(0.192157, 0.227451, 0.219608, 1)
+environment/defaults/default_clear_color=Color(0.2, 0.23529412, 0.22745098, 1)
 occlusion_culling/use_occlusion_culling=true
 2d/snap/snap_2d_transforms_to_pixel=true
 textures/use_occlusion_culling=false

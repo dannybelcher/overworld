@@ -1,18 +1,22 @@
-[gd_scene load_steps=2 format=3 uid="uid://0mlexpluyco1"]
+[gd_scene load_steps=3 format=3 uid="uid://0mlexpluyco1"]
 
 [ext_resource type="Script" uid="uid://6iabacdeqxbg" path="res://inventory/crafting/crafting_slot.gd" id="1_wdl7d"]
+[ext_resource type="Texture2D" uid="uid://6dexhg77ssa5" path="res://assets/UI/UI/star_icon.png" id="2_xei77"]
 
 [node name="CraftingSlot" type="Control"]
-custom_minimum_size = Vector2(32, 16)
+custom_minimum_size = Vector2(40, 40)
 layout_mode = 3
 anchors_preset = 0
-offset_right = 8.0
-offset_bottom = 4.0
+offset_right = 40.0
+offset_bottom = 40.0
 mouse_filter = 1
 script = ExtResource("1_wdl7d")
 
 [node name="Button" type="Button" parent="."]
 layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
+offset_right = 40.0
+offset_bottom = 40.0
 theme_override_font_sizes/font_size = 8
+icon = ExtResource("2_xei77")
+flat = true
+icon_alignment = 1

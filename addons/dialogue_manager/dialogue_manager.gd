@@ -424,28 +424,32 @@ func create_resource_from_text(text: String) -> Resource:
 
 
 ## Show the example balloon
-func show_example_dialogue_balloon(resource: DialogueResource, title: String = "", extra_game_states: Array = []) -> CanvasLayer:
+func show_example_dialogue_balloon(resource: DialogueResource, title: String = "", extra_game_states: Array = [], portrait = null) -> CanvasLayer:
 	var balloon: Node = load(_get_example_balloon_path()).instantiate()
 	_start_balloon.call_deferred(balloon, resource, title, extra_game_states)
 	return balloon
 
 
 ## Show the configured dialogue balloon
-func show_dialogue_balloon(resource: DialogueResource, title: String = "", extra_game_states: Array = []) -> Node:
+func show_dialogue_balloon(resource: DialogueResource, title: String = "", extra_game_states: Array = [], portrait: Texture2D = null) -> Node:
 	var balloon_path: String = DMSettings.get_setting(DMSettings.BALLOON_PATH, _get_example_balloon_path())
 	if not ResourceLoader.exists(balloon_path):
 		balloon_path = _get_example_balloon_path()
-	return show_dialogue_balloon_scene(balloon_path, resource, title, extra_game_states)
+	return await show_dialogue_balloon_scene(balloon_path, resource, title, extra_game_states, portrait)
 
 
 ## Show a given balloon scene
-func show_dialogue_balloon_scene(balloon_scene, resource: DialogueResource, title: String = "", extra_game_states: Array = []) -> Node:
+func show_dialogue_balloon_scene(balloon_scene, resource: DialogueResource, title: String = "", extra_game_states: Array = [], portrait: Texture2D = null) -> Node:
 	if balloon_scene is String:
 		balloon_scene = load(balloon_scene)
 	if balloon_scene is PackedScene:
 		balloon_scene = balloon_scene.instantiate()
-
+		
 	var balloon: Node = balloon_scene
+	await balloon._ready()
+	
+	balloon.portrait.texture = portrait
+	balloon.panel_container.visible = not portrait == null
 	_start_balloon.call_deferred(balloon, resource, title, extra_game_states)
 	return balloon
 
@@ -480,7 +484,7 @@ func _start_balloon(balloon: Node, resource: DialogueResource, title: String, ex
 # Get the path to the example balloon
 func _get_example_balloon_path() -> String:
 	var is_small_window: bool = ProjectSettings.get_setting("display/window/size/viewport_width") < 400
-	var balloon_path: String = "/example_balloon/small_example_balloon.tscn" if is_small_window else "/example_balloon/example_balloon.tscn"
+	var balloon_path: String = "/example_balloon/small_example_balloon.tscn" if is_small_window else "/example_balloon/test_example_balloon.tscn"
 	return get_script().resource_path.get_base_dir() + balloon_path
 
 

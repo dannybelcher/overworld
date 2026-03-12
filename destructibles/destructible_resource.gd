@@ -10,6 +10,9 @@ class_name Destructible
 @export var use_region: bool = false
 @export_enum("Rock A1", "Rock B1", "Rock C1", "Rock D1", "Rock A2", "Rock B2", "Rock C2", "Rock D2") var rock_type: int = 0
 
+@export var xp: int
+@export var skill: Stats.Skill = Stats.Skill.MINING
+
 var icon_texture: Texture2D:
 	get:
 		if use_region and texture:

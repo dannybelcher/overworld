@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://cy678d5rcxp2k"
+path="res://.godot/imported/randel.dialogue-53813d8140da86b8ac887e8c0317a780.tres"
+
+[deps]
+
+source_file="res://dialogue/randel.dialogue"
+dest_files=["res://.godot/imported/randel.dialogue-53813d8140da86b8ac887e8c0317a780.tres"]
+
+[params]
+
+defaults=true

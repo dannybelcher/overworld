@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dl80greypje68"
+path="res://.godot/imported/17 - Decisive Battle 2 - The Calamity.mp3-4977260bbd0aecc5df4e1c65c6b5fdea.mp3str"
+
+[deps]
+
+source_file="res://music/mp3/17 - Decisive Battle 2 - The Calamity.mp3"
+dest_files=["res://.godot/imported/17 - Decisive Battle 2 - The Calamity.mp3-4977260bbd0aecc5df4e1c65c6b5fdea.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

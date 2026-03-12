@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="CharacterInventory" load_steps=12 format=3 uid="uid://ey3nr83g632"]
+[gd_resource type="Resource" script_class="CharacterInventory" load_steps=13 format=3 uid="uid://ey3nr83g632"]
 
 [ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_orrhj"]
 [ext_resource type="Resource" uid="uid://ca1kbda5enl4m" path="res://inventory/items/mining/ores/copper_uncut.tres" id="2_xr0tl"]
@@ -11,6 +11,7 @@
 [ext_resource type="Resource" uid="uid://dgcwhc6ma2uqd" path="res://inventory/items/placeables/furniture/banner.tres" id="9_xr0tl"]
 [ext_resource type="Script" uid="uid://d0d26ubldyk4y" path="res://inventory/shop/character_inventory.gd" id="9_y85qr"]
 [ext_resource type="Resource" uid="uid://be0w11rj1map2" path="res://inventory/items/animals/chicken.tres" id="10_0kng1"]
+[ext_resource type="Resource" uid="uid://dyvndlyuiiav4" path="res://inventory/items/equipment/boots/bronze_boots.tres" id="11_giltq"]
 
 [resource]
 script = ExtResource("9_y85qr")
@@ -23,7 +24,8 @@ ExtResource("6_to2bo"): 1,
 ExtResource("7_uuemk"): 1,
 ExtResource("8_rw3qu"): 20,
 ExtResource("9_xr0tl"): 10,
-ExtResource("10_0kng1"): 2
+ExtResource("10_0kng1"): 2,
+ExtResource("11_giltq"): 3
 })
 price_multiplier = 10
 metadata/_custom_type_script = "uid://d0d26ubldyk4y"

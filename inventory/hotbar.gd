@@ -13,28 +13,33 @@ signal equip(item)
 var index = 0:
 	set(value):
 		index = value
- 
+		
+		for child in get_children():
+			child.selector.visible = false
+			
 		if index >= get_child_count():
 			index = 0
 		elif index < 0:
 			index = get_child_count() - 1
-		queue_redraw()
 		currently_equipped = get_child(index).item
- 
-func _draw():
-	draw_rect(Rect2( get_child(index).position, get_child(index).size), Color.WHITE, false, 1)
- 
+		get_child(index).selector.visible = true
+		
 func _input(event):
 	if Inventory.initialized:
 		if event is InputEvent and event.is_pressed():
 			if event.is_action_pressed("hotbar_left"):
 				index -= 1
 			if event.is_action_pressed("hotbar_right"):
-				index += 1
- 
+				index += 1 
 func update():
+	for child in get_children():
+		child.selector.visible = false
+		
 	currently_equipped = get_child(index).item
-	#index = index
- 
+	get_child(index).selector.visible = true
+	
 func use_current():
 	get_child(index).amount -= 1
+
+func get_current():
+	return get_child(index)

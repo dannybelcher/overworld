@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://c3wucc7e6fny"]
+
+[ext_resource type="Texture2D" uid="uid://obhs4oaj2ocf" path="res://assets/Fantasy Interior/potions.png" id="1_xwu4t"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="2_33cf3"]
+
+[resource]
+script = ExtResource("2_33cf3")
+name = "Major armor polish of fire"
+description = "Major armor polish infused with the essence of heat and flames. Add it to armor to increase protection to fire-based attacks."
+icon = ExtResource("1_xwu4t")
+use_region = true
+region_pos = Vector2i(336, 0)
+stackable = false
+item_type = 2
+tier = 2
+effect_types = Array[int]([6])
+metadata/_custom_type_script = "uid://uc5svyyewjf8"

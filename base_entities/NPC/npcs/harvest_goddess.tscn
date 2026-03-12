@@ -1,0 +1,48 @@
+[gd_scene load_steps=5 format=3 uid="uid://dbmjdxr5dyoor"]
+
+[ext_resource type="PackedScene" uid="uid://dx2ibodqbxnj8" path="res://base_entities/NPC/character.tscn" id="1_mmypy"]
+[ext_resource type="Script" uid="uid://bikrwtrm3yqxf" path="res://resources/stats.gd" id="2_wubne"]
+[ext_resource type="Texture2D" uid="uid://45lpjnwq17eg" path="res://assets/Base Character/Equipment/clothing/tunics/tunic_1/tunic_silver_master_sheet.png" id="3_5nbcn"]
+
+[sub_resource type="Resource" id="Resource_5nbcn"]
+script = ExtResource("2_wubne")
+name = "harvest_goddess"
+metadata/_custom_type_script = "uid://bikrwtrm3yqxf"
+
+[node name="HarvestGoddess" instance=ExtResource("1_mmypy")]
+stats = SubResource("Resource_5nbcn")
+skin_tone = 4
+
+[node name="Hand2" parent="Sprites" index="0"]
+self_modulate = Color(0.96645135, 0.7562643, 0.60113484, 1)
+frame = 0
+
+[node name="Skin" parent="Sprites" index="1"]
+self_modulate = Color(0.9647059, 0.75686276, 0.6, 1)
+frame = 0
+
+[node name="Outfit" parent="Sprites" index="2"]
+texture = ExtResource("3_5nbcn")
+frame = 0
+
+[node name="Hand1" parent="Sprites" index="3"]
+self_modulate = Color(0.9647059, 0.75686276, 0.6, 1)
+frame = 0
+
+[node name="Head" parent="Sprites" index="4"]
+frame = 0
+
+[node name="Boots" parent="Sprites" index="5"]
+frame = 0
+
+[node name="EquippedItem" parent="Sprites" index="6"]
+frame = 0
+
+[node name="RayCast2D" parent="." index="4"]
+visible = false
+
+[node name="CollisionShape2D" parent="." index="5"]
+visible = false
+
+[node name="InteractArea" parent="." index="6"]
+visible = false

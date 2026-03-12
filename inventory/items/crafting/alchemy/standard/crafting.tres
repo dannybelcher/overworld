@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://bxjs5oiy0jxgq"]
+
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_3cff5"]
+[ext_resource type="Texture2D" uid="uid://obhs4oaj2ocf" path="res://assets/Fantasy Interior/potions.png" id="1_rhbqf"]
+
+[resource]
+script = ExtResource("1_3cff5")
+name = "Potion of crafting"
+description = "Basic potion of crafting. Increases xp gain and proficiency with related tools for a short duration."
+icon = ExtResource("1_rhbqf")
+use_region = true
+region_pos = Vector2i(32, 16)
+stackable = false
+item_type = 2
+tier = 1
+tier = 1
+
+effect_types = Array[int]([3])
+
+metadata/_custom_type_script = "uid://uc5svyyewjf8"

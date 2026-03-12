@@ -1,4 +1,60 @@
 {
+	"harvest_goddess": {
+		"birthday": {
+			"day": 13.0,
+			"season": 1.0
+		},
+		"daily_talked": false,
+		"dialogue_resource": "res://dialogue/harvest_goddess.dialogue",
+		"events": {
+			"event_1": {
+				"event_dialogue": "event_1",
+				"has_seen": false
+			},
+			"event_2": {
+				"event_dialogue": "event_2",
+				"has_seen": false
+			},
+			"event_3": {
+				"event_dialogue": "event_3",
+				"has_seen": false
+			}
+		},
+		"flags": {
+			"gifts_given": 0.0
+		},
+		"gift_preferences": {
+			"dislikes": [],
+			"hates": [],
+			"likes": [],
+			"loves": [],
+			"neutral": []
+		},
+		"gifted_today": false,
+		"gifts_this_week": 0.0,
+		"has_bouquet": false,
+		"has_met": false,
+		"hearts": 0.0,
+		"is_marriageable": true,
+		"is_married": false,
+		"mood": {
+			"current": "neutral",
+			"length": 0.0
+		},
+		"name": "Harvest Goddess",
+		"relationship_level": 0.0,
+		"relationships": {
+			"family": [],
+			"friends": [],
+			"rivals": []
+		},
+		"schedule": {
+
+		},
+		"social_tags": {
+
+		}
+	},
 	"joey": {
 		"birthday": {
 			"day": 13.0,

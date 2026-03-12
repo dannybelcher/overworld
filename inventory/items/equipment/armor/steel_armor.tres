@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Equipment" load_steps=3 format=3 uid="uid://2jc151k6qhr"]
+
+[ext_resource type="Texture2D" uid="uid://bu7xpegukkadv" path="res://icons/armor.png" id="1_aewoy"]
+[ext_resource type="Script" uid="uid://c0dcnwmwacbp8" path="res://inventory/equipment.gd" id="2_7raum"]
+
+[resource]
+script = ExtResource("2_7raum")
+equipment_set = 1
+name = "Steel Armor"
+icon = ExtResource("1_aewoy")
+stackable = false
+item_type = 1
+metadata/_custom_type_script = "uid://uc5svyyewjf8"

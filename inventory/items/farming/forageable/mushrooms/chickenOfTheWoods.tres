@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://dhy7mmxsuy42j"]
+
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_2p8y0"]
+[ext_resource type="Texture2D" uid="uid://crwmf2h4me1lr" path="res://farming/Sprites/mushrooms/chicken of the woods.png" id="1_nh5oh"]
+
+[resource]
+script = ExtResource("1_2p8y0")
+name = "Chicken of the Woods"
+icon = ExtResource("1_nh5oh")
+use_region = true
+region_pos = Vector2i(0, 0)
+metadata/_custom_type_script = "uid://uc5svyyewjf8"

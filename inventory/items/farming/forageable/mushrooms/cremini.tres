@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://bfabrfx2gvdv4"]
+
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_366kk"]
+[ext_resource type="Texture2D" uid="uid://b6a66mnygsxc7" path="res://farming/Sprites/mushrooms/cremini.png" id="1_rj5ed"]
+
+[resource]
+script = ExtResource("1_366kk")
+name = "Cremini"
+icon = ExtResource("1_rj5ed")
+use_region = true
+region_pos = Vector2i(0, 0)
+metadata/_custom_type_script = "uid://uc5svyyewjf8"

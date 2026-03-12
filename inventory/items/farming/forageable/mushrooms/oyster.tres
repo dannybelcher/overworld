@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://cjlxlyukjill0"]
+
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_frmtb"]
+[ext_resource type="Texture2D" uid="uid://bc2k8uqlkqh73" path="res://farming/Sprites/mushrooms/oyster.png" id="1_lr6li"]
+
+[resource]
+script = ExtResource("1_frmtb")
+name = "Oyster Mushroom"
+icon = ExtResource("1_lr6li")
+use_region = true
+region_pos = Vector2i(0, 0)
+metadata/_custom_type_script = "uid://uc5svyyewjf8"

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://y3j03h85o4mn"]
+
+[ext_resource type="Texture2D" uid="uid://bcoyw0ovni3lx" path="res://assets/Topdown Tileset/Icons/icon.png" id="1_v12jg"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="2_fa0e7"]
+
+[resource]
+script = ExtResource("2_fa0e7")
+name = "Maple log"
+value = 5
+icon = ExtResource("1_v12jg")
+use_region = true
+region_pos = Vector2i(0, 48)
+max_stack_size = 64
+metadata/_custom_type_script = "uid://uc5svyyewjf8"

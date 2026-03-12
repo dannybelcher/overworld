@@ -73,17 +73,21 @@ func fertilize(f: PlacementLayerFarming.Fertilizer) -> bool:
 	return true
 
 func harvest():
+	var stats = (get_tree().get_first_node_in_group("player") as Player).stats
 	if seed_item != null:
 		if is_dead: 
 			clear_crop()
 			return false
 
 		if current_stage >= max_stage - 1:
-			for i in 10:
+			for i in seed_item.yield_amount:
 				var quality  = get_weighted_quality(get_tree().get_first_node_in_group("player"))
-				Inventory.add_item(seed_item.yield_item, seed_item.yield_amount, quality)
+				Inventory.add_item(seed_item.yield_item, 1, quality)
+				stats.add_resonance((2 * (quality + 1)) + 2) #2,4,6,8,10
+				stats.add_experience(Stats.Skill.FARMING, floor(16 * log(0.018 * seed_item.value + 1)))
 
 			seed_item.harvest_times -= 1
+			
 			if seed_item.harvest_times <= 0:
 				clear_crop()
 				fertilize(0)

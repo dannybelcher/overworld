@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Equipment" load_steps=3 format=3 uid="uid://b85l6037s71gg"]
+
+[ext_resource type="Texture2D" uid="uid://dlmpnhcu0nnix" path="res://icons/boots.png" id="1_p3unr"]
+[ext_resource type="Script" uid="uid://c0dcnwmwacbp8" path="res://inventory/equipment.gd" id="2_pw3ej"]
+
+[resource]
+script = ExtResource("2_pw3ej")
+equipment_set = 1
+name = "Steel boots"
+icon = ExtResource("1_p3unr")
+stackable = false
+item_type = 18
+metadata/_custom_type_script = "uid://uc5svyyewjf8"

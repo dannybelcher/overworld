@@ -1,16 +1,6 @@
-[gd_scene load_steps=4 format=3 uid="uid://b2768i681l2nr"]
+[gd_scene load_steps=2 format=3 uid="uid://b2768i681l2nr"]
 
 [ext_resource type="Script" uid="uid://bu8u4q5lgxqxi" path="res://ui/day_night_manager.gd" id="1_sn8oq"]
-
-[sub_resource type="LabelSettings" id="LabelSettings_xy7pv"]
-font_size = 8
-outline_size = 1
-outline_color = Color(0, 0, 0, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_ivud0"]
-font_size = 8
-outline_size = 1
-outline_color = Color(0, 0, 0, 1)
 
 [node name="DayNightManager" type="Control" groups=["time"]]
 layout_mode = 3
@@ -21,18 +11,29 @@ script = ExtResource("1_sn8oq")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
-[node name="TimeLabel" type="Label" parent="CanvasLayer"]
-offset_left = 8.0
-offset_top = 46.0
-offset_right = 48.0
-offset_bottom = 58.0
-text = "time"
-label_settings = SubResource("LabelSettings_xy7pv")
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -80.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = 38.0
+grow_horizontal = 0
 
-[node name="DateLabel" type="Label" parent="CanvasLayer"]
-offset_left = 8.0
-offset_top = 34.0
-offset_right = 48.0
-offset_bottom = 46.0
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/PanelContainer"]
+layout_mode = 2
+
+[node name="DateLabel" type="Label" parent="CanvasLayer/PanelContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
 text = "day"
-label_settings = SubResource("LabelSettings_ivud0")
+
+[node name="TimeLabel" type="Label" parent="CanvasLayer/PanelContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "time"
+
+[node name="Gold" type="Label" parent="CanvasLayer/PanelContainer/VBoxContainer" groups=["gold"]]
+unique_name_in_owner = true
+layout_mode = 2

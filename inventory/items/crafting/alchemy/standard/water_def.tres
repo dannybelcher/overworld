@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://cng0383lox0h6"]
+
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_c2uxi"]
+[ext_resource type="Texture2D" uid="uid://obhs4oaj2ocf" path="res://assets/Fantasy Interior/potions.png" id="1_u5dlr"]
+
+[resource]
+script = ExtResource("1_c2uxi")
+name = "Armor polish of water"
+description = "Armor polish infused with the essence of the oceans, rivers, and lakes. Add it to armor to increase protection to water-based attacks."
+icon = ExtResource("1_u5dlr")
+use_region = true
+region_pos = Vector2i(320, 16)
+stackable = false
+item_type = 2
+tier = 1
+tier = 1
+
+effect_types = Array[int]([26])
+
+metadata/_custom_type_script = "uid://uc5svyyewjf8"

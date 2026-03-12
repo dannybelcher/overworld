@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="Song" load_steps=3 format=3 uid="uid://dyrnu33gdclgv"]
 
-[ext_resource type="Script" uid="uid://dampma8yygjmo" path="res://song.gd" id="1_dyxfg"]
+[ext_resource type="Script" uid="uid://dampma8yygjmo" path="res://instrument/song.gd" id="1_dyxfg"]
 [ext_resource type="PackedScene" uid="uid://byqtltrs0kox5" path="res://base_entities/WispSummon.tscn" id="2_dyxfg"]
 
 [resource]

@@ -150,6 +150,7 @@ collision_mask = 2
 script = ExtResource("1_uq8qk")
 is_on = false
 type = 4
+color = Color(1, 0.8643326, 0.81472075, 1)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(0, -2)

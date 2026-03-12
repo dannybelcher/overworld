@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://bctlnuojy5wp8"
+path="res://.godot/imported/harvest_goddess.dialogue-172cf7a8cd3deb0461fd57f6edbffc2d.tres"
+
+[deps]
+
+source_file="res://dialogue/harvest_goddess.dialogue"
+dest_files=["res://.godot/imported/harvest_goddess.dialogue-172cf7a8cd3deb0461fd57f6edbffc2d.tres"]
+
+[params]
+
+defaults=true

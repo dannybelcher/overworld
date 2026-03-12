@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://ekbhtmvh6i4w"]
+
+[ext_resource type="Texture2D" uid="uid://obhs4oaj2ocf" path="res://assets/Fantasy Interior/potions.png" id="1_ov6af"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="2_nsqrk"]
+
+[resource]
+script = ExtResource("2_nsqrk")
+name = "Major weapon oil of fire"
+description = "Major weapon oil infused with the power of fire. Apply it to a weapon to deal fire-based attacks."
+icon = ExtResource("1_ov6af")
+use_region = true
+region_pos = Vector2i(256, 0)
+stackable = false
+item_type = 2
+tier = 2
+effect_types = Array[int]([7])
+metadata/_custom_type_script = "uid://uc5svyyewjf8"

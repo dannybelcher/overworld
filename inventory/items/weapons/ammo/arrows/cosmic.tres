@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Ammo" load_steps=5 format=3 uid="uid://b4jvsyats3m6a"]
+
+[ext_resource type="Texture2D" uid="uid://bnrp4g2x411s7" path="res://icons/bronze_arrow.png" id="1_h5287"]
+[ext_resource type="Script" uid="uid://dej4omapo7vej" path="res://inventory/ammo_item.gd" id="2_ilfvq"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="3_w7cc4"]
+[ext_resource type="Texture2D" uid="uid://bm6a82a4xkrdd" path="res://assets/Base Character/Equipment/weapons/bows/arrows/bronze_arrow_master_sheet.png" id="4_blxvx"]
+
+[resource]
+script = ExtResource("2_ilfvq")
+equipment_set = 8
+name = "Cosmic arrow"
+icon = ExtResource("1_h5287")
+sprite_sheet = ExtResource("4_blxvx")
+item_type = 0
+metadata/_custom_type_script = "uid://dej4omapo7vej"

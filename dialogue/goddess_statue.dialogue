@@ -1,0 +1,14 @@
+~ false
+Would you like to summon the Harvest Goddess?
+- Yes
+	You play the tune to summon the goddess.
+	do GameManager.get_tree().get_first_node_in_group("goddess_statue").summon()
+- No
+=> END
+~ true
+Would you like to dismiss the Harvest Goddess?
+- Yes
+	You bid farewell to the goddess.
+	do GameManager.get_tree().get_first_node_in_group("goddess_statue").dismiss()
+- No
+=> END

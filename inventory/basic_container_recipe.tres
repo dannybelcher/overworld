@@ -1,17 +1,14 @@
 [gd_resource type="Resource" script_class="CraftingRecipe" load_steps=5 format=3 uid="uid://bapp4auqu8ejs"]
 
-[ext_resource type="Resource" uid="uid://4j5pcjiogb45" path="res://inventory/items/wood/pine_log.tres" id="2_0hq71"]
+[ext_resource type="Resource" uid="uid://4j5pcjiogb45" path="res://inventory/items/wood/wood_log.tres" id="2_0hq71"]
 [ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="2_66yws"]
 [ext_resource type="Resource" uid="uid://55xnt1onu8qe" path="res://inventory/items/placeables/containers/basic_chest_container.tres" id="4_f5oko"]
 [ext_resource type="Script" uid="uid://0qkwqe2w77ap" path="res://inventory/crafting/crafting_recipe.gd" id="7_de5hp"]
 
 [resource]
 script = ExtResource("7_de5hp")
+type = 1
 name = "Basic Chest"
-description = ""
-use_region = false
-region_pos = Vector2i(16, 16)
-region_size = Vector2i(16, 16)
 ingredients = Dictionary[ExtResource("2_66yws"), int]({
 ExtResource("2_0hq71"): 4
 })

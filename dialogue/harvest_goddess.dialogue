@@ -1,0 +1,147 @@
+~ introduction
+do RelationshipManager.set_portrait("happy")
+{{RelationshipManager.current_npc.name}}: Hi! Nice to meet you! I am the {{RelationshipManager.current_npc.name}}.
+do RelationshipManager.set_portrait()
+{{RelationshipManager.current_npc.name}}: You can summon me any time by playing my tune.
+do RelationshipManager.current_npc.has_met = true
+do RelationshipManager.current_npc.daily_talked = true
+
+=> END
+
+~ main
+do RelationshipManager.set_portrait()
+{{RelationshipManager.current_npc.name}}: Was there a reason you summoned me today?
+- Chat
+	=> chat
+- Ask favor
+	=> favor
+- No reason
+	{{RelationshipManager.current_npc.name}}: ...
+	{{RelationshipManager.current_npc.name}}: ...
+	{{RelationshipManager.current_npc.name}}: ...
+	do RelationshipManager.set_portrait("happy")
+	{{RelationshipManager.current_npc.name}}: There! Now we've both wasted each other's time.
+	=> END
+=> END
+
+~ daily_greeting
+do RelationshipManager.set_portrait("happy")
+{{RelationshipManager.current_npc.name}}: Nice to see you today!
+do RelationshipManager.current_npc.daily_talked = true
+do RelationshipManager.current_npc.relationship_level += 10
+
+=> main
+
+~ chat
+do RelationshipManager.set_portrait()
+if GameManager.season == GameManager.Season.SPRING:
+	{{RelationshipManager.current_npc.name}}: What a lovely spring we're having. I hope you're planting a big batch of crops.
+	do RelationshipManager.set_portrait("happy")
+	{{RelationshipManager.current_npc.name}}: Just remember I'll be watching.
+=> END
+
+~ favor
+do RelationshipManager.set_portrait()
+if GameManager.get_tree().get_first_node_in_group("goddess_statue").has_granted_favor:
+	{{RelationshipManager.current_npc.name}}: Sorry, but I've already granted you one favor today.
+
+elif not RelationshipManager.current_npc.gifted_today:
+	{{RelationshipManager.current_npc.name}}: Sorry, but I can't give you a favor without an offering first.
+
+else:
+	if RelationshipManager.current_npc.relationship_level < 250:
+		do RelationshipManager.set_portrait()
+		{{RelationshipManager.current_npc.name}}: Alright then, but this better be worth my time.
+	elif RelationshipManager.current_npc.relationship_level < 1000:
+		do RelationshipManager.set_portrait()
+		{{RelationshipManager.current_npc.name}}: Go ahead, I'm listening.
+	elif RelationshipManager.current_npc.relationship_level < 1500:
+		do RelationshipManager.set_portrait()
+		{{RelationshipManager.current_npc.name}}: A favor? I think that can be arranged.
+	elif RelationshipManager.current_npc.relationship_level < 2000:
+		do RelationshipManager.set_portrait("happy")
+		{{RelationshipManager.current_npc.name}}: Sure! I'm all ears for you.
+	else:
+		do RelationshipManager.set_portrait("happy")
+		{{RelationshipManager.current_npc.name}}: Of course! Anything for my favorite villager.
+
+	do RelationshipManager.set_portrait()
+	{{RelationshipManager.current_npc.name}}: What favor would you like?
+	
+	=> favor_options
+
+=> END
+
+~ favor_options
+- No Favor 
+	do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = -1
+- Favor of farming
+	do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = 0
+	{{RelationshipManager.current_npc.name}}: May your fields be blessed with unsparing bounty.
+
+- Favor of woodcutting
+	do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = 1
+	{{RelationshipManager.current_npc.name}}: May the limbs, branches, and stumps of the forest be plentiful.
+
+- Favor of mining
+	do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = 2
+	{{RelationshipManager.current_npc.name}}: May even the most tenebrous caves offer you their earth.
+
+- Favor of fishing
+	do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = 3
+	{{RelationshipManager.current_npc.name}}: May the waters of this world tender their fruits.
+
+- Favor of foraging [if RelationshipManager.current_npc.relationship_level >= 750]
+	do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = 4
+	{{RelationshipManager.current_npc.name}}: May your path be crossed by the prosperities of nature.
+
+- Favor of crafting [if RelationshipManager.current_npc.relationship_level >= 1000]
+	do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = 5
+	{{RelationshipManager.current_npc.name}}: May all of your creations be sturdy and robust.
+
+- Favor of combat [if RelationshipManager.current_npc.relationship_level >= 1250]
+	do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = 6
+	{{RelationshipManager.current_npc.name}}: May your strikes be true and your body shielded from harm.
+
+- Favor of magic [if RelationshipManager.current_npc.relationship_level >= 1500]
+	do GameManager.get_tree().get_first_node_in_group("goddess_statue").favor = 7
+	{{RelationshipManager.current_npc.name}}: May the heart of the virtuoso flow through your notes.
+
+
+=> END
+
+~ gift_love
+{{RelationshipManager.current_npc.name}}: I love this gift.
+=> END
+
+~ gift_like
+{{RelationshipManager.current_npc.name}}: I like this gift.
+=> END
+
+~ gift_neutral
+{{RelationshipManager.current_npc.name}}: I am neutral about this gift.
+=> END
+
+~ gift_dislike
+{{RelationshipManager.current_npc.name}}: I dislike this gift.
+=> END
+
+~ gift_hate
+{{RelationshipManager.current_npc.name}}: I hate this gift.
+=> END
+
+~ gift_birthday
+{{RelationshipManager.current_npc.name}}: Thank you for the birthday gift!
+=> END
+
+~ quest
+Would you like to turn in your quest?
+- Yes
+	{{RelationshipManager.current_npc.name}}: Thank you for completing my quest.
+	do QuestManager.turn_in_active_quest()
+- No
+	if RelationshipManager.current_npc.daily_talked:
+		=> main
+	else:
+		=> daily_greeting
+=> END

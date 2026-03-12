@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://dx7vup00o4dg0"
+path="res://.godot/imported/goddess_statue.dialogue-75ed2810cdfbb610afb0c482e93a8d81.tres"
+
+[deps]
+
+source_file="res://dialogue/goddess_statue.dialogue"
+dest_files=["res://.godot/imported/goddess_statue.dialogue-75ed2810cdfbb610afb0c482e93a8d81.tres"]
+
+[params]
+
+defaults=true

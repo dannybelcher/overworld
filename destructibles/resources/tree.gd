@@ -1,4 +1,5 @@
 extends DestructibleObject
+class_name TreeObject
 
 enum TreeType { PINE, SPRUCE, BIRCH, MAPLE }
 
@@ -24,7 +25,6 @@ const SEASON_LENGTH_WEEKS := 4
 
 func _ready() -> void:
 	damage_timer.timeout.connect(_on_damage_timer_timeout)
-	tree_type = randi() % TreeType.size()
 	match tree_type:
 		TreeType.PINE: object_type = PINE_TREE_DESTRUCTIBLE
 		TreeType.SPRUCE: object_type = SPRUCE_TREE_DESTRUCTIBLE
@@ -63,13 +63,45 @@ func _show_layer_if_exists(tree_node: Node2D, layer_name: String, visible: bool 
 		layer.visible = visible
 
 func on_destroyed() -> void:
+	var bonus = 0
+	var player = get_tree().get_first_node_in_group("player") as Player
+	
+		
+	if GameManager.active_favor == Stats.Skill.WOODCUTTING:
+		bonus += 2
+	if player.stats.has_effect(Item.EffectType.WOODCUTTING):
+		bonus += 1
+
 	if object_type:
+		var wood_amount := 0
+		var exp_amount := 0
+		
 		if is_stump:
-			Inventory.add_item(object_type.item, object_type.amount)
+			exp_amount = 1
+			wood_amount = object_type.amount
+			
 		elif is_sapling:
-			Inventory.add_item(object_type.item, object_type.amount * 2)
+			exp_amount = 7
+			wood_amount = object_type.amount * 2
+			
 		else:
-			Inventory.add_item(object_type.item, object_type.amount * 4)
+			exp_amount = 15
+			wood_amount = randi_range(5, 10)
+		
+		player.stats.add_experience(Stats.Skill.WOODCUTTING, exp_amount)
+		Inventory.add_item(object_type.item, wood_amount + bonus)
+		
+		var hardwood_chance := get_hardwood_chance(player)
+		
+		if randf() <= hardwood_chance:
+			var hardwood_amount := 1
+			
+			if is_sapling:
+				hardwood_amount = randi_range(1, 2)
+			elif not is_stump:
+				hardwood_amount = randi_range(2, 4)
+			
+			Inventory.add_item(load("uid://y3j03h85o4mn"), hardwood_amount + bonus)
 
 	if is_stump:
 		queue_free()
@@ -90,6 +122,18 @@ func on_destroyed() -> void:
 		_show_layer_if_exists(selected_tree, "Stump", true)
 
 	health = 5.0
+
+func get_hardwood_chance(player: Player) -> float:
+	var axe_tier = player.currently_equipped.tier
+
+	match axe_tier:
+		0: return 0.00
+		1: return 0.10
+		2: return 0.20
+		3: return 0.34
+		4: return 0.50
+
+	return 0.00
 
 
 func on_season_changed(new_season: int) -> void:

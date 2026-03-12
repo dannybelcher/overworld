@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://c4q58760sia25"]
+
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="1_6qxn8"]
+[ext_resource type="Texture2D" uid="uid://n1pjhlo4o077" path="res://farming/Sprites/mushrooms/turkey tail.png" id="1_o63ug"]
+
+[resource]
+script = ExtResource("1_6qxn8")
+name = "Turkey Tail"
+icon = ExtResource("1_o63ug")
+use_region = true
+region_pos = Vector2i(0, 0)
+metadata/_custom_type_script = "uid://uc5svyyewjf8"

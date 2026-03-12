@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Ammo" load_steps=5 format=3 uid="uid://bh7di5lod8257"]
+
+[ext_resource type="Texture2D" uid="uid://bnrp4g2x411s7" path="res://icons/bronze_arrow.png" id="1_tc3jd"]
+[ext_resource type="Script" uid="uid://dej4omapo7vej" path="res://inventory/ammo_item.gd" id="2_die8n"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="3_dc0ic"]
+[ext_resource type="Texture2D" uid="uid://bm6a82a4xkrdd" path="res://assets/Base Character/Equipment/weapons/bows/arrows/bronze_arrow_master_sheet.png" id="4_g4ygs"]
+
+[resource]
+script = ExtResource("2_die8n")
+equipment_set = 7
+name = "Adamantite arrow"
+icon = ExtResource("1_tc3jd")
+sprite_sheet = ExtResource("4_g4ygs")
+item_type = 0
+metadata/_custom_type_script = "uid://dej4omapo7vej"

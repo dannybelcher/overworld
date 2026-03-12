@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://brd61fs23qo4i"]
+
+[ext_resource type="Texture2D" uid="uid://obhs4oaj2ocf" path="res://assets/Fantasy Interior/potions.png" id="1_l8h0c"]
+[ext_resource type="Script" uid="uid://uc5svyyewjf8" path="res://inventory/item.gd" id="2_jfwit"]
+
+[resource]
+script = ExtResource("2_jfwit")
+name = "Major potion of endurance"
+description = "Major potion of attack. Increases base attack level"
+icon = ExtResource("1_l8h0c")
+use_region = true
+region_pos = Vector2i(208, 0)
+stackable = false
+item_type = 2
+tier = 2
+effect_types = Array[int]([25])
+metadata/_custom_type_script = "uid://uc5svyyewjf8"

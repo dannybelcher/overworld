@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://do2xk6ey2pw63"
+path="res://.godot/imported/20 - The Journey.mp3-0c82cdea1b02c2ce69434d29f5b4b014.mp3str"
+
+[deps]
+
+source_file="res://music/mp3/20 - The Journey.mp3"
+dest_files=["res://.godot/imported/20 - The Journey.mp3-0c82cdea1b02c2ce69434d29f5b4b014.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
